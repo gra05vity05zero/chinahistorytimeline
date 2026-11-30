@@ -353,6 +353,8 @@ export default function WomenRulersPage() {
             <NavButton href="/harem-ranks" variant="solid">後宮の位一覧</NavButton>
             <NavButton href="/four-beauties" variant="outline">中国四大美女とは</NavButton>
             <NavButton href="/dramas" variant="outline">中国歴史ドラマの史実</NavButton>
+            <NavButton href="/dramas/the-empress-of-china" variant="outline">ドラマ『武則天』の史実</NavButton>
+            <NavButton href="/dramas/the-legend-of-mi-yue" variant="outline">ドラマ『ミーユエ』の史実</NavButton>
           </div>
         </section>
 

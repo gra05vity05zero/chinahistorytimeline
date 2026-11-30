@@ -572,6 +572,7 @@ export default function KingdomPage() {
             <NavButton href="/eras/zhanguo" variant="solid">戦国時代の解説を見る</NavButton>
             <NavButton href="/qinshihuang" variant="outline"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
             <NavButton href="/chunqiu-zhanguo-battles" variant="outline">春秋・戦国 合戦マップ</NavButton>
+            <NavButton href="/dramas/the-legend-of-mi-yue" variant="outline">ドラマ『ミーユエ』の史実</NavButton>
             <NavButton href="/terracotta-army" variant="outline"><ruby>兵馬俑<rt>へいばよう</rt></ruby>の謎</NavButton>
           </div>
         </section>

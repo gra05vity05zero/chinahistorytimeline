@@ -103,6 +103,31 @@ function buildTimeline(drama) {
   return [...events, ...extras].sort((a, b) => a.sortYear - b.sortYear);
 }
 
+// Amazonの商品画像（パッケージ・書影）。image は商品画像ID
+function AmazonImage({ product, alt, width, height }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`https://m.media-amazon.com/images/I/${product.image}._SL500_.jpg`}
+      alt={alt}
+      width={width}
+      height={height}
+      loading="lazy"
+      decoding="async"
+      className="shrink-0"
+      style={{ width, height, objectFit: "contain", border: `1px solid ${COLORS.mist}`, backgroundColor: "#FFFDF7" }}
+    />
+  );
+}
+
+function AffiliateNote() {
+  return (
+    <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください。
+    </div>
+  );
+}
+
 export default function DramaPage({ params }) {
   const drama = getDramaBySlug(params.slug);
   if (!drama) notFound();
@@ -227,6 +252,23 @@ export default function DramaPage({ params }) {
             ))}
           </dl>
         </section>
+
+        {drama.products?.length > 0 && (
+          <section className="mt-10">
+            <SectionHeading id="products" kicker="DVD">作品を見る</SectionHeading>
+            <AffiliateNote />
+            <div className="flex gap-4 flex-wrap">
+              {drama.products.map((p) => (
+                <a key={p.asin} href={buildAmazonUrl(p.asin)} target="_blank" rel="nofollow noopener noreferrer sponsored" className="flex flex-col gap-2 hover:opacity-90" style={{ width: 160 }}>
+                  <AmazonImage product={p} alt={`『${stripRuby(drama.titleShort)}』${p.label}のパッケージ画像`} width={160} height={213} />
+                  <span className="px-2 py-1 text-center" style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.4, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}>
+                    {p.label}をAmazonで見る →
+                  </span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section className="mt-10">
           <SectionHeading id="background" kicker="BACKGROUND">時代背景</SectionHeading>
@@ -374,18 +416,22 @@ export default function DramaPage({ params }) {
         {drama.books.length > 0 && (
           <section className="mt-10">
             <SectionHeading id="books" kicker="BOOKS">関連書籍</SectionHeading>
-            <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 10 }}>
-              ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます
-            </div>
+            <AffiliateNote />
             <ul className="grid gap-2">
               {drama.books.map((b) => (
-                <li key={b.asin} className="px-4 py-3" style={{ border: `1px solid ${COLORS.mist}`, backgroundColor: "#fff", fontSize: 12.5 }}>
-                  <a href={buildAmazonUrl(b.asin)} target="_blank" rel="noopener noreferrer sponsored" style={{ ...linkStyle, color: COLORS.ink }}>
-                    <RubyText text={b.note} />
+                <li key={b.asin} style={{ border: `1px solid ${COLORS.mist}`, backgroundColor: "#fff", fontSize: 12.5 }}>
+                  <a href={buildAmazonUrl(b.asin)} target="_blank" rel="nofollow noopener noreferrer sponsored" className="flex items-center gap-3 px-4 py-3 hover:opacity-90">
+                    {b.image && <AmazonImage product={b} alt={`${stripRuby(b.note)}の書影`} width={64} height={90} />}
+                    <span>
+                      <span style={{ ...linkStyle, color: COLORS.ink, lineHeight: 1.8 }}>
+                        <RubyText text={b.note} />
+                      </span>
+                      <span className="ml-1 align-middle" style={{ fontSize: 9, color: "#fff", backgroundColor: COLORS.vermilionSoft, padding: "1px 4px", letterSpacing: "0.05em" }}>
+                        PR
+                      </span>
+                      <span className="block" style={{ fontSize: 11, color: COLORS.vermilion, marginTop: 3 }}>Amazonで見る →</span>
+                    </span>
                   </a>
-                  <span className="ml-1 align-middle" style={{ fontSize: 9, color: "#fff", backgroundColor: COLORS.vermilionSoft, padding: "1px 4px", letterSpacing: "0.05em" }}>
-                    PR
-                  </span>
                 </li>
               ))}
             </ul>

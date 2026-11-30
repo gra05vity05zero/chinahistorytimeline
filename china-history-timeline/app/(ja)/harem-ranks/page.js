@@ -104,6 +104,7 @@ export default function HaremRanksPage() {
   const lvHref = personHref("呂后");
   const yanxiHref = dramaHref("yanxi-palace");
   const ruyiHref = dramaHref("ruyis-royal-love-in-the-palace");
+  const zhenhuanHref = dramaHref("empresses-in-the-palace");
 
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
@@ -193,6 +194,17 @@ export default function HaremRanksPage() {
               </a>
             )}
             のページで解説しています。
+            {zhenhuanHref && (
+              <>
+                その前の代、
+                <RubyText text="{{雍正帝|ようせいてい}}" />
+                の後宮は
+                <a href={zhenhuanHref} style={linkStyle}>
+                  <RubyText text="『宮廷の{{諍|いさか}}い女』" />
+                </a>
+                をご覧ください。
+              </>
+            )}
           </p>
         )}
 

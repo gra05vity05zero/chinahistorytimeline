@@ -80,6 +80,8 @@ export default function EnglishWomenRulersPage() {
         { href: "/en/harem-ranks", label: "Ranks of the imperial harem" },
         { href: "/en/four-beauties", label: "The Four Beauties" },
         { href: "/en/emperors", label: "Emperors of China" },
+        { href: "/en/dramas/the-empress-of-china", label: "The Empress of China (drama)" },
+        { href: "/en/dramas/the-legend-of-mi-yue", label: "The Legend of Mi Yue (drama)" },
       ]}
     >
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 20 }}>
