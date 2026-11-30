@@ -104,5 +104,6 @@ export default {
     { href: "/novelists", label: "中国史を題材にした日本人小説家", note: "{{岳飛|がくひ}}を描いた北方謙三『{{岳飛伝|がくひでん}}』など" },
     { href: "/china-capitals", label: "歴代王朝の都一覧", note: "{{臨安|りんあん}}（{{杭州|こうしゅう}}）" },
     { href: "/japan-china-timeline", label: "日本史・中国史 対照年表", note: "日宋貿易と鎌倉時代" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "平安時代の終わり〜{{鎌倉|かまくら}}時代" },
   ],
 };

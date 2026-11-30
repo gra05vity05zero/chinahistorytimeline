@@ -219,6 +219,7 @@ export default function JapanChinaTimelinePage() {
         <section style={{ marginTop: 32 }}>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/eras" variant="solid">時代一覧を見る</NavButton>
+            <NavButton href="/china-japan-eras" variant="outline">中国の◯◯時代、日本は何時代？</NavButton>
             <NavButton href="/europe-china-timeline" variant="outline">中国史・ヨーロッパ史 対照年表</NavButton>
             <NavButton href="/world-china-timeline" variant="outline">中国史・世界史 対照年表</NavButton>
             <NavButton href="/mnemonics" variant="outline">王朝の覚え方を見る</NavButton>

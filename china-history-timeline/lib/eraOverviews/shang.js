@@ -82,5 +82,6 @@ export default {
     { href: "/world-heritage", label: "中国の世界遺産まとめ", note: "{{殷墟|いんきょ}}の遺跡" },
     { href: "/china-castles", label: "中国の城まとめ", note: "{{殷|いん}}の都の城壁" },
     { href: "/idioms", label: "中国史から生まれた故事成語", note: "「酒池肉林」など" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "縄文時代の後期〜{{晩期|ばんき}}" },
   ],
 };

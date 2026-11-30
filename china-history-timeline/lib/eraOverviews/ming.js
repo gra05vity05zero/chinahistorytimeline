@@ -128,5 +128,6 @@ export default {
     { href: "/glossary#land", label: "中国史の用語集", note: "{{一条鞭法|いちじょうべんぽう}}・{{海禁|かいきん}}・{{陽明学|ようめいがく}}" },
     { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "ルネサンス・大航海時代との重なり" },
     { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "アステカ・インカ・ムガル帝国と同じ頃" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "室町〜江戸時代" },
   ],
 };

@@ -119,5 +119,6 @@ export default {
     { href: "/china-capitals", label: "歴代王朝の都一覧", note: "{{開封|かいほう}}" },
     { href: "/keju", label: "科挙とは", note: "{{殿試|でんし}}の開始と{{士大夫|したいふ}}の時代" },
     { href: "/women-rulers", label: "中国の女帝と権力を握った女性", note: "{{劉娥|りゅうが}}と{{遼|りょう}}の{{蕭|しょう}}太后" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "{{紫式部|むらさきしきぶ}}の平安時代" },
   ],
 };

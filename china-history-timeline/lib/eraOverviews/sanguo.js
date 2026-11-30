@@ -114,5 +114,6 @@ export default {
     { href: "/emperors#wei", label: "三国の歴代{{皇帝|こうてい}}", note: "魏・{{蜀|しょく}}・{{呉|ご}}の{{皇帝|こうてい}}" },
     { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "ローマ帝国の軍人{{皇帝|こうてい}}時代" },
     { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "ササン朝・{{卑弥呼|ひみこ}}と同じ頃" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "{{卑弥呼|ひみこ}}の時代" },
   ],
 };

@@ -100,5 +100,6 @@ export default {
     { href: "/history-books", label: "中国の歴史書とは", note: "『戦国策』『史記』" },
     { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "ギリシアからアレクサンドロス大王まで" },
     { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "マウリヤ朝と同じ頃" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "{{孔子|こうし}}や『キングダム』の頃の日本" },
   ],
 };

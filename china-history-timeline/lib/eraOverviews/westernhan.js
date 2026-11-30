@@ -124,5 +124,6 @@ export default {
     { href: "/women-rulers", label: "中国の女帝と権力を握った女性", note: "{{呂后|りょこう}}の専権と「人{{彘|てい}}」" },
     { href: "/glossary#politics", label: "中国史の用語集", note: "{{郡国制|ぐんこくせい}}と{{儒学|じゅがく}}の{{官学化|かんがくか}}" },
     { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "共和政ローマからアウグストゥスまで" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "{{弥生|やよい}}時代と金印" },
   ],
 };

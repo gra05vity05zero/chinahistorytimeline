@@ -156,5 +156,6 @@ export default {
     { href: "/women-rulers", label: "中国の女帝と権力を握った女性", note: "唯一の女帝{{武則天|ぶそくてん}}と{{韋|い}}皇后・{{太平公主|たいへいこうしゅ}}" },
     { href: "/glossary#land", label: "中国史の用語集", note: "{{租庸調|そようちょう}}制・{{両税法|りょうぜいほう}}・{{府兵制|ふへいせい}}" },
     { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "イスラーム帝国・カール大帝と同じ頃" },
+    { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？", note: "飛鳥・奈良・平安時代" },
   ],
 };
