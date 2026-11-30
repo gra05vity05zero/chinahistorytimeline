@@ -53,13 +53,15 @@ export const FEATURES_EN = [
   { slug: "year-mnemonics", title: "Key Dates in Chinese History", seal: "年", blurb: "The most important dates, with simple tricks for remembering them." },
   { slug: "quiz", title: "Chinese History Quiz", seal: "問", blurb: "Test your knowledge of Chinese history, era by era." },
   { slug: "japan-china-timeline", title: "Japan and China: A Comparative Timeline", seal: "日", blurb: "What was happening in Japan while each Chinese dynasty rose and fell." },
+  { slug: "europe-china-timeline", title: "China and Europe: A Comparative Timeline", seal: "欧", blurb: "Which age of European history lines up with each Chinese dynasty." },
+  { slug: "world-china-timeline", title: "China and the World: A Comparative Timeline", seal: "世", blurb: "Five regions of the world beside each Chinese dynasty, and one timeline of both." },
   { slug: "printable-timeline", title: "Printable Timeline of Chinese Dynasties", seal: "印", blurb: "A one-page chart of the dynasties to print or save." },
   { slug: "chuhan-battles", title: "The Chu–Han Contention: Battle Map", seal: "楚", blurb: "Xiang Yu against Liu Bang, from Julu and Hong Gate to the songs of Chu at Gaixia." },
   { slug: "dynasty-territory-map", title: "Map of Chinese Dynasties’ Territory", seal: "図", blurb: "How the territory of each dynasty grew and shrank, era by era." },
 ];
 
 // Only slugs whose English page has been written are paired / listed.
-const READY = new Set(["great-wall", "silk-road", "terracotta-army", "qinshihuang", "qin-fall", "sanguo-fall", "tang-fall", "ming-fall", "qing-fall", "four-inventions", "eto", "shunsetsu", "chinese-food", "emperors", "hundred-schools", "keju", "world-heritage", "four-great-novels", "four-beauties", "eunuchs", "women-rulers", "tyrants", "harem-ranks", "china-capitals", "ancient-capitals", "dynasty-territory-map", "china-castles", "ancient-towns", "chuhan-battles", "sanguo-battles", "sanguo-comparison", "chunqiu-zhanguo-battles", "suitang-battles", "song-yuan-battles", "history-books", "novelists", "suikoden", "yangjiajiang", "saiyuki", "kingdom", "wuxia-games", "koei-sangokushi", "musou", "kusuriya", "funny-episodes", "dramas", "history-movies", "glossary", "idioms", "mnemonics", "year-mnemonics", "quiz", "japan-china-timeline", "printable-timeline"]);
+const READY = new Set(["great-wall", "silk-road", "terracotta-army", "qinshihuang", "qin-fall", "sanguo-fall", "tang-fall", "ming-fall", "qing-fall", "four-inventions", "eto", "shunsetsu", "chinese-food", "emperors", "hundred-schools", "keju", "world-heritage", "four-great-novels", "four-beauties", "eunuchs", "women-rulers", "tyrants", "harem-ranks", "china-capitals", "ancient-capitals", "dynasty-territory-map", "china-castles", "ancient-towns", "chuhan-battles", "sanguo-battles", "sanguo-comparison", "chunqiu-zhanguo-battles", "suitang-battles", "song-yuan-battles", "history-books", "novelists", "suikoden", "yangjiajiang", "saiyuki", "kingdom", "wuxia-games", "koei-sangokushi", "musou", "kusuriya", "funny-episodes", "dramas", "history-movies", "glossary", "idioms", "mnemonics", "year-mnemonics", "quiz", "japan-china-timeline", "europe-china-timeline", "world-china-timeline", "printable-timeline"]);
 export const FEATURES_READY = FEATURES_EN.filter((f) => READY.has(f.slug));
 export const FEATURE_SLUGS = FEATURES_READY.map((f) => f.slug);
 

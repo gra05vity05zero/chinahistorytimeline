@@ -112,5 +112,7 @@ export default {
     { href: "/musou", label: "ゲーム『真・{{三國無双|さんごくむそう}}』シリーズ", note: "武将・武器・名場面は史実どおり？" },
     { href: "/four-great-novels", label: "中国の四大名著とは", note: "『三国志演義』の成り立ち" },
     { href: "/emperors#wei", label: "三国の歴代{{皇帝|こうてい}}", note: "魏・{{蜀|しょく}}・{{呉|ご}}の{{皇帝|こうてい}}" },
+    { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "ローマ帝国の軍人{{皇帝|こうてい}}時代" },
+    { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "ササン朝・{{卑弥呼|ひみこ}}と同じ頃" },
   ],
 };

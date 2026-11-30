@@ -93,5 +93,6 @@ export default {
     { href: "/emperors#qin", label: "{{秦|しん}}の歴代{{皇帝|こうてい}}", note: "{{始皇帝|しこうてい}}・{{二世皇帝|にせいこうてい}}" },
     { href: "/eunuchs", label: "{{宦官|かんがん}}とは", note: "{{始皇帝|しこうてい}}の死を隠した{{趙高|ちょうこう}}" },
     { href: "/glossary#politics", label: "中国史の用語集", note: "{{郡県制|ぐんけんせい}}と{{焚書坑儒|ふんしょこうじゅ}}" },
+    { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "共和政ローマとハンニバルの時代" },
   ],
 };

@@ -17,6 +17,8 @@ const CATEGORIES = [
       ["quiz", "Chinese history quiz"],
       ["glossary", "Glossary"],
       ["japan-china-timeline", "Japan–China timeline"],
+      ["europe-china-timeline", "Europe–China timeline"],
+      ["world-china-timeline", "World–China timeline"],
       ["printable-timeline", "Printable timeline"],
       { href: "/en/eras", label: "All dynasties and eras" },
       ["history-books", "The great histories"],

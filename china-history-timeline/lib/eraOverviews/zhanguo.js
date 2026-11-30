@@ -98,5 +98,7 @@ export default {
     { href: "/great-wall", label: "万里の長城とは", note: "戦国時代の長城から" },
     { href: "/idioms", label: "中国史から生まれた故事成語", note: "「完璧」「{{漁夫|ぎょふ}}の利」など" },
     { href: "/history-books", label: "中国の歴史書とは", note: "『戦国策』『史記』" },
+    { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "ギリシアからアレクサンドロス大王まで" },
+    { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "マウリヤ朝と同じ頃" },
   ],
 };

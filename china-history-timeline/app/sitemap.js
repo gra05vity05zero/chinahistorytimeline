@@ -19,6 +19,8 @@ export default function sitemap() {
     { url: `${SITE_URL}/idioms`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/year-mnemonics`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/japan-china-timeline`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/europe-china-timeline`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/world-china-timeline`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/printable-timeline`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/qinshihuang`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/qin-fall`, changeFrequency: "yearly", priority: 0.6 },

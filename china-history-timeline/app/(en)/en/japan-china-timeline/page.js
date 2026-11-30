@@ -78,6 +78,8 @@ export default function EnglishJapanChinaTimelinePage() {
       intro="Japan and China divide their histories into periods that don’t line up neatly, so rather than forcing periods side by side, this page sets Chinese and Japanese events in a single line in date order — China on the left, Japan on the right. It shows at a glance how the two countries’ histories overlap, as with the envoys to the Sui or the Mongol invasions. The table first shows which Japanese periods ran alongside each Chinese dynasty."
       related={[
         { href: "/en/mnemonics", label: "How to remember the dynasties" },
+        { href: "/en/europe-china-timeline", label: "China and Europe" },
+        { href: "/en/world-china-timeline", label: "China and the world" },
         { href: "/en/printable-timeline", label: "Printable timeline" },
         { href: "/en/song-yuan-battles", label: "Song, Jin and Yuan battles (incl. the Mongol invasions)" },
       ]}

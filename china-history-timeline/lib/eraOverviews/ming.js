@@ -126,5 +126,7 @@ export default {
     { href: "/keju", label: "科挙とは", note: "{{郷試|きょうし}}・{{会試|かいし}}・{{殿試|でんし}}と{{八股文|はっこぶん}}" },
     { href: "/eunuchs", label: "{{宦官|かんがん}}とは", note: "{{鄭和|ていわ}}・{{王振|おうしん}}・{{魏忠賢|ぎちゅうけん}}" },
     { href: "/glossary#land", label: "中国史の用語集", note: "{{一条鞭法|いちじょうべんぽう}}・{{海禁|かいきん}}・{{陽明学|ようめいがく}}" },
+    { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "ルネサンス・大航海時代との重なり" },
+    { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "アステカ・インカ・ムガル帝国と同じ頃" },
   ],
 };

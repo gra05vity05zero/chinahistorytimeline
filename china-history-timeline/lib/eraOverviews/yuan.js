@@ -108,5 +108,7 @@ export default {
     { href: "/world-heritage", label: "中国の世界遺産まとめ", note: "元の{{上都|じょうと}}遺跡など" },
     { href: "/japan-china-timeline", label: "日本史・中国史 対照年表", note: "元寇と鎌倉時代" },
     { href: "/history-books", label: "中国の歴史書とは", note: "『元史』など" },
+    { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表", note: "マルコ・ポーロと黒死病の時代" },
+    { href: "/world-china-timeline", label: "中国史・世界史 対照年表", note: "モンゴル帝国と同じ頃の世界" },
   ],
 };
