@@ -127,8 +127,28 @@ export default function EnglishKusuriyaPage() {
         </p>
       </Section>
 
+      <Section title="Season 3: locusts, the fire-rat robe, the white snake and paper" id="season3">
+        <Paras items={[
+          "The third season moves from the inner palace into the towns and beyond the border, and its episode titles draw on famous subjects from Chinese history. Locust plagues ranked with flood and drought among the great disasters. In 628 Emperor Taizong of Tang is said to have picked up locusts in the fields, told them to eat his own heart rather than the people’s grain, and swallowed them. When a plague struck Shandong in 716, people burned incense and prayed; the chancellor Yao Chong noted instead that locusts fly toward fire at night, and had them burned and buried in pits beside the flames.",
+          "The fire-rat robe recalls huohuanbu, “cloth washed in fire,” generally identified as asbestos. Emperor Wen of Wei (Cao Pi) wrote that no such thing could exist, and his successor had the essay carved in stone. In 239 envoys from the Western Regions presented the real thing; according to the commentary to the Records of the Three Kingdoms, the carved passage was erased and the whole realm laughed.",
+          "Women who drew followers with claims of supernatural power were real too. In 653 Chen Shuozhen of Muzhou (in today’s Zhejiang) claimed to have returned from heaven, gathered believers and rebelled under the title Emperor Wenjia — decades before Wu Zetian took the throne in 690. As for white snakes, China’s best-known tale is the Legend of the White Snake, found in developed form in Feng Menglong’s late-Ming Stories to Caution the World.",
+          "Paper owes its spread to the eunuch Cai Lun, who in AD 105 presented the court with paper made from bark, hemp waste, rags and fishing nets. Hemp itself was both medicine and poison: Shennong’s Classic of Materia Medica warns that eating too much of one hemp drug makes people “see ghosts and run about madly,” while long use “communicates with the spirits.”",
+        ]} />
+      </Section>
+
+      <Section title="The film: a preserved body, a city on the water and river bandits" id="movie">
+        <Paras items={[
+          "In the film’s official synopsis, Maomao and Jinshi travel to a southern city on the water to return the body of a consort, dead five years yet still beautiful, to her home. The most famous preserved body in China is that of Xin Zhui, found in 1972 at Mawangdui in Changsha: after more than two thousand years her skin was still moist and her joints could bend. Sealed nested coffins packed in charcoal and white clay seem to have made the difference, though similar tombs failed to preserve their dead. More than a hundred melon seeds in her digestive tract led researchers to conclude that she died in summer, soon after eating.",
+          "A consort longing for home recalls the legend of the Fragrant Concubine, said to have entered the Qianlong Emperor’s harem from Kashgar, where a tomb is claimed to hold her body. In fact her historical model, Consort Rong, died of illness in 1788 and was buried at the Eastern Qing Tombs; when the tomb was examined in 1979, her coffin was found to bear words from the Quran in Arabic. Consorts were normally buried near the emperor’s mausoleum rather than sent home.",
+          "The classic southern city of canals is Suzhou, where the poet Bai Juyi, serving as governor, wrote of green water on every side and 390 red-railed bridges. Rich waterways drew bandits: Du Mu wrote to the chancellor Li Deyu urging action against the “river bandits” of the Yangzi. The clan that governs the film’s city, the Bi (未), shares its character with the eighth of the twelve earthly branches.",
+        ]} />
+        <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 10 }}>
+          <Link href="/en/four-inventions" style={{ color: COLORS.vermilion }}>Paper and the four great inventions →</Link> · <Link href="/en/eto" style={{ color: COLORS.vermilion }}>The twelve branches and the zodiac →</Link>
+        </p>
+      </Section>
+
       <Section title="The novels, manga and anime" id="books">
-        <Paras items={["The original is Natsu Hyuuga’s series of light novels. Two manga adaptations run in parallel: one drawn by Nekokurage (Square Enix) and one drawn by Minoji Kurata (Shogakukan), subtitled “Maomao’s Inner Palace Mystery Notebook.” The anime’s first season aired in 2023 and its second in 2025, with a third in production. The anime is streamed internationally, and English editions of the novels and manga have been published."]} />
+        <Paras items={["The original is Natsu Hyuuga’s series of light novels. Two manga adaptations run in parallel: one drawn by Nekokurage (Square Enix) and one drawn by Minoji Kurata (Shogakukan), subtitled “Maomao’s Inner Palace Mystery Notebook.” The anime’s first season aired in 2023 and its second in 2025, and the first half of the third began on October 2, 2026, with the second half announced for April 2027. The first feature film (Bōhi no Hihō in Japanese), an original story conceived by Natsu Hyuuga, has a Japanese release date of December 11, 2026. The anime is streamed internationally, and English editions of the novels and manga have been published."]} />
       </Section>
 
       <Section title="Common questions about The Apothecary Diaries and history" id="faq">
