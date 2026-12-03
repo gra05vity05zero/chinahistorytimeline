@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
 import { SITE_NAME_EN, bilingualAlternates, figureEnByJa } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
-import { CHINA_OUTLINE } from "@/lib/chinaOutline";
+import SuikodenMap from "@/components/SuikodenMap";
 import { HeritageThumb } from "@/components/Shared";
 import { FeaturePage, Section, Paras, FlowList, DataTable, NoteCard, NumberBadge, cardStyle, serif, bodyText, jaEventSlug } from "@/components/en/EnFeature";
 
@@ -26,7 +26,6 @@ const HUIZONG = figureEnByJa("northernsong", "徽宗");
 const COURT_COLOR = "#4F6FA0";
 const JSS_CREDIT = "Illustrations from the 1883 Qing edition of The Fifth Book of Genius: Water Margin / Wikimedia Commons (public domain)";
 const jss = (name) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(`${name}（第五才子書水滸傳）.jpg`)}`;
-const project = (lon, lat) => [340 + 7.495 * (lon - 116.4), 145 - 9.343 * (lat - 39.9)];
 
 const STORY = [
   { no: 1, title: "The heroes gather", range: "Chapters 1–40 or so",
@@ -49,15 +48,6 @@ const FLOW = [
   { year: "1127", title: "The Jingkang Incident: the fall of the Northern Song", note: "Jin armies take the capital Kaifeng and carry Huizong and Qinzong off to the north.", href: ev("靖康の変") },
   { year: "Yuan era", title: "Old Incidents of the Xuanhe Era", note: "The story of Song Jiang and the 36 is set down in writing, and the heroes appear on the stage in Yuan drama.", anchor: "versions" },
   { year: "Ming era", title: "Water Margin takes shape", note: "The stories are gathered into a long novel attributed to Shi Nai’an and Luo Guanzhong.", anchor: "versions" },
-];
-
-const PLACES = [
-  { no: 1, name: "Mount Liang marsh (Liangshanpo)", label: "Mount Liang", lon: 116.1, lat: 35.8, side: "right", note: "The heroes’ base, near modern Liangshan County, Shandong. Yuncheng County, where Song Jiang served as a clerk, lies just to the south." },
-  { no: 2, name: "Jingyang Ridge (Yanggu)", label: "Jingyang Ridge", lon: 115.78, lat: 36.12, side: "right", note: "The pass where Wu Song killed a man-eating tiger with his bare hands." },
-  { no: 3, name: "Daming", label: "Daming", lon: 115.15, lat: 36.28, side: "left", note: "Lu Junyi’s hometown, which the Mount Liang army attacks to rescue him." },
-  { no: 4, name: "Jiangzhou", label: "Jiangzhou", lon: 116.0, lat: 29.7, side: "left", note: "The town (modern Jiujiang) where the exiled Song Jiang writes a seditious poem and is nearly executed." },
-  { no: 5, name: "Muzhou", label: "Muzhou", lon: 119.0, lat: 29.6, side: "right", note: "Where Fang La rose in revolt (around modern Chun’an and Jiande, Zhejiang); in the novel it is the scene of the last great battle." },
-  { no: 6, name: "Haizhou", label: "Haizhou", lon: 119.2, lat: 34.6, side: "right", note: "Where the historical Song Jiang was defeated by Zhang Shuye and surrendered (modern Lianyungang)." },
 ];
 
 const HEROES = [
@@ -118,29 +108,75 @@ const FAQ = [
   { q: "Which version should I read — 70, 100 or 120 chapters?", a: "If you want the whole story to the end, read the 100- or 120-chapter version, which runs through the amnesty and the campaign against Fang La to Song Jiang’s death. The 70-chapter version ends at the climax when the 108 are gathered, so it reads briskly, but it does not tell what became of the heroes." },
 ];
 
-function SuikodenMap() {
-  const [kx, ky] = project(114.31, 34.8);
-  const [lx, ly] = project(116.1, 35.8);
+// Map places, numbered roughly in the order they appear in the novel (Haizhou is the historical site)
+const PLACES = [
+  { no: 1, name: "Shi Family Village and Mount Shaohua (Huazhou)", label: "Mt Shaohua", lon: 110.05, lat: 34.5, labelPos: "below", note: "Home of Shi Jin, “Nine Dragons.” When the authorities learn he has befriended the bandits of nearby Mount Shaohua, he burns his manor and takes to the road: the first hero’s story in the novel." },
+  { no: 2, name: "Weizhou", label: "Weizhou", lon: 106.67, lat: 35.55, labelPos: "right", note: "The town (modern Pingliang, Gansu) where the officer Lu Da, later Lu Zhishen, kills the butcher Zheng, “Lord of the West,” with three punches for tormenting a young singer." },
+  { no: 3, name: "Mount Wutai", label: "Mt Wutai", lon: 113.58, lat: 39.03, labelPos: "right", note: "The Buddhist holy mountain where the fugitive Lu Da becomes the monk Lu Zhishen. His drunken rampages get him sent away to the capital, Kaifeng." },
+  { no: 4, name: "Cangzhou", label: "Cangzhou", lon: 116.85, lat: 38.3, labelPos: "right", note: "Where Lin Chong is exiled on a false charge. After his enemies try to burn him alive in the fodder depot, he kills them and, on Chai Jin’s recommendation, heads for Mount Liang." },
+  { no: 5, name: "Mount Liang marsh (Liangshanpo)", label: "Mount Liang", lon: 116.15, lat: 35.85, labelPos: "right", note: "The heroes’ base, near modern Liangshan County, Shandong. Yuncheng County, where Song Jiang served as a clerk, lies just to the south." },
+  { no: 6, name: "Jingyang Ridge (Yanggu)", label: "Jingyang Ridge", lon: 115.78, lat: 36.12, labelPos: { dx: 8, dy: -14 }, note: "The pass where Wu Song killed a man-eating tiger with his bare hands." },
+  { no: 7, name: "Mengzhou", label: "Mengzhou", lon: 112.8, lat: 34.9, labelPos: "above", note: "Where the exiled Wu Song thrashes Jiang the Door God to win back the Happy Grove tavern, then takes bloody revenge on the officials who frame him and flees." },
+  { no: 8, name: "Qingzhou (Twin Dragon Mountain, Qingfeng Fort)", label: "Qingzhou", lon: 118.48, lat: 36.69, labelPos: "right", note: "The district of Twin Dragon Mountain, held by Lu Zhishen, Yang Zhi and Wu Song, and of Qingfeng Fort, guarded by Hua Rong. They all later join Mount Liang." },
+  { no: 9, name: "Jiangzhou", label: "Jiangzhou", lon: 116.0, lat: 29.7, labelPos: "left", note: "The town (modern Jiujiang) where the exiled Song Jiang writes a seditious poem and is nearly executed, until the Mount Liang band storms the execution ground." },
+  { no: 10, name: "Gaotang", label: "Gaotang", lon: 116.25, lat: 36.85, labelPos: "left", note: "Where Chai Jin is imprisoned. The prefect Gao Lian’s sorcery holds off the Mount Liang army until Gongsun Sheng is fetched back to defeat him." },
+  { no: 11, name: "Daming", label: "Daming", lon: 115.15, lat: 36.28, labelPos: "left", note: "Lu Junyi’s hometown and the Song Northern Capital, which the Mount Liang army attacks to rescue him." },
+  { no: 12, name: "Muzhou", label: "Muzhou", lon: 119.0, lat: 29.6, labelPos: "left", note: "Where Fang La rose in revolt (around modern Chun’an and Jiande, Zhejiang); after the fight for Hangzhou, it is the scene of the novel’s last great battle." },
+  { no: 13, name: "Haizhou (historical)", label: "Haizhou", lon: 119.2, lat: 34.6, labelPos: "right", note: "Where the historical Song Jiang was defeated by Zhang Shuye and surrendered (modern Lianyungang)." },
+];
+
+const MAP_TEXT = {
+  ariaLabel: "Map of places in Water Margin",
+  scrollHint: "← Scroll the map sideways →",
+  kaifeng: "Kaifeng (Song capital)",
+  taishan: "Mt Tai",
+  cities: [
+    { label: "Yanjing (Liao)", lon: 116.4, lat: 39.9, labelPos: "right" },
+    { label: "Taiyuan", lon: 112.55, lat: 37.87, labelPos: "right" },
+    { label: "Chang’an", lon: 108.95, lat: 34.27, labelPos: "left" },
+    { label: "Luoyang", lon: 112.45, lat: 34.62, labelPos: "below" },
+    { label: "Yangzhou", lon: 119.43, lat: 32.4, labelPos: "right" },
+    { label: "Jiangning", lon: 118.8, lat: 32.05, labelPos: "left" },
+    { label: "Hangzhou", lon: 120.17, lat: 30.27, labelPos: "right" },
+  ],
+  regions: [
+    { label: "LIAO", lon: 114.0, lat: 40.45, size: 18, spacing: 3 },
+    { label: "WESTERN XIA", lon: 108.6, lat: 39.4, size: 18, spacing: 3 },
+    { label: "NORTHERN SONG", lon: 110.8, lat: 33.3, size: 18, spacing: 3 },
+  ],
+  seas: [
+    { label: "Bohai", lon: 120.2, lat: 38.6 },
+    { label: "Yellow Sea", lon: 120.7, lat: 35.0 },
+  ],
+  riverLabels: [
+    { label: "Yellow River", lon: 110.9, lat: 36.9, rotate: 90 },
+    { label: "Yellow R. (Song)", lon: 115.88, lat: 37.78, rotate: -61, small: true },
+    { label: "Yellow R. today", lon: 117.55, lat: 37.3, rotate: -34, small: true },
+    { label: "Yangtze", lon: 110.9, lat: 31.2 },
+    { label: "Huai", lon: 115.4, lat: 32.75 },
+    { label: "Han", lon: 109.4, lat: 32.45 },
+    { label: "Wei", lon: 107.6, lat: 34.6 },
+    { label: "Bian Canal", lon: 116.75, lat: 34.05, rotate: 25, small: true },
+  ],
+  legend: {
+    place: "Places in the story (numbers match the list)",
+    capital: "Song capital",
+    city: "Major city",
+    marsh: "Approximate extent of the Mount Liang marsh",
+    songRiver: "River",
+    modernRiver: "Lower Yellow River today",
+    canal: "Canal",
+    border: "Song, Liao and Western Xia borders (approx.)",
+  },
+};
+
+function SuikodenMapCard() {
   return (
     <div style={{ ...cardStyle, padding: 16, marginBottom: 16 }}>
-      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>A map based on China’s real coastline. The red numbers mark the places below; the blue area shows the approximate extent of the Mount Liang marsh, and the gold dot marks Kaifeng, the Song capital.</p>
-      <svg viewBox="316 158 64 96" style={{ width: "100%", maxHeight: 520, display: "block", margin: "0 auto" }} role="img" aria-label="Map of places in Water Margin">
-        <path d={CHINA_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="0.3" strokeLinejoin="round" />
-        <ellipse cx={lx} cy={ly} rx="2.6" ry="1.8" fill={COURT_COLOR} fillOpacity="0.28" stroke={COURT_COLOR} strokeWidth="0.25" strokeDasharray="0.8 0.5" />
-        <circle cx={kx} cy={ky} r="0.9" fill={COLORS.gold} stroke={COLORS.paper} strokeWidth="0.3" />
-        <text x={kx - 1.6} y={ky + 0.6} textAnchor="end" style={{ ...serif, fontSize: 1.7, fill: COLORS.inkSoft }}>Kaifeng (Song capital)</text>
-        {PLACES.map((p) => {
-          const [x, y] = project(p.lon, p.lat);
-          const right = p.side === "right";
-          return (
-            <a key={p.no} href={`#place-${p.no}`}>
-              <circle cx={x} cy={y} r="1.35" fill={COLORS.vermilion} stroke={COLORS.paper} strokeWidth="0.3" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" style={{ ...serif, fontSize: 1.6, fontWeight: 700, fill: "#FBF8F0" }}>{p.no}</text>
-              <text x={right ? x + 2 : x - 2} y={y + 0.6} textAnchor={right ? "start" : "end"} style={{ ...serif, fontSize: 1.7, fontWeight: 700, fill: COLORS.ink }}>{p.label}</text>
-            </a>
-          );
-        })}
-      </svg>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
+        North and central China at the end of the Northern Song (around 1120). The red numbers mark the places listed below; click one to jump to its description. At the time, the Yellow River flowed northeast past Daming and reached the sea near modern Tianjin.
+      </p>
+      <SuikodenMap places={PLACES} t={MAP_TEXT} />
     </div>
   );
 }
@@ -209,7 +245,7 @@ export default function EnglishSuikodenPage() {
           "Surrounded by tangled waterways and thick reeds, Mount Liang was hard for government troops to attack, and in Northern Song times it really did become a hideout for bandits. The vast water fortress of “eight hundred li” described in Water Margin is an exaggeration built on the memory of this landscape.",
           "Later, when the Yellow River shifted its course south, the water receded and the lake gradually dried up. Today Liangshan has been developed as a Water Margin pilgrimage site, with buildings such as the Hall of Loyalty recreated on the mountain, and nearby Dongping Lake is regarded as a remnant of the old expanse of water.",
         ]} />
-        <div style={{ marginTop: 16 }}><SuikodenMap /></div>
+        <div style={{ marginTop: 16 }}><SuikodenMapCard /></div>
         <div className="flex flex-col gap-2">
           {PLACES.map((p) => (
             <div key={p.no} id={`place-${p.no}`} className="flex gap-3 px-4 py-3" style={{ ...cardStyle, scrollMarginTop: 16 }}>

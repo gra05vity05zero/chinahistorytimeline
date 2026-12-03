@@ -4,7 +4,23 @@
     {
       "name": "china-history-timeline",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "china-history-timeline", "run", "start"],
+      "runtimeArgs": [
+        "--prefix",
+        "china-history-timeline",
+        "run",
+        "start"
+      ],
+      "port": 3000
+    },
+    {
+      "name": "china-history-timeline-dev",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "china-history-timeline",
+        "run",
+        "dev"
+      ],
       "port": 3000
     }
   ]
