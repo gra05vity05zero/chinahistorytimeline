@@ -2,6 +2,8 @@ import { ERAS, stripRuby, getEraFigures, personSlug, COLORS, SITE_URL, SITE_NAME
 import { BackToTopButton, NavButton, MiscLinksSection, A8AdBlock, HeritageThumb, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
+import HistoryRegionMap from "@/components/HistoryRegionMap";
+import { YANG_MAP_SPEC } from "@/lib/mapSpecs";
 import { bilingualAlternates } from "@/lib/en";
 
 const title = "楊家将とは？北方謙三『楊家将』で読む宋と遼の戦い";
@@ -69,21 +71,6 @@ const XIAO_TAIHOU_IMAGE = {
   credit: "清代刊本『{{北宋志伝|ほくそうしでん}}（{{楊家将演義|ようかしょうえんぎ}}）』{{挿絵|さしえ}} / Wikimedia Commons（パブリックドメイン）",
 };
 
-// 地図の投影。/sanguo-battlesなどと同じ線形近似（経緯度→SVG座標）
-const project = (lon, lat) => [340 + 7.495 * (lon - 116.4), 145 - 9.343 * (lat - 39.9)];
-
-// 中国本土の輪郭（/sanguo-battlesと同じ海岸線データ）。華北部分だけをviewBoxで切り出して拡大表示する
-const CHINA_OUTLINE =
-  "M424.75,54.2L437.8,57.16L446.68,63.73L449.72,72.42L461.11,72.43L467.61,68.79L480,66.06L476.06,74.38L473.15,77.76L470.58,87.9L465.54,96.89L456.44,95.25L450,98.52L451.97,106.44L450.9,117.37L447.07,117.62L447.11,122.32L442.27,116.86L439.29,122.04L427.71,126.02L428.88,130.9L422.4,130.56L418.84,127.66L413.69,134.22L405.42,139.19L399.32,145.12L388.84,147.81L383.32,152.14L375.24,154.66L379.23,150.37L377.66,146.77L383.59,140.56L379.63,135.71L373.1,138.98L364.63,145.41L360.01,151.38L352.66,151.82L348.84,156.14L352.79,162.39L358.92,163.91L359.17,168.06L365.11,170.76L373.51,164.16L380.17,167.76L385.01,168L386.23,172.85L375.61,175.43L372.11,180.42L364.82,185.06L360.97,191.54L369.04,196.62L371.99,205.71L376.55,214.19L381.64,221.29L381.52,228.16L376.81,230.69L378.61,235.62L383.02,238.49L381.87,246.02L379.96,253.35L375.78,254.18L370.3,264.19L364.23,276.33L357.26,287.37L346.95,295.9L336.52,303.68L328.07,304.75L323.49,308.85L320.9,305.85L316.66,310.45L306.18,315.08L298.25,316.5L295.69,326.26L291.53,326.81L289.56,320.09L291.34,316.52L281.28,313.56L277.74,315.06L270.19,312.66L266.62,308.91L267.8,303.58L260.95,301.89L257.34,298.42L250.94,303.35L243.65,304.42L237.67,304.37L233.65,306.63L229.76,307.98L230.9,318.56L226.9,318.31L226.23,316.13L226,312.31L220.5,315L217.25,313.3L211.69,309.83L213.87,302.15L209.12,300.36L207.33,291.84L199.42,293.38L200.32,282.41L207.42,274.68L207.72,267.06L207.5,259.98L204.23,257.77L201.72,252.33L197.34,253.02L189.25,251.64L191.78,247.75L188.27,242L182.92,245.9L176.63,243.62L167.99,249.51L161.17,256.39L155.12,257.55L151.84,255.06L147.88,254.84L142.52,252.7L138.47,255.04L133.51,261.92L132.88,254.63L128.31,256.58L119.56,255.67L111.08,253.55L105,249.49L99.17,247.67L96.66,243.23L92.44,241.9L84.87,235.88L78.86,233.03L75.75,235.24L65.33,228.78L57.97,222.92L55.86,212.73L61.24,213.97L61.49,209.25L58.51,204.52L59.27,196.97L51.21,186.13L38.88,182.39L36.66,175.29L31.12,170.98L29.78,168.32L28.66,163.05L28.92,159.46L24.36,157.35L21.9,158.28L20,149.72L22.13,147.61L21.1,145.44L28.26,141.08L33.44,139.27L41.38,140.51L44.21,134.6L53.83,133.5L56.5,129.83L68.32,124.82L69.37,122.73L68.77,117.46L73.92,115.05L67.17,98.99L82.02,95.29L85.86,93.23L91.27,76.68L106.14,79.72L110.31,75.54L110.67,66.27L116.9,65.4L122.6,59.25L125.54,58.49L127.51,64.94L133.81,69.84L144.51,73.32L149.68,80.76L146.79,91.57L149.49,95.58L158.4,97.16L168.5,98.45L177.56,104.21L182.19,105.24L185.61,113.77L190.01,119.26L198.27,119.04L213.75,121.12L223.72,119.83L231.12,121.21L242.21,126.82L251.29,126.82L254.6,129.69L263.33,124.73L275.45,121.52L286.69,121.16L295.45,117.91L300.83,112.96L306.07,109.85L304.86,106.8L302.47,103.24L306.4,97.28L310.62,98.12L318.33,99.99L325.8,95.08L337.23,91.5L342.73,85.39L348,82.76L358.89,81.53L364.81,82.57L365.63,79.28L358.84,72.82L352.82,69.86L347.06,73.28L339.66,71.84L335.42,73.01L333.48,69.23L338.78,59.99L342.43,53.02L351.43,56.51L362,50.66L361.93,46.6L368.7,36.79L372.87,33.82L372.78,28.72L368.66,26.52L374.86,21.92L384.17,20.25L394.11,20L405.34,22.75L411.92,26.16L416.55,35.49L419.36,39.47L421.98,45.14L424.75,54.2Z";
-
-// 燕雲十六州のおおよその範囲（幽州〜雲州〜瀛州・莫州を結んだ概略。厳密な州境ではない）
-const YANYUN_POLYGON = [
-  [112.0, 40.3], [113.8, 40.8], [115.8, 41.0], [117.4, 40.8], [118.1, 40.1], [117.6, 39.3],
-  [116.9, 38.5], [116.0, 38.3], [115.3, 38.6], [114.8, 39.1], [113.6, 39.0], [112.2, 39.0],
-]
-  .map(([lon, lat]) => project(lon, lat).map((v) => v.toFixed(1)).join(","))
-  .join(" ");
-
 // 年表と地図の番号は同じ並び（年代順）
 const BATTLES = [
   {
@@ -95,7 +82,7 @@ const BATTLES = [
     lon: 112.55,
     lat: 37.87,
     label: "太原",
-    labelSide: "right",
+    labelPos: "right",
     factions: [
       { side: "{{宋軍|そうぐん}}", color: SONG_COLOR, people: "{{太宗|たいそう}}・{{潘美|はんび}}" },
       { side: "北漢軍", color: COLORS.gold, people: "{{劉継元|りゅうけいげん}}・{{劉継業|りゅうけいぎょう}}（{{楊業|ようぎょう}}）" },
@@ -113,8 +100,8 @@ const BATTLES = [
     location: "北京市（{{遼|りょう}}の南京・{{幽州|ゆうしゅう}}）付近",
     lon: 116.35,
     lat: 39.95,
-    label: "{{高梁河|こうりょうが}}",
-    labelSide: "right",
+    label: "{{高梁河|こうりょうが}}（{{幽州|ゆうしゅう}}）",
+    labelPos: "right",
     factions: [
       { side: "{{宋軍|そうぐん}}", color: SONG_COLOR, people: "{{太宗|たいそう}}" },
       { side: "{{遼軍|りょうぐん}}", color: LIAO_COLOR, people: "{{耶律休哥|やりつきゅうか}}・{{耶律斜軫|やりつしゃしん}}" },
@@ -132,7 +119,7 @@ const BATTLES = [
     lon: 112.87,
     lat: 39.18,
     label: "{{雁門関|がんもんかん}}",
-    labelSide: "right",
+    labelPos: "upright",
     factions: [
       { side: "{{宋軍|そうぐん}}", color: SONG_COLOR, people: "{{楊業|ようぎょう}}・{{潘美|はんび}}" },
       { side: "{{遼軍|りょうぐん}}", color: LIAO_COLOR, people: "{{遼|りょう}}の大軍" },
@@ -151,7 +138,7 @@ const BATTLES = [
     lon: 115.97,
     lat: 39.49,
     label: "{{岐溝関|きこうかん}}",
-    labelSide: "right",
+    labelPos: "right",
     factions: [
       { side: "{{宋軍|そうぐん}}（東路）", color: SONG_COLOR, people: "{{曹彬|そうひん}}・{{米信|べいしん}}" },
       { side: "{{遼軍|りょうぐん}}", color: LIAO_COLOR, people: "{{耶律休哥|やりつきゅうか}}・{{蕭太后|しょうたいごう}}" },
@@ -170,7 +157,7 @@ const BATTLES = [
     lon: 112.43,
     lat: 39.33,
     label: "{{陳家谷|ちんかこく}}",
-    labelSide: "left",
+    labelPos: "left",
     factions: [
       { side: "{{宋軍|そうぐん}}（西路）", color: SONG_COLOR, people: "{{楊業|ようぎょう}}・{{楊延玉|ようえんぎょく}}・{{潘美|はんび}}・{{王侁|おうしん}}" },
       { side: "{{遼軍|りょうぐん}}", color: LIAO_COLOR, people: "{{耶律斜軫|やりつしゃしん}}" },
@@ -191,7 +178,7 @@ const BATTLES = [
     lon: 115.65,
     lat: 39.02,
     label: "{{遂城|すいじょう}}",
-    labelSide: "right",
+    labelPos: "left",
     factions: [
       { side: "{{宋軍|そうぐん}}", color: SONG_COLOR, people: "{{楊延昭|ようえんしょう}}" },
       { side: "{{遼軍|りょうぐん}}", color: LIAO_COLOR, people: "{{蕭太后|しょうたいごう}}・{{聖宗|せいそう}}" },
@@ -210,7 +197,7 @@ const BATTLES = [
     lon: 115.03,
     lat: 35.76,
     label: "{{澶州|せんしゅう}}",
-    labelSide: "right",
+    labelPos: "right",
     factions: [
       { side: "{{宋|そう}}", color: SONG_COLOR, people: "{{真宗|しんそう}}・{{寇準|こうじゅん}}" },
       { side: "{{遼|りょう}}", color: LIAO_COLOR, people: "{{聖宗|せいそう}}・{{蕭太后|しょうたいごう}}" },
@@ -309,59 +296,62 @@ const FAQ = [
   },
 ];
 
+const MAP_TEXT = {
+  ariaLabel: "宋と遼の戦いの地図",
+  scrollHint: "← 地図は左右にスクロールできます →",
+  capital: { label: "開封（宋の都）", lon: 114.35, lat: 34.8, labelPos: "right" },
+  cities: [
+    { label: "上京（遼の都）", lon: 119.39, lat: 43.97, labelPos: "right" },
+    { label: "東京（遼陽）", lon: 123.17, lat: 41.27, labelPos: "left" },
+    { label: "雲州（大同）", lon: 113.3, lat: 40.08, labelPos: "left" },
+    { label: "真定", lon: 114.57, lat: 38.15, labelPos: "right" },
+    { label: "大名", lon: 115.15, lat: 36.28, labelPos: "right" },
+    { label: "洛陽", lon: 112.45, lat: 34.62, labelPos: "left" },
+  ],
+  mountains: [
+    { label: "五台山", lon: 113.58, lat: 39.03, labelPos: "below" },
+    { label: "太行山脈", lon: 113.75, lat: 37.1, range: true, rotate: -72 },
+    { label: "燕山山脈", lon: 117.0, lat: 40.62, range: true },
+  ],
+  regions: [
+    { label: "遼", lon: 119.0, lat: 42.6, color: "#4F6FA0" },
+    { label: "北宋", lon: 113.2, lat: 36.0 },
+    { label: "党項", lon: 110.1, lat: 38.55, size: 16, spacing: 3 },
+  ],
+  seas: [
+    { label: "渤海", lon: 120.2, lat: 38.6 },
+    { label: "黄海", lon: 122.9, lat: 36.3 },
+  ],
+  areaLabels: [{ label: "燕雲十六州", lon: 114.25, lat: 40.75 }],
+  riverLabels: [
+    { label: "黄河", lon: 110.95, lat: 37.6, vertical: true },
+    { label: "黄河（宋初）", lon: 116.3, lat: 37.1, rotate: -40, small: true },
+    { label: "桑乾河", lon: 114.85, lat: 40.42, rotate: 12, small: true },
+    { label: "白溝河", lon: 114.9, lat: 39.62, small: true },
+    { label: "滹沱河", lon: 115.45, lat: 38.4, small: true },
+    { label: "灤河", lon: 118.75, lat: 40.3, small: true },
+    { label: "遼河", lon: 123.5, lat: 42.5, small: true },
+    { label: "汾水", lon: 111.55, lat: 37.55, small: true },
+  ],
+  legend: {
+    place: "戦いの場所（番号は下の一覧）",
+    capital: "宋の都",
+    city: "主要都市",
+    mountain: "山",
+    area: "燕雲十六州のおおよその範囲",
+    river: "河川",
+    canal: "運河",
+    border: "宋と遼の境界（目安）",
+  },
+};
+
 function YangMap() {
-  const [kx, ky] = project(114.31, 34.8);
-  const [lx, ly] = project(114.6, 40.35);
   return (
     <div style={{ ...card, padding: 16, marginBottom: 28 }}>
       <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
-        実際の海岸線をもとにした<ruby>華北<rt>かほく</rt></ruby>の位置関係図です。朱色の番号は下の各戦い、<ruby>斜線<rt>しゃせん</rt></ruby>の範囲は<ruby>燕雲十六州<rt>えんうんじゅうろくしゅう</rt></ruby>のおおよその範囲、金色の丸は<ruby>宋<rt>そう</rt></ruby>の都・<ruby>開封<rt>かいほう</rt></ruby>です。
+        {"宋初（980〜1004年ごろ）の華北と遼を描いた位置関係図です。朱色の番号は下の各戦いで、クリックすると説明へ移動します。斜線は燕雲十六州のおおよその範囲で、そのうち南端の瀛州・莫州は959年に後周が取り戻しています。当時の黄河は澶州（今の濮陽）のそばを流れ、澶淵の盟はこの川をはさんで結ばれました。"}
       </p>
-      <svg viewBox="298 122 64 76" style={{ width: "100%", maxHeight: 460, display: "block", margin: "0 auto" }} role="img" aria-label="宋と遼の戦いの地図">
-        <defs>
-          <pattern id="yanyun-hatch" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="1.2" stroke={LIAO_COLOR} strokeWidth="0.25" strokeOpacity="0.45" />
-          </pattern>
-        </defs>
-        <path d={CHINA_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="0.3" strokeLinejoin="round" />
-        <polygon points={YANYUN_POLYGON} fill="url(#yanyun-hatch)" stroke={LIAO_COLOR} strokeWidth="0.3" strokeDasharray="1 0.7" />
-
-        <text x={lx} y={ly} textAnchor="middle" style={{ fontFamily: "var(--font-serif), serif", fontSize: 1.9, fontWeight: 700, fill: LIAO_COLOR }}>
-          燕雲十六州
-        </text>
-        <text x={331} y={129} textAnchor="middle" style={{ fontFamily: "var(--font-serif), serif", fontSize: 3.6, fontWeight: 900, fill: LIAO_COLOR, opacity: 0.55 }}>
-          遼
-        </text>
-        <text x={320} y={178} textAnchor="middle" style={{ fontFamily: "var(--font-serif), serif", fontSize: 3.6, fontWeight: 900, fill: SONG_COLOR, opacity: 0.5 }}>
-          宋
-        </text>
-
-        <circle cx={kx} cy={ky} r="0.9" fill={COLORS.gold} stroke={COLORS.paper} strokeWidth="0.3" />
-        <text x={kx + 1.6} y={ky + 0.6} style={{ fontFamily: "var(--font-serif), serif", fontSize: 1.7, fill: COLORS.inkSoft }}>
-          開封（宋の都）
-        </text>
-
-        {BATTLES.map((b) => {
-          const [x, y] = project(b.lon, b.lat);
-          const right = b.labelSide === "right";
-          return (
-            <a key={b.no} href={`#${b.id}`}>
-              <circle cx={x} cy={y} r="1.35" fill={COLORS.vermilion} stroke={COLORS.paper} strokeWidth="0.3" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "var(--font-serif), serif", fontSize: 1.6, fontWeight: 700, fill: "#FBF8F0" }}>
-                {b.no}
-              </text>
-              <text
-                x={right ? x + 2 : x - 2}
-                y={y + 0.6}
-                textAnchor={right ? "start" : "end"}
-                style={{ fontFamily: "var(--font-serif), serif", fontSize: 1.7, fontWeight: 700, fill: COLORS.ink }}
-              >
-                {stripRuby(b.label)}
-              </text>
-            </a>
-          );
-        })}
-      </svg>
+      <HistoryRegionMap spec={YANG_MAP_SPEC} places={BATTLES.map((b) => ({ ...b, label: stripRuby(b.label), href: `#${b.id}` }))} t={MAP_TEXT} />
     </div>
   );
 }

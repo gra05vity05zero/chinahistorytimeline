@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
 import { SITE_NAME_EN, bilingualAlternates, figureEnByJa } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
-import { CHINA_OUTLINE } from "@/lib/chinaOutline";
+import HistoryRegionMap from "@/components/HistoryRegionMap";
+import { YANG_MAP_SPEC } from "@/lib/mapSpecs";
 import { HeritageThumb } from "@/components/Shared";
 import { FeaturePage, Section, Paras, FlowList, BattleCard, DataTable, NoteCard, cardStyle, serif, jaEventSlug } from "@/components/en/EnFeature";
 
@@ -39,38 +40,32 @@ const TAIZONG = fig("宋太宗（趙光義）");
 const KOU_ZHUN = fig("寇準");
 const XIAO = { imageUrl: "https://commons.wikimedia.org/wiki/Special:FilePath/Empress_Dowager_Xiao_1892.jpg", credit: "Illustration from a Qing edition of the Northern Song Chronicles (Yangjiajiang yanyi) / Wikimedia Commons (public domain)" };
 
-const project = (lon, lat) => [340 + 7.495 * (lon - 116.4), 145 - 9.343 * (lat - 39.9)];
-const YANYUN_POLYGON = [
-  [112.0, 40.3], [113.8, 40.8], [115.8, 41.0], [117.4, 40.8], [118.1, 40.1], [117.6, 39.3],
-  [116.9, 38.5], [116.0, 38.3], [115.3, 38.6], [114.8, 39.1], [113.6, 39.0], [112.2, 39.0],
-].map(([lon, lat]) => project(lon, lat).map((v) => v.toFixed(1)).join(",")).join(" ");
-
 const BATTLES = [
-  { no: 1, id: "battle-1", year: "979", name: "The taking of Taiyuan (the fall of the Northern Han)", location: "Taiyuan, Shanxi", label: "Taiyuan", lon: 112.55, lat: 37.87, side: "right",
+  { no: 1, id: "battle-1", year: "979", name: "The taking of Taiyuan (the fall of the Northern Han)", location: "Taiyuan, Shanxi", label: "Taiyuan", lon: 112.55, lat: 37.87, labelPos: "right",
     sides: [["Song", "Taizong, Pan Mei"], ["Northern Han", "Liu Jiyuan, Liu Jiye (Yang Ye)"]],
     body: "The Northern Han, the last survivor of the Five Dynasties and Ten Kingdoms, held out against the Song with Liao backing. Emperor Taizong of Song led a great army in person, besieged the capital Taiyuan, drove off a Liao relief force and forced the Northern Han to surrender. Liu Jiye, the Northern Han general who fought on to the very end, gave in only when his lord persuaded him. Admiring his valor, Taizong treated him generously; Liu Jiye took back his original surname of Yang, called himself Yang Ye, and went on to fight the Liao as a general of the Song.",
     portrait: portrait(TAIZONG), links: life(TAIZONG) },
-  { no: 2, id: "battle-2", year: "979", name: "The Battle of the Gaoliang River", location: "Near Beijing (Youzhou, the Liao Southern Capital)", label: "Gaoliang River", lon: 116.35, lat: 39.95, side: "right",
+  { no: 2, id: "battle-2", year: "979", name: "The Battle of the Gaoliang River", location: "Near Beijing (Youzhou, the Liao Southern Capital)", label: "Gaoliang River (Youzhou)", lon: 116.35, lat: 39.95, labelPos: "right",
     sides: [["Song", "Taizong"], ["Liao", "Yelü Xiuge, Yelü Xiezhen"]],
     body: "Riding the momentum of the Northern Han’s fall, Taizong marched north without rest and besieged the Liao city of Youzhou (modern Beijing), the heart of the Sixteen Prefectures. But his army was worn out by the long campaign, and on the banks of the Gaoliang River it was routed by a Liao relief army under Yelü Xiuge and others. Taizong himself was wounded by an arrow and is said to have escaped in a donkey cart. So ended the first attempt to recover the Sixteen Prefectures.",
     portrait: portrait(TAIZONG) },
-  { no: 3, id: "battle-3", year: "980", name: "The Battle of Yanmen Pass", location: "Dai County, Xinzhou, Shanxi", label: "Yanmen Pass", lon: 112.87, lat: 39.18, side: "right",
+  { no: 3, id: "battle-3", year: "980", name: "The Battle of Yanmen Pass", location: "Dai County, Xinzhou, Shanxi", label: "Yanmen Pass", lon: 112.87, lat: 39.18, labelPos: "upright",
     sides: [["Song", "Yang Ye, Pan Mei"], ["Liao", "a great Liao army"]],
     body: "The year after its victory at the Gaoliang River, the Liao advanced with a great army on Yanmen Pass, a key point on the Great Wall. Yang Ye, defending Daizhou, led just a few hundred horsemen by a byway around to the enemy’s rear and, together with Pan Mei’s army in front, caught the Liao between them and routed them. It was said that afterwards Liao soldiers would fall back at the mere sight of Yang Ye’s banner, and he became known as “Yang the Invincible.”",
     portrait: portrait(YANG_YE), links: life(YANG_YE) },
-  { no: 4, id: "battle-4", year: "986", name: "The Battle of Qigou Pass (the Yongxi northern campaign)", location: "Near Zhuozhou, Hebei", label: "Qigou Pass", lon: 115.97, lat: 39.49, side: "right",
+  { no: 4, id: "battle-4", year: "986", name: "The Battle of Qigou Pass (the Yongxi northern campaign)", location: "Near Zhuozhou, Hebei", label: "Qigou Pass", lon: 115.97, lat: 39.49, labelPos: "right",
     sides: [["Song (eastern army)", "Cao Bin, Mi Xin"], ["Liao", "Yelü Xiuge, Empress Dowager Xiao"]],
     body: "In 986, seeing an opportunity in the accession of the child emperor Shengzong in the Liao, Taizong sent great armies along three routes — east, center and west — to recover the Sixteen Prefectures (the Yongxi northern campaign). Cao Bin, leading the main eastern army, got as far as Zhuozhou, but Yelü Xiuge harried his supply lines relentlessly and forced him to withdraw; on the retreat the Liao caught him at Qigou Pass and inflicted a crushing defeat. The whole campaign collapsed, and every army was ordered to pull back.",
     links: [{ href: HREF_YONGXI, label: "Read the Yongxi northern campaign" }] },
-  { no: 5, id: "battle-5", year: "986", name: "The Battle of Chenjiagu (Yang Ye’s last stand)", location: "Near Shuozhou, Shanxi", label: "Chenjiagu", lon: 112.43, lat: 39.33, side: "left",
+  { no: 5, id: "battle-5", year: "986", name: "The Battle of Chenjiagu (Yang Ye’s last stand)", location: "Near Shuozhou, Shanxi", label: "Chenjiagu", lon: 112.43, lat: 39.33, labelPos: "left",
     sides: [["Song (western army)", "Yang Ye, Yang Yanyu, Pan Mei, Wang Shen"], ["Liao", "Yelü Xiezhen"]],
     body: "Yang Ye, deputy commander of the western army, was covering the evacuation of the people of four captured prefectures into Song territory, and argued against meeting the victorious Liao head-on. But the army supervisor Wang Shen called him a coward, and he was forced to attack. Yang Ye asked his commander Pan Mei to post a relief force in ambush at the mouth of the valley of Chenjiagu — but when he fell back there after the battle, there were no friendly troops in sight. His son Yang Yanyu was killed, and Yang Ye, taken prisoner, is said to have starved himself to death. This tragedy became the heart of the later Yang family legends.",
     portrait: portrait(YANG_YE), links: [{ href: HREF_YONGXI, label: "Read the Yongxi campaign and Yang Ye’s death" }, ...life(YANG_YE)] },
-  { no: 6, id: "battle-6", year: "999", name: "The defense of Suicheng", location: "Near Xushui District, Baoding, Hebei", label: "Suicheng", lon: 115.65, lat: 39.02, side: "right",
+  { no: 6, id: "battle-6", year: "999", name: "The defense of Suicheng", location: "Near Xushui District, Baoding, Hebei", label: "Suicheng", lon: 115.65, lat: 39.02, labelPos: "left",
     sides: [["Song", "Yang Yanzhao"], ["Liao", "Empress Dowager Xiao, Shengzong"]],
     body: "After his father’s death Yang Yanzhao continued to guard the frontier, and in 999 the small town of Suicheng that he held was besieged by a great Liao army led by Empress Dowager Xiao herself. With few troops and the town in turmoil, Yang Yanzhao is said to have poured water over the walls on a bitter winter night, turning them into sheets of ice that the enemy could not climb, and so held the town. He went on guarding the northern frontier for more than twenty years, and in the legends, as “Yang the Sixth Son,” he is a general to equal his father.",
     portrait: portrait(YANG_YANZHAO), links: life(YANG_YANZHAO) },
-  { no: 7, id: "battle-7", year: "1004", name: "The Treaty of Chanyuan", location: "Puyang, Henan (Chanzhou)", label: "Chanzhou", lon: 115.03, lat: 35.76, side: "right",
+  { no: 7, id: "battle-7", year: "1004", name: "The Treaty of Chanyuan", location: "Puyang, Henan (Chanzhou)", label: "Chanzhou", lon: 115.03, lat: 35.76, labelPos: "right",
     sides: [["Song", "Zhenzong, Kou Zhun"], ["Liao", "Shengzong, Empress Dowager Xiao"]],
     body: "When Empress Dowager Xiao and Shengzong led a great army south in person and reached Chanzhou, close to the Song capital Kaifeng, some at the Song court urged moving the capital, but on the advice of the chief minister Kou Zhun, Emperor Zhenzong went to the front, and the two sides made peace. Under this treaty the Song sent 200,000 bolts of silk and 100,000 taels of silver each year in return for fixing the border where it stood; the Sixteen Prefectures were confirmed as Liao territory, and peace between the two states lasted some 120 years. The Song–Liao wars that the Yang family had fought for so long came, for the time being, to an end.",
     portrait: portrait(KOU_ZHUN), links: [{ href: HREF_CHANYUAN, label: "Read the Treaty of Chanyuan" }] },
@@ -116,37 +111,62 @@ const FAQ = [
   { q: "Does a descendant of the Yang family appear in Water Margin?", a: "Yes. Yang Zhi, the “Blue-Faced Beast,” one of the heroes of Mount Liang, is said to be a descendant of Yang Ye (Yang Linggong)." },
 ];
 
+const MAP_TEXT = {
+  ariaLabel: "Map of the Song–Liao wars",
+  scrollHint: "← Scroll the map sideways →",
+  capital: { label: "Kaifeng (Song capital)", lon: 114.35, lat: 34.8, labelPos: "right" },
+  cities: [
+    { label: "Supreme Capital (Liao)", lon: 119.39, lat: 43.97, labelPos: "right" },
+    { label: "Liaoyang", lon: 123.17, lat: 41.27, labelPos: "left" },
+    { label: "Yunzhou (Datong)", lon: 113.3, lat: 40.08, labelPos: "left" },
+    { label: "Zhending", lon: 114.57, lat: 38.15, labelPos: "right" },
+    { label: "Daming", lon: 115.15, lat: 36.28, labelPos: "right" },
+    { label: "Luoyang", lon: 112.45, lat: 34.62, labelPos: "left" },
+  ],
+  mountains: [
+    { label: "Mt Wutai", lon: 113.58, lat: 39.03, labelPos: "below" },
+    { label: "Taihang Mts", lon: 113.8, lat: 36.75, range: true, rotate: -72 },
+    { label: "Yan Mts", lon: 117.0, lat: 40.62, range: true },
+  ],
+  regions: [
+    { label: "LIAO", lon: 119.0, lat: 42.6, color: "#4F6FA0", size: 20, spacing: 4 },
+    { label: "NORTHERN SONG", lon: 111.9, lat: 35.3, size: 18, spacing: 3 },
+    { label: "Tangut", lon: 110.1, lat: 38.55, size: 14, spacing: 2 },
+  ],
+  seas: [
+    { label: "Bohai", lon: 120.2, lat: 38.6 },
+    { label: "Yellow Sea", lon: 121.9, lat: 36.0 },
+  ],
+  areaLabels: [{ label: "Sixteen Prefectures", lon: 114.25, lat: 40.75 }],
+  riverLabels: [
+    { label: "Yellow River", lon: 110.95, lat: 37.6, rotate: 90 },
+    { label: "Yellow R. (early Song)", lon: 116.3, lat: 37.1, rotate: -40, small: true },
+    { label: "Sanggan", lon: 114.85, lat: 40.42, rotate: 12, small: true },
+    { label: "Baigou", lon: 114.9, lat: 39.62, small: true },
+    { label: "Hutuo", lon: 115.45, lat: 38.4, small: true },
+    { label: "Luan", lon: 118.75, lat: 40.3, small: true },
+    { label: "Liao", lon: 123.5, lat: 42.5, small: true },
+    { label: "Fen", lon: 111.55, lat: 37.55, small: true },
+  ],
+  legend: {
+    place: "Battles (numbers match the list)",
+    capital: "Song capital",
+    city: "Major city",
+    mountain: "Mountain",
+    area: "Approximate extent of the Sixteen Prefectures",
+    river: "River",
+    canal: "Canal",
+    border: "Song–Liao border (approx.)",
+  },
+};
+
 function YangMap() {
-  const [kx, ky] = project(114.31, 34.8);
-  const [lx, ly] = project(114.6, 40.35);
   return (
     <div style={{ ...cardStyle, padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>A map of North China based on the real coastline. The red numbers mark the battles below, the hatched area shows the approximate extent of the Sixteen Prefectures, and the gold dot marks Kaifeng, the Song capital.</p>
-      <svg viewBox="298 122 64 76" style={{ width: "100%", maxHeight: 460, display: "block", margin: "0 auto" }} role="img" aria-label="Map of the Song–Liao wars">
-        <defs>
-          <pattern id="yanyun-hatch-en" width="1.2" height="1.2" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="1.2" stroke={LIAO_COLOR} strokeWidth="0.25" strokeOpacity="0.45" />
-          </pattern>
-        </defs>
-        <path d={CHINA_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="0.3" strokeLinejoin="round" />
-        <polygon points={YANYUN_POLYGON} fill="url(#yanyun-hatch-en)" stroke={LIAO_COLOR} strokeWidth="0.3" strokeDasharray="1 0.7" />
-        <text x={lx} y={ly} textAnchor="middle" style={{ ...serif, fontSize: 1.9, fontWeight: 700, fill: LIAO_COLOR }}>Sixteen Prefectures</text>
-        <text x={331} y={129} textAnchor="middle" style={{ ...serif, fontSize: 3.6, fontWeight: 900, fill: LIAO_COLOR, opacity: 0.55 }}>LIAO</text>
-        <text x={320} y={178} textAnchor="middle" style={{ ...serif, fontSize: 3.6, fontWeight: 900, fill: SONG_COLOR, opacity: 0.5 }}>SONG</text>
-        <circle cx={kx} cy={ky} r="0.9" fill={COLORS.gold} stroke={COLORS.paper} strokeWidth="0.3" />
-        <text x={kx + 1.6} y={ky + 0.6} style={{ ...serif, fontSize: 1.7, fill: COLORS.inkSoft }}>Kaifeng (Song capital)</text>
-        {BATTLES.map((b) => {
-          const [x, y] = project(b.lon, b.lat);
-          const right = b.side === "right";
-          return (
-            <a key={b.no} href={`#${b.id}`}>
-              <circle cx={x} cy={y} r="1.35" fill={COLORS.vermilion} stroke={COLORS.paper} strokeWidth="0.3" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" style={{ ...serif, fontSize: 1.6, fontWeight: 700, fill: "#FBF8F0" }}>{b.no}</text>
-              <text x={right ? x + 2 : x - 2} y={y + 0.6} textAnchor={right ? "start" : "end"} style={{ ...serif, fontSize: 1.7, fontWeight: 700, fill: COLORS.ink }}>{b.label}</text>
-            </a>
-          );
-        })}
-      </svg>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
+        North China and the Liao in the early Song (around 980–1004). The red numbers mark the battles below; click one to jump to its description. The hatched area shows the approximate extent of the Sixteen Prefectures, whose southernmost two, Yingzhou and Mozhou, had been recovered by the Later Zhou in 959. At the time the Yellow River flowed past Chanzhou (modern Puyang), and the Treaty of Chanyuan was made across it.
+      </p>
+      <HistoryRegionMap spec={YANG_MAP_SPEC} places={BATTLES.map((b) => ({ ...b, href: `#${b.id}` }))} t={MAP_TEXT} />
     </div>
   );
 }

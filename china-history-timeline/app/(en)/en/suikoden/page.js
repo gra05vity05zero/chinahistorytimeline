@@ -2,7 +2,8 @@ import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
 import { SITE_NAME_EN, bilingualAlternates, figureEnByJa } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
-import SuikodenMap from "@/components/SuikodenMap";
+import HistoryRegionMap from "@/components/HistoryRegionMap";
+import { SUIKODEN_MAP_SPEC } from "@/lib/mapSpecs";
 import { HeritageThumb } from "@/components/Shared";
 import { FeaturePage, Section, Paras, FlowList, DataTable, NoteCard, NumberBadge, cardStyle, serif, bodyText, jaEventSlug } from "@/components/en/EnFeature";
 
@@ -128,8 +129,8 @@ const PLACES = [
 const MAP_TEXT = {
   ariaLabel: "Map of places in Water Margin",
   scrollHint: "← Scroll the map sideways →",
-  kaifeng: "Kaifeng (Song capital)",
-  taishan: "Mt Tai",
+  capital: { label: "Kaifeng (Song capital)", lon: 114.35, lat: 34.8, labelPos: "right" },
+  mountains: [{ label: "Mt Tai", lon: 117.1, lat: 36.25, labelPos: "right" }],
   cities: [
     { label: "Yanjing (Liao)", lon: 116.4, lat: 39.9, labelPos: "right" },
     { label: "Taiyuan", lon: 112.55, lat: 37.87, labelPos: "right" },
@@ -163,8 +164,8 @@ const MAP_TEXT = {
     capital: "Song capital",
     city: "Major city",
     marsh: "Approximate extent of the Mount Liang marsh",
-    songRiver: "River",
-    modernRiver: "Lower Yellow River today",
+    river: "River",
+    dottedRiver: "Lower Yellow River today",
     canal: "Canal",
     border: "Song, Liao and Western Xia borders (approx.)",
   },
@@ -176,7 +177,7 @@ function SuikodenMapCard() {
       <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         North and central China at the end of the Northern Song (around 1120). The red numbers mark the places listed below; click one to jump to its description. At the time, the Yellow River flowed northeast past Daming and reached the sea near modern Tianjin.
       </p>
-      <SuikodenMap places={PLACES} t={MAP_TEXT} />
+      <HistoryRegionMap spec={SUIKODEN_MAP_SPEC} places={PLACES} t={MAP_TEXT} />
     </div>
   );
 }

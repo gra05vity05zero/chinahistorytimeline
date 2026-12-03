@@ -2,7 +2,8 @@ import { ERAS, stripRuby, getEraFigures, personSlug, COLORS, SITE_URL, SITE_NAME
 import { BackToTopButton, NavButton, MiscLinksSection, A8AdBlock, HeritageThumb, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
-import SuikodenMap from "@/components/SuikodenMap";
+import HistoryRegionMap from "@/components/HistoryRegionMap";
+import { SUIKODEN_MAP_SPEC } from "@/lib/mapSpecs";
 import { bilingualAlternates } from "@/lib/en";
 
 const title = "水滸伝とは？梁山泊・108人の好漢・史実の宋江をわかりやすく解説";
@@ -127,8 +128,8 @@ const PLACES = [
 const MAP_TEXT = {
   ariaLabel: "水滸伝ゆかりの地の地図",
   scrollHint: "← 地図は左右にスクロールできます →",
-  kaifeng: "開封（東京・宋の都）",
-  taishan: "泰山",
+  capital: { label: "開封（東京・宋の都）", lon: 114.35, lat: 34.8, labelPos: "right" },
+  mountains: [{ label: "泰山", lon: 117.1, lat: 36.25, labelPos: "right" }],
   cities: [
     { label: "燕京（遼の南京）", lon: 116.4, lat: 39.9, labelPos: "right" },
     { label: "太原", lon: 112.55, lat: 37.87, labelPos: "right" },
@@ -163,8 +164,8 @@ const MAP_TEXT = {
     capital: "宋の都",
     city: "主要都市",
     marsh: "梁山泊のおおよその範囲",
-    songRiver: "河川",
-    modernRiver: "現在の黄河下流",
+    river: "河川",
+    dottedRiver: "現在の黄河下流",
     canal: "運河",
     border: "宋・遼・西夏の境界（目安）",
   },
@@ -307,7 +308,7 @@ function SuikodenMapCard() {
       <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
         {"北宋末（1120年ごろ）の華北〜江南を描いた位置関係図です。朱色の番号は下の各地点で、クリックすると説明へ移動します。当時の黄河は大名府の近くを北東へ流れ、今の天津付近で海に注いでいました。"}
       </p>
-      <SuikodenMap places={PLACES.map((p) => ({ ...p, label: stripRuby(p.label) }))} t={MAP_TEXT} />
+      <HistoryRegionMap spec={SUIKODEN_MAP_SPEC} places={PLACES.map((p) => ({ ...p, label: stripRuby(p.label) }))} t={MAP_TEXT} />
     </div>
   );
 }
