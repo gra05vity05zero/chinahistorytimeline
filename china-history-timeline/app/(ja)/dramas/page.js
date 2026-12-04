@@ -1,18 +1,17 @@
 import Link from "next/link";
-import { ERAS, COLORS, SITE_URL, SITE_NAME, stripRuby, displayPeriod, buildOpenGraph, buildTwitter } from "@/lib/data";
-import { getSortedDramas, realPersonHref, toDramaCard } from "@/lib/dramas";
+import { COLORS, SITE_URL, SITE_NAME, stripRuby, displayPeriod, buildOpenGraph, buildTwitter, buildAmazonUrl } from "@/lib/data";
+import { getSortedDramas, realPersonHref } from "@/lib/dramas";
 import { getDramaTimeline } from "@/lib/dramaTimeline";
 import { BackToTopButton, MiscLinksSection } from "@/components/Shared";
-import DramaHub from "@/components/DramaHub";
 import { DramaTimeline } from "@/components/DramaTimeline";
 import { bilingualAlternates } from "@/lib/en";
 
 const { groups, total } = getDramaTimeline();
 
-const title = `中国時代劇ドラマ年表｜歴史ドラマ${total}作を時代順に・史実との違い`;
+const title = `中国時代劇ドラマ年表｜歴史ドラマ${total}作を時代順に・史実度つき`;
 const fullTitle = `${title} | ${SITE_NAME}`;
 const description =
-  `春秋戦国から清の末まで、中国時代劇ドラマ${total}作を描かれる時代の順に並べた年表。どの時代の誰の話か、主役は実在の人物かがひと目でわかります。瓔珞・如懿伝・武則天などは、史実との違いと史実での「その後」も解説。`;
+  `春秋戦国から清の末まで、中国時代劇ドラマ${total}作を描かれる時代の順に並べた年表。どの時代の誰の話か、主役は実在の人物か、どこまで史実どおりか（史実度★1〜5）がひと目でわかります。瓔珞・如懿伝・武則天などは、史実との違いと史実での「その後」も解説。`;
 
 export const metadata = {
   title,
@@ -35,6 +34,17 @@ const FEATURE_LABELS = {
   "/qing-fall": "清の滅亡 →",
 };
 
+// 解説ページの要約は、カードには1文目だけ載せる
+function firstSentence(text) {
+  const i = text.indexOf("。");
+  return i < 0 ? text : text.slice(0, i + 1);
+}
+
+function toProduct(title, product) {
+  if (!product) return null;
+  return { href: buildAmazonUrl(product.asin), image: product.image, label: `${product.label}をAmazonで見る`, alt: `『${stripRuby(title)}』${product.label}のパッケージ画像` };
+}
+
 function timelineGroups() {
   return groups.map(({ era, works }) => ({
     id: era.id,
@@ -48,10 +58,14 @@ function timelineGroups() {
         key: w.drama?.slug || w.en,
         when: w.when,
         title: w.title,
-        meta: `${w.year}年・原題「${stripRuby(w.original)}」`,
+        meta: `${w.year}年${w.drama ? `・全${w.drama.episodes}話` : ""}・原題「${stripRuby(w.original)}」`,
         who: w.who || `主人公：${lead.role}${lead.type !== "fictional" && lead.realName ? `（モデルは${lead.realName}）` : "（架空の人物）"}`,
         lead: w.lead,
+        score: w.score,
+        estimated: !w.drama,
+        summary: w.drama ? firstSentence(w.drama.summary) : null,
         detail: w.drama ? { href: `/dramas/${w.drama.slug}`, label: "史実との違いを読む →" } : null,
+        product: toProduct(w.title, w.products?.[0]),
         links: [
           personHref && { href: personHref, label: `${w.person.split("/")[1]}の人物ページ →` },
           w.href && { href: w.href, label: FEATURE_LABELS[w.href] },
@@ -61,14 +75,24 @@ function timelineGroups() {
   }));
 }
 
+const TIMELINE_TEXT = {
+  badges: { real: "実在・モデルあり", fic: "架空の主人公" },
+  jump: "時代を選ぶ",
+  guideBadge: "史実解説あり",
+  score: "史実度",
+  starsAria: "史実度 5段階中{n}",
+  estimated: "（目安）",
+  filterScore: "史実度で絞り込む",
+  filterLead: "主役・解説で絞り込む",
+  all: "すべて",
+  scoreAtLeast: "★{n}以上",
+  guideOnly: "史実解説ありだけ",
+  showing: "{n}作を表示中",
+  none: "条件に合う作品はありません。",
+};
+
 export default function DramasPage() {
-  const dramas = getSortedDramas().map(toDramaCard);
-  // 作品が少ないうちは、作品のない時代を出さない
-  const eras = ERAS.filter((era) => dramas.some((d) => d.eraIds.includes(era.id))).map((era) => ({
-    id: era.id,
-    name: era.name,
-    period: era.period,
-  }));
+  const dramas = getSortedDramas();
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -84,7 +108,7 @@ export default function DramasPage() {
     itemListElement: dramas.map((d, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      name: `『${stripRuby(d.title)}』`,
+      name: `『${stripRuby(d.titleShort)}』`,
       url: `${SITE_URL}/dramas/${d.slug}`,
     })),
   };
@@ -93,7 +117,7 @@ export default function DramasPage() {
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }} />
-      <div className="max-w-2xl mx-auto px-6 py-10">
+      <div className="max-w-3xl mx-auto px-5 py-10">
         <div className="flex items-center justify-between flex-wrap gap-2">
           <BackToTopButton />
           <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
@@ -105,26 +129,24 @@ export default function DramasPage() {
           中国時代劇ドラマ年表と史実の解説
         </h1>
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginTop: 10 }}>
-          中国の歴史ドラマを、作中で描かれる時代の古い順に並べました。年表では{total}作を春秋時代から清の末まで見渡せます。そのうち{dramas.length}作は、主人公や登場人物は実在したのか、どこが史実と違うのか、史実ではその後どうなったのかを個別のページで解説しています。
+          中国の歴史ドラマ{total}作を、作中で描かれる時代の古い順に並べました。どの時代の誰の話か、主役は実在の人物か、どこまで史実どおりか（史実度）がひと目でわかります。赤い枠の{dramas.length}作は、どこが史実と違うのか、史実ではその後どうなったのかを個別のページで解説しています。
         </p>
-        <nav className="flex gap-x-5 gap-y-1 flex-wrap" style={{ fontSize: 13, marginTop: 10 }}>
-          <a href="#timeline" style={{ color: COLORS.vermilion }}>ドラマ年表（{total}作） ↓</a>
-          <a href="#guide" style={{ color: COLORS.vermilion }}>史実の解説（{dramas.length}作） ↓</a>
-        </nav>
 
-        <h2 id="timeline" style={{ fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 30, marginBottom: 8, scrollMarginTop: 16 }}>
-          中国時代劇ドラマ年表
+        <div className="mt-5 px-4 py-3" style={{ fontSize: 12, lineHeight: 1.85, color: COLORS.inkSoft, backgroundColor: "#FFFDF7", border: `1px solid ${COLORS.mist}` }}>
+          <p>
+            <strong style={{ color: COLORS.ink }}>史実度（★1〜5）</strong>
+            は「主要人物が実在するか」「主要な事件が史実に沿っているか」「時系列が正しいか」「人物像が史料と合っているか」の4点から、当サイトが独自に付けた目安です。★5ほど史実に近く、★1は史実を舞台にした創作です。「（目安）」の作品は、解説ページを作っていないため、題材と主要人物からおおまかに付けています。
+          </p>
+          <p style={{ marginTop: 6 }}>
+            年代は作中で描かれるおおよその時期、年は本国で初めて公開された年です。「実在・モデルあり」は主役が実在の人物か、実在の人物をもとにした作品、「架空の主人公」は主役が創作の作品です。
+          </p>
+          <p style={{ marginTop: 6, fontSize: 10.5 }}>※ 商品画像のリンクはAmazonアソシエイトによるアフィリエイト広告です。価格・在庫はリンク先でご確認ください。</p>
+        </div>
+
+        <h2 id="timeline" style={{ fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 28, marginBottom: 10, scrollMarginTop: 16 }}>
+          中国時代劇ドラマ年表（{total}作）
         </h2>
-        <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 12 }}>
-          年代は、作中で描かれるおおよその時期です。「実在・モデルあり」は主役が実在の人物か、実在の人物をもとにした作品、「架空の主人公」は主役が創作の作品です。赤い丸の作品には史実の解説ページがあります。年は本国で初めて公開された年です。
-        </p>
-        <DramaTimeline groups={timelineGroups()} t={{ badges: { real: "実在・モデルあり", fic: "架空の主人公" }, jump: "時代を選ぶ" }} />
-
-        <h2 id="guide" style={{ fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 34, scrollMarginTop: 16 }}>
-          史実との違いを解説しているドラマ
-        </h2>
-
-        <DramaHub eras={eras} dramas={dramas} />
+        <DramaTimeline groups={timelineGroups()} t={TIMELINE_TEXT} />
 
         <div className="mt-10 pt-6" style={{ borderTop: `1px solid ${COLORS.mist}` }}>
           <MiscLinksSection />
