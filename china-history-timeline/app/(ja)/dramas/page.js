@@ -132,6 +132,12 @@ export default function DramasPage() {
           中国の歴史ドラマ{total}作を、作中で描かれる時代の古い順に並べました。どの時代の誰の話か、主役は実在の人物か、どこまで史実どおりか（史実度）がひと目でわかります。赤い枠の{dramas.length}作は、どこが史実と違うのか、史実ではその後どうなったのかを個別のページで解説しています。
         </p>
 
+        <p style={{ fontSize: 13, marginTop: 8 }}>
+          <Link href="/drama-ranking" style={{ color: COLORS.vermilion }}>
+            中国での人気・評価の順に見る（人気ランキング） →
+          </Link>
+        </p>
+
         <div className="mt-5 px-4 py-3" style={{ fontSize: 12, lineHeight: 1.85, color: COLORS.inkSoft, backgroundColor: "#FFFDF7", border: `1px solid ${COLORS.mist}` }}>
           <p>
             <strong style={{ color: COLORS.ink }}>史実度（★1〜5）</strong>
