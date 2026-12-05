@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { ERAS, getEraFigures, personSlug, stripRuby, COLORS, SITE_URL, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
+import { ERAS, stripRuby, COLORS, SITE_URL, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
@@ -19,64 +18,6 @@ export const metadata = {
   openGraph: buildOpenGraph({ title: fullTitle, description, path: "/idioms" }),
   twitter: buildTwitter({ title: fullTitle, description }),
 };
-
-// 人物名から、伝記（bio）が用意されている場合のみ個別ページへのリンクを探す
-function findPersonHref(eraId, name) {
-  const era = ERAS.find((e) => e.id === eraId);
-  if (!era) return null;
-  const figure = getEraFigures(era).find((f) => stripRuby(f.name) === name);
-  return figure && figure.bio ? `/people/${eraId}/${encodeURIComponent(personSlug(figure.name))}` : null;
-}
-
-// 個別の解説ページをまだ作っていない語（lib/idioms/ へ移して公開したら、ここから消す）
-const PENDING_IDIOMS = [
-  {
-    phrase: "{{破釜沈舟|はふちんしゅう}}",
-    meaning: "決死の{{覚悟|かくご}}で物事にあたること。",
-    origin:
-      "{{秦打倒|しんだとう}}の兵を挙げた{{項羽|こうう}}が、{{鉅鹿|きょろく}}の戦いで自軍の{{釜|かま}}を破り船を{{沈|しず}}めて退路を断ち、兵に決死の{{覚悟|かくご}}で戦わせたという故事。",
-    era: "{{秦末|しんまつ}}",
-    href: findPersonHref("qin", "項羽"),
-    linkLabel: "{{項羽|こうう}}のページを読む",
-  },
-  {
-    phrase: "{{漁夫の利|ぎょふのり}}",
-    meaning: "両者が争っている{{隙|すき}}に、無関係な第三者が利益を横取りすること。",
-    origin: "シギとハマグリが争ううちに、通りかかった漁師が両方とも{{捕|と}}らえてしまったという『{{戦国策|せんごくさく}}』の説話。",
-    era: "戦国時代",
-  },
-  {
-    phrase: "{{蛇足|だそく}}",
-    meaning: "余計な、なくてもよい付け足し。",
-    origin: "{{蛇|へび}}の絵を早く{{描|えが}}く競争で、一番早く{{描|えが}}き終えた者が調子に乗って足まで{{描|えが}}き足したため負けにされたという{{楚|そ}}の故事。",
-    era: "戦国時代",
-  },
-  {
-    phrase: "{{蛍雪の功|けいせつのこう}}",
-    meaning: "苦労して勉学に{{励|はげ}}んだ成果。「{{蛍雪|けいせつ}}時代」の語源。",
-    origin: "貧しくて灯油が買えなかった{{車胤|しゃいん}}は{{蛍|ほたる}}の光で、{{孫康|そんこう}}は雪明かりで、それぞれ夜も書を読んだという故事。",
-    era: "{{東晋|とうしん}}",
-  },
-  {
-    phrase: "{{髀肉の嘆|ひにくのたん}}",
-    meaning: "実力を発揮する機会に{{恵|めぐ}}まれず、時を{{無駄|むだ}}に過ごすことを{{嘆|なげ}}くこと。",
-    origin: "{{不遇|ふぐう}}の時代を送っていた{{劉備|りゅうび}}が、久しく馬に乗らず{{腿|もも}}に肉がついたことに気づき、功を立てられぬまま{{歳月|さいげつ}}が過ぎることを{{嘆|なげ}}いたという故事。",
-    era: "三国時代",
-  },
-  {
-    phrase: "{{塞翁が馬|さいおうがうま}}",
-    meaning: "人生の幸不幸は予測しがたく、簡単に喜んだり悲しんだりできないということ。",
-    origin:
-      "国境の老人（{{塞翁|さいおう}}）の馬が{{逃|に}}げたり、{{駿馬|しゅんば}}を連れて{{戻|もど}}ってきたり、息子が落馬して足を折ったり、そのおかげで戦争を{{免|まぬが}}れたりと、{{禍福|かふく}}が二転三転したという『{{淮南子|えなんじ}}』の説話。",
-    era: "前漢（思想書の説話）",
-  },
-  {
-    phrase: "{{助長|じょちょう}}",
-    meaning: "余計な{{力添|ちからぞ}}えが、かえって物事を悪くすること。",
-    origin: "{{苗|なえ}}の生長が{{遅|おそ}}いのを気にした{{宋|そう}}の農夫が、{{苗|なえ}}を引っ張って{{伸|の}}ばそうとし、かえって{{枯|か}}らしてしまったという『{{孟子|もうし}}』の説話。",
-    era: "戦国時代",
-  },
-];
 
 export default function IdiomsPage() {
   const items = buildIdiomIndexItems();
@@ -145,38 +86,6 @@ export default function IdiomsPage() {
             故事成語を探す
           </h2>
           <IdiomIndex items={items} rows={GOJUON_ROW_ORDER} eras={eras} themes={THEMES} difficulties={difficulties} />
-        </section>
-
-        <section style={{ marginBottom: 28 }}>
-          <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>
-            そのほかの故事成語
-          </h2>
-          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>次の言葉は、くわしい解説ページを準備中です。</p>
-          <div className="flex flex-col gap-3">
-            {PENDING_IDIOMS.map((idiom, i) => (
-              <div key={i} style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px" }}>
-                <div className="flex items-baseline justify-between gap-3 flex-wrap">
-                  <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 18, fontWeight: 700, color: COLORS.vermilion }}>
-                    <RubyText text={idiom.phrase} />
-                  </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
-                    <RubyText text={idiom.era} />
-                  </span>
-                </div>
-                <p style={{ fontSize: 13, fontWeight: 700, color: COLORS.ink, marginTop: 6 }}>
-                  <RubyText text={idiom.meaning} />
-                </p>
-                <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
-                  <RubyText text={idiom.origin} />
-                </p>
-                {idiom.href && (
-                  <Link href={idiom.href} style={{ display: "inline-block", marginTop: 8, fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
-                    <RubyText text={idiom.linkLabel} /> →
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
         </section>
 
         <section style={{ marginTop: 32 }}>

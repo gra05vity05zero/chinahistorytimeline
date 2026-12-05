@@ -6,8 +6,9 @@ import CHUNQIU from "./chunqiu";
 import ZHANGUO from "./zhanguo";
 import QIN_HAN from "./qinHan";
 import SANGUO from "./sanguo";
+import JIN_NANBEI from "./jinNanbei";
 
-export const ALL_IDIOMS = [...CHUNQIU, ...ZHANGUO, ...QIN_HAN, ...SANGUO];
+export const ALL_IDIOMS = [...CHUNQIU, ...ZHANGUO, ...QIN_HAN, ...SANGUO, ...JIN_NANBEI];
 export const IDIOMS = ALL_IDIOMS.filter((i) => i.status === "published");
 
 // slug に使わない語（将来の一覧ページ /idioms/era/... などとぶつけないため）
