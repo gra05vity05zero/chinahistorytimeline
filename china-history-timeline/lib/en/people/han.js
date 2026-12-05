@@ -171,4 +171,15 @@ export default {
       "Launches the Yellow Turban Rebellion under the slogan “The Blue Heaven is dead; the Yellow Heaven shall rise,” but dies of illness the same year",
     ],
   },
+  "westernhan/景帝": {
+    bio: "Emperor Jing (Liu Qi) was the sixth emperor of the Western Han and the son of Emperor Wen (Liu Heng). Under Emperor Wen and Emperor Jing, to rebuild a society ravaged by the fall of Qin and the Chu–Han Contention, the government lightened the peasants’ taxes, softened punishments and let the people rest. The granaries overflowed and the treasury grew so rich, it was said, that the strings holding the coins rotted — an age known as the “Rule of Wen and Jing.” Emperor Jing continued his father’s policies, for example reducing the number of strokes in flogging sentences.\n\nAt the founding of the Han, however, members of Liu Bang’s family had been made kings in various regions, and vassal kingdoms such as Wu had grown strong enough to threaten the throne. On the advice of his minister Chao Cuo, Emperor Jing began cutting back the vassal kings’ domains, and in 154 BC seven kings led by Liu Bi, King of Wu, rose in revolt (the Rebellion of the Seven States). The emperor executed Chao Cuo to deprive the rebels of their pretext, but the revolt went on, and the general Zhou Yafu and others crushed it in about three months. After the rebellion the vassal kings lost real power over their lands, and the Han moved much closer to a system in which the emperor ruled the whole country directly. The vigorous policies of his successor Emperor Wu rested on the wealth built up by Emperor Jing’s time and the central authority secured in this way. Large numbers of small pottery figures have been excavated from Yangling, Emperor Jing’s tomb.",
+    life: [
+      "Born the son of Emperor Wen (Liu Heng)",
+      "Takes the throne on the death of his father Emperor Wen",
+      "Appoints Chao Cuo Imperial Counselor; Chao Cuo pushes the policy of cutting the vassal kings’ domains",
+      "Seven kings led by Liu Bi, King of Wu, revolt (the Rebellion of the Seven States). He executes Chao Cuo, but the revolt continues until Zhou Yafu and others crush it in about three months",
+      "Deposes the crown prince Liu Rong and names Liu Che (the future Emperor Wu) crown prince",
+      "Dies and is buried at Yangling; Liu Che takes the throne",
+    ],
+  },
 };

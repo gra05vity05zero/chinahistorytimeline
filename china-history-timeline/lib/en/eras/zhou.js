@@ -103,6 +103,7 @@ export default {
         heritage: [
           ["Sword of Goujian", "A bronze sword found in Hubei in 1965, said to have belonged to King Goujian of Yue. Famous for its sharp, lustrous blade after more than 2,000 years, it is one of China’s most celebrated excavated artifacts."],
           ["Goujian", "King of Yue at the end of the Spring and Autumn period. Never forgetting his humiliating defeat by Fuchai of Wu, he tasted bitter gall to keep his vow of revenge and finally destroyed Wu."],
+          ["Fuchai", "King of Wu at the end of the Spring and Autumn period. He forced Goujian of Yue to surrender at Kuaiji but spared his life, ignored the warnings of Wu Zixu, and was in the end destroyed by Yue. The “sleeping on brushwood” half of the proverb is said to come from him."],
         ],
       },
       "chunqiu--5": {
@@ -137,6 +138,7 @@ export default {
           "As Zhou authority faded and the states fought to survive, a wide range of thinkers traveled from court to court, urging their ideas on how to strengthen the state and govern well. The Confucian Mencius argued for kingly government based on the goodness of human nature; the Daoist Zhuangzi for effortless, natural action; Mozi for universal love and opposition to aggressive war; and the Legalists for rule by law with sure rewards and punishments — and they debated one another fiercely. At Jixia in the Qi capital Linzi, scholars from many states are said to have gathered in an intellectual salon, debating freely without holding office. The ideas formed in this age laid the foundation of Chinese political, ethical and philosophical thought for more than two thousand years.",
         heritage: [
           ["Site of the Jixia Academy", "A center of learning said to have stood in the Qi capital Linzi (present-day Zibo, Shandong), where scholars of the Hundred Schools gathered to debate freely; one of China’s oldest academic institutions."],
+          ["Mencius", "Confucian thinker of the Warring States period. Carrying on Confucius’s teaching, he argued that human nature is good and urged the kings of the day to rule by benevolence and righteousness rather than force — the “Kingly Way.” His sayings, collected in the Mencius, became one of the Four Books."],
         ],
       },
       "zhanguo--3": {
@@ -154,12 +156,16 @@ export default {
           "In this clash between the two great powers Qin and Zhao, Zhao’s general Lian Po had settled into a war of attrition, but he was replaced by the inexperienced Zhao Kuo, and the famed Qin general Bai Qi seized the chance to encircle and annihilate the Zhao army. Hundreds of thousands of Zhao soldiers were captured, most of whom Bai Qi is said to have buried alive — the bloodiest battle of the Warring States period. Zhao never recovered, and with the greatest barrier among the six eastern states removed, Qin’s path to unification became all but certain. Since the 1990s, pits filled with human bones have been excavated near the battlefield in Gaoping, Shanxi, confirming the horror of the battle.",
         heritage: [
           ["Changping Battlefield Site", "The battlefield of Changping in Gaoping, Shanxi. Pits containing great numbers of human bones, apparently of the war dead, have been excavated and preserved as testimony to the scale of the battle."],
+          ["Bai Qi", "Famed general of Qin in the Warring States period. He won battle after battle — Yique, Yan and Ying, Changping — and at Changping is said to have buried alive 400,000 surrendered Zhao soldiers. He later fell out with the chancellor Fan Ju and was ordered to take his own life."],
         ],
       },
       "zhanguo--5": {
         title: "End of the Warring States",
         summary:
           "Having destroyed Han, Zhao, Wei, Chu and Yan one after another, King Zheng of Qin (later the First Emperor) subdued Qi, the last independent state in the east, and unified the whole land. This ended an age of division and conflict that had lasted about 180 years from the recognition of the partition of Jin in 403 BC — or some 550 years from King Ping’s move east in 770 BC. Qin replaced the old feudal order with a centralized system of commanderies and counties and unified weights and measures, script and currency, creating the basic template of later Chinese statecraft. This unification brought a vast territory under a single imperial power for the first time, and the title huangdi, “emperor,” was newly created for the occasion.",
+        heritage: [
+          ["Jing Ke", "Assassin at the end of the Warring States period. At the request of Crown Prince Dan of Yan he tried to kill King Zheng of Qin (the future First Emperor) and failed. The attempt led Qin to step up its attack on Yan, which was destroyed in 222 BC."],
+        ],
       },
     },
   },

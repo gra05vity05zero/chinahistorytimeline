@@ -52,6 +52,9 @@ export default {
         title: "Ming Aid against Japan’s Invasions of Korea",
         summary:
           "Toyotomi Hideyoshi, having unified Japan, invaded Korea with the aim of conquering Ming China (the Bunroku campaign, known in Korea as the Imjin War), and the Joseon court appealed for help to the Ming, its suzerain. Bound by the tributary relationship, the Ming sent a great army, and fighting between Japanese and Ming forces seesawed, as in the battle to retake Pyongyang. Peace talks were attempted but broke down over terms, and in 1597 the Japanese invaded again (the Keichō campaign); the Korean navy under Yi Sun-sin famously threatened Japanese supply lines using “turtle ships.” After Hideyoshi’s death in 1598 the Japanese withdrew and the war ended, but the roughly seven years of campaigning severely strained the Ming treasury and gave the Jurchen (the later Later Jin and Qing) room to build their strength in the northeast — regarded as one cause of the Ming decline.",
+        heritage: [
+          ["Wanli Emperor (Zhu Yijun)", "Fourteenth Ming emperor. Early in his reign Zhang Juzheng’s reforms restored the finances, but once he ruled in person he neglected government for years. The “Three Great Campaigns of Wanli,” including the aid sent against Toyotomi Hideyoshi’s invasions of Korea, drained the treasury, and he is often blamed for setting the Ming on the road to decline."],
+        ],
       },
       "ming--6": {
         title: "Li Zicheng’s Rebellion and the Fall of the Ming",

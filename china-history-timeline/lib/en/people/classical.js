@@ -166,4 +166,44 @@ export default {
       "Surrounded by the Han army at the Battle of Gaixia (“songs of Chu on four sides”), he takes his own life on the bank of the Wu River",
     ],
   },
+  "chunqiu/夫差": {
+    bio: "Fuchai was king of Wu at the end of the Spring and Autumn period and the son of King Helü. In 496 BC Helü attacked Yue, was defeated at Zuili and died of his wounds. Fuchai, who succeeded him, is said to have slept on brushwood so that the pain would remind him of his humiliation and keep his father’s death fresh in his mind (according to the Eighteen Histories in Brief) — the “sleeping on brushwood” of the proverb “sleeping on brushwood and tasting gall.” In 494 BC he defeated the Yue army at Fujiao and forced King Goujian of Yue, cornered on Mount Kuaiji, to surrender.\n\nHis minister Wu Zixu urged him to kill Goujian, but Fuchai accepted the treasures and beautiful women sent by Yue (the story of Xi Shi is the best known) and spared him. He then threw his energy into contesting supremacy with Qi and Jin in the north, defeating Qi at the Battle of Ailing in 484 BC while ordering the ever-protesting Wu Zixu to take his own life. In 482 BC, while Fuchai was at the Huangchi conference vying with Jin for the title of hegemon, Goujian, who had been building up his strength, attacked the Wu capital. From then on Wu was steadily driven back by Yue, and in 473 BC, with his capital besieged, Fuchai took his own life and Wu fell. At the end, it is said, he covered his face with cloth, saying he could not bear to face Wu Zixu.",
+    life: [
+      "Born the son of King Helü of Wu",
+      "Becomes king of Wu when his father Helü dies of wounds received fighting Yue",
+      "Defeats the Yue army at Fujiao and forces King Goujian of Yue to surrender on Mount Kuaiji; overrides Wu Zixu and spares Goujian",
+      "Defeats Qi at the Battle of Ailing; orders Wu Zixu, who keeps remonstrating with him, to take his own life",
+      "Contends with Jin for the title of hegemon at the Huangchi conference; in his absence Yue attacks the Wu capital",
+      "Takes his own life with his capital besieged by Yue; Wu falls",
+    ],
+  },
+  "zhanguo/孟子": {
+    bio: "Mencius (personal name Ke) was a Confucian thinker of the Warring States period, born in the small state of Zou near Lu, Confucius’s homeland. He lost his father when young, and he is known for two stories about his mother: the “three moves of Mencius’s mother,” in which she moved house from beside a graveyard to beside a market and finally settled beside a school for the sake of her son’s education, and the “cut weave,” in which she cut through the cloth on her loom in front of him when he came home having abandoned his studies. He is said to have studied under disciples of Zisi, Confucius’s grandson.\n\nArguing that anyone who sees a child about to fall into a well will instinctively want to save it, Mencius taught that human nature is good. In politics he rejected the “Way of the Hegemon,” which subdues other states by force and scheming, and preached the “Kingly Way” of benevolent and righteous government that cherishes the people; he also held that a ruler who oppresses the people loses the Mandate of Heaven and may rightly be overthrown. His reply to King Hui of Wei (King Hui of Liang) — “Why must Your Majesty speak of profit? There is only benevolence and righteousness” — opens the Mencius. He was also honored by King Xuan of Qi, but states rushing to enrich themselves and build up their armies did not take up his ideals, and in his last years he devoted himself to writing with his disciples. Zhu Xi in the Song dynasty prized his thought highly, the Mencius was counted among the Four Books with the Analects, and Mencius came to be called the “Second Sage” after Confucius.",
+    life: [
+      "Born in Zou (in present-day Shandong)",
+      "Meets King Hui of Wei (King Hui of Liang) and urges government by benevolence and righteousness rather than profit",
+      "Welcomed by King Xuan of Qi and preaches the Kingly Way as a guest minister",
+      "Leaves Qi after disagreeing with King Xuan over Qi’s invasion and occupation of Yan",
+      "Dies. In his last years he is said to have compiled the Mencius with disciples such as Wan Zhang",
+    ],
+  },
+  "zhanguo/白起": {
+    bio: "Bai Qi was a Qin general of the Warring States period who served King Zhaoxiang of Qin; he is said to have come from Mei (in present-day Shaanxi). Beginning with the Battle of Yique in 293 BC, where he defeated the allied armies of Han and Wei and cut down 240,000 men, he went on in 278 BC to take Ying, the capital of Chu, driving Chu to the east, and was enfeoffed as Lord Wu’an. He is said to have taken more than seventy cities in his career without ever losing a battle.\n\nHis greatest battle was Changping in 260 BC. Against the war of attrition fought by Zhao’s general Lian Po from strong defensive positions, Qin spread the rumor that “what Qin fears is Zhao Kuo becoming general,” got Lian Po replaced and secretly sent Bai Qi in as commander-in-chief. Bai Qi lured out Zhao Kuo’s army, cut its supply lines and besieged it for forty-six days until it surrendered — and then, according to the Records of the Grand Historian, fearing a revolt, he had the 400,000 prisoners buried alive. Zhao never recovered from the blow, and Qin’s unification of the realm became all but certain. Afterwards, however, Bai Qi clashed with the chancellor Fan Ju over the attack on the Zhao capital Handan, angered the king by refusing to take command, and in 257 BC was ordered to take his own life. Before he died, it is said, he declared: “At Changping I tricked several hundred thousand men who had surrendered and buried them alive. I deserve to die.” In the manga Kingdom he appears as the foremost of Qin’s “Six Great Generals.”",
+    life: [
+      "Born in Mei in Qin (in present-day Shaanxi)",
+      "Defeats the allied armies of Han and Wei at the Battle of Yique",
+      "Takes Ying, the capital of Chu, and is enfeoffed as Lord Wu’an",
+      "Defeats the armies of Wei and Zhao at the Battle of Huayang",
+      "Defeats the Zhao army under Zhao Kuo at the Battle of Changping and is said to have buried 400,000 prisoners alive",
+      "Falls out with the chancellor Fan Ju over the attack on Handan and is ordered by King Zhaoxiang to take his own life",
+    ],
+  },
+  "zhanguo/荊軻": {
+    bio: "Jing Ke was a man of Wey at the end of the Warring States period who loved reading and swordsmanship. After wandering through the various states he settled in Yan, where he drank in the marketplace with friends such as Gao Jianli, a master of the zhu (a stringed instrument), singing and weeping together. At the time Crown Prince Dan of Yan, who resented the cold treatment he had received from King Zheng of Qin while a hostage in Qin, was looking for someone who could assassinate the Qin king and save Yan from the advancing Qin threat. Recommended to him, Jing Ke took on the task.\n\nIn 227 BC Jing Ke set out carrying, as gifts to get close to the king, the head of Fan Wuqi, a Qin general who had fled to Yan, and a map of Dukang, a rich district of Yan. The song he sang on the bank of the Yi River as he was seen off — “The wind is moaning, the Yi River is cold; the brave man, once gone, will never return” — is still known as an expression of resolve in the face of death. In the palace at Xianyang, as he unrolled the map before the king, the dagger hidden at the end of the scroll was revealed. Jing Ke seized the king’s sleeve and tried to stab him, but the sleeve tore and the king broke free; after chasing him around a pillar, Jing Ke was cut down by the king, who had finally drawn his sword. Enraged, the king stepped up his attack on Yan, taking its capital Ji in 226 BC and destroying Yan in 222 BC. The story is told in the Records of the Grand Historian’s “Biographies of Assassins,” was a favorite subject of Eastern Han relief carvings, and has inspired films such as The Emperor and the Assassin (1998).",
+    life: [
+      "Born in the state of Wey. He later moves to Yan and befriends Gao Jianli and others",
+      "At the request of Crown Prince Dan of Yan, sets out for Qin with the head of Fan Wuqi and a map of Dukang, singing “The wind is moaning, the Yi River is cold” as he departs from the bank of the Yi River",
+      "In the palace at Xianyang attacks King Zheng of Qin with a dagger hidden in the map, but fails and is killed",
+    ],
+  },
 };

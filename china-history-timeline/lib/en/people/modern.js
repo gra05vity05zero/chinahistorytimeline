@@ -316,4 +316,20 @@ export default {
       "Dies in Shanghai",
     ],
   },
+  "ming/万暦帝": {
+    bio: "The Wanli Emperor (Zhu Yijun, temple name Shenzong) was the fourteenth emperor of the Ming, taking the throne in 1572 while still a young boy. His reign of forty-eight years was the longest of any Ming emperor. Governing on behalf of the boy emperor was the Senior Grand Secretary Zhang Juzheng, who restored the finances and administration by resurveying the land of the whole country to collect taxes reliably and by spreading nationwide the “Single Whip” reform, which combined taxes and labor service into a single payment in silver.\n\nWhen Zhang Juzheng died in 1582, however, the grown emperor — perhaps reacting against years of strict supervision — confiscated Zhang’s property and reversed his policies one after another. He then fought a long battle with his officials over his wish to make the son of his favorite, Consort Zheng, crown prince (the “dispute over the root of the state”), until he scarcely appeared at court at all and stopped filling vacant posts. Meanwhile he waged the “Three Great Campaigns of Wanli” — the suppression of the Ningxia rebellion from 1592, the aid sent against Toyotomi Hideyoshi’s invasions of Korea, and the suppression of the Bozhou rebellion in the southwest — and sent eunuchs around the country to collect mining taxes, to the great suffering of the people. In 1619 his army was crushed by Nurhaci’s Later Jin at the Battle of Sarhu, and the situation in the northeast deteriorated. It has been said that “the Ming fell in the Wanli reign,” and his reign is regarded as the beginning of the Ming’s decline. Dingling, his tomb among the Ming Tombs outside Beijing, was excavated from 1956, and its underground palace is open to the public.",
+    life: [
+      "Born the son of the Longqing Emperor",
+      "Takes the throne as a young boy. Zhang Juzheng leads the government and pushes reforms",
+      "Zhang Juzheng dies and the emperor begins to rule in person",
+      "The conflict between the emperor, who wants Consort Zheng’s son as crown prince, and his officials (the “dispute over the root of the state”) begins",
+      "The Ningxia rebellion breaks out. Sends an army to aid Korea against Toyotomi Hideyoshi’s invasion (the Imjin War)",
+      "Sends aid again against the second Japanese invasion. Yang Yinglong of Bozhou rebels",
+      "Japanese forces withdraw after Toyotomi Hideyoshi’s death",
+      "The Bozhou rebellion is crushed, ending the Three Great Campaigns",
+      "Names his eldest son Zhu Changluo crown prince",
+      "Badly defeated by Nurhaci’s Later Jin at the Battle of Sarhu",
+      "Dies and is buried at Dingling",
+    ],
+  },
 };

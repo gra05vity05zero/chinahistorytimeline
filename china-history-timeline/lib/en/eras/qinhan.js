@@ -85,6 +85,9 @@ export default {
         title: "Rebellion of the Seven States",
         summary:
           "In reaction to the policy of reducing the vassal kings’ domains pushed by Emperor Jing’s minister Chao Cuo, seven kingdoms led by Liu Pi, King of Wu, and including Chu and Zhao rose in rebellion. Chao Cuo was executed to remove the rebels’ pretext, but the revolt continued; the court sent General Zhou Yafu, and within about three months the rebel armies were destroyed. The rebel kingdoms were abolished or greatly reduced, and the power of the vassal kings was decisively broken. The court thereafter appointed the kingdoms’ officials itself, and the mixed system dating from Liu Bang became, in effect, a centralized system close to that of commanderies and counties. The rebellion is seen as a major milestone in the completion of Western Han centralization.",
+        heritage: [
+          ["Emperor Jing (Liu Qi)", "Sixth emperor of the Western Han. With his father Emperor Wen he lightened taxes and punishments and built up the empire’s strength — the “Rule of Wen and Jing.” He crushed the Rebellion of the Seven States, set off by his policy of cutting the vassal kings’ domains, and strengthened central rule."],
+        ],
       },
       "westernhan--3": {
         title: "Accession of Emperor Wu",

@@ -161,6 +161,10 @@ export default {
         heritage: [
           ["Yang Guifei", "Favorite consort of Xuanzong in his later years. After the rebellion broke out she was ordered to take her life at Mawei Station during the flight from the capital; her tragedy was immortalized in Bai Juyi’s poem “Song of Everlasting Sorrow.”"],
           ["Huaqing Pool (Huaqing Palace)", "A detached palace at a hot spring near Xi’an, known as the place where Xuanzong and Yang Guifei spent their days of love; its remains are now a tourist site."],
+          ["Emperor Xuanzong of Tang (Li Longji)", "Sixth emperor of Tang. In the first half of his reign he employed able ministers and brought the Tang to its peak — the “Kaiyuan era of good rule” — but in his later years his devotion to Yang Guifei led government astray, inviting the An Lushan Rebellion that drove him from his capital."],
+          ["An Lushan", "Tang military governor who launched the An Lushan Rebellion. Born to a Sogdian father and a Turkic mother, he won the favor of Xuanzong and Yang Guifei and held three governorships at once. Rising in 755, he took Luoyang and Chang’an and proclaimed himself emperor, but was killed by his own son."],
+          ["Li Bai", "The great Tang poet known as the “Immortal of Poetry.” He served briefly at Xuanzong’s court, then traveled widely, leaving a wealth of free-spirited poems in love with wine and the moon. During the An Lushan Rebellion he joined the army of Prince Yong, Li Lin, and was sentenced to exile for it."],
+          ["Du Fu", "The great Tang poet known as the “Sage of Poetry.” Beginning with “Spring View” (“The nation is shattered, but mountains and rivers remain”), written in Chang’an while held by the rebels during the An Lushan Rebellion, he left many poems depicting the suffering of people in wartime and the society around them, and his work has been praised as “history in verse.”"],
         ],
       },
       "tang--6": {
