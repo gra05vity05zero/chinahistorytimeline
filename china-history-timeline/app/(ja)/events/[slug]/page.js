@@ -6,6 +6,8 @@ import EventArticle from "@/components/EventArticle";
 import { getEventDetail } from "@/lib/eventDetails";
 import { getDramaIndex, toDramaCard } from "@/lib/dramas";
 import { japanChinaTimelineHref, japaneseErasDuring } from "@/lib/japanChinaTimeline";
+import { getIdiomsByEvent } from "@/lib/idioms";
+import { IdiomBacklinks } from "@/components/IdiomBlocks";
 
 // ビルド時に全イベントの静的ページを生成（SSG）
 export function generateStaticParams() {
@@ -128,6 +130,13 @@ export default function EventPage({ params }) {
         japanTimeline={{ href: japanChinaTimelineHref(era.id), japaneseEras: japaneseErasDuring(era.id) }}
         dramas={(getDramaIndex().byEvent.get(event.slug) || []).map(toDramaCard)}
         article={detail ? <EventArticle detail={detail} /> : null}
+        idiomsSection={
+          <IdiomBacklinks
+            heading="この出来事から生まれた故事成語"
+            lead="この出来事にまつわる故事から生まれた言葉です。意味と由来を解説しています。"
+            idioms={getIdiomsByEvent(event.slug)}
+          />
+        }
       />
     </>
   );

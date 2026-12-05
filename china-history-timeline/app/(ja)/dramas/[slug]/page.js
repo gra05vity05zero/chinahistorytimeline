@@ -15,6 +15,8 @@ import { SectionHeading, yearNumber, displayEventYear } from "@/components/EraOv
 import { StarRating, CharacterTypeBadge, DramaCard } from "@/components/DramaBlocks";
 import { RubyText } from "@/components/Ruby";
 import { bilingualAlternates } from "@/lib/en";
+import { getIdiomsByWork } from "@/lib/idioms";
+import { IdiomBacklinks } from "@/components/IdiomBlocks";
 
 const serif = { fontFamily: "var(--font-serif), serif" };
 const panel = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -439,6 +441,13 @@ export default function DramaPage({ params }) {
         )}
 
         <Streaming streaming={drama.streaming} className="mt-10" />
+
+        {/* 作品は故事成語の出典ではないので、「関連する言葉」として出す（docs/idioms-design.md §9.2） */}
+        <IdiomBacklinks
+          heading="作品に関連する故事成語"
+          lead="この作品の時代・人物にまつわる言葉です。由来は史書や古典に記された故事で、ドラマが出典ではありません。"
+          idioms={getIdiomsByWork("drama", drama.slug)}
+        />
 
         <div className="mt-10 flex items-center justify-between flex-wrap gap-2" style={{ fontSize: 13 }}>
           <Link href="/dramas" style={{ color: COLORS.vermilion }}>

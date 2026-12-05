@@ -3,6 +3,7 @@ import { DRAMAS } from "@/lib/dramas";
 import { getEventDetail } from "@/lib/eventDetails";
 import { getPeopleByEraEn } from "@/lib/en";
 import { FEATURE_SLUGS } from "@/lib/en/features";
+import { IDIOMS, idiomPath } from "@/lib/idioms";
 
 export default function sitemap() {
   // lastModifiedは付けない。ビルド日時（new Date()）を入れると毎デプロイで全ページが
@@ -120,6 +121,13 @@ export default function sitemap() {
       }))
   );
 
+  // 故事成語の個別ページ（公開済みの語のみ）
+  const idiomRoutes = IDIOMS.map((i) => ({
+    url: `${SITE_URL}${idiomPath(i.slug)}`,
+    changeFrequency: "yearly",
+    priority: 0.6,
+  }));
+
   // 英語版（/en）。日本語版と対になるページのみ
   const englishRoutes = [
     { url: `${SITE_URL}/en`, changeFrequency: "monthly", priority: 0.8 },
@@ -136,5 +144,5 @@ export default function sitemap() {
     ...getPeopleByEraEn().flatMap(({ people }) => people.map((p) => ({ url: `${SITE_URL}${p.href}`, changeFrequency: "yearly", priority: 0.5 }))),
   ];
 
-  return [...staticRoutes, ...eventRoutes, ...peopleRoutes, ...eraRoutes, ...personRoutes, ...dramaRoutes, ...englishRoutes];
+  return [...staticRoutes, ...eventRoutes, ...peopleRoutes, ...eraRoutes, ...personRoutes, ...dramaRoutes, ...idiomRoutes, ...englishRoutes];
 }

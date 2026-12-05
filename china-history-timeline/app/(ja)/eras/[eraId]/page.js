@@ -9,6 +9,8 @@ import { japanChinaTimelineHref, japaneseErasDuring } from "@/lib/japanChinaTime
 import { RubyText } from "@/components/Ruby";
 import { getDramaIndex, toDramaCard } from "@/lib/dramas";
 import { DramaBacklinks } from "@/components/DramaBlocks";
+import { getIdiomsByEra } from "@/lib/idioms";
+import { IdiomBacklinks } from "@/components/IdiomBlocks";
 
 export function generateStaticParams() {
   return ERAS.map((era) => ({ eraId: era.id }));
@@ -57,7 +59,14 @@ export default function EraEventsPage({ params }) {
   const alias = ERA_ALIASES[era.id];
   const overview = getEraOverview(era.id);
   const dramaBlock = (
-    <DramaBacklinks heading="この時代を描いたドラマ" dramas={(getDramaIndex().byEra.get(era.id) || []).map(toDramaCard)} />
+    <>
+      <DramaBacklinks heading="この時代を描いたドラマ" dramas={(getDramaIndex().byEra.get(era.id) || []).map(toDramaCard)} />
+      <IdiomBacklinks
+        heading="この時代を舞台にした故事成語"
+        lead="この時代の出来事や人物から生まれた言葉です。意味と由来を解説しています。"
+        idioms={getIdiomsByEra(era.id)}
+      />
+    </>
   );
   const japanCallout = (
     <JapanTimelineCallout eraName={era.name} href={japanChinaTimelineHref(era.id)} japaneseEras={japaneseErasDuring(era.id)} />

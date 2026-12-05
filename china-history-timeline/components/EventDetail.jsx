@@ -37,7 +37,8 @@ function isSongYuanEvent(era, event) {
 }
 
 // article: 詳しい解説（EventArticle）。サーバー側で描画したものを受け取る。無い出来事は null
-export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article }) {
+// idiomsSection: この出来事から生まれた故事成語（サーバー側で描画したもの）。無ければ null
+export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null }) {
   const siblingEvents = era.events
     .filter((ev) => ev.slug !== event.slug)
     .map((ev) => ({ href: `/events/${ev.slug}`, year: displayEventYear(ev.year), label: ev.title }));
@@ -228,6 +229,8 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
         )}
 
         <DramaBacklinks heading="この出来事が描かれたドラマ" dramas={dramas} />
+
+        {idiomsSection}
 
         <ArticleEndAd />
 

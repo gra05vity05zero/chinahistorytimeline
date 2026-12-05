@@ -5,7 +5,8 @@ import { COLORS, displayEventYear, displayPeriod, leadWithSubject, personSubject
 import { SealMark, HeritageThumb, MiscLinksSection, A8AdBlock, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 
-export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [] }) {
+// idiomsSection: この人物にまつわる故事成語（サーバー側で描画したもの）。無ければ null
+export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], idiomsSection = null }) {
   const bioParagraphs = (person.bio || "").split("\n\n").filter(Boolean);
   const showAge = lifeRows.some((r) => r.age !== null);
 
@@ -153,6 +154,8 @@ export default function PersonDetail({ person, era, lifeRows = [], relatedPeople
             <RubyText text={era.name} />の時代解説・年表
           </Link>
         </div>
+
+        {idiomsSection}
 
         <ArticleEndAd />
 

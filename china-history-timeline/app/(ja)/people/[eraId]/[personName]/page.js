@@ -4,6 +4,8 @@ import { leadWithSubject, personSubject } from "@/lib/constants";
 import PersonDetail from "@/components/PersonDetail";
 import { formatLifeYear, lifeAge } from "@/lib/personDetails";
 import { englishPersonPath } from "@/lib/en";
+import { getIdiomsByPerson } from "@/lib/idioms";
+import { IdiomBacklinks } from "@/components/IdiomBlocks";
 
 // 生涯年表の行を表示用に整える（先頭行=誕生、最後の行=死去）
 function buildLifeRows(life) {
@@ -104,6 +106,13 @@ export default function PersonPage({ params }) {
         relatedPeople={getEraFigures(era)
           .filter((p) => p.bio && p.name !== person.name)
           .map((p) => ({ href: `/people/${era.id}/${personSlug(p.name)}`, label: p.name }))}
+        idiomsSection={
+          <IdiomBacklinks
+            heading={`${name}にまつわる故事成語`}
+            lead="この人物が登場する故事から生まれた言葉です。意味と由来を解説しています。"
+            idioms={getIdiomsByPerson(`${era.id}/${personSlug(person.name)}`)}
+          />
+        }
       />
     </>
   );
