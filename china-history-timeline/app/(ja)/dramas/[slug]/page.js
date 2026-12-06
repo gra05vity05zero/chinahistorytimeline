@@ -161,6 +161,13 @@ export default function DramaPage({ params }) {
       { "@type": "ListItem", position: 3, name: `『${stripRuby(drama.titleShort)}』`, item: `${SITE_URL}${path}` },
     ],
   };
+  const faqJsonLd = drama.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: drama.faq.map((f) => ({ "@type": "Question", name: stripRuby(f.q), acceptedAnswer: { "@type": "Answer", text: stripRuby(f.a) } })),
+      }
+    : null;
 
   const facts = [
     { label: "原題", value: <RubyText text={drama.titleOriginal} /> },
@@ -176,6 +183,7 @@ export default function DramaPage({ params }) {
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
       <div className="max-w-2xl mx-auto px-6 py-8">
         <nav aria-label="パンくずリスト" style={{ fontSize: 12, color: COLORS.inkSoft }}>
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
@@ -401,6 +409,25 @@ export default function DramaPage({ params }) {
               ))}
             </ol>
             <p style={{ fontSize: 11, color: COLORS.inkSoft }}>● 印の出来事は、年表の解説ページにリンクしています。</p>
+          </section>
+        )}
+
+        {drama.faq?.length > 0 && (
+          <section className="mt-10">
+            <SectionHeading id="faq" kicker="FAQ">よくある質問</SectionHeading>
+            <div className="grid gap-3">
+              {drama.faq.map((f) => (
+                <div key={stripRuby(f.q)} className="px-4 py-3" style={panel}>
+                  <h3 style={{ ...serif, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, lineHeight: 1.6 }}>
+                    <span style={{ color: COLORS.vermilion, marginRight: 6 }}>Q.</span>
+                    <RubyText text={f.q} />
+                  </h3>
+                  <p style={{ ...bodyText, marginTop: 6 }}>
+                    <RubyText text={f.a} />
+                  </p>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 

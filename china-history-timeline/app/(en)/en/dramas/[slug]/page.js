@@ -49,6 +49,9 @@ export default function EnglishDramaPage({ params }) {
     ...events.map(({ event }) => ({ year: event.year, sortYear: yearNum(event.year), text: event.title, href: `/en/events/${event.slug}` })),
     ...d.timeline.map((t) => ({ year: formatYearEn(t.year), sortYear: t.year, text: t.text })),
   ].sort((a, b) => a.sortYear - b.sortYear);
+  const faqJsonLd = d.faq.length
+    ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: d.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }
+    : null;
 
   return (
     <FeaturePage
@@ -60,6 +63,7 @@ export default function EnglishDramaPage({ params }) {
         ...d.eraIds.map((id) => ({ href: `/en/eras/${id}`, label: findEraEn(id)?.name })),
       ]}
     >
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
       <div className="p-4" style={{ ...cardStyle, borderTop: `3px solid ${COLORS.vermilion}`, marginBottom: 28 }}>
         <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold, letterSpacing: "0.05em" }}>IN SHORT</div>
         <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.ink, marginTop: 6 }}>{d.summary}</p>
@@ -127,6 +131,14 @@ export default function EnglishDramaPage({ params }) {
           })}
         </div>
       </Section>
+
+      {d.faq.length > 0 && (
+        <Section title="Frequently asked questions" id="faq">
+          <div className="flex flex-col gap-3">
+            {d.faq.map((f) => <NoteCard key={f.q} title={f.q}>{f.a}</NoteCard>)}
+          </div>
+        </Section>
+      )}
 
       {others.length > 0 && (
         <Section title="Other dramas set in the same era">
