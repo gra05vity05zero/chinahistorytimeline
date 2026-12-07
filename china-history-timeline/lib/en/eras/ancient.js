@@ -156,6 +156,7 @@ export default {
           "Zhou, said to be the last Shang king, doted on his consort Daji, indulged in “lakes of wine and forests of meat” and put remonstrating ministers to cruel punishments — long told as the archetypal tyrant. Yet many of these tales come from later texts, especially sources of the Zhou who overthrew the Shang, and may exaggerate the victors’ view of the vanquished. Recent research also points to an able ruler who actively campaigned against peoples in the east, and the simple tyrant image is being reconsidered. His story was retold again and again in later fiction such as Investiture of the Gods (Fengshen Yanyi) and still appears on screen today.",
         heritage: [
           ["King Zhou (Di Xin)", "Last king of the Shang. Known for his infatuation with Daji and “lakes of wine and forests of meat,” he became the archetypal tyrant and took his own life after defeat by King Wu of Zhou at Muye."],
+          ["Daji", "Favorite consort of King Zhou of Shang. Doing her bidding, it is said, the king held the “lake of wine and forest of meat” feasts and the cruel “roasting pillar” punishment, and ruined the Shang. She is told of as a classic femme fatale of Chinese history, and the novel Investiture of the Gods makes her the incarnation of a nine-tailed fox."],
         ],
       },
       "shang--5": {

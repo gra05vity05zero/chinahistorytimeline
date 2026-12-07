@@ -20,6 +20,7 @@ export default {
           "The Jianwen Emperor, who succeeded Hongwu, pursued a policy of curbing the power of the imperial princes, and his uncle Zhu Di, Prince of Yan, rose in arms at Beiping (present-day Beijing) in fierce opposition. In the civil war known as the Jingnan (“clearing away disorder”) Campaign, waged in the name of “removing evil ministers from the emperor’s side,” Zhu Di fought for about three years and took Nanjing in 1402. The Jianwen Emperor vanished in a palace fire — some say he burned to death, others that he escaped disguised as a monk and wandered the land — and his fate remained a mystery for centuries. Perhaps partly to make up for the weak legitimacy of seizing the throne from his nephew by force, the new Yongle Emperor pursued extremely active policies at home and abroad — Zheng He’s great voyages, the move of the capital to Beijing, personal campaigns against the Mongols — greatly raising Ming prestige.",
         heritage: [
           ["Yongle Emperor (Zhu Di)", "Third Ming emperor. He seized the throne from his nephew in the Jingnan Campaign and built the Ming at its height, moving the capital to Beijing, sending Zheng He’s voyages and campaigning against the Mongols."],
+          ["Jianwen Emperor (Zhu Yunwen)", "Second Ming emperor and grandson of the Hongwu Emperor. After taking the throne he tried to curb the power of the regional princes, his uncles, provoking the rebellion of Zhu Di, Prince of Yan (the Jingnan Campaign); when Nanjing fell in 1402 he disappeared in the fire that swept the palace."],
         ],
       },
       "ming--2": {
@@ -63,6 +64,7 @@ export default {
         heritage: [
           ["Jingshan (Coal Hill)", "A hill just north of the Forbidden City in Beijing, said to be where the last Ming emperor Chongzhen took his own life; now Jingshan Park."],
           ["Li Zicheng", "Leader of the peasant revolt at the end of the Ming. Rallying people suffering from famine and heavy taxes, he took Beijing in 1644 and destroyed the Ming, but was soon defeated by the Qing."],
+          ["Wei Zhongxian", "Late Ming eunuch. Winning the trust of the Tianqi Emperor, he monopolized government and persecuted the officials of the opposing Donglin faction on a massive scale. He had shrines to himself built across the land and was hailed as “Nine Thousand Years,” second only to the emperor’s “Ten Thousand Years,” but fell when the Chongzhen Emperor came to the throne and took his own life."],
         ],
       },
     },
@@ -90,6 +92,9 @@ export default {
           ["Chengde Mountain Resort", "A detached palace of the Qing emperors in Chengde, Hebei, with vast gardens; a UNESCO World Heritage Site."],
           ["Kangxi Emperor", "Fourth Qing emperor. During his 61-year reign he crushed the Revolt of the Three Feudatories and expanded the empire, laying the foundations of the Qing at its height."],
           ["Qianlong Emperor", "Sixth Qing emperor. Building on the reigns of his grandfather Kangxi and father Yongzheng, he expanded the empire to its greatest extent; he reigned 60 years and is known for the compilation of the Siku Quanshu."],
+          ["Empress Xiaoxianchun (Fuca clan)", "First empress of the Qianlong Emperor of the Qing. From the great Fuca clan, she was deeply loved by the emperor for her frugal, modest character. She lost two sons in succession and died suddenly at thirty-six. She is the model for Empress Fuca in the drama Story of Yanxi Palace."],
+          ["Step Empress (Ula-Nara clan)", "Second empress of the Qianlong Emperor of the Qing. She became empress after Empress Fuca’s death, but on the southern tour of 1765 she cut off her own hair, enraged the emperor and was effectively deposed. She is the model for Ruyi, the heroine of the drama Ruyi’s Royal Love in the Palace."],
+          ["Consort Ling (Empress Xiaoyichun)", "Consort of the Qianlong Emperor of the Qing and mother of the Jiaqing Emperor. From a family of palace bondservants, she rose from Concubine Ling to Consort Ling and Noble Consort Ling, and after the Step Empress’s fall ran the harem as Imperial Noble Consort. She was made empress posthumously. She is the model for Wei Yingluo, the heroine of the drama Story of Yanxi Palace."],
         ],
       },
       "qing--2": {

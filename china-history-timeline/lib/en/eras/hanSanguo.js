@@ -35,6 +35,9 @@ export default {
         title: "The Proscription of Factions",
         summary:
           "From the mid-Eastern Han, a succession of child emperors entrenched a pattern in which imperial in-laws and eunuchs took turns holding power, and upright officials and students of the Imperial Academy began to speak out. Calling themselves the “pure stream” and condemning the eunuchs as the “muddy stream,” they provoked eunuch slander that led to two waves of persecution, in 166 and 169, in which critical officials and scholars were imprisoned, executed or banned from office for life. The ban barred them from office permanently and is said to have extended to their disciples and relatives. The persecution drove from politics the healthy officials who might have corrected eunuch corruption, and the Eastern Han government lost its capacity for self-correction. It is regarded as a key factor in the deepening unrest that led to the Yellow Turban Rebellion and the rapid decline of the dynasty.",
+        heritage: [
+          ["Li Ying", "Late Eastern Han official and leader of the “pure stream” faction that fought the eunuchs. To be recognized by him was called “ascending the Dragon Gate.” His harsh treatment of the eunuchs’ allies led to his imprisonment in the Proscription of the Partisans, and he died in prison in the second proscription."],
+        ],
       },
       "easternhan--4": {
         title: "The Yellow Turban Rebellion",
@@ -45,6 +48,7 @@ export default {
           ["Dong Zhuo", "Warlord and strongman of the late Eastern Han. Backed by the troops of Liang Province, he marched into Luoyang, deposed Emperor Shao, set up Emperor Xian and dominated the court. Faced with a coalition against him, he burned Luoyang and moved the capital to Chang’an, but was killed by his adopted son Lü Bu."],
           ["Lü Bu", "Late Eastern Han general said to have been the mightiest warrior of the Three Kingdoms era — “Among men, Lü Bu; among horses, Red Hare.” He killed his masters Ding Yuan and Dong Zhuo in turn, and was finally defeated by Cao Cao at Xiapi and executed."],
           ["Yuan Shao", "Warlord of the late Eastern Han. From a great family that had produced one of the Three Excellencies in four successive generations, he led the coalition against Dong Zhuo and built the largest power of the day, ruling four provinces north of the Yellow River. But he was crushed by Cao Cao at the Battle of Guandu in 200 and soon died of illness."],
+          ["Diaochan", "A beauty in the Romance of the Three Kingdoms and one of the Four Beauties of China (“the one who outshone the moon”). As Wang Yun’s adopted daughter she set Dong Zhuo and Lü Bu against each other and brought about Dong Zhuo’s death. Her name does not appear in the official histories, and she is considered fictional."],
         ],
       },
     },

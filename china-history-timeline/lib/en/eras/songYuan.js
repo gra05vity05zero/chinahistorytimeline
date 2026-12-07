@@ -50,6 +50,7 @@ export default {
         heritage: [
           ["Yamen Battlefield Site (Ciyuan Temple)", "An old battlefield in Xinhui District, Jiangmen, Guangdong, with a temple to the last emperor Zhao Bing, Lu Xiufu and others; remembered as the place where the Southern Song ended."],
           ["Wen Tianxiang", "Chancellor of the late Southern Song. Captured by the Yuan, he refused to surrender and was executed; with his prison poem “Song of Righteousness” he is remembered as the model of a loyal minister."],
+          ["Lu Xiufu", "Loyal minister at the end of the Southern Song. After the capital Lin’an fell to the Yuan he kept up the resistance by enthroning child emperors. When they were defeated at the Battle of Yamen in 1279, he leapt into the sea with the eight-year-old emperor Zhao Bing on his back, and the Southern Song came to an end. He is one of the “Three Heroes of the Late Song,” with Wen Tianxiang and Zhang Shijie."],
         ],
       },
     },
@@ -103,6 +104,9 @@ export default {
         title: "Outbreak of the Red Turban Rebellion",
         summary:
           "In the late Yuan, heavy taxes to cover failing finances, together with great floods of the Yellow River and the forced conscription of peasants for flood-control work, caused deep resentment. Amid this, Han Shantong, Liu Futong and other leaders of the White Lotus sect — preaching the apocalyptic belief that the Maitreya Buddha would descend to bring a new ideal world — rose in revolt, and rebel forces called the Red Turbans, for the red cloths they wore on their heads, spread across the land. The revolt quickly engulfed central and southern China, and the Yuan government rapidly lost effective control. From this upheaval emerged powerful regional warlords, including Zhu Yuanzhang, later founder of the Ming, Zhang Shicheng, who held the lower Yangtze, and Chen Youliang, master of Huguang.",
+        heritage: [
+          ["Liu Futong", "Leader of the Red Turban Rebellion at the end of the Yuan. He rose in 1351 with Han Shantong of the White Lotus sect, and after Han’s death made his son Han Lin’er emperor of a restored “Song.” His northern expeditions shook the Yuan badly, but his power waned and leadership of the revolt passed to Zhu Yuanzhang."],
+        ],
       },
       "yuan--6": {
         title: "The Yuan Flee North; Founding of the Ming",

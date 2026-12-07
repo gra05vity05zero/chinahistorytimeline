@@ -272,4 +272,36 @@ export default {
       "Dies at Changzhou",
     ],
   },
+  "northernsong/欽宗": {
+    bio: "Emperor Qinzong (Zhao Huan) was the eldest son of Emperor Huizong of the Northern Song. In 1125, when the Jin — who had allied with the Song to destroy the Liao — began marching south, accusing the Song of breaking its promises, the frightened Huizong abdicated and fled the capital, and the crown prince Zhao Huan took the throne (with the era name Jingkang). Early in 1126, when the Jin army besieged the capital Kaifeng, Qinzong made peace by promising a huge indemnity and the cession of territory, and the Jin withdrew.\n\nBut the Song court could not decide between war and peace and failed to hand over the promised territory, so the Jin marched south again that autumn and took Kaifeng at the end of the year. In 1127 Qinzong was carried off to the north together with Huizong and thousands of others — imperial kinsmen, consorts and officials — and the Northern Song came to an end. This is called the Jingkang Incident after the era name, and in China also the “Humiliation of Jingkang.” Qinzong was given the humiliating title “Marquis of Double Stupidity” and held captive in places such as Wuguocheng in Manchuria. His younger brother Zhao Gou (Gaozong) fled south and founded the Southern Song, but putting peace with the Jin first, he never pressed hard for his brother’s return, and Qinzong died in the north in 1156. A story says he was trampled to death by horses, but it is not certain.",
+    life: [
+      "Born the eldest son of Emperor Huizong",
+      "Takes the throne when Huizong abdicates in the face of the Jin advance. Kaifeng falls at the end of the year",
+      "Carried off to the Jin with Huizong; the Northern Song falls (the Jingkang Incident)",
+      "Moved to Wuguocheng in Manchuria",
+      "Dies in the north",
+    ],
+  },
+  "southernsong/陸秀夫": {
+    bio: "Lu Xiufu (courtesy name Junshi) came from Yancheng in Chuzhou (present-day Jiangsu) and became an official after passing the civil service examination in 1256. In 1276, as the Yuan army closed in on the Southern Song capital Lin’an, the court surrendered and the child emperor Gong was carried off to the north. But Lu Xiufu, together with the general Zhang Shijie and others, fled south with Emperor Gong’s brothers, Zhao Shi, Prince of Yi, and Zhao Bing, Prince of Guang, enthroned Zhao Shi at Fuzhou (Emperor Duanzong) and kept up the resistance.\n\nPursued by the Yuan army, the Southern Song court drifted from place to place at sea, and when Duanzong died of illness in 1278 at the age of ten, Lu Xiufu set up his younger brother Zhao Bing as emperor and took charge of government himself as chancellor. Even aboard ship, it is said, he went on lecturing the boy emperor on the Confucian classics. The court made its base at Yamen off the coast of Guangdong, but in 1279 it was crushed in a full-scale Yuan assault (the Battle of Yamen). Seeing there was no escape, Lu Xiufu first had his own wife and children go into the sea, then, telling the boy, “Matters of state have come to this; Your Majesty too must die for the country. You must not suffer again the humiliation that the Deyou Emperor has already suffered,” he leapt into the sea with the eight-year-old Zhao Bing on his back. Tens of thousands of soldiers, officials and palace women are said to have followed, and with that the Southern Song came to its final end.",
+    life: [
+      "Born in Yancheng, Chuzhou (present-day Jiangsu)",
+      "Passes the civil service examination",
+      "Lin’an surrenders to the Yuan. He enthrones Zhao Shi at Fuzhou and keeps up the resistance",
+      "After Duanzong dies of illness, enthrones Zhao Bing and becomes chancellor",
+      "Defeated at the Battle of Yamen, he leaps into the sea with Zhao Bing on his back",
+    ],
+  },
+  "yuan/劉福通": {
+    bio: "Liu Futong came from Yingzhou (present-day Fuyang, Anhui) and was a follower of the White Lotus sect, which taught that the Maitreya Buddha would appear in the world to save the people. At the end of the Yuan, inflation from the reckless printing of paper money and great floods of the Yellow River made life hard for the common people, and in 1351 the Yuan conscripted well over 100,000 peasants for a huge project to rechannel the Yellow River. Han Shantong, leader of the White Lotus sect, and Liu Futong are said to have spread a children’s rhyme — “The stone man has one eye; stir the Yellow River and the realm will rise” — and to have buried a one-eyed stone statue at the work site in advance for the laborers to dig up, stirring unrest. They planned a rising, claiming that Han Shantong was a descendant of the Song emperors.\n\nThe plot leaked, and Han Shantong was caught and killed, but Liu Futong rose that same year. Because the rebels wore red headscarves as their badge they were called the Red Turban Army, and their numbers quickly swelled to hundreds of thousands (the Red Turban Rebellion). In 1355 Liu Futong enthroned Han Shantong’s son Han Lin’er at Bozhou as emperor (the “Young Prince of Light”), with the dynastic name Song. In 1357 he launched a northern expedition in three columns, one of which burned the Yuan summer capital Shangdu and pushed as far as Goryeo. In 1358 he made Kaifeng, the old Northern Song capital, his capital, but the next year the Yuan general Chaghan Temür took Kaifeng from him and his power declined. In 1363, attacked at Anfeng by the forces of Zhang Shicheng, Liu Futong is said to have died in battle. Han Lin’er was taken under the protection of Zhu Yuanzhang, who came to the rescue, but later drowned when his boat sank in the Yangtze, and Zhu Yuanzhang, who had risen from the Red Turban forces, founded the Ming in 1368.",
+    life: [
+      "Born in Yingzhou (present-day Fuyang, Anhui)",
+      "Plans a rising with Han Shantong of the White Lotus sect. Han is captured, but Liu rises in revolt (the Red Turban Rebellion)",
+      "Enthrones Han Lin’er as emperor with the dynastic name Song",
+      "Launches a northern expedition in three columns",
+      "Makes Kaifeng his capital",
+      "Kaifeng is taken by the Yuan army",
+      "Attacked at Anfeng by Zhang Shicheng’s forces, he is said to have died in battle",
+    ],
+  },
 };

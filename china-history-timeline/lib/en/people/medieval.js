@@ -397,4 +397,17 @@ export default {
       "Dies",
     ],
   },
+  "nanbei/太武帝": {
+    bio: "Emperor Taiwu (Tuoba Tao) was the third emperor of the Northern Wei, the state founded by the Tuoba branch of the nomadic Xianbei, and took the throne in 423 at the age of fifteen. While personally leading campaigns against the Rouran, the nomadic power to the north, he attacked the remaining states of North China one after another, destroying the Xia of the Helian clan in 431, the Northern Yan in 436 and the Northern Liang in 439, and so unified North China. This ended the Sixteen Kingdoms period that had lasted since the early fourth century and began the Northern and Southern Dynasties, with the Song (Liu Song) in the south facing the Northern Wei in the north.\n\nEmperor Taiwu relied heavily on Cui Hao, a man of a great Chinese family, and adopted the new Daoism of the Daoist master Kou Qianzhi (the New Celestial Masters) as the state religion. In 446, after weapons were found in a monastery linked to a rebellion, he launched a massive persecution of Buddhism, killing monks and destroying monasteries and images — counted as the first of the four great persecutions of Chinese history known as the “Three Wu and One Zong.” In 450 he executed Cui Hao and his clan for writing the history of the Northern Wei too frankly (the State History Case), and the same year marched a great army against the Song, reaching the north bank of the Yangtze. Growing suspicious in his last years, he was killed in 452 by the eunuch Zong Ai, who feared punishment. After his death Buddhism revived, leading among other things to the carving of the Yungang Grottoes.",
+    life: [
+      "Born the eldest son of Emperor Mingyuan of the Northern Wei",
+      "Takes the throne at fifteen",
+      "Destroys the Xia",
+      "Destroys the Northern Yan",
+      "Destroys the Northern Liang and unifies North China",
+      "Launches a massive persecution of Buddhism",
+      "Executes Cui Hao (the State History Case); marches a great army against the Song, reaching the north bank of the Yangtze",
+      "Killed by the eunuch Zong Ai",
+    ],
+  },
 };

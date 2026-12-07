@@ -112,6 +112,7 @@ export default {
         heritage: [
           ["Zhang Qian", "Western Han diplomat and explorer. His mission to the Yuezhi in the Western Regions and his reports led to the opening of the Silk Road trade routes."],
           ["Tomb of Zhang Qian", "Zhang Qian’s tomb in Chenggu County, Hanzhong, Shaanxi; a component of the UNESCO World Heritage Site “Silk Roads: the Routes Network of Chang’an–Tianshan Corridor.”"],
+          ["Wang Zhaojun", "A woman of Emperor Yuan’s harem in the Western Han and one of the Four Beauties of China (“the one who made geese fall”). Married to the Xiongnu chanyu Huhanye to seal peace between the Han and the Xiongnu, she became a symbol of the decades of peace that followed."],
         ],
       },
       "westernhan--5": {

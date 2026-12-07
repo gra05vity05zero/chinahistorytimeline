@@ -39,6 +39,7 @@ export default {
         heritage: [
           ["Museum of the Imperial Palace of Manchukuo", "The palace where Puyi lived as chief executive and emperor of Manchukuo, preserved as a museum in Changchun, Jilin."],
           ["Zhang Xueliang", "Leader of the warlord regime that ruled northeast China (Manchuria). After Japanese troops assassinated his father Zhang Zuolin he joined the Nationalist government, but in the Manchurian Incident he lost the northeast without a fight. In the Xi’an Incident of 1936 he detained Chiang Kai-shek, paving the way for a Nationalist–Communist united front, and was then kept under house arrest for more than half a century."],
+          ["Zhang Zuolin", "Leader of the Fengtian clique that ruled northeast China (Manchuria). Rising from a mounted bandit and backed by Japan, he came to control even the Beijing government. In 1928, withdrawing to Fengtian after defeat by the Northern Expedition, he was killed when Japan’s Kwantung Army blew up his train (the Huanggutun Incident)."],
         ],
       },
       "roc--4": {

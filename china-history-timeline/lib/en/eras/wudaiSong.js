@@ -124,6 +124,7 @@ export default {
         heritage: [
           ["Emperor Huizong", "Eighth Northern Song emperor. A cultured man of great talent in painting and calligraphy who created the “slender gold” script, he was politically inept; carried off by the Jin in the Jingkang Incident, he died in the north."],
           ["Along the River During the Qingming Festival", "A handscroll attributed to the painter Zhang Zeduan, depicting the bustling streets of Kaifeng before they were lost in the Jingkang Incident; a national treasure of Northern Song urban culture, now in the Palace Museum, Beijing."],
+          ["Emperor Qinzong (Zhao Huan)", "Ninth and last emperor of the Northern Song. With the Jin army closing in, his father Huizong abdicated in his favor, but the next year the capital Kaifeng fell and he was carried off to the Jin with Huizong (the Jingkang Incident). He was held captive in the north for nearly thirty years until his death."],
         ],
       },
     },

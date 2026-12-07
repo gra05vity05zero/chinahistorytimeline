@@ -65,4 +65,20 @@ export default {
       "Attacked by the Marquis of Shen and the Quanrong, he is killed at the foot of Mount Li. The Western Zhou falls",
     ],
   },
+  "shang/妲己": {
+    bio: "Daji was the favorite consort of King Zhou (Di Xin), the last king of the Shang. She was a girl presented to the king when he attacked the state of the Su clan; Ji is said to have been her clan name and Da her personal name. According to the Records of the Grand Historian, King Zhou doted on her and did whatever she said: he piled up treasure collected through heavy taxes in his palaces and held feasts at which naked men and women chased one another around a pool filled with wine and a grove hung with meat (the “lake of wine and forest of meat”). A story also tells of the “roasting pillar” punishment, in which criminals were made to walk across an oiled bronze pillar laid over burning charcoal, and Daji laughed as they fell and burned to death.\n\nAround 1046 BC, when King Wu of Zhou attacked the Shang and won the Battle of Muye, King Zhou threw himself into a fire, and Daji too is said to have been killed by the Zhou. With Moxi of King Jie of the Xia and Bao Si of King You of the Western Zhou, she was made the very type of the woman who destroys a state, though these stories are thought to owe much to exaggeration by new dynasties emphasizing the wickedness of the ones they replaced. In the Ming novel Investiture of the Gods, Daji is the incarnation of a nine-tailed fox sent by a goddess to destroy the Shang, a story that also influenced the Japanese legend of Tamamo-no-Mae.",
+    life: [
+      "Born a daughter of the Su clan and presented to King Zhou",
+      "King Wu of Zhou defeats the Shang at the Battle of Muye and King Zhou takes his own life. Daji too is said to have been killed by the Zhou",
+    ],
+  },
+  "westernzhou/褒姒": {
+    bio: "Bao Si was the favorite consort of King You, the last king of the Western Zhou. She is called Bao Si because she was presented to the king from the state of Bao. The Records of the Grand Historian tells a strange legend that she was born from the foam of dragons that had appeared at the court in Xia times. King You loved her deeply, and when she bore a son, Bofu, he deposed his queen, Queen Shen, and the crown prince Yijiu, making Bao Si queen and Bofu crown prince.\n\nBao Si rarely smiled. The king tried everything to make her laugh, and at last lit the beacon fires and beat the drums that signaled an enemy attack. The lords rushed to the capital only to find no enemy, and at the sight of their confusion Bao Si burst out laughing. Delighted, the king lit the beacons again and again, until the lords stopped believing them. In 771 BC, when the Marquis of Shen, grandfather of the deposed Yijiu, attacked the capital together with the Quanrong, the king lit the beacons but no one came; he was killed at the foot of Mount Li, and Bao Si was carried off by the Quanrong — the end of her story as it has come down to us. So the Western Zhou fell, and Yijiu (King Ping) moved the capital east to Luoyi, beginning the Eastern Zhou (the Spring and Autumn period). Many scholars, however, regard the beacon story as a later invention, noting among other things that beacon systems were organized only in later times.",
+    life: [
+      "Born in the state of Bao; later presented to King You",
+      "Presented to King You and becomes his favorite",
+      "Queen Shen and the crown prince Yijiu are deposed; Bao Si becomes queen and her son Bofu crown prince",
+      "The Marquis of Shen and the Quanrong attack the capital and King You is killed. Bao Si is carried off by the Quanrong",
+    ],
+  },
 };

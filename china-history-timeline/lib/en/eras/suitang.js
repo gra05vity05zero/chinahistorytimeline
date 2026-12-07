@@ -20,6 +20,7 @@ export default {
           "The Northern Wei, founded by the Tuoba Xianbei, conquered the remaining northern regimes — Xia, Northern Yan, Northern Liang and others — under Emperor Taiwu (Tuoba Tao), and in 439 ended the division of North China that had lasted since the Sixteen Kingdoms. China now fully entered the period of the Northern and Southern Dynasties, with the Liu Song in the south facing the Northern Wei in the north. The Northern Wei often fought the nomadic Rouran to the north, and this frontier defense is thought to be the background to the story of the woman who disguised herself as a man to serve in the army, told in the “Ballad of Mulan.” Emperor Taiwu is also known for persecuting Buddhism in his later years; in reaction, his successors turned to generous patronage of Buddhism.",
         heritage: [
           ["Yungang Grottoes", "Buddhist cave temples near the Northern Wei capital Pingcheng (present-day Datong, Shanxi), begun under Emperor Wencheng after Emperor Taiwu’s persecution; a UNESCO World Heritage Site."],
+          ["Emperor Taiwu of Northern Wei (Tuoba Tao)", "Third emperor of the Northern Wei. He destroyed Xia, Northern Yan and Northern Liang in turn, unifying North China in 439 and ending the Sixteen Kingdoms period. A believer in Daoism, he was also the first of the emperors behind the “Three Wu and One Zong” persecutions of Buddhism."],
         ],
       },
       "nanbei--2": {

@@ -51,6 +51,7 @@ export default {
           "King You, infatuated with his consort Bao Si, is said to have lit the beacon fires again and again to make her laugh, summoning the lords for nothing — so when the Quanrong of the west truly invaded, no one came to his aid. The tale of “toying with the lords by beacon fire” is widely told as a warning about rulers who lose trust. The Quanrong took the capital Haojing and killed King You, ending the Western Zhou. The next year King Ping, installed by the lords, moved the capital east to Luoyi (present-day Luoyang); the following age is called the Eastern Zhou, its first half the Spring and Autumn period.",
         heritage: [
           ["King You of Zhou", "Last king of the Western Zhou, known for lighting false beacon fires to amuse his consort Bao Si. His death in the Quanrong invasion ended the Western Zhou."],
+          ["Bao Si", "Favorite consort of King You of the Western Zhou. She is known for the legend that the king, trying to make the rarely smiling Bao Si laugh, lit the beacon fires and summoned the lords when there was no enemy. The king’s decision to make her son crown prince provoked a revolt, and the Western Zhou fell."],
         ],
       },
     },
@@ -104,6 +105,7 @@ export default {
           ["Sword of Goujian", "A bronze sword found in Hubei in 1965, said to have belonged to King Goujian of Yue. Famous for its sharp, lustrous blade after more than 2,000 years, it is one of China’s most celebrated excavated artifacts."],
           ["Goujian", "King of Yue at the end of the Spring and Autumn period. Never forgetting his humiliating defeat by Fuchai of Wu, he tasted bitter gall to keep his vow of revenge and finally destroyed Wu."],
           ["Fuchai", "King of Wu at the end of the Spring and Autumn period. He forced Goujian of Yue to surrender at Kuaiji but spared his life, ignored the warnings of Wu Zixu, and was in the end destroyed by Yue. The “sleeping on brushwood” half of the proverb is said to come from him."],
+          ["Xi Shi", "A beauty of Yue at the end of the Spring and Autumn period and one of the Four Beauties of China (“the one who made fish sink”). Goujian of Yue presented her to Fuchai of Wu, who, it is said, ruined his state in his infatuation with her. No contemporary record confirms she existed, and she is regarded as a legendary figure."],
         ],
       },
       "chunqiu--5": {
