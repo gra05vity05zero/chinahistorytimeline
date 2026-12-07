@@ -206,4 +206,59 @@ export default {
       "In the palace at Xianyang attacks King Zheng of Qin with a dagger hidden in the map, but fails and is killed",
     ],
   },
+  "zhanguo/廉頗": {
+    bio: "Lian Po was a general of Zhao in the Warring States period who served King Huiwen of Zhao. In 283 BC he attacked Qi and won a great victory, making his name for courage throughout the states. Around the same time Lin Xiangru — who had gone to Qin as an envoy and brought the precious jade disc of He safely home — again stood up to the King of Qin at the Mianchi meeting in 279 BC and saved the King of Zhao’s face, and for this he was given a rank above Lian Po. Lian Po raged that he would not serve under a man whose only skill was talk, but Lin Xiangru kept avoiding a clash, saying that if the two of them quarreled only Qin would benefit. Hearing this, Lian Po came to him stripped to the waist with a thorn rod on his back to beg forgiveness, and the two became friends who would gladly have lost their heads for each other — a “friendship worth dying for.”\n\nAt the Battle of Changping in 260 BC he fortified his lines against the great Qin army and settled into a war of attrition, but King Xiaocheng, believing rumors spread by Qin, replaced him with the young Zhao Kuo, and the Zhao army was crushed by Bai Qi. Later, in 251 BC, Lian Po defeated a large invading army from Yan and was enfeoffed as Lord Xinping, holding Zhao together. But when King Daoxiang came to the throne in 245 BC he was dismissed, and in anger he fled to Wei. When Zhao sent an envoy to see whether he could be recalled, Lian Po ate a dou of rice and ten jin of meat at one sitting, then put on his armor and mounted his horse to show he could still fight — but the envoy, bribed by his enemies, reported that “during the meal he went to the privy three times,” and the recall never came. He finally moved to Chu and died at Shouchun. He also appears in the manga Kingdom as one of Zhao’s “Three Great Heavens.”",
+    life: [
+      "Born in Zhao",
+      "Attacks Qi, wins a great victory and makes his name",
+      "Guards the home front during the Mianchi meeting; later forms a “friendship worth dying for” with Lin Xiangru",
+      "Fights a war of attrition at the Battle of Changping, but is replaced by Zhao Kuo",
+      "Defeats a large Yan army and is enfeoffed as Lord Xinping",
+      "Dismissed by King Daoxiang, he flees to Wei; he later moves to Chu and dies at Shouchun (year of death unknown)",
+    ],
+  },
+  "zhanguo/呂不韋": {
+    bio: "Lü Buwei was a great merchant of the late Warring States period who amassed an enormous fortune by buying cheap and selling dear across the states. While trading in Handan, the capital of Zhao, he met Prince Zichu (Yiren), whom Qin had sent there as a hostage and neglected, and began to support him, declaring, “Here is a rare commodity worth hoarding.” Lü Buwei spent his fortune lobbying Lady Huayang, the childless principal wife of the Qin crown prince, to adopt Zichu and make him heir. He also gave his own concubine to Zichu, and the son she bore was Zheng, the future First Emperor. The Records of the Grand Historian therefore records a claim that Zheng’s real father was Lü Buwei, though this is now widely doubted.\n\nWhen Zichu took the throne in 250 BC (King Zhuangxiang), Lü Buwei became chancellor and was enfeoffed as Marquis Wenxin. When King Zhuangxiang died in 247 BC and the thirteen-year-old Zheng succeeded him, Lü Buwei held real power as chancellor of state, and Zheng called him “Second Father.” He kept three thousand retainers and had them compile the encyclopedic Lüshi Chunqiu, which he displayed at the gate of the capital with an offer of a thousand pieces of gold to anyone who could improve a single character (the origin of the expression “a thousand gold for one word”). But Lao Ai, whom Lü Buwei had sent to the queen dowager (Zheng’s mother) to end his own affair with her, rebelled in 238 BC and was destroyed, and Lü Buwei, implicated, was dismissed as chancellor in 237 BC. Even after he retired to his fief at Luoyang, envoys from other states kept visiting him, so Zheng ordered him to move to Shu, and in 235 BC he took poison and died. The manga Kingdom portrays him as a towering figure locked in a struggle for power with Zheng.",
+    life: [
+      "Born in Puyang in Wey (or, in another account, Yangdi in Han), he later becomes a great merchant",
+      "Zichu, whom he has backed, takes the throne of Qin (King Zhuangxiang)",
+      "Becomes chancellor and is enfeoffed as Marquis Wenxin",
+      "King Zhuangxiang dies and the thirteen-year-old Zheng takes the throne. As chancellor of state he holds real power and is called “Second Father”",
+      "The Lüshi Chunqiu is completed",
+      "Lao Ai rebels and is destroyed",
+      "Implicated in the Lao Ai affair, he is dismissed as chancellor of state and retires to his fief at Luoyang",
+      "Ordered to move to Shu, he takes poison and dies",
+    ],
+  },
+  "zhanguo/李牧": {
+    bio: "Li Mu was a general of Zhao at the end of the Warring States period. He was first stationed at Yanmen on the northern frontier to guard against Xiongnu raids. He used the market taxes to improve his soldiers’ pay and raise their morale, but whenever the Xiongnu came he lit the beacons, withdrew into his forts at once and never let his men fight. Both the Xiongnu and his own side took him for a coward, and for a time he was dismissed; but his successor lost every battle he fought and the frontier was ravaged, so Li Mu was reappointed. Some years later, fully prepared, he deliberately turned out livestock and people to lure the Xiongnu in, then surrounded them from both flanks and destroyed more than 100,000 horsemen. For more than ten years afterwards, it is said, the Xiongnu did not dare approach the Zhao frontier.\n\nAs the Qin onslaught grew, Li Mu fought Qin as Zhao’s chief general. In 233 BC he crushed the army of the Qin general Huan Yi at the Battle of Fei and was enfeoffed as Lord Wu’an, and in 232 BC he again turned back a Qin army at Fanwu. In 229 BC Qin sent Wang Jian and others with a great army against Zhao, but Li Mu held them off. Qin then bribed Guo Kai, a favorite of the King of Zhao, to slander Li Mu as plotting rebellion. King Qian of Zhao believed him and dismissed Li Mu, who refused the order and was seized and killed. Three months later Wang Jian defeated the Zhao army, and in 228 BC the capital Handan fell, bringing Zhao to an effective end. The manga Kingdom portrays him as Qin’s greatest nemesis.",
+    life: [
+      "Born in Zhao. He later guards Yanmen on the northern frontier and defeats a great Xiongnu army",
+      "Defeats the Qin general Huan Yi at the Battle of Fei and is enfeoffed as Lord Wu’an",
+      "Turns back a Qin army at Fanwu",
+      "Holds off the Qin army under Wang Jian, but is dismissed and killed after Guo Kai, bribed by Qin, slanders him",
+    ],
+  },
+  "zhanguo/王翦": {
+    bio: "Wang Jian came from Pinyang in Qin (in present-day Shaanxi); he loved military science from his youth and served King Zheng of Qin. Beginning with the capture of Yuyu and other places in Zhao in 236 BC, from 229 BC he led the all-out offensive against Zhao. He was held off by Zhao’s great general Li Mu, but after a Qin ruse got Li Mu killed he defeated the Zhao army, and in 228 BC he took the capital Handan and captured King Qian of Zhao. In 226 BC, in retaliation for Jing Ke’s attempt on the King of Qin, he attacked Yan and took its capital Ji.\n\nHis greatest achievement was the conquest of Chu. When Zheng asked his generals how many troops it would take to attack Chu, the young Li Xin answered “200,000,” while Wang Jian said, “It cannot be done with less than 600,000.” Thinking Wang Jian had grown old and timid, Zheng sent Li Xin, and Wang Jian went home pleading illness. But in 225 BC Li Xin was badly defeated by Xiang Yan of Chu, and Zheng went in person to Wang Jian to apologize and entrusted him with 600,000 men. On setting out, Wang Jian repeatedly begged Zheng for fields and mansions, explaining, it is said, that a general entrusted with the whole army must show he cares only for his own gain so that he will not be suspected of rebellion. In Chu he fortified his camp and rested his troops, then struck as the Chu army withdrew eastward, won a great victory and destroyed Chu in 223 BC. The next year he also forced the lord of Yue, south of the Yangtze, to surrender. His son Wang Ben distinguished himself in the conquest of Wei, Yan and Qi, and father and son together underpinned Qin’s unification. He appears in the manga Kingdom as one of Qin’s great generals.",
+    life: [
+      "Born in Pinyang in Qin (in present-day Shaanxi)",
+      "Takes Yuyu and other places in Zhao",
+      "Leads the all-out attack on Zhao; after Li Mu is killed, defeats the Zhao army",
+      "Takes the Zhao capital Handan and captures King Qian of Zhao",
+      "Takes Ji, the capital of Yan",
+      "Recalled by Zheng after Li Xin’s defeat, attacks Chu at the head of 600,000 men",
+      "Destroys Chu",
+      "Forces the lord of Yue south of the Yangtze to surrender. Nothing is recorded of him after this",
+    ],
+  },
+  "qin/趙高": {
+    bio: "Zhao Gao was a powerful minister of Qin, said to have been a eunuch (though some argue he was not). Versed in the law, he was promoted by the First Emperor to Director of the Palace Carriages and taught law to the youngest prince, Huhai. In 210 BC the First Emperor died of illness at Shaqiu while on a tour of inspection. He had left a will naming his eldest son Fusu as his successor, but Zhao Gao talked the chancellor Li Si into altering it, ordered Fusu and the general Meng Tian to take their own lives, and set Huhai on the throne as Second Emperor (the Shaqiu Plot).\n\nZhao Gao then kept Huhai shut away in the palace, ran the government as he pleased, and had imperial kinsmen and senior ministers executed one after another. As rebellion spread across the land in the wake of the Chen Sheng and Wu Guang Uprising, in 208 BC he framed even his former ally Li Si for treason, had him executed and became chancellor himself. In 207 BC he presented a deer to Huhai, calling it a horse, and later punished the ministers who had said it was a deer, to find out who would defy him. This is the story of “pointing at a deer and calling it a horse,” which some regard as the origin of the Japanese word baka (“fool”). That same year, with rebel armies closing in and fearing he would be held responsible, he drove Huhai to suicide and set up Ziying as King of Qin. But Ziying had him put to death and his whole clan exterminated. The next year, 206 BC, Qin surrendered to Liu Bang and came to an end.",
+    life: [
+      "Born. Later promoted by the First Emperor, he teaches law to Huhai as Director of the Palace Carriages",
+      "After the First Emperor’s death, alters his will with Li Si and puts Huhai on the throne as Second Emperor (the Shaqiu Plot)",
+      "Has Li Si executed and becomes chancellor",
+      "Tests the court by calling a deer a horse. Drives Huhai to suicide and sets up Ziying as King of Qin, but is killed by Ziying",
+    ],
+  },
 };

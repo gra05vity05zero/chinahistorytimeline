@@ -54,6 +54,7 @@ export default {
         heritage: [
           ["Site of the Hongmen Banquet", "The place in Xinfeng Town, Lintong District, Xi’an, where the Feast at Hongmen is said to have been held, now a historic park."],
           ["Xiang Yu", "A general from a noble family of Chu and a central figure in the overthrow of Qin, who later lost the Chu–Han Contention to Liu Bang and took his own life."],
+          ["Zhao Gao", "Powerful minister of Qin. After the First Emperor’s death he conspired with Li Si to alter the late emperor’s will, put the youngest son Huhai on the throne as Second Emperor and seized power. Known for the story of “calling a deer a horse” to test the court, he hastened the fall of Qin."],
         ],
       },
     },
@@ -71,6 +72,9 @@ export default {
         heritage: [
           ["Liu Bang", "Rising from peasant origins, he won the Chu–Han Contention after Qin’s fall and became the founding emperor of the Han (Emperor Gaozu)."],
           ["Changling Mausoleum", "Liu Bang’s tomb in Xianyang, Shaanxi, one of the Western Han imperial tombs north of the Wei River; its burial mound still stands."],
+          ["Han Xin", "The great general behind Liu Bang’s unification of the realm. After a youth in which he endured the humiliation of crawling between a bully’s legs, he was judged “peerless among the gentlemen of the state” by Xiao He, made Grand General, and won victory after victory, including with the famous “backs to the river” formation. After unification he was suspected of rebellion and killed by Empress Lü."],
+          ["Zhang Liang", "Liu Bang’s strategist. After trying to assassinate the First Emperor, who had destroyed his homeland of Han, he joined Liu Bang and devised many plans, including saving Liu Bang’s life at the Feast at Hongmen. He was praised as one who “devises strategies within the tent that decide victory a thousand li away.”"],
+          ["Xiao He", "An official from Liu Bang’s hometown and the first chancellor of state of the Western Han. He secured Qin’s laws, maps and population registers at Xianyang, kept troops and food flowing from Guanzhong throughout the Chu–Han Contention, and was ranked first in merit after unification. He discovered Han Xin — and in the end helped bring about his death."],
         ],
       },
       "westernhan--1": {

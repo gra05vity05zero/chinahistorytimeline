@@ -287,4 +287,23 @@ export default {
       "Arrested on Zhong Hui’s slander, he is killed while under escort",
     ],
   },
+  "sanguo/夏侯惇": {
+    bio: "Xiahou Dun (courtesy name Yuanrang) came from Qiao in the state of Pei (present-day Bozhou, Anhui) and was a kinsman of Cao Cao from the same hometown (one theory holds that Cao Cao’s father Cao Song was originally of the Xiahou clan). At fourteen he killed a man who had insulted his teacher, and he was known for his fierce temper. When Cao Cao raised troops to overthrow Dong Zhuo, Xiahou Dun followed him from the very start and fought across the land.\n\nIn 198, fighting Gao Shun, one of Lü Bu’s officers, he was struck by a stray arrow and lost his left eye. He hated being called “Blind Xiahou” in the army, and it is said that whenever he saw himself in a mirror he flew into a rage and dashed it to the ground. In the Romance of the Three Kingdoms he famously pulls the arrow from his eye and swallows the eyeball, declaring, “Essence of my father, blood of my mother — I cannot throw it away!” Beyond the battlefield, as governor of Chenliu and elsewhere he built dikes and had rice planted to help the people. Cao Cao trusted him more than anyone; he was even allowed to enter Cao Cao’s bedchamber freely. He lived simply and gave away whatever wealth he had to spare. In 220 Cao Pi made him Grand General, but he died a few months after Cao Cao, as if following his lord.",
+    life: [
+      "Born in Qiao in the state of Pei (present-day Bozhou, Anhui)",
+      "Joins Cao Cao when he raises troops, and thereafter fights across the land",
+      "Loses his left eye to a stray arrow fighting Gao Shun, one of Lü Bu’s officers",
+      "Appointed Grand General by Cao Pi, but dies the same year",
+    ],
+  },
+  "sanguo/龐統": {
+    bio: "Pang Tong (courtesy name Shiyuan) came from Xiangyang in Jing Province. In his youth he was plain and unremarkable, but Sima Hui, famed as a judge of men, recognized his talent, and his uncle Pang Degong called him the “Young Phoenix,” the equal of Zhuge Liang, the “Sleeping Dragon.” He first served under Zhou Yu, and after Zhou Yu’s death in 210 entered Liu Bei’s service. At first he was made magistrate of a small county, but he neglected his duties and was dismissed; only on the recommendation of Lu Su and Zhuge Liang was his talent recognized, and he became a General of the Household Who Directs the Army, ranking with Zhuge Liang.\n\nIn 211, when Liu Zhang of Yi Province invited Liu Bei in, Pang Tong urged him to seize Yi Province as his base, and went with him into Shu while Zhuge Liang stayed behind in Jing Province. The next year, when they fell out with Liu Zhang, Pang Tong set out three plans — a surprise attack, a cautious approach and a withdrawal — and Liu Bei chose the middle one, killed Liu Zhang’s generals and advanced toward Chengdu. But in 214, while besieging Luo, Pang Tong was hit by a stray arrow and killed at thirty-six. It is said that Liu Bei wept whenever he spoke of him. The Romance of the Three Kingdoms makes him a dramatic figure, having him give Cao Cao the “chained ships” plan at Red Cliffs and fall at a place called “Fallen Phoenix Slope.”",
+    life: [
+      "Born in Xiangyang, Jing Province",
+      "After Zhou Yu’s death enters Liu Bei’s service, later becoming one of his chief strategists",
+      "Urges the conquest of Yi Province and enters Shu with Liu Bei",
+      "Sets out three plans when Liu Bei falls out with Liu Zhang, and advances toward Chengdu",
+      "Killed by a stray arrow at thirty-six while besieging Luo",
+    ],
+  },
 };

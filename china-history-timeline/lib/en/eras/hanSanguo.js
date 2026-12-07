@@ -42,6 +42,9 @@ export default {
           "Amid eunuch misrule and unrest caused by repeated natural disasters, followers of the Way of Great Peace (Taiping Dao), a religious movement founded by Zhang Jue, launched a massive peasant rebellion. Named the Yellow Turbans for the yellow cloths they wore on their heads, they raised the slogan “The Blue Heaven is dead; the Yellow Heaven shall rise,” and the revolt quickly spread across North China. The court sent generals including Huangfu Song, Lu Zhi and Zhu Jun, and with Zhang Jue dying of illness the main rebel forces were suppressed fairly quickly, though remnants kept rising for years. In the course of suppression, regional strongmen with their own armies — the future warlords — rose across the land, and central control was effectively lost. The rebellion is seen as the event heralding the fall of the Han, the age of warlords and the opening of the Three Kingdoms period.",
         heritage: [
           ["Zhang Jue", "Founder of the Way of Great Peace at the end of the Eastern Han. He led the Yellow Turban Rebellion, which badly shook the Han state, but died of illness during the revolt."],
+          ["Dong Zhuo", "Warlord and strongman of the late Eastern Han. Backed by the troops of Liang Province, he marched into Luoyang, deposed Emperor Shao, set up Emperor Xian and dominated the court. Faced with a coalition against him, he burned Luoyang and moved the capital to Chang’an, but was killed by his adopted son Lü Bu."],
+          ["Lü Bu", "Late Eastern Han general said to have been the mightiest warrior of the Three Kingdoms era — “Among men, Lü Bu; among horses, Red Hare.” He killed his masters Ding Yuan and Dong Zhuo in turn, and was finally defeated by Cao Cao at Xiapi and executed."],
+          ["Yuan Shao", "Warlord of the late Eastern Han. From a great family that had produced one of the Three Excellencies in four successive generations, he led the coalition against Dong Zhuo and built the largest power of the day, ruling four provinces north of the Yellow River. But he was crushed by Cao Cao at the Battle of Guandu in 200 and soon died of illness."],
         ],
       },
     },
@@ -73,6 +76,7 @@ export default {
           ["Emperor Xian (Liu Xie)", "Last emperor of the Eastern Han. Installed by Dong Zhuo and later under Cao Cao’s protection, he abdicated to Cao Pi, ending the Han."],
           ["Zhang Liao", "Fierce Wei general who repelled Sun Quan’s great army with a small force at Hefei; his martial fame resounded across Jiangdong."],
           ["Chanling Mausoleum", "Tomb of Emperor Xian (Duke of Shanyang), the last Han emperor, in Xiuwu County, Jiaozuo, Henan, said to be where he was buried in his fief after abdicating."],
+          ["Xiahou Dun", "Cao Cao’s trusted follower from the day he first raised troops, and a leading minister of Wei. He lost his left eye to a stray arrow fighting Lü Bu and was nicknamed “Blind Xiahou.” One of the generals Cao Cao trusted most, he was made Grand General under Cao Pi but died the same year."],
         ],
       },
       "sanguo--2": {
@@ -87,6 +91,7 @@ export default {
           ["Ma Chao", "Son of the Xiliang warlord Ma Teng and later a fierce Shu general under Liu Bei, who drove Cao Cao into a tight corner at Tong Pass."],
           ["Huang Zhong", "Veteran Shu general who killed the Wei general Xiahou Yuan at Mount Dingjun, contributing greatly to Liu Bei’s conquest of Hanzhong."],
           ["Wuhou Shrine (Chengdu)", "A shrine to Zhuge Liang in Chengdu, Sichuan, sharing its grounds with Huiling, Liu Bei’s tomb; a leading Three Kingdoms site."],
+          ["Pang Tong", "Strategist of Liu Bei, hailed as the “Young Phoenix” beside Zhuge Liang, the “Sleeping Dragon.” He proposed and led Liu Bei’s conquest of Yi Province (Shu), but was killed by a stray arrow at thirty-six while attacking Luo."],
         ],
       },
       "sanguo--3": {

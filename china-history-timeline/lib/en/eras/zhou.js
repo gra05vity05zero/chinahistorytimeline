@@ -157,6 +157,7 @@ export default {
         heritage: [
           ["Changping Battlefield Site", "The battlefield of Changping in Gaoping, Shanxi. Pits containing great numbers of human bones, apparently of the war dead, have been excavated and preserved as testimony to the scale of the battle."],
           ["Bai Qi", "Famed general of Qin in the Warring States period. He won battle after battle — Yique, Yan and Ying, Changping — and at Changping is said to have buried alive 400,000 surrendered Zhao soldiers. He later fell out with the chancellor Fan Ju and was ordered to take his own life."],
+          ["Lian Po", "Famed general of Zhao in the Warring States period, known for his “friendship worth dying for” with Lin Xiangru. At Changping he held off the Qin army behind strong defenses, but a Qin ruse got him replaced by Zhao Kuo and Zhao suffered a crushing defeat. In old age he was driven from his country and died in Chu."],
         ],
       },
       "zhanguo--5": {
@@ -165,6 +166,9 @@ export default {
           "Having destroyed Han, Zhao, Wei, Chu and Yan one after another, King Zheng of Qin (later the First Emperor) subdued Qi, the last independent state in the east, and unified the whole land. This ended an age of division and conflict that had lasted about 180 years from the recognition of the partition of Jin in 403 BC — or some 550 years from King Ping’s move east in 770 BC. Qin replaced the old feudal order with a centralized system of commanderies and counties and unified weights and measures, script and currency, creating the basic template of later Chinese statecraft. This unification brought a vast territory under a single imperial power for the first time, and the title huangdi, “emperor,” was newly created for the occasion.",
         heritage: [
           ["Jing Ke", "Assassin at the end of the Warring States period. At the request of Crown Prince Dan of Yan he tried to kill King Zheng of Qin (the future First Emperor) and failed. The attempt led Qin to step up its attack on Yan, which was destroyed in 222 BC."],
+          ["Lü Buwei", "Qin chancellor at the end of the Warring States period. Originally a great merchant, he backed the Qin prince Zichu, then a hostage, as “a rare commodity worth hoarding,” put him on the throne and became chancellor himself. He held power in the early years of King Zheng (the future First Emperor) and had the Lüshi Chunqiu compiled, but fell from power and took his own life."],
+          ["Li Mu", "Famed general of Zhao at the end of the Warring States period. He crushed the Xiongnu on the northern frontier and later turned back invading Qin armies at Fei and Fanwu. He was Qin’s greatest obstacle, but a Qin ruse made the King of Zhao suspect him, he was killed, and the next year Zhao fell."],
+          ["Wang Jian", "Famed Qin general at the end of the Warring States period. Under King Zheng (the future First Emperor) he took Handan, the capital of Zhao, attacked Yan and destroyed Chu with an army of 600,000, making him one of the generals who did most to unify the realm for Qin."],
         ],
       },
     },
