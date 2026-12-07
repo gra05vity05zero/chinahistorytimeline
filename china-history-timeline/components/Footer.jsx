@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { COLORS } from "@/lib/data";
 import FooterAds from "@/components/FooterAds";
+import AmazonSearchLink from "@/components/AmazonSearchLink";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
 
 export default function Footer() {
@@ -10,6 +11,7 @@ export default function Footer() {
       className="flex flex-wrap items-center justify-center gap-4 px-6 py-8"
       style={{ backgroundColor: COLORS.paperDeep, borderTop: `1px solid ${COLORS.mist}`, fontSize: 12 }}
     >
+      <AmazonSearchLink />
       <FooterAds />
       <Link href="/eras" style={linkStyle}>時代一覧</Link>
       <span style={{ color: COLORS.mist }}>|</span>
