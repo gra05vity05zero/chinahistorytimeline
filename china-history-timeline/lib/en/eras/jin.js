@@ -64,6 +64,9 @@ export default {
         title: "Rise and Fall of the Sixteen Kingdoms",
         summary:
           "Peoples of the north and west known as the “Five Barbarians” — Xiongnu, Xianbei, Jie, Di and Qiang — flowed into the Central Plain and founded many regimes across North China, including Former Zhao, Later Zhao, Former Yan, Later Qin and Xia, which rose and were destroyed in turn. The name “Sixteen Kingdoms” is standard, but more regimes than that actually existed; the term comes from the historian Cui Hong, who grouped together sixteen representative states. Most fell within decades of their founding through infighting or wars with neighbors, and stable rule was rare. After this age of turmoil, the Northern Wei of the Tuoba Xianbei gradually unified North China in the first half of the 5th century.",
+        heritage: [
+          ["Shi Le", "Founder of the Later Zhao in the Sixteen Kingdoms period. A Jie tribesman sold into slavery, he rose to lead a robber band, came to rule the eastern half of North China and finally became emperor. Unable to read, he loved learning and studied history by having books read aloud to him."],
+        ],
       },
       "sixteenkingdoms--4": {
         title: "Huan Wen’s Northern Expeditions",
@@ -82,6 +85,9 @@ export default {
         title: "Battle of Fei River",
         summary:
           "Ignoring Wang Meng’s dying advice, Fu Jian marched south with a host said to number a million to conquer the Eastern Jin, but at the Fei River (in present-day Anhui) he was routed by a much smaller force led by the Jin chancellor Xie An and general Xie Xuan. The fleeing Qin soldiers are said to have mistaken even the sound of the wind and the cries of cranes for pursuing Jin troops, giving rise to the idioms “wind sounds and crane cries” and “every bush and tree an enemy soldier.” Fu Jian’s authority rapidly collapsed, the peoples under Former Qin broke away one after another, and North China fell back into fragmentation. The Eastern Jin kept its independence in the south, one reason the north–south division lasted so long afterward.",
+        heritage: [
+          ["Xie An", "Eastern Jin chief minister. He lived in retirement for many years and entered public life only after forty, giving rise to the expression “rising again from the Eastern Mountain.” When the huge Former Qin army invaded, he sent out his nephew Xie Xuan and others, won the Battle of the Fei River and saved the Eastern Jin."],
+        ],
       },
       "sixteenkingdoms--5": {
         title: "Fall of the Eastern Jin",

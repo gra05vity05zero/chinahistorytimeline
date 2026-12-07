@@ -96,6 +96,9 @@ export default {
         heritage: [
           ["Emperor Wu (Liu Che)", "Seventh emperor of the Western Han. He pursued vigorous expansion abroad and made Confucianism the state ideology, bringing the Western Han to its peak during a 54-year reign."],
           ["Maoling Mausoleum", "Emperor Wu’s tomb in Xianyang, Shaanxi, the largest of the Western Han imperial tombs. Nearby are the tomb and stone sculptures of Huo Qubing, hero of the Xiongnu campaigns."],
+          ["Wei Qing", "General under Emperor Wu of the Western Han. Born a household servant, he rose after his elder sister Wei Zifu won the emperor’s favor, and in seven campaigns against the Xiongnu — recovering the Ordos region among other feats — earned the rank of Grand General."],
+          ["Huo Qubing", "General under Emperor Wu of the Western Han and nephew of Wei Qing. He first fought at eighteen and crushed the Xiongnu at the Battles of Hexi and Mobei, opening the way to the Western Regions, but died of illness at just twenty-four."],
+          ["Sima Qian", "Western Han historian and author of the Records of the Grand Historian. Carrying on his father’s work, he was compiling a history when his defense of Li Ling angered Emperor Wu and he was sentenced to castration. The Records, completed despite that humiliation, became the model for China’s official histories."],
         ],
       },
       "westernhan--4": {

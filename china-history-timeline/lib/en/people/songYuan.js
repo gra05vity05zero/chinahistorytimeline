@@ -257,4 +257,19 @@ export default {
       "Dies at Yingchang (in present-day Inner Mongolia)",
     ],
   },
+  "northernsong/蘇軾": {
+    bio: "Su Shi (also known by his sobriquet Dongpo, as Su Dongpo) was the great Northern Song poet, essayist and calligrapher, born in Meishan, Meizhou (in present-day Sichuan). In 1057, at twenty-one, he passed the civil service examination together with his younger brother Su Zhe, and the examiner Ouyang Xiu praised his writing to the skies. He, his father Su Xun and his brother — the “Three Su” — are all counted among the “Eight Great Prose Masters of the Tang and Song.”\n\nWhen Wang Anshi pushed through his New Policies under Emperor Shenzong, Su Shi opposed them, arguing that hasty reform would hurt the people, and asked to be posted to the provinces, serving at Hangzhou and elsewhere; at Hangzhou he wrote poems on West Lake. In 1079 he was arrested for slandering the New Policies and the court in his poems (the Crow Terrace Poetry Case) and, though he was in danger of execution, was exiled to Huangzhou (in present-day Hubei). There he farmed a plot of land he named the “Eastern Slope” (Dongpo) and took the sobriquet “Layman of the Eastern Slope.” In 1082, recalling the Battle of Red Cliffs of the Three Kingdoms period, he wrote the Ode on the Red Cliff; the lyric “Remembering the Past at Red Cliff” also dates from this time. His fondness for slowly braising cheap pork later gave its name to the dish Dongpo pork.\n\nAfter Shenzong’s death, when the conservatives took power, he was recalled to the capital in 1086, but he objected to the conservatives’ excesses too and went out to the provinces again. When the reformers returned to power he was exiled in 1094 to Huizhou (Guangdong) and in 1097 to Danzhou on Hainan Island, the most remote place of exile of the day. Pardoned in 1100, he died at Changzhou in 1101 on his way back north. For a character that kept its cheer and humor through repeated misfortune, and for his mastery of poetry, lyrics, prose, calligraphy and painting alike, he remains one of the best-loved men of letters in China.",
+    life: [
+      "Born in Meishan, Meizhou (in present-day Sichuan), the son of Su Xun",
+      "Passes the civil service examination with his brother Su Zhe; Ouyang Xiu recognizes his literary talent",
+      "Opposes Wang Anshi’s New Policies and goes out to serve as an official at Hangzhou",
+      "Arrested for slandering the court in his poems (the Crow Terrace Poetry Case) and exiled to Huangzhou",
+      "Writes the Ode on the Red Cliff at Huangzhou",
+      "Recalled to the capital under the conservative government",
+      "Exiled to Huizhou (Guangdong) when the reformers return to power",
+      "Exiled further, to Danzhou on Hainan Island",
+      "Pardoned and heads back north",
+      "Dies at Changzhou",
+    ],
+  },
 };

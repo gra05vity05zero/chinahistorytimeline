@@ -373,4 +373,28 @@ export default {
       "Dies of illness aboard a boat on the Xiang River",
     ],
   },
+  "sixteenkingdoms/石勒": {
+    bio: "Shi Le, founder of the Later Zhao in the Sixteen Kingdoms period, was born into the family of a minor Jie chieftain in Bing Province (present-day Shanxi). During a famine at the end of the Western Jin, when Sima Teng, governor of Bing Province, seized non-Chinese tribesmen and sold them to raise money for food, Shi Le too was sold as a slave to Shandong. After gaining his freedom he gathered companions into a robber band and, in a North China thrown into chaos by the War of the Eight Princes, rose in arms together with Ji Sang.\n\nIn 307 he submitted to the Han state (later the Former Zhao) founded by the Xiongnu leader Liu Yuan and fought across the land as one of its generals. In 311 at Ningping he annihilated the main Western Jin army of more than 100,000 men and killed its commander Wang Yan — a victory that led to the fall of Luoyang that same year (the Disaster of Yongjia). Later, taking advantage of strife within the Han, he struck out on his own, and in 319 proclaimed himself King of Zhao with his capital at Xiangguo (present-day Xingtai, Hebei) — the Later Zhao. In 329 he destroyed Liu Yao’s Former Zhao, bringing most of North China under his rule, and in 330 he became emperor. Though he could not read, Shi Le loved to have scholars read history books to him; he took the Chinese scholar Zhang Bin as his chief adviser, founded schools and deeply honored the Buddhist monk Fotudeng. But after his death in 333 his nephew Shi Hu seized power, and the Later Zhao fell in 351 after a period of savage tyranny and civil war.",
+    life: [
+      "Born into a Jie family in Shangdang, Bing Province (present-day Shanxi)",
+      "Seized during a famine by Sima Teng, governor of Bing Province, and sold as a slave to Shandong",
+      "Rises in arms at the head of a robber band together with Ji Sang",
+      "Submits to Liu Yuan’s Han state and becomes one of its generals",
+      "Annihilates the main Western Jin army at Ningping. The same year Han forces take Luoyang (the Disaster of Yongjia)",
+      "Proclaims himself King of Zhao with his capital at Xiangguo (the Later Zhao)",
+      "Destroys the Former Zhao and rules most of North China",
+      "Takes the title of emperor",
+      "Dies. His nephew Shi Hu seizes power",
+    ],
+  },
+  "sixteenkingdoms/謝安": {
+    bio: "Xie An (courtesy name Anshi) was a chief minister of the Eastern Jin from the great Xie clan of Chen Commandery. From his youth he was famed for his talent and character and was repeatedly offered office, but he lived at Dongshan, the “Eastern Mountain,” in Kuaiji, enjoying the landscape and poetry with friends such as Wang Xizhi, and would not serve. People are said to have asked one another, “If Xie An will not come forth, what will become of the people of the realm?” In 360, partly because his clan’s fortunes were waning, he entered public life past the age of forty as a subordinate of the powerful minister Huan Wen. From this comes the expression “rising again from the Eastern Mountain,” used of someone who returns to an active role after retirement.\n\nHuan Wen harbored ambitions of seizing the throne, but Xie An, together with Wang Tanzhi, played for time and thwarted him, and after Huan Wen’s death in 373 Xie An became the central figure at court. Meanwhile Fu Jian of the Former Qin, who had unified North China, marched south in 383 with an enormous army to destroy the Eastern Jin at a stroke. Xie An sent his younger brother Xie Shi and his nephew Xie Xuan to meet them, and they won a great victory at the Battle of the Fei River. When news of the victory arrived, Xie An was playing go with a guest; he read the letter and went on playing, and only when asked did he reply, “The boys have beaten the enemy.” But after the guest left, it is said, he was so overjoyed that he did not notice he had broken a tooth off his wooden clog. He then pressed a northern campaign, but conflict with members of the imperial family led him to leave the court, and he died in 385.",
+    life: [
+      "Born into the great Xie clan of Chen Commandery",
+      "Ends his retirement at Dongshan in Kuaiji and takes office under Huan Wen (“rising again from the Eastern Mountain”)",
+      "Thwarts Huan Wen’s attempt to seize the throne; after Huan Wen’s death becomes the central figure at court",
+      "Xie Shi, Xie Xuan and others defeat the great army of Fu Jian of the Former Qin at the Battle of the Fei River",
+      "Dies",
+    ],
+  },
 };

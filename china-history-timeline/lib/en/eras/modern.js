@@ -38,6 +38,7 @@ export default {
           "In September 1931 Japan’s Kwantung Army blew up a section of the South Manchuria Railway at Liutiaohu outside Mukden (present-day Shenyang), blamed it on Chinese sabotage, and launched military operations (the Mukden Incident). Ignoring the Japanese government’s policy of non-expansion, the Kwantung Army widened the fighting on its own and occupied all of Manchuria within a short time. The League of Nations sent the Lytton Commission and adopted its report finding that Japan’s actions were not legitimate self-defense but aggression, whereupon Japan announced its withdrawal from the League in 1933, deepening its international isolation. In 1932 the founding of Manchukuo was proclaimed with Aisin-Gioro Puyi, the last Qing emperor, as chief executive (later emperor), but real power remained throughout with the Kwantung Army, and it was internationally regarded as a Japanese puppet state.",
         heritage: [
           ["Museum of the Imperial Palace of Manchukuo", "The palace where Puyi lived as chief executive and emperor of Manchukuo, preserved as a museum in Changchun, Jilin."],
+          ["Zhang Xueliang", "Leader of the warlord regime that ruled northeast China (Manchuria). After Japanese troops assassinated his father Zhang Zuolin he joined the Nationalist government, but in the Manchurian Incident he lost the northeast without a fight. In the Xi’an Incident of 1936 he detained Chiang Kai-shek, paving the way for a Nationalist–Communist united front, and was then kept under house arrest for more than half a century."],
         ],
       },
       "roc--4": {
@@ -91,6 +92,9 @@ export default {
         title: "The Cultural Revolution Begins",
         summary:
           "Mao, whose influence in the party had receded after the failure of the Great Leap Forward, is said to have launched the Cultural Revolution in 1966 to restore his authority and remove pragmatic party leaders such as Liu Shaoqi and Deng Xiaoping. Under the slogan “to rebel is justified,” youth organizations called the Red Guards were mobilized across the country, attacking established authority, intellectuals and traditional culture as the “Four Olds” (old ideas, culture, customs and habits). Many intellectuals, cadres and ordinary citizens were persecuted; many cases of forced rustication to the countryside, violent injury and suicide are recorded, and the social and cultural losses — the long closure of schools and universities, the destruction of precious cultural relics — were immense. The turmoil effectively ended with Mao’s death in 1976 and the arrest of Jiang Qing and the rest of the “Gang of Four,” and the official resolution on party history adopted by the Chinese Communist Party itself in 1981 concluded that the Cultural Revolution was a period of internal turmoil that caused “the most severe setback and the heaviest losses since the founding of the People’s Republic.”",
+        heritage: [
+          ["Liu Shaoqi", "Second Chairman of the People’s Republic of China. After the failure of the Great Leap Forward he worked with Deng Xiaoping to restore the economy, but in the Cultural Revolution he was attacked as the foremost “capitalist roader,” purged, and died of illness in detention in 1969. He was rehabilitated in 1980."],
+        ],
       },
       "prc--3": {
         title: "Sino-American Rapprochement (Nixon’s Visit)",

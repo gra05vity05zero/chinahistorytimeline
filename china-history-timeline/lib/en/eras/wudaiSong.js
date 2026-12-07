@@ -106,6 +106,7 @@ export default {
         heritage: [
           ["Wang Anshi", "Northern Song statesman and man of letters. Appointed by Shenzong, he led the sweeping New Policies to enrich the state and strengthen the army, provoking bitter factional strife over their merits."],
           ["Sima Guang", "Leader of the conservative faction opposed to the New Policies; a statesman also famous as the historian who compiled the chronological history Zizhi Tongjian."],
+          ["Su Shi (Su Dongpo)", "The great Northern Song poet, essayist and calligrapher. Opposing Wang Anshi’s New Policies, he was sent to the provinces and later exiled for criticizing the court in his poems, yet in exile at Huangzhou he wrote masterpieces such as the Ode on the Red Cliff. His name also lives on in the dish Dongpo pork."],
         ],
       },
       "northernsong--4": {

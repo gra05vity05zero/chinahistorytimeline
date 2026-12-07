@@ -182,4 +182,40 @@ export default {
       "Dies and is buried at Yangling; Liu Che takes the throne",
     ],
   },
+  "westernhan/衛青": {
+    bio: "Wei Qing was a general who served Emperor Wu of the Western Han. His mother was a servant in the household of Princess Pingyang, the emperor’s elder sister, and Wei Qing himself was worked hard as a shepherd in his father’s home before becoming a mounted attendant in the princess’s household. The turning point came in 139 BC, when his elder sister Wei Zifu caught Emperor Wu’s eye at Princess Pingyang’s house and entered the imperial harem. Wei Qing too was taken into the palace and gradually won the emperor’s trust.\n\nSince its founding the Han had kept peace with the Xiongnu, the nomadic state to the north, by sending them tribute, but Emperor Wu abandoned this policy and went on the offensive. In 129 BC Wei Qing took the field as a general for the first time and, while other generals were defeated, struck at Longcheng, a sacred site of the Xiongnu. In 127 BC he recovered the land inside the great bend of the Yellow River (the Ordos) and was made Marquis of Changping, and in 124 BC, after defeating the Xiongnu Worthy King of the Right, he became Grand General in command of all the armies. At the Battle of Mobei in 119 BC he and his nephew Huo Qubing crossed the Gobi Desert, routed the main force of the chanyu and drove the Xiongnu north of the desert. Though he campaigned against the Xiongnu seven times with great success, he is said to have remained modest and free of arrogance. He later married Princess Pingyang, and when he died in 106 BC he was buried near Maoling, Emperor Wu’s tomb, under a mound shaped like the Yin Mountains.",
+    life: [
+      "Born the son of Wei Ao, a servant in the household of Princess Pingyang",
+      "His elder sister Wei Zifu enters Emperor Wu’s harem, and Wei Qing too is taken into the palace",
+      "Attacks the Xiongnu as a general for the first time and wins success at Longcheng",
+      "Recovers the Ordos region and is made Marquis of Changping",
+      "Defeats the Xiongnu Worthy King of the Right and becomes Grand General",
+      "With Huo Qubing defeats the army of the Xiongnu chanyu at the Battle of Mobei",
+      "Dies and is buried near Maoling",
+    ],
+  },
+  "westernhan/霍去病": {
+    bio: "Huo Qubing was a general who served Emperor Wu of the Western Han; his mother was Wei Shao’er, Wei Qing’s elder sister. Because his aunt Wei Zifu became Emperor Wu’s empress, he grew up at court, and his skill at mounted archery made him a favorite of the emperor. In 123 BC, at eighteen, he joined his uncle Wei Qing’s campaign and, leading just 800 horsemen deep into enemy territory, won a great victory over the Xiongnu, for which he was made “Marquis Champion of the Army.”\n\nIn 121 BC, as General of Swift Cavalry, he twice struck into the Hexi Corridor (in present-day Gansu) and inflicted heavy defeats on the Xiongnu. That year the Xiongnu King of Hunye surrendered to the Han with tens of thousands of his people, and the Han later set up the four Hexi commanderies there, securing the route to the Western Regions. At the Battle of Mobei in 119 BC he crossed the Gobi Desert, advanced more than 2,000 li and announced his victory with a sacrifice to Heaven on Mount Langjuxu. When Emperor Wu offered to build him a mansion, he famously refused: “While the Xiongnu are not yet destroyed, what need have I of a home?” But in 117 BC he died of illness at just twenty-four. Emperor Wu had him buried near Maoling under a mound shaped like the Qilian Mountains, and the stone sculpture “Horse Trampling a Xiongnu” that stood before his tomb survives today as a masterpiece of Western Han stone carving.",
+    life: [
+      "Born the son of Wei Shao’er, Wei Qing’s elder sister",
+      "Fights his first campaign at eighteen under Wei Qing and is made Marquis Champion of the Army",
+      "As General of Swift Cavalry crushes the Xiongnu in the Hexi Corridor; the King of Hunye surrenders to the Han",
+      "Crosses the Gobi at the Battle of Mobei, defeats the Xiongnu and sacrifices to Heaven on Mount Langjuxu",
+      "Dies of illness at twenty-four and is buried near Maoling",
+    ],
+  },
+  "westernhan/司馬遷": {
+    bio: "Sima Qian (courtesy name Zichang) was a Western Han historian and the author of the Records of the Grand Historian. He was born in Longmen (present-day Hancheng, Shaanxi); his father Sima Tan was Grand Historian, the court official in charge of astronomy and records. Around the age of twenty he traveled widely, from the Yangtze and Huai valleys to Shandong, collecting old traditions and visiting historic sites. In 110 BC his father died, charging him to carry on the family’s work and complete a history, and in 108 BC Sima Qian succeeded him as Grand Historian and began compiling it from the court archives. In 104 BC he also took part in drawing up the new Taichu calendar.\n\nIn 99 BC, when the general Li Ling, after fighting the Xiongnu with a small force, surrendered to them, Sima Qian defended him before Emperor Wu, angered the emperor and was sentenced to death. Unable to buy off the penalty, he chose — so that he could finish his history — to accept castration in place of death. In a later letter to his friend Ren An he wrote of that humiliation and of why he had chosen to live so that his book might reach posterity. The finished Records is a vast work of 130 chapters covering some two thousand years, from the legendary Yellow Emperor to the reign of Emperor Wu, through “basic annals” of rulers, “biographies” of individuals and other sections; this “annals-and-biographies” form became the model for all of China’s later official histories. Its vivid portraits — Xiang Yu’s last stand, Jing Ke’s attempt on the King of Qin — are also highly prized as literature.",
+    life: [
+      "Born in Longmen (present-day Hancheng, Shaanxi), the son of Sima Tan (another theory dates his birth to 135 BC)",
+      "Around the age of twenty, travels widely from the Yangtze and Huai valleys to Shandong",
+      "His father Sima Tan dies, entrusting him with completing a history",
+      "Becomes Grand Historian and begins compiling the history",
+      "Takes part in drawing up the new Taichu calendar",
+      "Angers Emperor Wu by defending Li Ling, who had surrendered to the Xiongnu, and is imprisoned",
+      "Undergoes castration in place of the death penalty",
+      "Writes in a letter to his friend Ren An that the Records is nearly complete",
+      "Dies",
+    ],
+  },
 };
