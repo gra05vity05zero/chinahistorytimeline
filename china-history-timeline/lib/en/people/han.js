@@ -310,4 +310,26 @@ export default {
       "Arrested again in the Second Proscription and dies in prison",
     ],
   },
+  "easternhan/孫堅": {
+    bio: "Sun Jian (courtesy name Wentai) came from Fuchun in Wu commandery (present-day Zhejiang) and claimed descent from the strategist Sunzi. At seventeen, traveling by boat with his father, he came upon pirates dividing their loot; sword in hand he went ashore and, gesturing as if directing a large force, drove them off and killed one of them, making his name. He then won office for his part in suppressing the rebellion of Xu Chang in Kuaiji, and in the Yellow Turban Rebellion of 184 he fought across the country under Zhu Jun. In 187 he became Administrator of Changsha and put down the rebellion of Ou Xing.\n\nWhen the coalition against Dong Zhuo rose in 190, Sun Jian allied with Yuan Shu and marched north; the next year he defeated Dong Zhuo’s army at Yangren and killed its commander Hua Xiong (in the Romance of the Three Kingdoms this feat is credited to Guan Yu). When Dong Zhuo withdrew to Chang’an, Sun Jian entered the ruined city of Luoyang ahead of the other lords and restored the imperial tombs; a story tells that he found the Heirloom Seal of the Realm in a well there. In 191 (or 192), on Yuan Shu’s orders, he attacked Liu Biao in Jing Province, but at Mount Xian he was shot dead by soldiers of Liu Biao’s general Huang Zu. Known for his ferocity as the “Tiger of Jiangdong,” he was posthumously honored as Emperor Wulie when his son Sun Quan became emperor.",
+    life: [
+      "Born in Fuchun, Wu commandery (present-day Zhejiang)",
+      "Distinguishes himself in suppressing the rebellion of Xu Chang in Kuaiji",
+      "Fights across the country under Zhu Jun in the Yellow Turban Rebellion",
+      "Becomes Administrator of Changsha and puts down the rebellion of Ou Xing",
+      "Joins the coalition against Dong Zhuo and marches north in alliance with Yuan Shu",
+      "Defeats Dong Zhuo’s army and enters Luoyang. Killed while attacking Liu Biao",
+    ],
+  },
+  "easternhan/袁術": {
+    bio: "Yuan Shu (courtesy name Gonglu) came from Ruyang in Runan (present-day Henan) and was born into the main line of the Yuan clan, which had produced holders of the three highest offices for four generations. Yuan Shao was his half-brother (some say his cousin), but Yuan Shu, as the son of the principal wife, regarded himself as the true head of the family and is said to have scorned Yuan Shao as “a slave of our house.” When Dong Zhuo seized control of the capital in 189, he fled to Nanyang, and in the coalition against Dong Zhuo the following year he took Sun Jian under his command and supplied his campaign.\n\nWhen the coalition fell apart, Yuan Shu allied with Gongsun Zan against Yuan Shao and Cao Cao, but after a heavy defeat by Cao Cao in 193 he moved to Shouchun. In 197, claiming that the mandate had passed from the Han to him, he declared himself emperor of a dynasty called Zhong. Yet while he indulged himself with hundreds of women in his palace, his people suffered famine, and even his former subordinate Sun Ce abandoned him. Beaten by Lü Bu and Cao Cao, in 199 he tried to hand his imperial title to Yuan Shao and take refuge with him, but Liu Bei and others blocked his way. With nowhere to go, he asked for water sweetened with honey and none could be found; lamenting “Has Yuan Shu really come to this?”, he vomited blood and died soon after.",
+    life: [
+      "Born in Ruyang, Runan (present-day Henan)",
+      "Flees to Nanyang to escape Dong Zhuo’s tyranny",
+      "Joins the coalition against Dong Zhuo and supports Sun Jian",
+      "Heavily defeated by Cao Cao, he moves to Shouchun",
+      "Declares himself emperor at Shouchun, naming his dynasty Zhong",
+      "Blocked on his way to join Yuan Shao, he dies of illness",
+    ],
+  },
 };

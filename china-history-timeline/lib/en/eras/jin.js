@@ -58,6 +58,7 @@ export default {
           "Escaping the fall of Luoyang to the Xiongnu-led Han (Former Zhao) in the Disaster of Yongjia, the Western Jin prince Sima Rui crossed south and founded the Eastern Jin with its capital at Jiankang (present-day Nanjing). He secured his regime with the backing of northern aristocrats who had migrated south, notably Wang Dao of the great Langya Wang clan, and the resulting order gave the aristocracy such a voice that it was said, “the Wang and the Sima share the realm.” From then on, while the north saw regimes of the “Five Barbarians” rise and fall, the Eastern Jin preserved traditional Han Chinese culture in the south for about a century. Northern migrants rapidly developed Jiangnan, the starting point for the later flowering of Southern Dynasties culture and the southward shift of the economic center.",
         heritage: [
           ["Wang Dao", "Statesman of the Langya Wang clan who supported the founding of the Eastern Jin. So powerful that “the Wang and the Sima share the realm,” he united the northern aristocrats who had moved south and stabilized the regime in exile."],
+          ["Wang Xizhi", "Calligrapher of the Eastern Jin, revered as the “Sage of Calligraphy.” He raised regular, running and cursive script to the level of art, and his Preface to the Orchid Pavilion Poems, written for poems composed at Lanting in Kuaiji, is considered the supreme masterpiece of running script. None of his originals survive, yet his influence on later calligraphy is immense."],
         ],
       },
       "sixteenkingdoms--3": {

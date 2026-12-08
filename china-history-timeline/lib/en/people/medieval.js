@@ -410,4 +410,14 @@ export default {
       "Killed by the eunuch Zong Ai",
     ],
   },
+  "sixteenkingdoms/王羲之": {
+    bio: "Wang Xizhi (courtesy name Yishao) came from the eminent Wang clan of Linyi in Langya (present-day Shandong) and was a nephew of Wang Dao, the chancellor who helped found the Eastern Jin (his birth year is most often given as 303, though accounts differ). Slow of speech as a child, he studied calligraphy with Lady Wei and later made a wide study of the masters of the Han and Wei, forging his own style. When the powerful Xi Jian sent to choose a son-in-law from among the young men of the Wang family, the others grew nervous and tried to make a good impression, but Wang Xizhi lay on a couch by the eastern wall with his belly exposed, calmly eating — and for that very reason was chosen. From this story a son-in-law came to be called “the eastern couch.”\n\nBecause he served as General of the Right Army and Administrator of Kuaiji, he is also known as “Wang of the Right Army.” In the spring of 353 he invited some forty notable men, including Xie An, to the Orchid Pavilion (Lanting) in Kuaiji for a “winding stream party,” at which cups were floated down a meandering brook and poems composed. The preface he wrote for the collection of poems from that day is the Preface to the Orchid Pavilion Poems, which became the model of running script for later ages. After leaving office in 355 he lived at leisure among the hills and streams. He loved geese, and a story tells that he happily copied a scripture at a Daoist priest’s request in exchange for a flock of them. He died around 361. His son Wang Xianzhi was also a great calligrapher, and father and son are known together as “the Two Wangs.” Not a single original work by Wang Xizhi survives, but because Emperor Taizong of Tang avidly collected his works and had copies and rubbings made, his style deeply influenced calligraphy throughout East Asia, including Japan.",
+    life: [
+      "Born in Linyi, Langya (present-day Shandong) (accounts of his birth year differ)",
+      "Becomes General of the Right Army and Administrator of Kuaiji",
+      "Holds the winding stream party at the Orchid Pavilion in Kuaiji and writes the Preface to the Orchid Pavilion Poems",
+      "Leaves office and retires",
+      "Dies",
+    ],
+  },
 };

@@ -306,4 +306,127 @@ export default {
       "Killed by a stray arrow at thirty-six while besieging Luo",
     ],
   },
+  "sanguo/劉表": {
+    bio: "Liu Biao (courtesy name Jingsheng) came from Gaoping in Shanyang (present-day Shandong) and was a descendant of Prince Gong of Lu of the Western Han. Known for his learning from a young age, he was counted among the “Eight Talents” of the scholar-officials who opposed the eunuchs, and so was hunted during the Proscriptions of the Partisans. In 190 he was appointed governor of Jing Province in place of his murdered predecessor; entering the province almost alone, he won the cooperation of local leaders such as Kuai Yue and Cai Mao and quickly brought the scattered local powers under control.\n\nWhen Sun Jian invaded on Yuan Shu’s orders in 191, Liu Biao’s general Huang Zu killed him. Thereafter Liu Biao avoided deep involvement in the warlords’ struggles and concentrated on keeping Jing Province stable, so that many people and scholars fleeing the wars gathered there and a center of learning grew up around Song Zhong and others; the young Zhuge Liang studied in Jing Province in this period. In 201 he took in Liu Bei after his defeat by Cao Cao and stationed him at Xinye to guard the north. On the other hand, he sided with neither Yuan Shao nor Cao Cao at Guandu and is criticized for letting the opportunity slip. In his last years, his wish to make his younger son Liu Cong, favored by his second wife’s Cai family, his heir set him at odds with his elder son Liu Qi. He died in 208 as Cao Cao advanced south, and Liu Cong soon surrendered to Cao Cao.",
+    life: [
+      "Born in Gaoping, Shanyang (present-day Shandong)",
+      "Hunted as a leading scholar-official during the Proscriptions of the Partisans",
+      "Becomes governor of Jing Province and unites it with the help of local leaders",
+      "His general Huang Zu kills the invading Sun Jian",
+      "Takes in Liu Bei after his defeat by Cao Cao and stations him at Xinye",
+      "Dies of illness. His successor Liu Cong surrenders to Cao Cao",
+    ],
+  },
+  "sanguo/荀彧": {
+    bio: "Xun Yu (courtesy name Wenruo) came from a distinguished family of Yingyin in Yingchuan (present-day Henan), and as a young man was judged by the noted assessor of character He Yong to have “talent to assist a king.” Invited first by Yuan Shao, he concluded that Yuan Shao was not a man to achieve great things and joined Cao Cao in 191. Delighted, Cao Cao is said to have called him “my Zifang” — likening him to Zhang Liang. In 194, while Cao Cao was away on campaign, Zhang Miao and Chen Gong invited Lü Bu in and most of Yan Province defected; Xun Yu, with Cheng Yu and others, held Juancheng and two other cities, keeping a home base for Cao Cao to return to.\n\nIn 196 he strongly urged Cao Cao to receive Emperor Xian, who had fled Chang’an, and establish the capital at Xu, giving Cao Cao the position of “holding the emperor to command the lords.” Thereafter, as Director of the Imperial Secretariat at the heart of the court, he ran domestic affairs and recommended many men of talent, including Guo Jia, Xun You and Zhong Yao. At Guandu in 200, when Cao Cao, running short of supplies, considered withdrawing, Xun Yu wrote that retreat now would bring collapse, and persuaded him to hold on. But in 212, when Dong Zhao and others moved to make Cao Cao Duke of Wei, Xun Yu objected that a subject of the Han should show restraint, and a rift opened between them. He soon died at Shouchun; one story says Cao Cao sent him a food container that proved to be empty, and Xun Yu, understanding its meaning, took poison.",
+    life: [
+      "Born in Yingyin, Yingchuan (present-day Henan)",
+      "Leaves Yuan Shao and enters Cao Cao’s service",
+      "When Lü Bu nearly seizes Yan Province, he holds Juancheng and other cities",
+      "Urges Cao Cao to receive Emperor Xian at Xu",
+      "At Guandu, writes to encourage Cao Cao when he considers withdrawing",
+      "Opposes the move to make Cao Cao Duke of Wei and soon dies at Shouchun",
+    ],
+  },
+  "sanguo/郭嘉": {
+    bio: "Guo Jia (courtesy name Fengxiao) came from Yangdi in Yingchuan (present-day Henan). Foreseeing the coming turmoil, he quietly made friends with men of ability from his youth. He once visited Yuan Shao but left, judging that Yuan Shao “does not know how to use people; it would be hard to achieve great things with him.” Later, recommended by Xun Yu, he met Cao Cao; after they discussed the state of the realm, Cao Cao rejoiced that “this is the man who will help me achieve my great enterprise,” and Guo Jia felt that he had found “my true lord.”\n\nGuo Jia excelled at reading how events would unfold. In the campaign against Lü Bu in 198, when Cao Cao’s troops were exhausted and he considered withdrawing, Guo Jia and Xun You urged him to press on, and by diverting rivers to flood Xiapi they captured Lü Bu. In 200, when rumors spread that Sun Ce of Jiangdong would attack Xu, he predicted that the rash Sun Ce would fall to an assassin — and Sun Ce was indeed soon killed by assassins. After Guandu he advised against attacking Yuan Shao’s sons too quickly, letting them fight among themselves until they destroyed each other. On the expedition against the Wuhuan in the north in 207, he argued that “in war, speed is everything,” urging a rapid advance without heavy baggage, and brought victory — but he died of illness soon after returning, aged thirty-eight. The next year, after his crushing defeat at Red Cliffs, Cao Cao is said to have lamented: “Had Guo Fengxiao been alive, he would never have let this happen to me.”",
+    life: [
+      "Born in Yangdi, Yingchuan (present-day Henan)",
+      "Enters Cao Cao’s service on Xun Yu’s recommendation",
+      "Urges Cao Cao to press the attack on Lü Bu and takes Xiapi by flooding it",
+      "Said to have predicted that Sun Ce would fall to an assassin",
+      "His plan to let Yuan Shao’s sons fight each other succeeds, and Yuan Tan is destroyed",
+      "Leads Cao Cao to victory over the Wuhuan by urging a rapid advance, but dies of illness after returning",
+    ],
+  },
+  "sanguo/典韋": {
+    bio: "Dian Wei came from Jiwu in Chenliu (present-day Henan), a man of powerful build and extraordinary strength. As a young man he avenged a friend by posing as a guest to enter the enemy’s house, killing him and his wife, then walking calmly away past hundreds of pursuers, none of whom dared to stop him. Another story tells that while serving in Zhang Miao’s army he raised with one hand a great banner that several men together could not lift.\n\nLater he served under Xiahou Dun, and in 194, fighting Lü Bu at Puyang, he led a band of picked men and broke the encirclement by hurling more than ten hand-halberds that felled the onrushing enemy one after another. For this he was put in command of Cao Cao’s bodyguard; by day he stood beside Cao Cao all day long, and at night he slept near his tent, seldom returning to his own quarters. He favored a heavy pair of halberds and a long sword and was called “the Elai of old,” after a strongman who served King Zhou of Shang. In 197 at Wancheng, Zhang Xiu, who had supposedly surrendered, rebelled and attacked Cao Cao’s camp by night. Dian Wei held the gate, and even after his weapons broke he fought on, seizing enemy soldiers under his arms and killing them, until at last his strength gave out and he died. Cao Cao also lost his eldest son Cao Ang in that battle, but he is said to have wept later for Dian Wei and to have promoted his son.",
+    life: [
+      "Born in Jiwu, Chenliu (present-day Henan)",
+      "Distinguishes himself against Lü Bu at Puyang and takes command of Cao Cao’s bodyguard",
+      "Caught in Zhang Xiu’s rebellion at Wancheng, he dies fighting to let Cao Cao escape",
+    ],
+  },
+  "sanguo/許褚": {
+    bio: "Xu Chu (courtesy name Zhongkang) came from Qiao county in the state of Qiao (present-day Anhui), Cao Cao’s home district. More than eight chi tall and enormously broad around the waist, he was brave and immensely strong. In the turmoil of the late Han he gathered several thousand households of kinsmen and young men, built a fortress and held off a large bandit army. When their arrows and stones ran out, they agreed to trade oxen for food; but when an ox handed over ran back, Xu Chu seized it by the tail and dragged it more than a hundred paces back to the bandits, who fled in terror.\n\nAround 197 he led his clan to submit to Cao Cao, who rejoiced that “this is my Fan Kuai,” and after Dian Wei’s death he was given command of the bodyguard. Around the Battle of Guandu in 200, Xu Ta and others plotted to assassinate Cao Cao and tried to enter his tent with hidden blades, but Xu Chu, uneasy, turned back and killed them on the spot. At the Battle of Tong Pass in 211, as Cao Cao crossed the Yellow River, Ma Chao’s cavalry attacked; holding up a saddle in his left hand to fend off arrows while rowing the boat with his right, Xu Chu saved him. When Cao Cao and Ma Chao later met in parley, Ma Chao is said to have intended to attack Cao Cao but did not dare, for fear of Xu Chu glaring at his side. Normally modest and taciturn, he was called the “Mad Tiger” in the army for his ferocity and simplicity. He is said to have wept until he coughed blood when Cao Cao died, and he remained honored under Cao Pi and Cao Rui.",
+    life: [
+      "Born in Qiao county, state of Qiao (present-day Anhui)",
+      "Leads his clan to submit to Cao Cao",
+      "Kills Xu Ta and others who plotted to assassinate Cao Cao",
+      "At the Battle of Tong Pass, shields Cao Cao from the arrows of Ma Chao’s army",
+      "Weeps bitterly at Cao Cao’s death. Cao Pi takes the throne and makes him Marquis of Wansui Village",
+    ],
+  },
+  "sanguo/夏侯淵": {
+    bio: "Xiahou Yuan (courtesy name Miaocai) came from Qiao county in the state of Pei (present-day Anhui) and was a kinsman of Xiahou Dun. In their youth, when Cao Cao was charged with an offense at home, Xiahou Yuan took the blame in his place, and Cao Cao then arranged his release. It is also said that in a year of famine he abandoned his own young child in order to raise the orphaned daughter of his late younger brother. He followed Cao Cao from his first uprising as one of his closest generals, and at Guandu he supported the army by handling the transport of supplies.\n\nXiahou Yuan was famed for speed; in the army it was said that he could march “five hundred li in three days, a thousand li in six.” After Cao Cao defeated Ma Chao, Han Sui and others at Tong Pass in 211, Xiahou Yuan stayed in Guanzhong to pacify the west, defeating the remnants of Ma Chao’s forces and the Qiang one after another; in 214 he destroyed Song Jian, who had called himself king at Fuhan for more than thirty years, and pacified Liang Province. When Cao Cao took Hanzhong from Zhang Lu in 215, Xiahou Yuan was given its defense. But when Liu Bei attacked Hanzhong in 219, at the Battle of Mount Dingjun he was suddenly assaulted by Huang Zhong, acting on Fa Zheng’s plan, and was killed. Cao Cao had long warned him that “a general must sometimes be cautious; he must not rely on courage alone.”",
+    life: [
+      "Born in Qiao county, state of Pei (present-day Anhui)",
+      "Handles the transport of supplies at the Battle of Guandu",
+      "After the Battle of Tong Pass, stays in Guanzhong to pacify the west",
+      "Destroys Song Jian of Fuhan and pacifies Liang Province",
+      "Joins Cao Cao’s conquest of Hanzhong and is given its defense",
+      "Killed by Huang Zhong at the Battle of Mount Dingjun",
+    ],
+  },
+  "sanguo/法正": {
+    bio: "Fa Zheng (courtesy name Xiaozhi) came from Mei in Fufeng (present-day Shaanxi). Around 196 he moved to Yi Province with his friend Meng Da to escape famine and served Liu Zhang, but resented being given no important post. Together with his close friend Zhang Song, he concluded that Liu Zhang could not hold Yi Province, and in 211, sent as Liu Zhang’s envoy to Liu Bei in Jing Province, he secretly urged Liu Bei to take Yi Province for himself. When Liu Bei entered the province, eventually turned on Liu Zhang and took Chengdu in 214, Fa Zheng became Administrator of Shu commandery and was valued as a strategist.\n\nIn 217, seeing an opportunity in Cao Cao’s return north, leaving Xiahou Yuan and Zhang He behind, Fa Zheng urged the conquest of Hanzhong and took the field with Liu Bei. At the Battle of Mount Dingjun in 219, seizing the moment when the enemy moved, he had Huang Zhong ordered to attack, and Xiahou Yuan was killed. Cao Cao is said to have remarked later that “Liu Bei could never have devised such a plan; someone must have taught him.” Fa Zheng, however, never failed to repay either a kindness or a grudge, and he punished on his own authority people who had once slighted him; Zhuge Liang let it pass, considering how valuable he was to Liu Bei. When Fa Zheng died of illness in 220, aged forty-five, Liu Bei is said to have wept for days. After Liu Bei’s crushing defeat at Yiling in 222, Zhuge Liang lamented: “Had Fa Xiaozhi been alive, he could have stopped our lord’s campaign to the east.”",
+    life: [
+      "Born in Mei, Fufeng (present-day Shaanxi)",
+      "Moves to Yi Province to escape famine and serves Liu Zhang",
+      "Visits Liu Bei as Liu Zhang’s envoy and urges him to take Yi Province",
+      "Liu Bei takes Chengdu, and Fa Zheng becomes Administrator of Shu commandery",
+      "Devises the plan at Mount Dingjun that brings about Xiahou Yuan’s death",
+      "Dies of illness",
+    ],
+  },
+  "sanguo/魏延": {
+    bio: "Wei Yan (courtesy name Wenchang) came from Yiyang (present-day Henan). He followed Liu Bei into Yi Province as one of his personal troops and repeatedly distinguished himself in its conquest. In 219, when Liu Bei, having taken Hanzhong, returned to Chengdu, everyone expected Zhang Fei to be given command there; instead Liu Bei promoted Wei Yan to Administrator of Hanzhong. Asked before the assembled officials what he intended, Wei Yan replied: “If Cao Cao comes with all the troops of the realm, I will hold him off for Your Highness; if his generals come with a hundred thousand, I will swallow them up for Your Highness” — and everyone was impressed.\n\nIn Zhuge Liang’s northern campaigns he was a mainstay of the army. In 228 he proposed taking ten thousand men through the Ziwu Valley to strike Chang’an by surprise, but the plan was rejected as too risky. In 230 he defeated the Wei generals Guo Huai and Fei Yao at Yangxi. Brave and skilled at handling troops, he was proud and could not get along with others, clashing especially fiercely with the civil official Yang Yi. When Zhuge Liang died at Wuzhang Plains in 234, Wei Yan refused the order for a general withdrawal and went ahead to burn the plank roads, trying to cut off Yang Yi’s retreat. Each accused the other of rebellion before the court, but Wei Yan’s troops deserted him, and as he fled he was cut down by Ma Dai. Chen Shou, author of the Records of the Three Kingdoms, judged that since Wei Yan headed south rather than defecting to Wei, he did not intend rebellion but only to remove Yang Yi and his allies. In the Romance of the Three Kingdoms he is portrayed as a man Zhuge Liang distrusted for “a bone of rebellion at the back of his head.”",
+    life: [
+      "Born in Yiyang (present-day Henan)",
+      "Follows Liu Bei into Yi Province and distinguishes himself in its conquest",
+      "Promoted to Administrator of Hanzhong",
+      "Proposes a surprise attack on Chang’an through the Ziwu Valley, but is overruled",
+      "Defeats the Wei general Guo Huai and others at Yangxi",
+      "After Zhuge Liang’s death, clashes with Yang Yi and is killed by Ma Dai",
+    ],
+  },
+  "sanguo/徐庶": {
+    bio: "Xu Shu (courtesy name Yuanzhi; originally named Xu Fu) came from Yingchuan (present-day Henan). In his youth he was a swordsman and knight-errant; after taking on a vendetta for someone, he was arrested by the authorities but rescued by his companions. Reforming himself, he turned to study, and when he moved to Jing Province to escape the wars he became a close friend of Zhuge Liang, one of the few who recognized his genius.\n\nHe went on to serve Liu Bei at Xinye and won his trust, then told him: “Zhuge Kongming is a sleeping dragon. Would you not like to meet him?” When Liu Bei asked him to bring Zhuge Liang, Xu Shu replied, “This man cannot be summoned. You must go to him yourself” — which led to Liu Bei’s famous three visits to Zhuge Liang’s cottage. In 208 Cao Cao invaded Jing Province, and when Xu Shu’s mother was captured during the flight, he pointed to his heart and told Liu Bei, “My mind is in turmoil; I can be of no further use to you,” and left for Cao Cao’s camp. He later held posts in Wei such as Palace Assistant Imperial Clerk, but no notable achievements are recorded, and Zhuge Liang, during his northern campaigns, is said to have wondered: “Does Wei have so many talented men that those two — Xu Shu and Shi Tao — are not used?” The Romance of the Three Kingdoms embellishes the story: his mother kills herself in shame at her son’s surrender, and Xu Shu never offers Cao Cao a single plan for the rest of his life, giving rise to the saying that “when Xu Shu entered Cao Cao’s camp, he never spoke a word.”",
+    life: [
+      "Born in Yingchuan (present-day Henan)",
+      "Recommends Zhuge Liang to Liu Bei, leading to the three visits to his cottage",
+      "His mother is captured in Cao Cao’s invasion of Jing Province, and he leaves Liu Bei",
+    ],
+  },
+  "sanguo/孟獲": {
+    bio: "Meng Huo was a leader in Nanzhong, the southern part of Yi Province (around present-day Yunnan and Guizhou), widely respected by both the Han Chinese and the local peoples. When Liu Bei died in 223, Yong Kai, Gao Ding, Zhu Bao and others in Nanzhong turned against Shu in collusion with Wu, and Meng Huo, persuaded by Yong Kai, joined the revolt. After Yong Kai was killed in infighting, Meng Huo became the center of the rebel forces.\n\nIn 225 Zhuge Liang led a southern campaign himself. As he set out, his adviser Ma Su is said to have counseled that “attacking cities is the lesser way; attacking hearts is the better.” According to the history Han Jin Chunqiu, each time Zhuge Liang captured Meng Huo he showed him around his camp and let him go to fight again, seven times in all. Released for the seventh time, Meng Huo declared, “You have the majesty of heaven. We southerners will never rebel again,” and submitted wholeheartedly. This is the story of “seven captures and seven releases”; because it does not appear in the main text of Chen Shou’s Records of the Three Kingdoms, how much of it is history is uncertain. After the campaign, Zhuge Liang left the governance of Nanzhong to local leaders, and Meng Huo is said to have been appointed Palace Assistant Imperial Clerk at the Shu court. Troops and resources from Nanzhong became a foundation supporting the northern campaigns.",
+    life: [
+      "Born in Nanzhong (around present-day Yunnan)",
+      "After Liu Bei’s death, rises in revolt in Nanzhong with Yong Kai and others",
+      "Captured in Zhuge Liang’s southern campaign, he submits",
+    ],
+  },
+  "sanguo/司馬昭": {
+    bio: "Sima Zhao (courtesy name Zishang) was born the second son of Sima Yi. In 249 he joined his father and elder brother Sima Shi in the Incident at the Gaoping Tombs, in which Sima Yi overthrew the imperial clansman Cao Shuang, laying the foundation for the Sima clan’s control of Wei. When his brother died suddenly in 255, he succeeded him as Grand General, holding full military and political power. When Zhuge Dan rebelled at Shouchun in 257 in alliance with Wu, Sima Zhao took the field himself, bringing the emperor and empress dowager with him, and crushed the revolt the following year.\n\nThe young emperor Cao Mao, unable to bear the Sima clan’s domination, declared in 260 that “Sima Zhao’s intentions are known to every passer-by in the street,” and set out with a handful of followers to attack him. But he was stabbed to death by Cheng Ji, a subordinate of Sima Zhao’s confidant Jia Chong, and the blame for the regicide was laid on Cheng Ji alone. The phrase is still used of ambitions that are obvious to all. In 263 Sima Zhao had Zhong Hui, Deng Ai and others conquer Shu Han, and for this he became Duke of Jin, and King of Jin the following year. A story tells that when he invited Liu Shan, brought to Luoyang, to a banquet with the music of Shu, everyone around was moved to grief except Liu Shan, who seemed to enjoy himself and said, “I am happy here and do not think of Shu.” When Sima Zhao died in 265, within the same year his son Sima Yan accepted the abdication of the Wei emperor and founded the Western Jin; Sima Zhao was posthumously honored as Emperor Wen.",
+    life: [
+      "Born the second son of Sima Yi",
+      "With his father and brother, overthrows Cao Shuang in the Incident at the Gaoping Tombs",
+      "After his brother Sima Shi’s death, takes control as Grand General",
+      "Crushes Zhuge Dan’s rebellion at Shouchun",
+      "Emperor Cao Mao tries to attack him and is killed",
+      "Has Zhong Hui, Deng Ai and others conquer Shu Han, and becomes Duke of Jin",
+      "Becomes King of Jin",
+      "Dies. His son Sima Yan accepts the abdication of Wei and founds the Western Jin",
+    ],
+  },
+  "sanguo/鍾会": {
+    bio: "Zhong Hui (courtesy name Shiji) was born the youngest son of Zhong Yao, a senior minister of Wei also famed as a calligrapher. Bright from childhood, he is said to have been judged “no ordinary person” by Jiang Ji at the age of five. He rose as a strategist for the brothers Sima Shi and Sima Zhao, and during Zhuge Dan’s rebellion in 257 he devised plan after plan that helped crush it, earning praise as “a second Zhang Liang.” On the other hand, he is said to have resented being snubbed by the celebrated man of letters Xi Kang and to have slandered him to Sima Zhao, driving him to execution.\n\nIn 263, when Sima Zhao resolved to invade Shu Han, Zhong Hui supported him while many officials objected, and as General Who Guards the West he led the main force of more than a hundred thousand from Hanzhong. But while he was held up by Jiang Wei at Jiange, Deng Ai crossed the treacherous Yinping route and took Chengdu, and Liu Shan surrendered. Robbed, as it were, of the glory, Zhong Hui accused Deng Ai of plotting rebellion and had him arrested, then allied with the surrendered Jiang Wei, intending to make himself independent in Shu. In 264 he rose in revolt at Chengdu and planned to kill the Wei officers who would not follow him, but the plan leaked, the soldiers mutinied, and he was killed together with Jiang Wei, at the age of forty.",
+    life: [
+      "Born the son of Zhong Yao",
+      "Serves as Sima Zhao’s strategist against Zhuge Dan’s rebellion",
+      "Said to have slandered Xi Kang and driven him to execution",
+      "Advances from Hanzhong as one of the commanders of the invasion of Shu Han",
+      "Brings down Deng Ai and rebels at Chengdu with Jiang Wei, but is killed",
+    ],
+  },
 };
