@@ -4,6 +4,7 @@ import { COLORS, CATEGORY_STYLE, displayEventYear } from "@/lib/constants";
 export { displayEventYear };
 import { RubyText } from "@/components/Ruby";
 import { HeritageGrid, InArticleAd } from "@/components/Shared";
+import { EraTerritoryMap, hasEraTerritoryMap } from "@/components/EraTerritoryMap";
 
 // 時代ページの解説パート（lib/eraOverviews/ に登録された王朝のみ表示）。
 // サーバーコンポーネントとして描画し、出来事・人物は lib/data.js のデータをそのまま使う
@@ -193,6 +194,7 @@ function EraTimeline({ era, overview }) {
 export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCallout }) {
   const toc = [
     { href: "#facts", label: "基本データ" },
+    ...(hasEraTerritoryMap(era.id) ? [{ href: "#map", label: "地図" }] : []),
     { href: "#flow", label: "年表" },
     ...overview.themes.map((t) => ({ href: `#${t.id}`, label: t.title.split("：")[0] })),
     ...(overview.japan ? [{ href: "#japan", label: overview.japan.title || "日本との関係" }] : []),
@@ -253,6 +255,15 @@ export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCal
           </ol>
         </div>
       </section>
+
+      {hasEraTerritoryMap(era.id) && (
+        <section className="mt-12">
+          <SectionHeading id="map" kicker="MAP">
+            地図で見る<RubyText text={era.name} />の範囲
+          </SectionHeading>
+          <EraTerritoryMap era={era} />
+        </section>
+      )}
 
       <section className="mt-12">
         <SectionHeading id="flow" kicker="CHRONOLOGY">

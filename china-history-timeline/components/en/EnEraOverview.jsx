@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EraTerritoryMap, hasEraTerritoryMap } from "@/components/EraTerritoryMap";
 import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
 import { HeritageGrid, InArticleAd } from "@/components/Shared";
 import { yearNumber } from "@/components/EraOverview";
@@ -152,6 +153,7 @@ function EraTimeline({ era, overview }) {
 export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
   const toc = [
     { href: "#facts", label: "Quick facts" },
+    ...(hasEraTerritoryMap(era.id) ? [{ href: "#map", label: "Map" }] : []),
     { href: "#flow", label: "Timeline" },
     ...overview.themes.map((t) => ({ href: `#${t.id}`, label: t.title.split(":")[0] })),
     ...(overview.japan ? [{ href: "#japan", label: overview.japan.title || "Relations with Japan" }] : []),
@@ -204,6 +206,15 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
           </ol>
         </div>
       </section>
+
+      {hasEraTerritoryMap(era.id) && (
+        <section className="mt-12">
+          <SectionHeading id="map" kicker="MAP">
+            Map of the {era.name} era
+          </SectionHeading>
+          <EraTerritoryMap era={era} lang="en" />
+        </section>
+      )}
 
       <section className="mt-12">
         <SectionHeading id="flow" kicker="CHRONOLOGY">

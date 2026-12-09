@@ -62,5 +62,8 @@ export const TERRITORY_TEXT_EN = {
     qing: { short: "Qing", year: "c. 1820", title: "Qing — the greatest extent, and the basis of today’s China",
       desc: "The Manchu Qing entered Beijing in 1644 and, under Kangxi, Yongzheng and Qianlong, brought Taiwan, Mongolia and Tibet under its sway; in 1759 it destroyed the Dzungars and annexed Xinjiang. The territory formed in this way is the basis of China’s present borders. In the late 19th century, however, Outer Manchuria (the Maritime Province and beyond) was ceded to Russia, and after the fall of the Qing in 1912 Outer Mongolia moved toward independence.",
       factions: ["Qing"], capitals: ["Beijing"] },
+    prc: { short: "Today", year: "Present", title: "People’s Republic of China — modern China inherits the Qing territory",
+      desc: "Founded in 1949, the People’s Republic of China took over the Qing territory minus Outer Mongolia (today’s Mongolia), and in 1950–51 the People’s Liberation Army also entered Tibet. The Republic of China government, defeated in the civil war, moved to Taiwan, and the division across the Taiwan Strait continues today. Hong Kong was returned in 1997 and Macau in 1999.",
+      factions: ["People’s Republic of China", "Republic of China (Taiwan)"], capitals: ["Beijing", "Taipei"] },
   },
 };

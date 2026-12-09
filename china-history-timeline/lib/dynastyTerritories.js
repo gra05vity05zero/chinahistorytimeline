@@ -635,3 +635,44 @@ export const TERRITORY_FRAMES = [
     ],
   },
 ];
+
+// ---- 時代ページ専用のフレーム --------------------------------------------------
+// アニメーション（TERRITORY_FRAMES）には入れず、各時代ページ（/eras/[eraId]）の地図にだけ使う
+export const ERA_EXTRA_FRAMES = [
+  {
+    id: "prc",
+    short: "現代",
+    year: "現在",
+    title: "中華人民共和国——清の版図を引き継いだ現代中国",
+    eraIds: ["prc"],
+    desc: "1949年に成立した中華人民共和国は、清の版図から外モンゴル（現在のモンゴル国）を除いた範囲を引き継ぎ、1950〜51年にはチベットにも人民解放軍が{{進駐|しんちゅう}}した。一方、{{国共内戦|こっきょうないせん}}に敗れた中華民国政府は台湾へ移り、台湾海峡をはさんだ{{分断|ぶんだん}}が今も続いている。香港は1997年、マカオは1999年に返還された。",
+    factions: [
+      {
+        name: "中華人民共和国",
+        color: C.main,
+        outline: true,
+        polys: [],
+        label: [104.0, 34.5],
+        capital: { name: "北京", at: [116.4, 39.9] },
+      },
+      {
+        name: "中華民国（台湾）",
+        color: C.north,
+        taiwan: true,
+        polys: [],
+        label: [125.4, 22.6],
+        minor: true,
+        capital: { name: "台北", at: [121.5, 25.0] },
+      },
+    ],
+  },
+];
+
+// 時代（lib/data.js の ERAS の id）に対応する版図のフレームを返す。
+// 春秋（→戦国）・五代（→北宋）・五胡十六国（→南北朝）のように隣の時代の地図で代用する場合は
+// shared: true（ページ側で「この時代単独の地図はない」旨を添える）。対応が無い時代は null
+export function territoryFrameForEra(eraId) {
+  const frame = [...TERRITORY_FRAMES, ...ERA_EXTRA_FRAMES].find((f) => f.eraIds.includes(eraId));
+  if (!frame) return null;
+  return { frame, shared: frame.id !== eraId };
+}
