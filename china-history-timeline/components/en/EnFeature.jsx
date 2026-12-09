@@ -111,7 +111,7 @@ export function Facts({ heading, items }) {
 }
 
 // A numbered or plain item with an optional thumbnail (sites, people, works...)
-export function ItemCard({ index, title, subtitle, meta, children, imageUrl, imageType = "building", credit, links: allLinks = [] }) {
+export function ItemCard({ index, title, subtitle, meta, children, imageUrl, imageType = "building", credit, footer, links: allLinks = [] }) {
   const links = allLinks.filter((l) => l?.href && isLive(l.href));
   return (
     <div style={cardStyle}>
@@ -133,6 +133,7 @@ export function ItemCard({ index, title, subtitle, meta, children, imageUrl, ima
           {credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{credit}</div>}
         </div>
       </div>
+      {footer}
       {links.length > 0 && (
         <div className="px-3 pb-3 flex flex-wrap gap-x-4 gap-y-1">
           {links.map((l) => (

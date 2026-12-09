@@ -3,6 +3,8 @@ import { SITE_NAME_EN, bilingualAlternates, findEventEn } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
 import { CHINA_OUTLINE, TAIWAN_OUTLINE } from "@/lib/chinaOutline";
 import { FeaturePage, ItemCard, PointMap } from "@/components/en/EnFeature";
+import { HeritageGallery } from "@/components/HeritageGallery";
+import { WORLD_HERITAGE_GALLERY } from "@/lib/worldHeritageGallery";
 
 const title = "UNESCO World Heritage Sites in China, by Dynasty";
 const description =
@@ -22,7 +24,7 @@ const SITES = [
   ["chunqiu", "孔子の誕生", "曲阜", "Qufu, Shandong", 344, 185],
   ["qin", "中国統一", "秦始皇陵", "Xi’an, Shaanxi", 274, 189],
   ["qin", "万里の長城", "万里の長城", "Beijing (Badaling) and elsewhere", 327, 132],
-  ["westernhan", "西域へ", "張騫", "Chenggu County, Hanzhong, Shaanxi", 273, 209],
+  ["westernhan", "西域へ", "張騫墓", "Chenggu County, Hanzhong, Shaanxi", 273, 209],
   ["nanbei", "華北統一", "雲岡石窟", "Datong, Shanxi", 309, 149],
   ["nanbei", "漢化政策", "龍門石窟", "Luoyang, Henan", 310, 194],
   ["sui", "大運河の建設", "京杭大運河", "Beijing to Hangzhou, Zhejiang", 371, 205],
@@ -40,7 +42,7 @@ function resolve([eraId, evTitle, hName, location, x, y]) {
   const en = findEventEn(ev.slug);
   const item = en?.event.heritage[idx];
   if (!item) return null;
-  return { ...item, era: en.era, eventSlug: ev.slug, location, x, y };
+  return { ...item, era: en.era, eventSlug: ev.slug, location, x, y, gallery: WORLD_HERITAGE_GALLERY[hName] };
 }
 
 const RESOLVED = SITES.map(resolve).filter(Boolean);
@@ -82,6 +84,7 @@ export default function EnglishWorldHeritagePage() {
             imageUrl={s.imageUrl}
             imageType={s.type}
             credit={s.credit}
+            footer={<HeritageGallery photos={s.gallery} name={s.name} lang="en" />}
             links={[{ href: `/en/events/${s.eventSlug}`, label: "Read the related event" }]}
           >
             {s.description}

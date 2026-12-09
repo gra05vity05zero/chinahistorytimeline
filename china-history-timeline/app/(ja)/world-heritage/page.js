@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, A8AdBlock,
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { HeritageGallery } from "@/components/HeritageGallery";
+import { WORLD_HERITAGE_GALLERY } from "@/lib/worldHeritageGallery";
 
 const title = "中国の世界遺産まとめ";
 const fullTitle = `中国の世界遺産まとめ | ${SITE_NAME}`;
@@ -27,7 +29,7 @@ const SITES = [
   { eraId: "chunqiu", eventTitle: "孔子の誕生", heritageName: "曲阜", location: "山東省曲阜市", mapX: 344, mapY: 185 },
   { eraId: "qin", eventTitle: "中国統一", heritageName: "秦始皇陵", location: "{{陝西省|せんせいしょう}}西安市", mapX: 274, mapY: 189 },
   { eraId: "qin", eventTitle: "万里の長城", heritageName: "万里の長城", location: "北京市（{{八達嶺|はったつれい}}）ほか", mapX: 327, mapY: 132 },
-  { eraId: "westernhan", eventTitle: "西域へ", heritageName: "張騫", location: "{{陝西省|せんせいしょう}}漢中市城固県", mapX: 273, mapY: 209 },
+  { eraId: "westernhan", eventTitle: "西域へ", heritageName: "張騫墓", location: "{{陝西省|せんせいしょう}}漢中市城固県", mapX: 273, mapY: 209 },
   { eraId: "nanbei", eventTitle: "華北統一", heritageName: "雲岡石窟", location: "山西省大同市", mapX: 309, mapY: 149 },
   { eraId: "nanbei", eventTitle: "漢化政策", heritageName: "龍門石窟", location: "河南省{{洛陽市|らくようし}}", mapX: 310, mapY: 194 },
   { eraId: "sui", eventTitle: "大運河の建設", heritageName: "京杭大運河", location: "北京市〜{{浙江省|せっこうしょう}}{{杭州市|こうしゅうし}}", mapX: 371, mapY: 205 },
@@ -44,7 +46,7 @@ function resolveSite(spec) {
   const event = era.events.find((ev) => stripRuby(ev.title).includes(spec.eventTitle));
   const heritage = event?.heritage?.find((h) => stripRuby(h.name).includes(spec.heritageName));
   if (!heritage) return null;
-  return { ...heritage, era, eventSlug: event.slug, location: spec.location, mapX: spec.mapX, mapY: spec.mapY };
+  return { ...heritage, era, eventSlug: event.slug, location: spec.location, mapX: spec.mapX, mapY: spec.mapY, gallery: WORLD_HERITAGE_GALLERY[spec.heritageName] };
 }
 
 const RESOLVED = SITES.map(resolveSite).filter(Boolean);
@@ -153,10 +155,8 @@ export default function WorldHeritagePage() {
 
         <InArticleAd />
 
-        <div className="relative">
-          <div className="sticky top-3 z-10">
-            <ChinaMap sites={RESOLVED} />
-          </div>
+        <div>
+          <ChinaMap sites={RESOLVED} />
 
           <div className="flex flex-col gap-4">
             {RESOLVED.map((site, i) => (
@@ -203,6 +203,7 @@ export default function WorldHeritagePage() {
                     {site.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={site.credit} /></div>}
                   </div>
                 </div>
+                <HeritageGallery photos={site.gallery} name={stripRuby(site.name)} />
                 <div className="px-3 pb-3">
                   <a
                     href={`/events/${site.eventSlug}`}
