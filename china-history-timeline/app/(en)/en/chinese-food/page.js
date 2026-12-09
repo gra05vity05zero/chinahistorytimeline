@@ -1,6 +1,7 @@
 import { COLORS } from "@/lib/data";
 import { SITE_NAME_EN, bilingualAlternates } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
+import { DISH_IMAGES, dishCredit } from "@/lib/dishImages";
 import { FeaturePage, Section, Paras, DataTable, FlowList, ItemCard, cardStyle, bodyText } from "@/components/en/EnFeature";
 
 const title = "The History of Chinese Food: Where Mapo Tofu, Peking Duck and Dumplings Came From";
@@ -69,45 +70,53 @@ const HISTORY = [
 const DISHES = [
   {
     name: "Mapo tofu",
+    img: "mapo",
     meta: "Late 19th century · Chengdu, Sichuan",
     body: "Said to have been first served by the wife of the Chen family, who ran an eatery just north of Chengdu, as a cheap, spicy dish of tofu and minced beef for local laborers. Her pockmarked (ma) face gave the dish its name: “pockmarked old woman’s tofu.” In Japan it was popularized by the Sichuan-born chef Chen Kenmin, who adapted it to Japanese tastes.",
   },
   {
     name: "Peking duck",
+    img: "pekingDuck",
     meta: "Ming–Qing · from Nanjing to Beijing",
     body: "Roast duck was eaten in Nanjing, the first Ming capital, and is said to have followed the court north when the Yongle Emperor moved the capital to Beijing. Bianyifang, which claims Ming-era origins, and Quanjude, founded in 1864, are the two most famous old houses.",
     links: [{ href: "/en/events/ming--3", label: "The move of the capital to Beijing" }],
   },
   {
     name: "Dongpo pork",
+    img: "dongpo",
     meta: "Northern Song · the poet Su Shi",
     body: "Slow-braised pork belly named after the poet Su Shi, whose literary name was Dongpo. In exile at Huangzhou he wrote a verse on cooking cheap pork slowly over a low fire, and a story tells of him sharing it with the people while serving as an official in Hangzhou. The tōba-ni of Nagasaki’s shippoku cuisine is said to descend from it.",
     links: [{ href: "/en/eras/northernsong", label: "The Northern Song" }],
   },
   {
     name: "Kung pao chicken",
+    img: "kungPao",
     meta: "19th century · Ding Baozhen, governor-general of Sichuan",
     body: "Chicken stir-fried with peanuts and chilies. It is said to have been a favorite of Ding Baozhen, governor-general of Sichuan, and named after his honorary title gongbao (“palace guardian”). Using both chilies and peanuts from the Americas, it is a dish only possible after the Ming.",
   },
   {
     name: "Dumplings (jiaozi)",
+    img: "jiaozi",
     meta: "Tang at the latest",
     body: "A famous legend credits Zhang Zhongjing, an Eastern Han physician, who wrapped mutton and medicinal herbs in dough for villagers with frostbitten ears. The firm evidence is the real dumplings found in Tang tombs at Turpan. In China boiled dumplings are the standard; pan-fried gyōza became the star only in post-war Japan.",
   },
   {
     name: "Mantou (steamed buns)",
+    img: "mantou",
     meta: "A Three Kingdoms legend",
     body: "A story recorded in Song-dynasty books says Zhuge Liang, returning from his southern campaign, calmed a river spirit by offering dough wrapped around meat in place of human heads. Today mantou means a plain steamed bun, while filled buns are baozi.",
     links: [{ href: "/en/eras/sanguo", label: "The Three Kingdoms" }],
   },
   {
     name: "Youtiao (fried dough sticks)",
+    img: "youtiao",
     meta: "A Southern Song legend",
     body: "The breakfast staple is said to represent Qin Hui — the chancellor who had the general Yue Fei put to death on false charges — and his wife: two strips of dough stuck together and thrown into hot oil. It was once called youzha hui, “Qin Hui fried in oil.”",
     links: [{ href: "/en/eras/southernsong", label: "The Southern Song" }],
   },
   {
     name: "Tofu",
+    img: "tofu",
     meta: "Han legend · recorded from the Song",
     body: "Legend credits Liu An, Prince of Huainan under the Western Han, with inventing tofu, but it first appears in reliable texts only at the start of the Song. It is thought to have reached Japan in the Nara or Heian period with envoys and monks returning from Tang China.",
   },
@@ -153,7 +162,7 @@ export default function EnglishChineseFoodPage() {
         </p>
         <div className="flex flex-col gap-3">
           {DISHES.map((d) => (
-            <ItemCard key={d.name} title={d.name} meta={d.meta} links={d.links}>
+            <ItemCard key={d.name} title={d.name} meta={d.meta} links={d.links} imageUrl={DISH_IMAGES[d.img]?.imageUrl} credit={dishCredit(d.img, "en")}>
               {d.body}
             </ItemCard>
           ))}
