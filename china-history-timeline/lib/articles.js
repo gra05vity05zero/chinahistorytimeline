@@ -11,6 +11,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/eras", label: "中国の王朝・時代一覧" },
       { href: "/timeline", label: "スクロールで辿る中国史年表" },
       { href: "/japan-china-timeline", label: "日本史・中国史 対照年表" },
+      { href: "/japan-china-relations", label: "日中交流史（金印・遣唐使・元寇）" },
       { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？" },
       { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表" },
       { href: "/world-china-timeline", label: "中国史・世界史 対照年表" },

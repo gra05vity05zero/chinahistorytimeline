@@ -93,6 +93,7 @@ export default {
   ],
 
   related: [
+    { href: "/japan-china-relations", label: "日中交流史", note: "{{小野妹子|おののいもこ}}の{{遣隋使|けんずいし}}と{{煬帝|ようだい}}" },
     { href: "/tyrants", label: "中国の暴君・暗君ランキング", note: "{{煬帝|ようだい}}は何をしたのか" },
     { href: "/suitang-battles", label: "隋唐・五代 合戦マップ", note: "{{陳|ちん}}の平定や{{高句麗|こうくり}}遠征を地図で" },
     { href: "/emperors#sui", label: "{{隋|ずい}}の歴代{{皇帝|こうてい}}", note: "文帝・{{煬帝|ようだい}}・{{恭帝|きょうてい}}" },

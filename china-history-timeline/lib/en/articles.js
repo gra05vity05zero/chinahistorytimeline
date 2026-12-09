@@ -13,6 +13,7 @@ const CATEGORIES = [
       { href: "/en/eras", title: "All Dynasties and Eras", blurb: "The 24 dynasties and periods of Chinese history, one page each.", seal: "代" },
       { href: "/en/timeline", title: "Scroll Through the Timeline", blurb: "Every era and event in order, with a short summary of each.", seal: "年" },
       "japan-china-timeline",
+      "japan-china-relations",
       "europe-china-timeline",
       "world-china-timeline",
       "qin-fall",

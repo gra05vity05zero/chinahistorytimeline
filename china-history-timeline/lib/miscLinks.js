@@ -12,6 +12,7 @@ export const MISC_SECTIONS = [
       { href: "/quiz", label: "中国史クイズ" },
       { href: "/glossary", label: "中国史の用語集" },
       { href: "/japan-china-timeline", label: "日本史・中国史 対照年表" },
+      { href: "/japan-china-relations", label: "日中交流史" },
       { href: "/china-japan-eras", label: "中国の◯◯時代、日本は何時代？" },
       { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表" },
       { href: "/world-china-timeline", label: "中国史・世界史 対照年表" },

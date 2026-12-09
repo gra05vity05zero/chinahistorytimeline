@@ -17,6 +17,7 @@ const CATEGORIES = [
       ["quiz", "Chinese history quiz"],
       ["glossary", "Glossary"],
       ["japan-china-timeline", "Japan–China timeline"],
+      ["japan-china-relations", "Japan–China relations"],
       ["europe-china-timeline", "Europe–China timeline"],
       ["world-china-timeline", "World–China timeline"],
       ["printable-timeline", "Printable timeline"],

@@ -20,6 +20,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/idioms`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/year-mnemonics`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/japan-china-timeline`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/japan-china-relations`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/china-japan-eras`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/europe-china-timeline`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/world-china-timeline`, changeFrequency: "yearly", priority: 0.6 },
