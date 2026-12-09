@@ -37,6 +37,18 @@ export function generateStaticParams() {
   );
 }
 
+// 人物カード用の短い紹介文（description）だけだと50字に満たない人物がいる。
+// その場合は伝記本文の冒頭から文を足して、検索結果に出る説明を80字前後にそろえる。
+function withBioLead(description, bio) {
+  if (!bio || description.length >= 70) return description;
+  let out = description;
+  for (const s of stripRuby(bio.split("\n\n")[0]).split(/(?<=。)/)) {
+    if (out.length >= 80 || out.length + s.length > 160) break;
+    out += s;
+  }
+  return out;
+}
+
 export function generateMetadata({ params }) {
   const found = findPerson(params.eraId, decodeURIComponent(params.personName));
   if (!found) return {};
@@ -44,7 +56,7 @@ export function generateMetadata({ params }) {
   const name = stripRuby(person.name);
   // 検索される呼び名が見出しの表記と違う人物（例: 唐太宗→李世民）は、データ側のseoTitleを優先する
   const title = person.seoTitle ?? `${name}とは？生涯と業績`;
-  const description = stripRuby(leadWithSubject(personSubject(person), person.description));
+  const description = withBioLead(stripRuby(leadWithSubject(personSubject(person), person.description)), person.bio);
   const path = `/people/${era.id}/${personSlug(person.name)}`;
   const image = { title: `${name}とは？`, subtitle: "生涯と業績", kicker: `${stripRuby(era.name)}の人物`, seal: era.seal };
   // 英語版の人物ページがある人物は hreflang で対にする（英語版はURLの人物名が英語表記）

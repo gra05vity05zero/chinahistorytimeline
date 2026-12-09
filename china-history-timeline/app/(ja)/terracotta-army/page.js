@@ -19,7 +19,7 @@ export const metadata = {
 
 const qinEra = ERAS.find((e) => e.id === "qin");
 const unificationEvent = qinEra?.events.find((ev) => stripRuby(ev.title).includes("中国統一"));
-const heritageItems = unificationEvent?.heritage?.filter((h) => ["{{兵馬俑|へいばよう}}", "{{秦始皇陵|しんしこうていりょう}}", "{{始皇帝|しこうてい}}"].some((k) => stripRuby(h.name).includes(k))) || [];
+const heritageItems = unificationEvent?.heritage?.filter((h) => ["兵馬俑", "秦始皇陵", "始皇帝"].some((k) => stripRuby(h.name).includes(k))) || [];
 
 export default function TerracottaArmyPage() {
   return (

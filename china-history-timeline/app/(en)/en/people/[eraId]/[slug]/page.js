@@ -19,7 +19,10 @@ export function generateMetadata({ params }) {
   const found = findPersonEn(params.eraId, params.slug);
   if (!found) return {};
   const { era, person } = found;
-  const title = `${person.name}: Life and Achievements`;
+  // Two people romanize to the same name (Lu Xun the Wu general, Lu Xun the writer): add the era so their titles differ.
+  const sameName = getPeopleByEraEn().flatMap(({ people }) => people).filter((p) => p.name === person.name).length;
+  const label = sameName > 1 ? `${person.name} (${era.name})` : person.name;
+  const title = `${label}: Life and Achievements`;
   const description = leadSentencesEn(`${person.description} ${person.bio.split("\n\n")[0]}`);
   const jaPath = `/people/${era.id}/${person.jaSlug}`;
   return {
