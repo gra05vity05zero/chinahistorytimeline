@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, A8AdBlock,
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { HeritageGallery } from "@/components/HeritageGallery";
+import { CASTLE_GALLERY } from "@/lib/castleGallery";
 
 const title = "中国の城まとめ";
 const fullTitle = `中国の城まとめ | ${SITE_NAME}`;
@@ -22,14 +24,39 @@ export const metadata = {
 // location: 所在地情報 / mapX,mapY: 下の地図(viewBox 0 0 500 366)上での位置。
 // 実際の経緯度を/world-heritageと同じ図法（緯度補正付き正距円筒図法）で投影した座標を基準にしている。
 const SITES = [
-  { eraId: "neolithic", eventTitle: "竜山", heritageName: "城子崖", location: "山東省{{章丘県|しょうきゅうけん}}", mapX: 348, mapY: 175 },
-  { eraId: "shang", eventTitle: "殷の建国", heritageName: "鄭州商城", location: "河南省{{鄭州市|ていしゅうし}}", mapX: 319, mapY: 193 },
-  { eraId: "chunqiu", eventTitle: "覇者となる", heritageName: "斉国故城", location: "山東省{{淄博市|しはくし}}{{臨淄区|りんしく}}", mapX: 354, mapY: 174 },
-  { eraId: "qin", eventTitle: "万里の長城の修築", heritageName: "万里の長城", location: "北京市（{{八達嶺|はったつれい}}）ほか", mapX: 327, mapY: 132 },
-  { eraId: "nanbei", eventTitle: "劉宋の建国", heritageName: "建康城遺跡", location: "{{江蘇省|こうそしょう}}南京市", mapX: 358, mapY: 218 },
-  { eraId: "ming", eventTitle: "北京遷都", heritageName: "紫禁城", location: "北京市", mapX: 340, mapY: 145 },
-  { eraId: "ming", eventTitle: "土木の変", heritageName: "土木堡遺跡", location: "河北省{{懐来県|かいらいけん}}", mapX: 333, mapY: 141 },
-  { eraId: "qing", eventTitle: "清の北京入城", heritageName: "山海関", location: "河北省{{秦皇島市|しんこうとうし}}", mapX: 365, mapY: 144 },
+  { eraId: "neolithic", eventTitle: "竜山", heritageName: "城子崖", detail: "1928年に発見され、1930〜31年に中国の研究者の手で本格的に{{発掘|はっくつ}}された、中国考古学の出発点ともいえる遺跡。ここで出土した薄く光沢のある{{黒陶|こくとう}}にちなみ、{{竜山|りゅうざん}}文化は「黒陶文化」とも呼ばれる。1990年前後の再調査では、竜山文化期の城壁が{{版築|はんちく}}（土を突き固めて層を重ねる工法）で築かれていたことが確かめられ、王朝が生まれる前から、守りを固めた集落が現れていたことを示している。", location: "山東省{{章丘県|しょうきゅうけん}}", mapX: 348, mapY: 175 },
+  { eraId: "shang", eventTitle: "殷の建国", heritageName: "鄭州商城", detail: "{{殷|いん}}（{{商|しょう}}）前期の都の跡で、城壁の周囲は約7キロメートルに及ぶ。{{版築|はんちく}}で築かれた城壁は今も鄭州市の市街地のなかに土手のように残っており、約3600年前の城壁を街中で見ることができる。{{湯王|とうおう}}が都とした「{{亳|はく}}」にあたるとする説と、のちの{{仲丁|ちゅうてい}}が移した「{{隞|ごう}}」にあたるとする説があり、議論が続いている。", location: "河南省{{鄭州市|ていしゅうし}}", mapX: 319, mapY: 193 },
+  { eraId: "chunqiu", eventTitle: "覇者となる", heritageName: "斉国故城", detail: "春秋・戦国時代の強国・{{斉|せい}}の都、{{臨淄|りんし}}の跡。大きな大城と、その南西にある宮殿のための小城という二つの城壁都市からなり、あわせた周囲は約20キロメートルに達する。『{{戦国策|せんごくさく}}』は臨淄に7万戸が暮らし、人々の肩がふれあうほどにぎわったと伝える。戦国時代には{{稷下|しょっか}}の{{学宮|がくきゅう}}が置かれ、諸子百家の学者たちが集まった。周辺の王侯の墓からは、多くの馬を{{殉葬|じゅんそう}}した{{殉馬坑|じゅんばこう}}も見つかっている。", location: "山東省{{淄博市|しはくし}}{{臨淄区|りんしく}}", mapX: 354, mapY: 174 },
+  { eraId: "qin", eventTitle: "万里の長城の修築", heritageName: "万里の長城", detail: "戦国時代の各国が築いた長城を、中国を統一した{{始皇帝|しこうてい}}がつなぎ合わせ、北方の{{匈奴|きょうど}}に備えたのが始まりとされる。ただし秦の長城の多くは土を突き固めたもので、今日よく知られるレンガ造りの長城は、モンゴル勢力の{{侵入|しんにゅう}}に備えて明代に築き直されたものだ。2012年に中国政府が公表した調査では、歴代の長城を合わせた総延長は約2万1千キロメートルとされている。", location: "北京市（{{八達嶺|はったつれい}}）ほか", mapX: 327, mapY: 132 },
+  { eraId: "nanbei", eventTitle: "劉宋の建国", heritageName: "建康城遺跡", detail: "三国の{{呉|ご}}が「{{建業|けんぎょう}}」として都を置いて以来、東晋と南朝の宋・{{斉|せい}}・{{梁|りょう}}・{{陳|ちん}}が都とした「六朝の都」で、現在の南京にあたる。梁の時代には人口が百万を超えたともいわれ、{{唐|とう}}の詩人{{杜牧|とぼく}}が「南朝四百八十寺」と{{詠|よ}}んだように仏教寺院が立ち並んだ。589年に{{隋|ずい}}が陳を{{滅|ほろ}}ぼすと都は徹底的に壊され、その姿は地下に{{埋|う}}もれた。現在の南京に残る城壁は、のちの明代に築かれたものである。", location: "{{江蘇省|こうそしょう}}南京市", mapX: 358, mapY: 218 },
+  { eraId: "ming", eventTitle: "北京遷都", heritageName: "紫禁城", detail: "明の{{永楽帝|えいらくてい}}が北京への{{遷都|せんと}}にあわせて築かせ、1420年に完成した{{宮城|きゅうじょう}}。以後、明と清の歴代皇帝がここに住み、政治を行った。高さ約10メートルの城壁と幅52メートルの{{堀|ほり}}に囲まれ、敷地は約72万平方メートルに及ぶ。1911年の辛亥革命で清が倒れたのちも、退位した{{溥儀|ふぎ}}がしばらく奥の宮殿に住み続け、1925年に{{故宮|こきゅう}}博物院として公開された。", location: "北京市", mapX: 340, mapY: 145 },
+  { eraId: "ming", eventTitle: "土木の変", heritageName: "土木堡遺跡", detail: "北京の北西約100キロメートル、{{居庸関|きょようかん}}の外側にあった小さな{{城塞|じょうさい}}（{{堡|ほ}}）。1449年、{{宦官|かんがん}}{{王振|おうしん}}にすすめられてオイラト{{討伐|とうばつ}}に出た明の{{正統帝|せいとうてい}}は、退却の途中でこの地に追い詰められ、水の乏しい場所で包囲されて大敗し、皇帝自身が{{捕虜|ほりょ}}となった。この「土木の変」ののち、{{于謙|うけん}}らが新たな皇帝を立てて北京を守り抜いたが、明はこれ以後、北方の守りを固める方針に転じ、長城の大規模な修築へと向かっていく。", location: "河北省{{懐来県|かいらいけん}}", mapX: 333, mapY: 141 },
+  { eraId: "qing", eventTitle: "清の北京入城", heritageName: "山海関", detail: "1381年、明の将軍{{徐達|じょたつ}}が築いた関所で、北の{{燕山|えんざん}}と南の{{渤海|ぼっかい}}にはさまれた狭い通り道をふさぐ{{要衝|ようしょう}}にある。東門の{{楼閣|ろうかく}}に掲げられた「天下第一関」の{{額|がく}}で知られ、近くには長城が海に突き出す「{{老龍頭|ろうりゅうとう}}」がある。1644年、{{李自成|りじせい}}の軍が北京を落とすと、山海関を守っていた{{呉三桂|ごさんけい}}は清軍に関を開いて手を結び、清が中国本土へ入る道が開かれた。", location: "河北省{{秦皇島市|しんこうとうし}}", mapX: 365, mapY: 144 },
+];
+
+// 一覧のあとに置く解説。中国の「城」とは何か、どう築かれたかを補う
+const GUIDE = [
+  {
+    "title": "中国の「城」は町を囲む城壁",
+    "body": [
+      "日本で「城」というと{{天守|てんしゅ}}のある大名の{{居城|きょじょう}}を思い浮かべますが、中国語の「城」はもともと町を囲む城壁、あるいは城壁に囲まれた町そのものを指します。都や地方の役所が置かれた町は四方を城壁で囲まれ、城門は夜になると閉ざされました。",
+      "都市を意味する「城市」という言葉や、万里の長城の「城」も、この城壁のことです。城壁の内側に人々が暮らす町全体が守られていた点が、武士の{{拠点|きょてん}}として築かれた日本の城との大きなちがいです。"
+    ]
+  },
+  {
+    "title": "土を突き固めて築く「{{版築|はんちく}}」",
+    "body": [
+      "古代中国の城壁の多くは、板で枠を作り、その中に土を入れて突き棒で固め、層を重ねていく「{{版築|はんちく}}」という工法で築かれました。新石器時代の城子崖や{{殷|いん}}の鄭州商城の城壁もこの工法によるもので、断面には突き固めた土の薄い層が{{縞|しま}}模様のように残っています。",
+      "外側をレンガで{{覆|おお}}った{{堅固|けんご}}な城壁が広く築かれるようになるのは、主に明代になってからです。今日わたしたちが目にする北京や南京の城壁、レンガ造りの万里の長城の多くは、この時代のものです。"
+    ]
+  },
+  {
+    "title": "都を守る城壁と、国境を守る長城",
+    "body": [
+      "中国の城塞は、大きく分けると、都や町を守る城壁と、国境や{{要衝|ようしょう}}を守る長城・関所の二つがあります。都の城壁は王朝の{{権威|けんい}}の象徴でもあり、{{隋|ずい}}が六朝の都・建康を壊したように、王朝が交代すると前の都が{{徹底的|てっていてき}}に壊されることもありました。",
+      "一方、長城や関所は北方の遊牧民との{{攻防|こうぼう}}の最前線でした。明の皇帝が捕らえられた土木の変や、山海関を通った清軍の{{入関|にゅうかん}}のように、ときに王朝の運命を左右する出来事の舞台となっています。"
+    ]
+  }
 ];
 
 function resolveSite(spec) {
@@ -38,7 +65,7 @@ function resolveSite(spec) {
   const event = era.events.find((ev) => stripRuby(ev.title).includes(spec.eventTitle));
   const heritage = event?.heritage?.find((h) => stripRuby(h.name).includes(spec.heritageName));
   if (!heritage) return null;
-  return { ...heritage, era, eventSlug: event.slug, location: spec.location, mapX: spec.mapX, mapY: spec.mapY };
+  return { ...heritage, era, eventSlug: event.slug, location: spec.location, detail: spec.detail, gallery: CASTLE_GALLERY[spec.heritageName], mapX: spec.mapX, mapY: spec.mapY };
 }
 
 const RESOLVED = SITES.map(resolveSite).filter(Boolean);
@@ -194,6 +221,12 @@ export default function ChinaCastlesPage() {
                     {site.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={site.credit} /></div>}
                   </div>
                 </div>
+                {site.detail && (
+                  <p className="px-3 pb-3" style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
+                    <RubyText text={site.detail} />
+                  </p>
+                )}
+                <HeritageGallery photos={site.gallery} name={stripRuby(site.name)} />
                 <div className="px-3 pb-3">
                   <a
                     href={`/events/${site.eventSlug}`}
@@ -206,6 +239,19 @@ export default function ChinaCastlesPage() {
             ))}
           </div>
         </div>
+
+        {GUIDE.map((g) => (
+          <section key={g.title} style={{ marginTop: 32 }}>
+            <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink, marginBottom: 10 }}>
+              <RubyText text={g.title} />
+            </h2>
+            {g.body.map((t, i) => (
+              <p key={i} style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 10 }}>
+                <RubyText text={t} />
+              </p>
+            ))}
+          </section>
+        ))}
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>

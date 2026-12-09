@@ -10,9 +10,12 @@ export function HeritageGallery({ photos, name, lang = "ja" }) {
       {photos.map((p, i) => (
         <figure key={p.imageUrl} style={{ margin: 0 }}>
           <div style={{ aspectRatio: "4 / 3", backgroundColor: "#EFE7D0", border: `1px solid ${COLORS.mist}`, overflow: "hidden" }}>
-            <HeritageThumb imageUrl={p.imageUrl} name={lang === "ja" ? `${name}の写真${i + 1}` : `${name}, photo ${i + 1}`} type="building" objectPosition="center" />
+            <HeritageThumb imageUrl={p.imageUrl} name={p.caption?.[lang] || (lang === "ja" ? `${name}の写真${i + 1}` : `${name}, photo ${i + 1}`)} type="building" objectPosition="center" />
           </div>
-          <figcaption style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 3, lineHeight: 1.4 }}>{galleryCredit(p, lang)}</figcaption>
+          <figcaption style={{ marginTop: 3, lineHeight: 1.4 }}>
+            {p.caption?.[lang] && <div style={{ fontSize: 11, color: COLORS.inkSoft }}>{p.caption[lang]}</div>}
+            <div style={{ fontSize: 9.5, color: COLORS.mist }}>{galleryCredit(p, lang)}</div>
+          </figcaption>
         </figure>
       ))}
     </div>
