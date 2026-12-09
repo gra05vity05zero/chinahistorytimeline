@@ -43,8 +43,8 @@ export const HERITAGE_LABEL_EN = {
 export function translateCredit(credit) {
   if (!credit) return credit;
   const text = stripRuby(credit);
-  const photo = text.match(/写真:\s*(.+)$/);
-  const core = photo ? `Photo: ${photo[1]}` : text.slice(text.indexOf("Wikimedia Commons"));
+  const photo = text.match(/(写真|地図):\s*(.+)$/);
+  const core = photo ? `${photo[1] === "地図" ? "Map" : "Photo"}: ${photo[2]}` : text.slice(text.indexOf("Wikimedia Commons"));
   return core
     .replace(/パブリックドメイン/g, "public domain")
     .replace(/陝西歴史博物館/g, "Shaanxi History Museum")

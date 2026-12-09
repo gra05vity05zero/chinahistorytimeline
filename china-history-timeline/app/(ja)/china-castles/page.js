@@ -146,10 +146,8 @@ export default function ChinaCastlesPage() {
 
         <InArticleAd />
 
-        <div className="relative">
-          <div className="sticky top-3 z-10">
-            <ChinaMap sites={RESOLVED} />
-          </div>
+        <div>
+          <ChinaMap sites={RESOLVED} />
 
           <div className="flex flex-col gap-4">
             {RESOLVED.map((site, i) => (
