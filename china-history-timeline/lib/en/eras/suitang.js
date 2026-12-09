@@ -127,6 +127,7 @@ export default {
         heritage: [
           ["Emperor Taizong of Tang (Li Shimin)", "Second emperor of Tang. Taking the throne after the Xuanwu Gate Incident, he employed able ministers and created the stable “Reign of Zhenguan,” one of the most celebrated reigns in Chinese history."],
           ["Zhaoling Mausoleum", "Taizong’s tomb in Shaanxi, known for the reliefs of the “Six Steeds of Zhaoling,” the horses he rode in the founding wars (some now in a U.S. museum)."],
+          ["Empress Zhangsun", "Empress of Emperor Taizong of Tang (Li Shimin). She stood by her husband on the eve of the Xuanwu Gate Incident, and as empress she restrained the power of her own relatives and protected outspoken ministers such as Wei Zheng. She is remembered as one of the wisest empresses in Chinese history."],
         ],
       },
       "tang--2": {
@@ -153,6 +154,9 @@ export default {
         heritage: [
           ["Wu Zetian", "Empress of Tang Gaozong who became emperor herself — the only female emperor in Chinese history. She ruled in her own way, for instance by promoting examination-recruited officials."],
           ["Qianling Mausoleum", "The joint tomb of Wu Zetian and Gaozong, known for mysteries such as the “Wordless Stele,” which bears no inscription."],
+          ["Emperor Gaozong of Tang (Li Zhi)", "Third emperor of the Tang and ninth son of Emperor Taizong. He made Wu Zhao, a consort from his father’s palace, his empress (the future Wu Zetian), and in his later years, being ill, left much of the government to her. During his reign Baekje and Goguryeo were destroyed and Tang territory reached its greatest extent."],
+          ["Princess Taiping", "Daughter of Emperor Gaozong of Tang and Wu Zetian. Her mother’s favorite, she helped overthrow Empress Wei and gained immense power, filling most of the chief ministerships with her own faction. But she clashed with her nephew Emperor Xuanzong, lost, and was ordered to take her own life."],
+          ["Shangguan Wan'er", "Tang court lady and poet. After her grandfather was killed by Wu Zetian she became a palace slave, but Wu Zetian discovered her literary talent and put her in charge of drafting edicts. Called the “female chancellor,” she led the poetic circle of the court, but was killed in the coup of 710."],
         ],
       },
       "tang--5": {
@@ -174,6 +178,7 @@ export default {
           "Zhu Quanzhong (Zhu Wen), who had once joined Huang Chao’s rebels, later went over to the Tang and helped suppress the revolt, in the process becoming the most powerful military governor of all. In 903 he wiped out the eunuchs, in 904 forced the move of the capital from Chang’an to Luoyang, assassinated Emperor Zhaozong and installed the boy Emperor Ai, making the Tang court a complete puppet. In 907 he took the throne from Emperor Ai through the form of abdication and made himself emperor of a dynasty he named Later Liang. The Tang, which had lasted 289 years since 618, was gone in name and fact, and for the next half-century China plunged into the fragmentation known as the Five Dynasties and Ten Kingdoms.",
         heritage: [
           ["Zhu Quanzhong (Zhu Wen)", "The most powerful military governor of the late Tang. By deposing the emperor and founding Later Liang he ended the Tang, opening half a century of division under the Five Dynasties and Ten Kingdoms."],
+          ["Huang Chao", "Leader of the Huang Chao Rebellion at the end of the Tang. A salt smuggler who joined the revolt after failing the imperial examinations, he fought his way across China, took the capital Chang’an in 880 and proclaimed himself emperor. The rebellion was put down, but the Tang never recovered, and his former officer Zhu Quanzhong later ended the dynasty."],
         ],
       },
     },

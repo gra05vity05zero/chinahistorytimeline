@@ -420,4 +420,63 @@ export default {
       "Dies",
     ],
   },
+  "tang/長孫皇后": {
+    bio: "Empress Zhangsun was the daughter of the Sui general Zhangsun Sheng, and the Tang statesman Zhangsun Wuji was her elder brother. Losing her father young, she was raised by a maternal uncle. In 613 she married Li Shimin, second son of Li Yuan. In 626, when the conflict with the crown prince Li Jiancheng came to a head and Li Shimin struck down his brothers at the Xuanwu Gate, she is said to have gone in person to encourage the officers and men, rousing their spirits. When Li Shimin took the throne, she was made empress.\n\nAs empress she kept to a frugal life, and when Taizong asked her opinion on government she declined to interfere, saying that “a hen crowing at dawn” brings ill fortune to a household. She also strongly opposed her brother Zhangsun Wuji being given high office, warning that it would invite domination by the empress’s family. Once, when Taizong came back from court in a rage after a stern rebuke from Wei Zheng, vowing that he would kill “that country bumpkin” one day, the empress changed into her ceremonial robes and offered him congratulations: “Ministers can speak frankly only because their ruler is wise.” His anger, it is said, melted away. She is credited with compiling the Precepts for Women, a collection of the deeds of earlier empresses and consorts. When she was dying of illness in 636, she left instructions that no amnesty or Buddhist rites be held for her sake and that her tomb be kept simple. Taizong grieved deeply and built a tall lookout tower in the palace from which to gaze at Zhaoling, where she lay; but when Wei Zheng gently rebuked him by remarking, “I thought Your Majesty was looking at your father’s tomb,” he is said to have had it torn down. Her children included Li Chengqian, Li Tai and Li Zhi, the future Emperor Gaozong.",
+    life: [
+      "Born the daughter of the Sui general Zhangsun Sheng",
+      "Marries Li Shimin",
+      "Encourages the officers and men at the Xuanwu Gate Incident. Becomes empress when Li Shimin takes the throne",
+      "Gives birth to Li Zhi (the future Emperor Gaozong)",
+      "Dies of illness and is buried at Zhaoling",
+    ],
+  },
+  "tang/唐高宗": {
+    bio: "Li Zhi was the son of Emperor Taizong of Tang and Empress Zhangsun, Taizong’s ninth son. Gentle and filial, he was not in line for the throne. But in 643 his elder brother, the crown prince Li Chengqian, was deposed for plotting rebellion, and another brother, Li Tai, was set aside as well for his part in the succession struggle, so with the backing of his uncle Zhangsun Wuji, Li Zhi was made crown prince. When his father died in 649 he took the throne and, assisted by Zhangsun Wuji, Chu Suiliang and others, continued his father’s policies; the early years of his reign are known, after the era name, as the “Yonghui Reign.”\n\nGaozong brought back to the palace Wu Zhao, his father’s consort, who had become a nun at Ganye Temple after Taizong’s death, and made her his favorite. In 655, overriding the strong opposition of Zhangsun Wuji, Chu Suiliang and others, he deposed Empress Wang and made Wu Zhao empress; the decisive word is said to have come from the senior minister Li Ji: “This is Your Majesty’s family matter. There is no need to ask outsiders.” In 659 Zhangsun Wuji too was disgraced and driven to suicide. Abroad, allied with Silla, Tang destroyed Baekje in 660, defeated the navy of Wa (Japan), which had come to help restore Baekje, at the Battle of Baekgang in 663, and destroyed Goguryeo in 668, bringing Tang territory to its greatest extent. But Gaozong suffered from youth from a dizziness known as “wind illness,” and from around 660 he left much of the government to Empress Wu. In time the two were called the “Two Sages,” and in 674 Gaozong took the title “Heavenly Emperor” and the empress “Heavenly Empress.” He died at Luoyang in 683 and was later buried with Wu Zetian at the Qianling Mausoleum.",
+    life: [
+      "Born the son of Emperor Taizong and Empress Zhangsun",
+      "Becomes crown prince after his brother Li Chengqian is deposed",
+      "Takes the throne on Taizong’s death",
+      "Deposes Empress Wang and makes Wu Zhao (the future Wu Zetian) empress",
+      "Brings down Zhangsun Wuji",
+      "Allied with Silla, destroys Baekje",
+      "Defeats the allied forces of Wa (Japan) and Baekje at the Battle of Baekgang",
+      "Destroys Goguryeo",
+      "Takes the title “Heavenly Emperor,” with Empress Wu as “Heavenly Empress”",
+      "Dies at Luoyang",
+    ],
+  },
+  "tang/太平公主": {
+    bio: "Princess Taiping was the youngest daughter of Emperor Gaozong of Tang and Wu Zetian, born around 665. In 670, nominally to pray for the soul of her maternal grandmother, she became a Daoist nun while still a child and received the religious name “Taiping.” Later, when Tibet asked for a princess in marriage, the request is said to have been declined on the grounds that she had already taken religious vows. In 681 she married Xue Shao, of a distinguished family, in a lavish wedding, but in 688 he died in prison, implicated in a revolt by imperial princes. In 690, the year her mother became emperor, she remarried, to Wu Youji of her mother’s clan. Closely resembling her mother in looks and temperament, she was Wu Zetian’s especial favorite and became involved in politics.\n\nIn 705 she joined the coup against the ailing Wu Zetian’s favorites, the Zhang brothers, and when her brother Emperor Zhongzong was restored she received the title “Princess Taiping Who Guards the State.” In 710, when Zhongzong died suddenly and his empress, Empress Wei, and her daughter Princess Anle tried to seize power, Princess Taiping joined her nephew Li Longji (the future Emperor Xuanzong) to destroy them and placed her brother Ruizong on the throne. Ruizong consulted his sister on every important matter of state, and her power was such that five of the seven chief ministers came from her faction. But she clashed ever more fiercely with the able and popular crown prince Li Longji, and when he took the throne in 712 she plotted to depose him. In 713 Xuanzong struck first and swept away her faction; Princess Taiping fled to a monastery and was then ordered to die in her own home. Her vast fortune was confiscated, and it is said that it took years even to finish counting it.",
+    life: [
+      "Born the daughter of Emperor Gaozong and Wu Zetian",
+      "Becomes a Daoist nun and receives the name “Taiping”",
+      "Marries Xue Shao",
+      "Her mother becomes emperor. She remarries, to Wu Youji",
+      "Joins the coup of 705 and receives the title “Princess Taiping Who Guards the State”",
+      "With Li Longji, overthrows Empress Wei and places her brother Ruizong on the throne",
+      "Emperor Xuanzong strikes first and sweeps away her faction; she is ordered to die",
+    ],
+  },
+  "tang/上官婉児": {
+    bio: "Shangguan Wan’er was the granddaughter of Shangguan Yi, a chief minister under Emperor Gaozong. In 664 Shangguan Yi, at the command of a Gaozong angered by Empress Wu’s (the future Wu Zetian’s) domination, drafted an edict deposing her; when the empress learned of it, he was put to death and his family punished. The newborn Wan’er was sent with her mother to the palace slave quarters. Studying diligently under her mother, Wan’er as a young girl had her literary talent recognized by Wu Zetian — the very woman who had killed her grandfather — and was given a post handling palace documents.\n\nWhen Wu Zetian became emperor, Shangguan Wan’er was entrusted with drafting edicts and handling memorials, and because she was so deeply involved at the heart of government she was called the “female chancellor.” When Zhongzong was restored in 705 she became one of his high-ranking consorts and continued to handle edicts. She also frequently presided over poetry gatherings at court, judging the poems of the officials, and led the court poetry of the early Tang. At the same time she allied with Empress Wei, Wu Sansi and others and was drawn into factional struggles. In 710, in the coup in which Li Longji (the future Emperor Xuanzong) destroyed Empress Wei’s faction after Zhongzong’s death, she produced a draft of the late emperor’s will that she had prepared and begged for mercy, but was refused and beheaded. In 2013 her tomb and epitaph were discovered at Xianyang in Shaanxi, attracting wide attention.",
+    life: [
+      "Born. Her grandfather Shangguan Yi is executed, and she becomes a palace slave with her mother",
+      "Wu Zetian recognizes her literary talent and gives her a post handling palace documents",
+      "Becomes a high-ranking consort of Zhongzong after his restoration",
+      "Beheaded by Li Longji’s troops in the coup of 710",
+    ],
+  },
+  "tang/黄巣": {
+    bio: "Huang Chao came from Yuanju in Caozhou (in present-day Shandong), from a family of salt smugglers. In the later Tang the government, short of money, had made salt a state monopoly sold at high prices, and smuggling flourished. Huang Chao was a fine horseman and archer and had some learning; he sat the imperial examinations several times but never passed. A chrysanthemum poem he is said to have written after failing — “When autumn comes, on the eighth day of the ninth month, after my flower blooms, all other flowers will die” — is remembered as a foreshadowing of his rebellion.\n\nIn 875, when his fellow salt smuggler Wang Xianzhi rebelled, Huang Chao rose in support. When Wang Xianzhi was killed in 878, Huang Chao became leader of the rebels, styling himself “Heaven-Storming Generalissimo.” Plundering as he went, he fought his way south and in 879 took the international port of Guangzhou, where many foreign merchants were killed — an event recorded even in Arabic sources. Then he turned north, taking Luoyang and then Chang’an in 880, while Emperor Xizong fled to Chengdu. Huang Chao proclaimed himself emperor of a state called Qi, but his rule faltered, and looting and killing continued in the capital. In 882 his general Zhu Wen (the future Zhu Quanzhong) defected to the Tang, and in 883 Huang Chao was defeated by Li Keyong, leading the Turkic Shatuo, and others, and withdrew from Chang’an. In 884, cornered at Langhu Valley near Mount Tai, he died — by his own hand or, some say, killed by his nephew. The rebellion, lasting about ten years, shattered Tang authority; regional military governors made themselves independent, opening the way for Zhu Quanzhong to end the Tang in 907.",
+    life: [
+      "Born in Yuanju, Caozhou (in present-day Shandong)",
+      "Rises in support of Wang Xianzhi’s rebellion",
+      "Becomes leader of the rebels after Wang Xianzhi’s death",
+      "Takes Guangzhou",
+      "Takes Luoyang and Chang’an and proclaims himself emperor of Qi",
+      "His general Zhu Wen (Zhu Quanzhong) defects to the Tang",
+      "Defeated by Li Keyong and others, he withdraws from Chang’an",
+      "Cornered at Langhu Valley near Mount Tai, he dies",
+    ],
+  },
 };

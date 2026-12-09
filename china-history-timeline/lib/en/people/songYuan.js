@@ -304,4 +304,22 @@ export default {
       "Attacked at Anfeng by Zhang Shicheng’s forces, he is said to have died in battle",
     ],
   },
+  "northernsong/蔡京": {
+    bio: "Cai Jing came from Xianyou in Xinghua (in present-day Fujian) and passed the highest civil examination in 1070. He rose as an official during Wang Anshi’s New Policies, but in 1086, when Sima Guang of the conservative faction became chief minister and began abolishing them, Cai Jing, then prefect of Kaifeng, restored the old labor service system within the five-day deadline, earning Sima Guang’s praise. Later, when the reformers regained power, he presented himself as one of them, and he became known as a man who read the times and changed sides.\n\nEmperor Huizong, who took the throne in 1100, admired Cai Jing’s gifts as a calligrapher and painter and made him chief minister in 1102. While proclaiming himself heir to the New Policies, Cai Jing had the names of Sima Guang, Su Shi and other conservative officials carved on steles as “Yuanyou partisans” (the Yuanyou Faction Stele), barring even their descendants from office. He also encouraged the emperor’s extravagance as befitting an age of “abundance and greatness,” and pushed the Flower and Rock Network, which shipped rare stones and trees from the south to the capital and caused great suffering. Though dismissed several times, he returned as chief minister four times; but when the Jin armies came south in 1125 and Huizong abdicated, he was denounced as the first of the “Six Traitors” who had led the state astray, and in 1126 he was banished, dying at Tanzhou (present-day Changsha, Hunan) on the way south. He was also a master calligrapher, and one theory holds that the “Cai” among the four great Song calligraphers — Su, Huang, Mi and Cai — originally meant Cai Jing, and was later replaced by his kinsman Cai Xiang out of distaste for the man.",
+    life: [
+      "Born in Xianyou, Xinghua (in present-day Fujian)",
+      "Passes the imperial examinations",
+      "As prefect of Kaifeng, helps Sima Guang restore the old system",
+      "Becomes chief minister under Emperor Huizong",
+      "Has the Yuanyou Faction Stele, listing conservative officials, set up across the realm",
+      "Banished as the first of the “Six Traitors,” he dies at Tanzhou on the way",
+    ],
+  },
+  "northernsong/宋江": {
+    bio: "Song Jiang was a real rebel leader in the reign of Emperor Huizong at the end of the Northern Song; his origins and birth date are unknown. According to the History of Song, in 1121 (the third year of Xuanhe) “the bandit Song Jiang of Huainan” and his band raided Huaiyang and other places and fought their way across the regions east of the capital and north of the Yangtze. The official Hou Meng is said to have memorialized that “Song Jiang, with thirty-six men, roams at will through the lands of Qi and Wei, and tens of thousands of government troops cannot touch him; his talents are out of the ordinary,” proposing that he be pardoned, brought over to the government and used against the rebellion of Fang La, which had broken out in the south at about the same time. The same year Zhang Shuye, prefect of Haizhou, burned the boats of Song Jiang’s band after they landed on the coast, cutting off their retreat, attacked them from ambush and forced Song Jiang to surrender. Whether Song Jiang then took part in the campaign against Fang La is unclear, as the records conflict.\n\nThe exploits of Song Jiang and his band were retold among the people from early on: the Southern Song painter Gong Kai wrote verses in praise of the thirty-six, and the story grew in Yuan-dynasty plays and storytelling. In the novel Water Margin, compiled in the Ming, Song Jiang is a minor clerk of Yuncheng county, a man of chivalry called “Timely Rain” for giving freely to anyone in need. Driven into outlawry, he becomes leader of the 108 heroes gathered at Liangshan Marsh; raising the banner of “carrying out the Way on Heaven’s behalf” while remaining loyal to the throne, he finally submits to the court and fights Fang La and others, loses many of his companions, and at last dies after treacherous ministers send him poisoned wine. Liangshan Marsh, where the story is set, was a marshland around present-day Liangshan county in Shandong.",
+    life: [
+      "Birth date and origins unknown",
+      "After fighting across Huainan and the regions east of the capital, surrenders to Zhang Shuye at Haizhou",
+    ],
+  },
 };

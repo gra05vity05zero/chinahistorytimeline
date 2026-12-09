@@ -141,6 +141,8 @@ export default {
         heritage: [
           ["Site of the Jixia Academy", "A center of learning said to have stood in the Qi capital Linzi (present-day Zibo, Shandong), where scholars of the Hundred Schools gathered to debate freely; one of China’s oldest academic institutions."],
           ["Mencius", "Confucian thinker of the Warring States period. Carrying on Confucius’s teaching, he argued that human nature is good and urged the kings of the day to rule by benevolence and righteousness rather than force — the “Kingly Way.” His sayings, collected in the Mencius, became one of the Four Books."],
+          ["Xunzi", "Confucian thinker of the late Warring States period. He taught that human nature is bad and is guided to goodness only through learning and ritual. Known for the saying that “blue comes from the indigo plant yet is bluer than it,” he counted Han Fei and Li Si among his students."],
+          ["Han Fei", "Legalist thinker of the late Warring States period and a prince of Han. A student of Xunzi, he wrote the Han Feizi, which teaches that a ruler should govern through law and statecraft. Invited by King Zheng of Qin, who admired his writings, he was undone by his fellow student Li Si and died by his own hand in prison."],
         ],
       },
       "zhanguo--3": {
@@ -150,6 +152,7 @@ export default {
         heritage: [
           ["Su Qin", "A diplomatist of the Warring States who advocated a vertical alliance of the six states against Qin and is said to have served as chancellor of all six at once."],
           ["Zhang Yi", "A diplomatist who served Qin, advocating the horizontal strategy of separate alliances to divide the other states, in rivalry with Su Qin’s vertical alliance."],
+          ["Lord Mengchang", "A member of the ruling house of Qi in the Warring States period and one of the “Four Lords,” who kept three thousand retainers. He is known from the story of escaping captivity in Qin with the help of a retainer who stole like a dog and another who could crow like a rooster."],
         ],
       },
       "zhanguo--4": {
@@ -171,6 +174,10 @@ export default {
           ["Lü Buwei", "Qin chancellor at the end of the Warring States period. Originally a great merchant, he backed the Qin prince Zichu, then a hostage, as “a rare commodity worth hoarding,” put him on the throne and became chancellor himself. He held power in the early years of King Zheng (the future First Emperor) and had the Lüshi Chunqiu compiled, but fell from power and took his own life."],
           ["Li Mu", "Famed general of Zhao at the end of the Warring States period. He crushed the Xiongnu on the northern frontier and later turned back invading Qin armies at Fei and Fanwu. He was Qin’s greatest obstacle, but a Qin ruse made the King of Zhao suspect him, he was killed, and the next year Zhao fell."],
           ["Wang Jian", "Famed Qin general at the end of the Warring States period. Under King Zheng (the future First Emperor) he took Handan, the capital of Zhao, attacked Yan and destroyed Chu with an army of 600,000, making him one of the generals who did most to unify the realm for Qin."],
+          ["Lao Ai", "Favorite of the queen dowager, mother of King Zheng of Qin, who entered the inner palace disguised as a eunuch. Made Marquis of Changxin, he wielded great power, but in 238 BC he rose in revolt, was crushed and executed. The affair also led to the fall of Lü Buwei."],
+          ["Lord Changping", "A senior minister of Qin said to have been a prince of Chu. He supported King Zheng of Qin, helping to crush Lao Ai’s revolt, but was later set up as king of Chu by the Chu general Xiang Yan, turned against Qin and died in defeat in 223 BC."],
+          ["Li Xin", "General of Qin at the end of the Warring States period. Young and bold, he distinguished himself pursuing Crown Prince Dan of Yan. He invaded Chu with 200,000 men but was crushingly defeated by Xiang Yan. He is known as the model for Xin, the hero of the manga Kingdom."],
+          ["Wang Ben", "General of Qin and son of the famous general Wang Jian. He destroyed Wei by flooding its capital Daliang with the waters of the Yellow River, then conquered Yan, Dai and Qi, completing Qin’s unification of the realm."],
         ],
       },
     },

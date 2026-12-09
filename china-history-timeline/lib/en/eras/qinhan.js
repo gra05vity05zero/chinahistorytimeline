@@ -45,6 +45,7 @@ export default {
         heritage: [
           ["Dazexiang Uprising Site", "The place in Suzhou, Anhui, where Chen Sheng and Wu Guang are said to have risen up, now with a memorial hall."],
           ["Chen Sheng", "Leader of the peasant revolt at the end of Qin. With Wu Guang he launched the first large-scale peasant uprising in Chinese history, sparking Qin’s fall with the words “Are kings and generals born to their rank?”"],
+          ["Wu Guang", "Leader, with Chen Sheng, of the first large-scale peasant revolt in Chinese history at the end of Qin. Marching to frontier duty, they rebelled rather than face execution for arriving late after heavy rain; when Chen Sheng became king, Wu Guang attacked Xingyang as acting king, but was killed by his own officers."],
         ],
       },
       "qin--5": {

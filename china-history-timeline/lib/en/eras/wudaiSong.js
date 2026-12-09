@@ -125,6 +125,8 @@ export default {
           ["Emperor Huizong", "Eighth Northern Song emperor. A cultured man of great talent in painting and calligraphy who created the “slender gold” script, he was politically inept; carried off by the Jin in the Jingkang Incident, he died in the north."],
           ["Along the River During the Qingming Festival", "A handscroll attributed to the painter Zhang Zeduan, depicting the bustling streets of Kaifeng before they were lost in the Jingkang Incident; a national treasure of Northern Song urban culture, now in the Palace Museum, Beijing."],
           ["Emperor Qinzong (Zhao Huan)", "Ninth and last emperor of the Northern Song. With the Jin army closing in, his father Huizong abdicated in his favor, but the next year the capital Kaifeng fell and he was carried off to the Jin with Huizong (the Jingkang Incident). He was held captive in the north for nearly thirty years until his death."],
+          ["Cai Jing", "Chief minister at the end of the Northern Song. He served Emperor Huizong as chief minister four times and, claiming the mantle of the reformers, persecuted officials of the conservative faction. His extravagances, such as the Flower and Rock Network, exhausted the state, and he appears as a villain in Water Margin. He was also a master calligrapher."],
+          ["Song Jiang", "A real rebel leader of the late Northern Song and the model for the hero of the novel Water Margin. With thirty-six companions he raided across Shandong and Huainan, but surrendered to government forces at Haizhou in 1121. In Water Margin he is the leader of the 108 heroes gathered at Liangshan Marsh."],
         ],
       },
     },
