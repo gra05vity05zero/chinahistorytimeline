@@ -21,6 +21,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/ming-fall", label: "明はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/qing-fall", label: "{{清|しん}}はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/sanguo-comparison", label: "{{魏|ぎ}}・{{呉|ご}}・{{蜀|しょく}}の{{違|ちが}}い" },
+      { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い" },
       { href: "/keju", label: "科挙とは" },
       { href: "/harem-ranks", label: "後宮の位（妃の階級）" },
       { href: "/eunuchs", label: "{{宦官|かんがん}}とは" },

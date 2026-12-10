@@ -35,6 +35,7 @@ export const MISC_SECTIONS = [
       { href: "/china-capitals", label: "歴代王朝の都一覧" },
       { href: "/dynasty-territory-map", label: "王朝の領土の変遷マップ" },
       { href: "/sanguo-comparison", label: "{{魏|ぎ}}・{{呉|ご}}・{{蜀|しょく}}の{{違|ちが}}い" },
+      { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い" },
       { href: "/harem-ranks", label: "後宮の位（妃の階級）" },
       { href: "/keju", label: "科挙とは" },
       { href: "/eunuchs", label: "{{宦官|かんがん}}とは" },

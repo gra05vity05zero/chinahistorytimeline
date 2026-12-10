@@ -39,6 +39,7 @@ const CATEGORIES = [
       ["china-capitals", "Capitals through history"],
       ["dynasty-territory-map", "Territory map"],
       ["sanguo-comparison", "Wei, Wu and Shu compared"],
+      ["sanguo-yanyi", "Romance vs. history"],
       ["harem-ranks", "Harem ranks"],
       ["keju", "Imperial examinations"],
       ["eunuchs", "Eunuchs"],

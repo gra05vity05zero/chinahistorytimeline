@@ -22,6 +22,7 @@ const CATEGORIES = [
       "ming-fall",
       "qing-fall",
       "sanguo-comparison",
+      "sanguo-yanyi",
       "keju",
       "harem-ranks",
       "eunuchs",

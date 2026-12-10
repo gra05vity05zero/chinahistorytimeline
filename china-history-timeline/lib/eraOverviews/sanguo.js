@@ -103,6 +103,7 @@ export default {
   ],
 
   related: [
+    { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い", note: "{{桃園|とうえん}}の誓い・{{赤壁|せきへき}}・空城の計は史実？" },
     { href: "/japan-china-relations", label: "日中交流史", note: "{{卑弥呼|ひみこ}}と『{{魏志倭人伝|ぎしわじんでん}}』" },
     { href: "/history-movies", label: "中国歴史映画おすすめ", note: "『レッドクリフ』と史実の{{赤壁|せきへき}}" },
     { href: "/sanguo-fall", label: "三国はなぜ{{滅亡|めつぼう}}したのか", note: "{{蜀|しょく}}・魏・{{呉|ご}}が{{晋|しん}}に統一された5つの理由" },

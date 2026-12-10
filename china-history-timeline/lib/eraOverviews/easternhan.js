@@ -102,6 +102,7 @@ export default {
   ],
 
   related: [
+    { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い", note: "{{貂蝉|ちょうせん}}と{{華雄|かゆう}}の話は創作？" },
     { href: "/japan-china-relations", label: "日中交流史", note: "{{光武帝|こうぶてい}}が{{倭|わ}}の{{奴国|なこく}}に与えた金印" },
     { href: "/tyrants", label: "中国の暴君・暗君ランキング", note: "官位を売った{{霊帝|れいてい}}" },
     { href: "/sanguo-battles", label: "三国時代 合戦マップ", note: "{{黄巾|こうきん}}の乱から{{赤壁|せきへき}}の戦いまで" },

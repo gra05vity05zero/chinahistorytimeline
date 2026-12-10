@@ -59,6 +59,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/novelists`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/sanguo-battles`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/sanguo-comparison`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/sanguo-yanyi`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/chuhan-battles`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/chunqiu-zhanguo-battles`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/suitang-battles`, changeFrequency: "yearly", priority: 0.5 },
