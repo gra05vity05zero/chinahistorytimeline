@@ -2,7 +2,7 @@ import { ERAS, stripRuby, getEraFigures, personSlug, COLORS, SITE_URL, SITE_NAME
 import { BackToTopButton, NavButton, MiscLinksSection, A8AdBlock, HeritageThumb, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
-import { WORLD_OUTLINE } from "@/lib/worldOutline";
+import XuanzangRouteMap from "@/components/XuanzangRouteMap";
 import { bilingualAlternates } from "@/lib/en";
 
 const title = "西遊記とは？あらすじ・登場人物と、モデルになった玄奘三蔵の旅をわかりやすく解説";
@@ -110,54 +110,6 @@ const FLOW = [
   { year: "664", title: "{{玄奘|げんじょう}}の死", note: "帰国後は経典の{{翻訳|ほんやく}}に{{生涯|しょうがい}}をささげ、75部1335巻を漢訳した。" },
   { year: "{{南宋|なんそう}}", title: "『{{大唐三蔵取経詩話|だいとうさんぞうしゅきょうしわ}}』", note: "{{猿|さる}}の姿をした「{{猴行者|こうぎょうじゃ}}」が三蔵を守る、現存最古の西遊記物語。", anchor: "versions" },
   { year: "1592", title: "『西遊記』の刊行", note: "現存最古の100回本「世徳堂本」が南京で刊行される。", anchor: "versions" },
-];
-
-// 地図の投影。/silk-roadの広域図（WORLD_OUTLINE）と同じ、緯度補正付き正距円筒図法（標準緯度32°）
-const project = (lon, lat) => [6.2 * (lon + 8) + 8, 271.19 - 7.3108 * (lat - 14)];
-
-// ローマ〜長安を含む範囲（経度-8°〜112°、緯度14°〜50°）の海岸線。/silk-roadのWORLD_OUTLINEと同じデータ
-// 玄奘のおおよその経路（『大唐西域記』『大慈恩寺三蔵法師伝』による）。[経度, 緯度]
-const OUTBOUND_ROUTE = [
-  [108.94, 34.26], // 長安
-  [102.64, 37.93], // 涼州
-  [95.78, 40.52], // 瓜州
-  [93.51, 42.83], // 伊吾（ハミ）
-  [89.19, 42.95], // 高昌
-  [86.57, 42.06], // 焉耆
-  [82.96, 41.72], // 亀茲
-  [78.4, 41.6], // 凌山（ベデル峠）
-  [77.3, 42.25], // イシク・クル湖
-  [75.3, 42.84], // 素葉城
-  [69.24, 41.3], // タシケント
-  [66.96, 39.65], // サマルカンド
-  [66.9, 38.3], // 鉄門
-  [66.9, 36.76], // バルフ
-  [67.83, 34.82], // バーミヤン
-  [69.2, 35.0], // カーピシー
-  [71.58, 34.01], // ガンダーラ
-  [74.8, 34.08], // カシミール
-  [77.67, 27.49], // マトゥラー
-  [79.92, 27.05], // 曲女城
-  [81.85, 25.44], // プラヤーガ
-  [85.44, 25.13], // ナーランダ
-];
-
-const RETURN_ROUTE = [
-  [85.44, 25.13], // ナーランダ
-  [79.92, 27.05], // 曲女城
-  [75.58, 31.33], // ジャーランダラ
-  [72.83, 33.75], // タキシラ
-  [69.2, 35.0], // カーピシー
-  [71.0, 36.9], // バダフシャン
-  [75.23, 37.77], // タシュクルガン（パミール）
-  [75.99, 39.47], // カシュガル
-  [77.24, 38.42], // ヤルカンド
-  [79.92, 37.11], // 于闐（ホータン）
-  [82.7, 37.0], // ニヤ
-  [89.9, 40.5], // 楼蘭
-  [94.66, 40.14], // 敦煌
-  [102.64, 37.93], // 涼州
-  [108.94, 34.26], // 長安
 ];
 
 // 地図上の地点。番号は玄奘が訪れた順
@@ -272,41 +224,76 @@ const FAQ = [
   },
 ];
 
+// 地図の文言と注記の位置（地理データは lib/xuanzangMapGeo.js）
+const MAP_TEXT = {
+  ariaLabel: "玄奘の旅の経路図",
+  scrollHint: "← 地図は左右にスクロールできます →",
+  regions: [
+    { label: "唐", lon: 105.5, lat: 31.2, size: 30 },
+    { label: "西突厥", lon: 71.5, lat: 46.2 },
+    { label: "天竺（インド）", lon: 78.5, lat: 21.5, spacing: 4 },
+    { label: "ペルシア", lon: 56.3, lat: 31.3 },
+    { label: "吐蕃", lon: 89.5, lat: 32.6 },
+  ],
+  seas: [
+    { label: "アラビア海", lon: 63.5, lat: 18.5 },
+    { label: "ベンガル湾", lon: 88.5, lat: 17.8 },
+    { label: "カスピ海", lon: 51.6, lat: 41.2, size: 13, rotate: 75 },
+  ],
+  lakes: [
+    { label: "アラル海", lon: 60.1, lat: 47.2 },
+    { label: "バルハシ湖", lon: 76.5, lat: 47.4 },
+    { label: "イシク・クル湖", lon: 80.4, lat: 43.45 },
+    { label: "青海", lon: 100.1, lat: 37.6 },
+  ],
+  riverLabels: [
+    { label: "ガンジス川", lon: 88.3, lat: 23.4, rotate: 35 },
+    { label: "インダス川", lon: 69.4, lat: 27.0, rotate: -62 },
+    { label: "アム川", lon: 65.0, lat: 37.1, rotate: -15 },
+    { label: "シル川", lon: 64.6, lat: 45.6, rotate: -20 },
+    { label: "タリム川", lon: 87.0, lat: 41.2 },
+    { label: "黄河", lon: 106.0, lat: 39.4, rotate: 70 },
+    { label: "ブラマプトラ川", lon: 88.5, lat: 29.8 },
+  ],
+  deserts: [
+    { label: "タクラマカン砂漠", lon: 84.8, lat: 39.2, small: true },
+    { label: "ゴビ砂漠", lon: 104.5, lat: 42.2 },
+    { label: "莫賀延磧", lon: 97.8, lat: 41.4, small: true },
+    { label: "キジルクム砂漠", lon: 63.8, lat: 42.3, small: true },
+    { label: "カラクム砂漠", lon: 58.6, lat: 38.2, small: true },
+    { label: "タール砂漠", lon: 72.4, lat: 28.5, small: true },
+  ],
+  mountains: [
+    { label: "天山山脈", lon: 85.0, lat: 44.4, rotate: -4 },
+    { label: "パミール高原", lon: 72.4, lat: 39.4, rotate: -80, spacing: 1 },
+    { label: "ヒンドゥークシュ山脈", lon: 62.2, lat: 35.75, spacing: 0 },
+    { label: "ヒマラヤ山脈", lon: 84.0, lat: 28.6, rotate: 14 },
+    { label: "崑崙山脈", lon: 87.5, lat: 36.2, rotate: -4 },
+    { label: "チベット高原", lon: 89.5, lat: 34.3 },
+  ],
+  cities: [
+    { label: "涼州", lon: 102.64, lat: 37.93, labelPos: "right" },
+    { label: "敦煌", lon: 94.66, lat: 40.14, labelPos: "below" },
+    { label: "伊吾", lon: 93.51, lat: 42.83, labelPos: "right" },
+    { label: "楼蘭", lon: 89.9, lat: 40.5, labelPos: "right" },
+    { label: "カシュガル", lon: 75.99, lat: 39.47, labelPos: "above" },
+    { label: "タシケント", lon: 69.24, lat: 41.3, labelPos: "above" },
+    { label: "バルフ", lon: 66.9, lat: 36.76, labelPos: "right" },
+    { label: "カシミール", lon: 74.8, lat: 34.08, labelPos: "right" },
+    { label: "プラヤーガ", lon: 81.85, lat: 25.44, labelPos: "below" },
+  ],
+  legend: { outbound: "往路", return: "帰路", place: "解説のある地点", city: "主な都市", river: "主な川", desert: "砂漠", plateau: "高原" },
+};
+
+const LABEL_POS = { top: "above", bottom: "below", left: "left", right: "right" };
+
 function RouteMap() {
-  const toPoints = (route) => route.map(([lon, lat]) => project(lon, lat).join(",")).join(" ");
-  const labelPos = (x, y, side) => {
-    if (side === "right") return { x: x + 5.4, y: y + 2, anchor: "start" };
-    if (side === "left") return { x: x - 5.4, y: y + 2, anchor: "end" };
-    if (side === "top") return { x, y: y - 5.6, anchor: "middle" };
-    return { x, y: y + 9.6, anchor: "middle" };
-  };
   return (
     <div style={{ ...card, padding: 16, marginBottom: 16 }}>
       <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
-        実際の海岸線をもとにした位置関係図です。朱色の実線は往路、緑の破線は帰路のおおよその経路、番号は下の各地点です。
+        カスピ海から長安、中央アジアからインドまでを描いた位置関係図です。朱色の実線は往路、緑の破線は帰路のおおよその経路で、朱色の番号は下の各地点です（クリックで説明へ移動）。国名はおおよそ7世紀前半のもの、アラル海は縮小する前の広さです。
       </p>
-      <svg viewBox="420 36 330 164" style={{ width: "100%", maxHeight: 460, display: "block", margin: "0 auto" }} role="img" aria-label="玄奘の旅の経路図">
-        <path d={WORLD_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="0.6" strokeLinejoin="round" />
-
-        <polyline points={toPoints(RETURN_ROUTE)} fill="none" stroke={COLORS.jade} strokeWidth="1.2" strokeDasharray="3 2" strokeLinejoin="round" />
-        <polyline points={toPoints(OUTBOUND_ROUTE)} fill="none" stroke={COLORS.vermilionSoft} strokeWidth="1.4" strokeLinejoin="round" />
-
-        {PLACES.map((p) => {
-          const [x, y] = project(p.lon, p.lat);
-          const l = labelPos(x, y, p.labelSide);
-          return (
-            <a key={p.no} href={`#place-${p.no}`}>
-              <circle cx={x} cy={y} r="3.8" fill={COLORS.vermilion} stroke={COLORS.paper} strokeWidth="0.6" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" style={{ fontFamily: "var(--font-serif), serif", fontSize: 4.4, fontWeight: 700, fill: "#FBF8F0" }}>
-                {p.no}
-              </text>
-              <text x={l.x} y={l.y} textAnchor={l.anchor} style={{ fontFamily: "var(--font-serif), serif", fontSize: 6, fontWeight: 700, fill: COLORS.ink }}>
-                {stripRuby(p.label)}
-              </text>
-            </a>
-          );
-        })}
-      </svg>
+      <XuanzangRouteMap places={PLACES.map((p) => ({ ...p, label: stripRuby(p.label), labelPos: LABEL_POS[p.labelSide] }))} t={MAP_TEXT} />
     </div>
   );
 }

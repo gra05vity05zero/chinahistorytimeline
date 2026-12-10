@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
 import { SITE_NAME_EN, bilingualAlternates, figureEnByJa } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
-import { WORLD_OUTLINE } from "@/lib/worldOutline";
+import XuanzangRouteMap from "@/components/XuanzangRouteMap";
 import { HeritageThumb } from "@/components/Shared";
 import { FeaturePage, Section, Paras, FlowList, DataTable, NoteCard, NumberBadge, cardStyle, serif, bodyText, jaEventSlug } from "@/components/en/EnFeature";
 
@@ -81,10 +81,6 @@ const FLOW = [
   { year: "1592", title: "Journey to the West is published", note: "The Shidetang edition, the oldest surviving 100-chapter version, is published in Nanjing.", anchor: "versions" },
 ];
 
-const project = (lon, lat) => [6.2 * (lon + 8) + 8, 271.19 - 7.3108 * (lat - 14)];
-const OUTBOUND = [[108.94, 34.26], [102.64, 37.93], [95.78, 40.52], [93.51, 42.83], [89.19, 42.95], [86.57, 42.06], [82.96, 41.72], [78.4, 41.6], [77.3, 42.25], [75.3, 42.84], [69.24, 41.3], [66.96, 39.65], [66.9, 38.3], [66.9, 36.76], [67.83, 34.82], [69.2, 35.0], [71.58, 34.01], [74.8, 34.08], [77.67, 27.49], [79.92, 27.05], [81.85, 25.44], [85.44, 25.13]];
-const RETURN = [[85.44, 25.13], [79.92, 27.05], [75.58, 31.33], [72.83, 33.75], [69.2, 35.0], [71.0, 36.9], [75.23, 37.77], [75.99, 39.47], [77.24, 38.42], [79.92, 37.11], [82.7, 37.0], [89.9, 40.5], [94.66, 40.14], [102.64, 37.93], [108.94, 34.26]];
-
 const PLACES = [
   { no: 1, name: "Chang’an", label: "Chang’an", lon: 108.94, lat: 34.26, side: "bottom", note: "The Tang capital (modern Xi’an): the start and end of the journey, which he secretly began in 629 and ended on his return in 645." },
   { no: 2, name: "Guazhou and the Jade Gate", label: "Guazhou", lon: 95.78, lat: 40.52, side: "right", note: "After slipping past the Tang frontier posts at night, he dropped his water bag in the Mohoyan Desert and went on for four nights and five days without a drop to drink." },
@@ -130,33 +126,74 @@ const FAQ = [
   { q: "Where are the “India” and “Vulture Peak” of the story?", a: "Tianzhu, the name used in the novel, is an old Chinese name for India. Vulture Peak is thought to be based on Gridhrakuta in India, where the Buddha is said to have preached — not far from Nalanda, where Xuanzang studied." },
 ];
 
+// Map labels (geography in lib/xuanzangMapGeo.js)
+const MAP_TEXT = {
+  ariaLabel: "Map of Xuanzang’s route",
+  scrollHint: "← Scroll the map sideways →",
+  regions: [
+    { label: "TANG", lon: 105.5, lat: 31.2, size: 24, spacing: 4 },
+    { label: "WESTERN TURKS", lon: 73.5, lat: 45.3, size: 15, spacing: 2 },
+    { label: "INDIA", lon: 78.5, lat: 21.5, spacing: 6 },
+    { label: "PERSIA", lon: 56.3, lat: 31.3, size: 18, spacing: 4 },
+    { label: "TIBET", lon: 89.5, lat: 32.6, size: 18, spacing: 4 },
+  ],
+  seas: [
+    { label: "Arabian Sea", lon: 63.5, lat: 18.5, size: 15 },
+    { label: "Bay of Bengal", lon: 88.5, lat: 17.8, size: 15 },
+    { label: "Caspian Sea", lon: 51.6, lat: 41.2, size: 12, rotate: 75 },
+  ],
+  lakes: [
+    { label: "Aral Sea", lon: 60.1, lat: 47.2 },
+    { label: "Lake Balkhash", lon: 76.5, lat: 47.4 },
+    { label: "Issyk-Kul", lon: 79.8, lat: 43.45 },
+    { label: "Qinghai Lake", lon: 99.6, lat: 35.9 },
+  ],
+  riverLabels: [
+    { label: "Ganges", lon: 88.3, lat: 23.4, rotate: 35 },
+    { label: "Indus", lon: 69.4, lat: 27.0, rotate: -62 },
+    { label: "Amu Darya", lon: 64.4, lat: 37.1, rotate: -15 },
+    { label: "Syr Darya", lon: 64.6, lat: 45.6, rotate: -20 },
+    { label: "Tarim", lon: 87.0, lat: 41.2 },
+    { label: "Yellow River", lon: 109.5, lat: 37.2, rotate: 80 },
+    { label: "Brahmaputra", lon: 88.5, lat: 29.8 },
+  ],
+  deserts: [
+    { label: "Taklamakan Desert", lon: 84.8, lat: 39.2, small: true },
+    { label: "Gobi Desert", lon: 104.5, lat: 42.2 },
+    { label: "Mohoyan", lon: 97.8, lat: 41.4, small: true },
+    { label: "Kyzylkum", lon: 63.8, lat: 42.3, small: true },
+    { label: "Karakum", lon: 58.6, lat: 38.2, small: true },
+    { label: "Thar Desert", lon: 72.4, lat: 28.5, small: true },
+  ],
+  mountains: [
+    { label: "Tianshan", lon: 84.0, lat: 44.4, rotate: -4 },
+    { label: "Pamirs", lon: 72.6, lat: 39.4, rotate: -80, spacing: 1 },
+    { label: "Hindu Kush", lon: 63.4, lat: 35.75, spacing: 1 },
+    { label: "Himalayas", lon: 84.0, lat: 28.6, rotate: 14 },
+    { label: "Kunlun", lon: 87.5, lat: 36.2, rotate: -4 },
+    { label: "Tibetan Plateau", lon: 89.5, lat: 34.3, spacing: 1 },
+  ],
+  cities: [
+    { label: "Liangzhou", lon: 102.64, lat: 37.93, labelPos: "right" },
+    { label: "Dunhuang", lon: 94.66, lat: 40.14, labelPos: "below" },
+    { label: "Yiwu (Hami)", lon: 93.51, lat: 42.83, labelPos: "right" },
+    { label: "Loulan", lon: 89.9, lat: 40.5, labelPos: "right" },
+    { label: "Kashgar", lon: 75.99, lat: 39.47, labelPos: "above" },
+    { label: "Tashkent", lon: 69.24, lat: 41.3, labelPos: "above" },
+    { label: "Balkh", lon: 66.9, lat: 36.76, labelPos: "right" },
+    { label: "Kashmir", lon: 74.8, lat: 34.08, labelPos: "right" },
+    { label: "Prayaga", lon: 81.85, lat: 25.44, labelPos: "below" },
+  ],
+  legend: { outbound: "Outward route", return: "Return route", place: "Places described below", city: "Other cities", river: "Major rivers", desert: "Deserts", plateau: "Plateau" },
+};
+
+const LABEL_POS = { top: "above", bottom: "below", left: "left", right: "right" };
+
 function RouteMap() {
-  const pts = (route) => route.map(([lon, lat]) => project(lon, lat).join(",")).join(" ");
-  const pos = (x, y, side) => {
-    if (side === "right") return { x: x + 5.4, y: y + 2, anchor: "start" };
-    if (side === "left") return { x: x - 5.4, y: y + 2, anchor: "end" };
-    if (side === "top") return { x, y: y - 5.6, anchor: "middle" };
-    return { x, y: y + 9.6, anchor: "middle" };
-  };
   return (
     <div style={{ ...cardStyle, padding: 16, marginBottom: 16 }}>
-      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>A map based on real coastlines. The solid red line shows the approximate outward route, the dashed green line the return, and the numbers the places below.</p>
-      <svg viewBox="420 36 330 164" style={{ width: "100%", maxHeight: 460, display: "block", margin: "0 auto" }} role="img" aria-label="Map of Xuanzang’s route">
-        <path d={WORLD_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="0.6" strokeLinejoin="round" />
-        <polyline points={pts(RETURN)} fill="none" stroke={COLORS.jade} strokeWidth="1.2" strokeDasharray="3 2" strokeLinejoin="round" />
-        <polyline points={pts(OUTBOUND)} fill="none" stroke={COLORS.vermilionSoft} strokeWidth="1.4" strokeLinejoin="round" />
-        {PLACES.map((p) => {
-          const [x, y] = project(p.lon, p.lat);
-          const l = pos(x, y, p.side);
-          return (
-            <a key={p.no} href={`#place-${p.no}`}>
-              <circle cx={x} cy={y} r="3.8" fill={COLORS.vermilion} stroke={COLORS.paper} strokeWidth="0.6" />
-              <text x={x} y={y} textAnchor="middle" dominantBaseline="central" style={{ ...serif, fontSize: 4.4, fontWeight: 700, fill: "#FBF8F0" }}>{p.no}</text>
-              <text x={l.x} y={l.y} textAnchor={l.anchor} style={{ ...serif, fontSize: 6, fontWeight: 700, fill: COLORS.ink }}>{p.label}</text>
-            </a>
-          );
-        })}
-      </svg>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>A map from the Caspian Sea to Chang’an and from Central Asia to India. The solid red line shows the approximate outward route, the dashed green line the return, and the red numbers the places below (click to jump to them). Names are roughly those of the early 7th century; the Aral Sea is shown at its size before it shrank.</p>
+      <XuanzangRouteMap places={PLACES.map((p) => ({ ...p, labelPos: LABEL_POS[p.side] }))} t={MAP_TEXT} />
     </div>
   );
 }
