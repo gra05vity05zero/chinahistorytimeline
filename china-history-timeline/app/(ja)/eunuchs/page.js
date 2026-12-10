@@ -1,5 +1,6 @@
 import { ERAS, stripRuby, personSlug, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
-import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd, HeritageThumb } from "@/components/Shared";
+import { EUNUCH_HERO, EUNUCH_PORTRAITS, eunuchCredit } from "@/lib/eunuchImages";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -221,6 +222,16 @@ export default function EunuchsPage() {
           />
         </p>
 
+        <figure style={{ marginBottom: 16 }}>
+          <div className="relative" style={{ width: "100%", height: 240, backgroundColor: "#EFE7D0", border: "1px solid #DCD3B8", overflow: "hidden" }}>
+            <HeritageThumb imageUrl={EUNUCH_HERO.imageUrl} name={EUNUCH_HERO.captionJa} type="building" objectPosition="center 30%" />
+            <figcaption className="absolute" style={{ left: 0, right: 0, bottom: 0, padding: "18px 12px 8px", fontSize: 12, color: "#FBF8F0", background: "linear-gradient(to top, rgba(30,20,10,0.72), rgba(30,20,10,0))" }}>
+              {EUNUCH_HERO.captionJa}
+            </figcaption>
+          </div>
+          <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{eunuchCredit("ja")}</div>
+        </figure>
+
         <InArticleAd />
 
         <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 16 }}>
@@ -269,13 +280,21 @@ export default function EunuchsPage() {
                   <RubyText text={e.period} />
                 </span>
               </div>
+              {EUNUCH_PORTRAITS[e.id] && (
+                <figure style={{ float: "right", width: 92, marginLeft: 12, marginTop: 8, marginBottom: 6 }}>
+                  <div className="flex items-center justify-center" style={{ width: 92, height: 120, backgroundColor: "#EFE7D0", border: "1px solid #DCD3B8", overflow: "hidden" }}>
+                    <HeritageThumb imageUrl={EUNUCH_PORTRAITS[e.id].imageUrl} name={EUNUCH_PORTRAITS[e.id].ja} type="figure" />
+                  </div>
+                  <figcaption style={{ fontSize: 9.5, lineHeight: 1.4, color: COLORS.mist, marginTop: 3 }}>{EUNUCH_PORTRAITS[e.id].ja}</figcaption>
+                </figure>
+              )}
               <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
                 <RubyText text={e.key} />
               </p>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                 <RubyText text={e.body} />
               </p>
-              <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
+              <div style={{ clear: "both", marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
                 <RubyText text={e.fact} />
               </div>
               <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10 }}>

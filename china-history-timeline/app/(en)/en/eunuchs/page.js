@@ -2,7 +2,9 @@ import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
 import { SITE_NAME_EN, bilingualAlternates } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
-import { FeaturePage, Section, ItemCard, cardStyle, serif } from "@/components/en/EnFeature";
+import { FeaturePage, Section, ItemCard, HeroImage, cardStyle, serif } from "@/components/en/EnFeature";
+import { HeritageThumb } from "@/components/Shared";
+import { EUNUCH_HERO, EUNUCH_PORTRAITS, eunuchCredit } from "@/lib/eunuchImages";
 
 const title = "Eunuchs in Chinese History: Famous Eunuchs and How They Gained Power";
 const description =
@@ -71,6 +73,8 @@ export default function EnglishEunuchsPage() {
         { href: "/en/qin-fall", label: "Why Qin fell" },
       ]}
     >
+      <HeroImage imageUrl={EUNUCH_HERO.imageUrl} alt={EUNUCH_HERO.captionEn} caption={EUNUCH_HERO.captionEn} credit={eunuchCredit("en")} />
+
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" style={{ marginBottom: 24 }}>
         {EUNUCHS.map((e) => (
           <a key={e.id} href={`#${e.id}`} className="text-center hover:opacity-90" style={{ ...cardStyle, padding: "8px 6px" }}>
@@ -91,9 +95,17 @@ export default function EnglishEunuchsPage() {
                 </h3>
                 <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{e.period}</span>
               </div>
+              {EUNUCH_PORTRAITS[e.id] && (
+                <figure style={{ float: "right", width: 92, marginLeft: 12, marginTop: 8, marginBottom: 6 }}>
+                  <div className="flex items-center justify-center" style={{ width: 92, height: 120, backgroundColor: "#EFE7D0", border: "1px solid #DCD3B8", overflow: "hidden" }}>
+                    <HeritageThumb imageUrl={EUNUCH_PORTRAITS[e.id].imageUrl} name={EUNUCH_PORTRAITS[e.id].en} type="figure" />
+                  </div>
+                  <figcaption style={{ fontSize: 10, lineHeight: 1.4, color: COLORS.mist, marginTop: 3 }}>{EUNUCH_PORTRAITS[e.id].en}</figcaption>
+                </figure>
+              )}
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{e.key}</p>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{e.body}</p>
-              <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 13, lineHeight: 1.75, color: COLORS.inkSoft }}>{e.fact}</div>
+              <div style={{ clear: "both", marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 13, lineHeight: 1.75, color: COLORS.inkSoft }}>{e.fact}</div>
               <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10, fontSize: 13 }}>
                 <Link href={e.event ? `/en/events/${e.event}` : `/en/eras/${e.era}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>{e.event ? "Read the related event" : "About this era"} →</Link>
                 {e.person && <Link href={e.person.href} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>{e.person.label} →</Link>}
