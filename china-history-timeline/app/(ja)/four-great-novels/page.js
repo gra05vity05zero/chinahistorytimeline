@@ -214,6 +214,7 @@ export default function FourGreatNovelsPage() {
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/novelists" variant="solid">日本人小説家一覧を見る</NavButton>
             <NavButton href="/people" variant="outline">人物一覧を見る</NavButton>
+            <NavButton href="/houshin-engi" variant="outline">封神演義とは</NavButton>
           </div>
         </section>
 

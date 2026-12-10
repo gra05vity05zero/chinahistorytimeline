@@ -84,6 +84,7 @@ export default {
   ],
 
   related: [
+    { href: "/houshin-engi", label: "{{封神演義|ほうしんえんぎ}}とは", note: "{{太公望|たいこうぼう}}と{{武王|ぶおう}}の{{殷|いん}}討伐を描いた小説" },
     { href: "/chunqiu-zhanguo-battles", label: "春秋・戦国時代 合戦マップ", note: "東周以降の諸侯の争い" },
     { href: "/china-capitals", label: "歴代王朝の都一覧", note: "{{鎬京|こうけい}}と{{洛邑|らくゆう}}の位置" },
     { href: "/history-books", label: "中国の歴史書とは", note: "周の時代を伝える『書経』『詩経』" },

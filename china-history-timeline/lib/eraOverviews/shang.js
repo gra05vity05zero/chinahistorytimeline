@@ -77,6 +77,7 @@ export default {
   ],
 
   related: [
+    { href: "/houshin-engi", label: "{{封神演義|ほうしんえんぎ}}とは", note: "{{紂王|ちゅうおう}}と{{妲己|だっき}}、仙人たちの戦いと史実" },
     { href: "/tyrants", label: "中国の暴君・暗君ランキング", note: "酒池肉林の{{紂王|ちゅうおう}}は第1位" },
     { href: "/china-capitals", label: "歴代王朝の都一覧", note: "{{殷墟|いんきょ}}（{{安陽|あんよう}}）の位置" },
     { href: "/world-heritage", label: "中国の世界遺産まとめ", note: "{{殷墟|いんきょ}}の遺跡" },

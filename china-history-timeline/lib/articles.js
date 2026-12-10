@@ -88,6 +88,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/four-great-novels", label: "四大名著" },
       { href: "/suikoden", label: "{{水滸伝|すいこでん}}とは" },
       { href: "/saiyuki", label: "西遊記とは" },
+      { href: "/houshin-engi", label: "{{封神演義|ほうしんえんぎ}}とは" },
       { href: "/yangjiajiang", label: "{{楊家将|ようかしょう}}とは" },
     ],
   },

@@ -63,7 +63,7 @@ const CATEGORIES = [
     seal: "文",
     title: "Culture & Literature",
     desc: "Philosophy, inventions, festivals, food and the classic novels.",
-    links: ["idioms", "hundred-schools", "four-inventions", "eto", "shunsetsu", "chinese-food", "four-great-novels", "suikoden", "saiyuki", "yangjiajiang"],
+    links: ["idioms", "hundred-schools", "four-inventions", "eto", "shunsetsu", "chinese-food", "four-great-novels", "suikoden", "saiyuki", "houshin-engi", "yangjiajiang"],
   },
   {
     id: "learn",

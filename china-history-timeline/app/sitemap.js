@@ -68,6 +68,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/yangjiajiang`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/suikoden`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/saiyuki`, changeFrequency: "yearly", priority: 0.5 },
+    { url: `${SITE_URL}/houshin-engi`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/koei-sangokushi`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/musou`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/wuxia-games`, changeFrequency: "monthly", priority: 0.6 },

@@ -82,6 +82,7 @@ const CATEGORIES = [
       ["yangjiajiang", "Generals of the Yang Family"],
       ["suikoden", "Water Margin"],
       ["saiyuki", "Journey to the West"],
+      ["houshin-engi", "Investiture of the Gods"],
     ],
   },
   {
