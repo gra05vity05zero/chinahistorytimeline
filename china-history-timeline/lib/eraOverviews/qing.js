@@ -115,6 +115,7 @@ export default {
   ],
 
   related: [
+    { href: "/great-rulers", label: "中国の名君ランキング", note: "{{康熙帝|こうきてい}}・{{雍正帝|ようせいてい}}の政治" },
     { href: "/history-movies", label: "中国歴史映画おすすめ", note: "『{{阿片|あへん}}戦争』『北京の55日』『1911』" },
     { href: "/qing-fall", label: "{{清|しん}}はなぜ{{滅亡|めつぼう}}したのか", note: "アヘン戦争から辛亥革命まで、5つの理由" },
     { href: "/emperors#qing", label: "清の歴代{{皇帝|こうてい}}", note: "ヌルハチから宣統帝{{溥儀|ふぎ}}まで" },

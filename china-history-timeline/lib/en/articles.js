@@ -40,6 +40,7 @@ const CATEGORIES = [
       "qinshihuang",
       "women-rulers",
       "tyrants",
+      "great-rulers",
       "four-beauties",
     ],
   },

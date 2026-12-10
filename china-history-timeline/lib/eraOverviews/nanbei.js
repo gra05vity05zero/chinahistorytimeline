@@ -103,6 +103,7 @@ export default {
   ],
 
   related: [
+    { href: "/great-rulers", label: "中国の名君ランキング", note: "漢化政策の{{孝文帝|こうぶんてい}}" },
     { href: "/world-heritage", label: "中国の世界遺産まとめ", note: "{{雲岡|うんこう}}石窟・{{竜門|りゅうもん}}石窟" },
     { href: "/emperors#liusong", label: "南朝の歴代{{皇帝|こうてい}}", note: "{{宋|そう}}・{{斉|せい}}・{{梁|りょう}}・{{陳|ちん}}" },
     { href: "/china-capitals", label: "歴代王朝の都一覧", note: "{{建康|けんこう}}と北魏の{{洛陽|らくよう}}" },

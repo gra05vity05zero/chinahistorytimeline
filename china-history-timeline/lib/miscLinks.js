@@ -41,6 +41,7 @@ export const MISC_SECTIONS = [
       { href: "/eunuchs", label: "{{宦官|かんがん}}とは" },
       { href: "/women-rulers", label: "女帝・権力を握った女性" },
       { href: "/tyrants", label: "暴君・暗君ランキング" },
+      { href: "/great-rulers", label: "名君ランキング" },
     ],
   },
   {

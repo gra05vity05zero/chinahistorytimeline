@@ -45,6 +45,7 @@ const CATEGORIES = [
       ["eunuchs", "Eunuchs"],
       ["women-rulers", "Women who ruled"],
       ["tyrants", "Tyrants and incompetent rulers"],
+      ["great-rulers", "The greatest emperors"],
     ],
   },
   {

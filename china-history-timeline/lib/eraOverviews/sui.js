@@ -93,6 +93,7 @@ export default {
   ],
 
   related: [
+    { href: "/great-rulers", label: "中国の名君ランキング", note: "約300年ぶりに統一した{{文帝|ぶんてい}}（{{楊堅|ようけん}}）" },
     { href: "/japan-china-relations", label: "日中交流史", note: "{{小野妹子|おののいもこ}}の{{遣隋使|けんずいし}}と{{煬帝|ようだい}}" },
     { href: "/tyrants", label: "中国の暴君・暗君ランキング", note: "{{煬帝|ようだい}}は何をしたのか" },
     { href: "/suitang-battles", label: "隋唐・五代 合戦マップ", note: "{{陳|ちん}}の平定や{{高句麗|こうくり}}遠征を地図で" },

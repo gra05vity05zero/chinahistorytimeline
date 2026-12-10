@@ -114,6 +114,7 @@ export default {
   ],
 
   related: [
+    { href: "/great-rulers", label: "中国の名君ランキング", note: "{{文景|ぶんけい}}の治の{{文帝|ぶんてい}}と、評価が分かれる{{武帝|ぶてい}}" },
     { href: "/chuhan-battles", label: "楚漢戦争 合戦マップ", note: "{{劉邦|りゅうほう}}と{{項羽|こうう}}の戦い" },
     { href: "/silk-road", label: "シルクロードとは", note: "{{張騫|ちょうけん}}の西域派遣から" },
     { href: "/emperors#westernhan", label: "前漢の歴代{{皇帝|こうてい}}", note: "高祖から{{孺子嬰|じゅしえい}}まで" },

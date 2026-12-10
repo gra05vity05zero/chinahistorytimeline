@@ -113,6 +113,7 @@ export default {
   ],
 
   related: [
+    { href: "/great-rulers", label: "中国の名君ランキング", note: "{{皇后|こうごう}}一人を愛した{{弘治帝|こうちてい}}" },
     { href: "/japan-china-relations", label: "日中交流史", note: "{{勘合|かんごう}}貿易・{{倭寇|わこう}}・秀吉の朝鮮出兵" },
     { href: "/ming-fall", label: "明はなぜ{{滅亡|めつぼう}}したのか", note: "{{万暦帝|ばんれきてい}}から{{崇禎帝|すうていてい}}の自害まで、5つの理由" },
     { href: "/tyrants", label: "中国の暴君・暗君ランキング", note: "約30年政治を放り出した{{万暦帝|ばんれきてい}}" },

@@ -135,6 +135,7 @@ export default function EnglishTyrantsPage() {
       jaPath="/tyrants"
       intro="The model tyrants of Chinese history are King Zhou of Shang, of the “lake of wine and forest of meat,” and Emperor Yang of Sui, whose Grand Canal and wars on Goguryeo destroyed his dynasty. The model incompetents are Emperor Ling of the Eastern Han, who sold official posts and brought on the Yellow Turban Rebellion, and the Wanli Emperor of the Ming, who stayed away from court for some thirty years. This page ranks five tyrants who made their people suffer and five incompetent rulers who let their states decline, with what each did and how recent research reassesses them."
       related={[
+        { href: "/en/great-rulers", label: "The greatest emperors of China" },
         { href: "/en/emperors", label: "Emperors of China" },
         { href: "/en/eunuchs", label: "Eunuchs in Chinese history" },
         { href: "/en/qin-fall", label: "Why Qin fell" },

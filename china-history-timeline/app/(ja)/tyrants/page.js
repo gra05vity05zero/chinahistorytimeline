@@ -414,7 +414,8 @@ export default function TyrantsPage() {
             <RubyText text="暗君のそばで権力を握った{{宦官|かんがん}}や、各王朝の歴代{{皇帝|こうてい}}の一覧もあわせてどうぞ。" />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <NavButton href="/emperors" variant="solid">歴代皇帝一覧</NavButton>
+            <NavButton href="/great-rulers" variant="solid">名君ランキング</NavButton>
+            <NavButton href="/emperors" variant="outline">歴代皇帝一覧</NavButton>
             <NavButton href="/eunuchs" variant="outline">宦官とは</NavButton>
             <NavButton href="/qin-fall" variant="outline">秦はなぜ滅亡した？</NavButton>
             <NavButton href="/women-rulers" variant="outline">権力を握った女性</NavButton>
