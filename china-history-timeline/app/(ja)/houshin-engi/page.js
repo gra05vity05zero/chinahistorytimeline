@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { AmazonBookShelf } from "@/components/AmazonBookShelf";
 
 const title = "封神演義とは？あらすじ・登場人物と、殷周革命の史実との違いをわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -118,6 +119,30 @@ const FAQ = [
 
 const thStyle = { padding: "8px 10px", textAlign: "left", fontWeight: 700, color: COLORS.ink, borderBottom: "1px solid #DCD3B8", whiteSpace: "nowrap" };
 const tdStyle = { padding: "8px 10px", verticalAlign: "top", borderBottom: "1px solid #E8E0C8", color: COLORS.inkSoft };
+// 末尾の「おすすめの本」（Amazonアソシエイト）。ASINは確かめたものだけを書き、ほかは検索リンクにする
+const BOOKS = [
+  {
+    label: "安能務『封神演義』上（講談社文庫）",
+    asin: "4061843206",
+    note: "日本で『封神演義』を広めた翻案小説。藤崎竜の漫画のもとになった"
+  },
+  {
+    label: "藤崎竜『封神演義』",
+    search: "藤崎竜 封神演義",
+    note: "週刊少年ジャンプで連載された漫画。完全版も出ている"
+  },
+  {
+    label: "横山光輝『{{殷周|いんしゅう}}伝説』",
+    search: "殷周伝説 横山光輝",
+    note: "{{殷周|いんしゅう}}革命を人間どうしの戦争として描いた漫画"
+  },
+  {
+    label: "『封神演義』の全訳",
+    search: "封神演義 完訳",
+    note: "翻案ではなく原作そのものを読みたい人に"
+  }
+];
+
 const h2Style = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 36, marginBottom: 10, scrollMarginTop: 16 };
 const pStyle = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
@@ -340,6 +365,8 @@ export default function HoushinEngiPage() {
             <NavButton href="/four-beauties" variant="outline">中国四大美女</NavButton>
           </div>
         </section>
+
+        <AmazonBookShelf books={BOOKS} />
 
         <ArticleEndAd />
 

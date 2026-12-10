@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { AmazonBookShelf } from "@/components/AmazonBookShelf";
 
 const title = "三国志演義と正史の違いとは？桃園の誓い・赤壁・空城の計はどこまで史実か";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -179,6 +180,30 @@ const FAQ = [
 
 const thStyle = { padding: "8px 10px", textAlign: "left", fontWeight: 700, color: COLORS.ink, borderBottom: "1px solid #DCD3B8", whiteSpace: "nowrap" };
 const tdStyle = { padding: "8px 10px", verticalAlign: "top", borderBottom: "1px solid #E8E0C8", color: COLORS.inkSoft };
+// 末尾の「おすすめの本」（Amazonアソシエイト）。ASINは確かめたものだけを書き、ほかは検索リンクにする
+const BOOKS = [
+  {
+    label: "『正史 三国志』（ちくま学芸文庫）",
+    search: "正史 三国志 ちくま学芸文庫",
+    note: "{{陳寿|ちんじゅ}}の本文と{{裴松之|はいしょうし}}の注の全訳（全8巻）。演義との違いを自分で確かめたい人に"
+  },
+  {
+    label: "『三国志演義』井波律子訳（講談社学術文庫）",
+    search: "三国志演義 井波律子",
+    note: "小説『{{三国志演義|さんごくしえんぎ}}』の全訳。日本の小説版にはない原作の味わいがわかる"
+  },
+  {
+    label: "吉川英治『三国志』1巻（新潮文庫）",
+    asin: "4101154511",
+    note: "演義をもとにした日本の三国志の原点"
+  },
+  {
+    label: "横山光輝『三国志』",
+    search: "横山光輝 三国志",
+    note: "吉川英治版をもとにした漫画。全60巻"
+  }
+];
+
 const h2Style = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 36, marginBottom: 10, scrollMarginTop: 16 };
 const pStyle = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
@@ -360,6 +385,8 @@ export default function SanguoYanyiPage() {
             <NavButton href="/four-great-novels" variant="outline">四大名著</NavButton>
           </div>
         </section>
+
+        <AmazonBookShelf books={BOOKS} />
 
         <ArticleEndAd />
 

@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { AmazonBookShelf } from "@/components/AmazonBookShelf";
 
 const title = "日中交流史をわかりやすく：金印・卑弥呼・遣唐使・元寇・勘合貿易まで";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -276,6 +277,30 @@ const QUICK = PERIODS.map((p) => ({ id: p.id, year: p.year, china: p.china, japa
 
 const thStyle = { padding: "8px 10px", textAlign: "left", fontWeight: 700, color: COLORS.ink, borderBottom: "1px solid #DCD3B8", whiteSpace: "nowrap" };
 const tdStyle = { padding: "8px 10px", verticalAlign: "top", borderBottom: "1px solid #E8E0C8", color: COLORS.inkSoft };
+// 末尾の「おすすめの本」（Amazonアソシエイト）。ASINは確かめたものだけを書き、ほかは検索リンクにする
+const BOOKS = [
+  {
+    label: "『倭国伝 中国正史に描かれた日本』（講談社学術文庫）",
+    search: "倭国伝 中国正史に描かれた日本 講談社学術文庫",
+    note: "『{{漢書|かんじょ}}』から『明史』まで、中国の正史に出てくる日本の記事を原文・訳・解説で読める。金印・{{卑弥呼|ひみこ}}・{{倭|わ}}の五王もこの一冊で"
+  },
+  {
+    label: "東野治之『遣唐使』（岩波新書）",
+    search: "遣唐使 東野治之 岩波新書",
+    note: "{{遣唐使|けんとうし}}の派遣の目的や船旅の実態、日本にもたらしたものをコンパクトにまとめた入門書"
+  },
+  {
+    label: "井上靖『{{天平|てんぴょう}}の{{甍|いらか}}』",
+    search: "天平の甍 井上靖",
+    note: "{{鑑真|がんじん}}を日本に招こうとした留学僧たちを描いた歴史小説"
+  },
+  {
+    label: "元寇・蒙古襲来の本",
+    search: "蒙古襲来 元寇",
+    note: "{{文永|ぶんえい}}・{{弘安|こうあん}}の役をくわしく知りたい人に"
+  }
+];
+
 const h2Style = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 36, marginBottom: 6, scrollMarginTop: 16 };
 const pStyle = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
@@ -422,6 +447,8 @@ export default function JapanChinaRelationsPage() {
             <NavButton href="/keju" variant="outline">科挙とは</NavButton>
           </div>
         </section>
+
+        <AmazonBookShelf books={BOOKS} />
 
         <ArticleEndAd />
 

@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { AmazonBookShelf } from "@/components/AmazonBookShelf";
 
 const title = "中国の名君ランキングTOP10｜唐の太宗・康熙帝・漢の文帝から名君の条件まで解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -250,6 +251,25 @@ const FAQ = [
   },
 ];
 
+// 末尾の「おすすめの本」（Amazonアソシエイト）。ASINは確かめたものだけを書き、ほかは検索リンクにする
+const BOOKS = [
+  {
+    label: "『{{貞観政要|じょうがんせいよう}}』",
+    search: "貞観政要 現代語訳",
+    note: "{{唐|とう}}の{{太宗|たいそう}}と臣下の問答集。リーダー論の古典として現代語訳が多く出ている"
+  },
+  {
+    label: "宮崎市定『{{雍正帝|ようせいてい}}』（中公文庫）",
+    search: "宮崎市定 雍正帝",
+    note: "東洋史の大家が、毎晩報告書に朱筆を入れた{{雍正帝|ようせいてい}}の政治を描いた名著"
+  },
+  {
+    label: "ブーヴェ『{{康熙帝|こうきてい}}伝』（東洋文庫）",
+    search: "康熙帝伝 ブーヴェ",
+    note: "{{康熙帝|こうきてい}}に仕えたフランス人宣教師が、ルイ14世に報告した皇帝の素顔"
+  }
+];
+
 const h2Style = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 36, marginBottom: 10, scrollMarginTop: 16 };
 const pStyle = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
@@ -409,6 +429,8 @@ export default function GreatRulersPage() {
             <NavButton href="/women-rulers" variant="outline">女帝・権力を握った女性</NavButton>
           </div>
         </section>
+
+        <AmazonBookShelf books={BOOKS} />
 
         <ArticleEndAd />
 
