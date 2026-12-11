@@ -46,7 +46,7 @@ const CAPITALS = [
       "第19代王{{盤庚|ばんこう}}が{{遷都|せんと}}し、以後約250年にわたり{{殷代|いんだい}}後期の都として栄えた地。20世紀の{{発掘|はっくつ}}調査で{{甲骨文字|こうこつもじ}}をはじめとする高度な文明の実態が明らかになった。",
     eraId: "shang",
     eventTitle: "盤庚の遷都",
-    heritageName: "殷墟",
+    heritageName: "殷墟遺跡",
     mapX: 325,
     mapY: 181,
   },
@@ -59,6 +59,7 @@ const CAPITALS = [
       "{{殷|いん}}を{{滅|ほろ}}ぼした{{武王|ぶおう}}が「天命」思想を{{掲|かか}}げて開いた周王朝最初の都。前771年、{{寵姫|ちょうき}}を{{溺愛|できあい}}した{{幽王|ゆうおう}}の代に{{犬戎|けんじゅう}}の{{侵入|しんにゅう}}を受けて{{陥落|かんらく}}した。",
     eraId: "westernzhou",
     eventTitle: "周の建国",
+    heritageName: "大雁塔",
     mapX: 266,
     mapY: 180,
   },
@@ -71,6 +72,7 @@ const CAPITALS = [
       "{{鎬京|こうけい}}を失った{{平王|へいおう}}が{{遷都|せんと}}した東周の都。以後周王室の実権は縮小して{{権威|けんい}}は形式化する一方、有力{{諸侯|しょこう}}が{{覇|は}}を競う春秋・戦国の時代が幕を開けた。",
     eraId: "chunqiu",
     eventTitle: "平王の東遷",
+    heritageName: "洛陽周王城",
     mapX: 310,
     mapY: 194,
   },
@@ -83,6 +85,7 @@ const CAPITALS = [
       "戦国時代から{{秦|しん}}の{{本拠|ほんきょ}}であった都で、中国統一後は史上初の統一{{帝国|ていこく}}の{{中枢|ちゅうすう}}となった。{{始皇帝|しこうてい}}の死後まもなく{{項羽軍|こううぐん}}によって焼き{{払|はら}}われたと伝わる。",
     eraId: "qin",
     eventTitle: "中国統一",
+    heritageName: "秦始皇陵",
     mapX: 274,
     mapY: 189,
   },
@@ -95,6 +98,7 @@ const CAPITALS = [
       "{{劉邦|りゅうほう}}が関中の要害の地に定めた漢の都。{{秦|しん}}の旧制度を引き{{継|つ}}ぎつつ、以後400年におよぶ漢王朝の出発点となり、シルクロード交易の東の起点としても栄えた。",
     eraId: "westernhan",
     eventTitle: "漢を建国",
+    heritageName: "長陵",
     mapX: 282,
     mapY: 197,
   },
@@ -107,6 +111,7 @@ const CAPITALS = [
       "{{光武帝|こうぶてい}}{{劉秀|りゅうしゅう}}が漢を再興した際、前漢の長安ではなくこの地を都と定めた。この後も{{曹魏|そうぎ}}・{{西晋|せいしん}}が相次いで都とし、中原の政治的中心であり続けた。",
     eraId: "easternhan",
     eventTitle: "漢を再興",
+    heritageName: "漢光武帝陵",
     mapX: 316,
     mapY: 199,
   },
@@ -119,6 +124,7 @@ const CAPITALS = [
       "漢王室の{{後継|こうけい}}を{{称|しょう}}した{{劉備|りゅうび}}が{{皇帝|こうてい}}に{{即位|そくい}}して定めた{{蜀|しょく}}の都。{{丞相|じょうしょう}}{{諸葛亮|しょかつりょう}}のもとで内政が整えられ、天険の地の利を背景に独立を保ったが、三国の中では最も早い263年に魏に滅ぼされた。",
     eraId: "sanguo",
     eventTitle: "蜀漢の建国",
+    heritageName: "武侯祠（成都）",
     mapX: 248,
     mapY: 231,
   },
@@ -131,6 +137,7 @@ const CAPITALS = [
       "{{孫権|そんけん}}が{{皇帝|こうてい}}に{{即位|そくい}}して定めた{{呉|ご}}の都。{{長江|ちょうこう}}の防衛線と{{江南|こうなん}}開発を背景に三国中最後まで存続し、以後の南朝諸王朝が同地を都とする先例を開いた。",
     eraId: "sanguo",
     eventTitle: "呉の建国",
+    heritageName: "明孝陵",
     mapX: 358,
     mapY: 218,
   },
@@ -169,6 +176,7 @@ const CAPITALS = [
       "{{後梁|こうりょう}}以来五代の多くの政権が都とし、{{趙匡胤|ちょうきょういん}}の{{宋|そう}}建国後も引き続き都とされた地。運河交通の{{要衝|ようしょう}}として栄え、『{{清明上河図|せいめいじょうかず}}』が伝える商業都市文化の最盛期を築いた。",
     eraId: "northernsong",
     eventTitle: "宋の建国",
+    heritageName: "清明上河図",
     mapX: 328,
     mapY: 190,
   },
@@ -220,6 +228,7 @@ const CAPITALS = [
       "{{孫文|そんぶん}}が臨時大総統として臨時政府を樹立した地。国民政府時代にも首都と定められたが、日中戦争の{{勃発|ぼっぱつ}}で{{重慶|じゅうけい}}へ、国共内戦の敗北で台北へと{{拠点|きょてん}}を移すことになった。",
     eraId: "roc",
     eventTitle: "中華民国の成立",
+    heritageName: "南京総統府",
     mapX: 346,
     mapY: 230,
   },
@@ -232,21 +241,36 @@ const CAPITALS = [
       "{{毛沢東|もうたくとう}}が{{天安門|てんあんもん}}{{楼上|ろうじょう}}で建国を宣言した地。清朝以来の{{紫禁城|しきんじょう}}（故宮）や天安門広場は、現在も国家的な政治{{儀礼|ぎれい}}の{{舞台|ぶたい}}であり続けている。",
     eraId: "prc",
     eventTitle: "中華人民共和国の建国",
+    heritageName: "天安門",
     mapX: 332,
     mapY: 152,
   },
 ];
+
+function findHeritage(name) {
+  for (const era of ERAS) {
+    for (const ev of era.events) {
+      const h = ev.heritage?.find((x) => x.imageUrl && stripRuby(x.name).includes(name));
+      if (h) return h;
+    }
+  }
+  return null;
+}
 
 function resolveCapital(spec) {
   const era = ERAS.find((e) => e.id === spec.eraId);
   if (!era) return null;
   const event = era.events.find((ev) => stripRuby(ev.title).includes(spec.eventTitle));
   if (!event) return null;
-  const heritage = spec.heritageName ? event.heritage?.find((h) => stripRuby(h.name).includes(spec.heritageName)) : null;
+  // まず該当イベントのheritageから探し、なければ全時代のheritageから同じ都市の建造物を探す
+  const heritage = spec.heritageName
+    ? event.heritage?.find((h) => h.imageUrl && stripRuby(h.name).includes(spec.heritageName)) || findHeritage(spec.heritageName)
+    : null;
   return {
     ...spec,
     eventSlug: event.slug,
     imageUrl: heritage?.imageUrl,
+    photoName: heritage?.imageUrl ? heritage.name : null,
     credit: heritage?.credit,
     heritageType: heritage?.type || "building",
   };
@@ -509,10 +533,8 @@ export default function ChinaCapitalsPage() {
 
         <EraCapitalsTable />
 
-        <div className="relative">
-          <div className="sticky top-3 z-10">
-            <ChinaMap capitals={RESOLVED} />
-          </div>
+        <div>
+          <ChinaMap capitals={RESOLVED} />
 
           <div className="flex flex-col gap-4">
             {RESOLVED.map((cap, i) => (
@@ -557,7 +579,12 @@ export default function ChinaCapitalsPage() {
                     <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
                       <RubyText text={cap.description} />
                     </p>
-                    {cap.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={cap.credit} /></div>}
+                    {cap.photoName && (
+                      <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}>
+                        写真：<RubyText text={cap.photoName} />
+                        {cap.credit && <span> ／ <RubyText text={cap.credit} /></span>}
+                      </div>
+                    )}
                   </div>
                 </div>
                 <div className="px-3 pb-3">
