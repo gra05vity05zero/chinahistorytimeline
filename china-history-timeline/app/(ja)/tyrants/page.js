@@ -1,5 +1,6 @@
 import { ERAS, stripRuby, personSlug, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -255,6 +256,7 @@ const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDe
 const smallLinkStyle = { ...linkStyle, fontSize: 12 };
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 
+// カードの本文は親（ページ本体）で L を通して渡す（子コンポーネントは親より後に描画されるため、ここで L を呼ぶと「最初の1か所」の順序が崩れる）
 function RankCard({ e, rank }) {
   return (
     <div id={e.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
@@ -317,6 +319,9 @@ function JumpGrid({ list, label }) {
 }
 
 export default function TyrantsPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）。
+  // 複数の時代を扱うページなので、あいまいな名前と1文字の名前はリンクしない（eraId: null）
+  const L = createPersonLinker({ eraId: null }).link;
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <PageJsonLd path="/tyrants" title={title} description={description} breadcrumbName="中国の暴君・暗君ランキング" faq={FAQ} />
@@ -328,12 +333,8 @@ export default function TyrantsPage() {
         </h1>
         <ArticleDates path="/tyrants" />
         <p style={pStyle}>
-          <RubyText
-            text={
-              "中国史で暴君の代表とされるのは、「酒池肉林」の{{殷|いん}}の{{紂王|ちゅうおう}}と、大運河と{{高句麗|こうくり}}遠征で{{隋|ずい}}を{{滅|ほろ}}ぼした{{煬帝|ようだい}}。暗君の代表は、官位を売って{{黄巾|こうきん}}の乱を招いた後漢の{{霊帝|れいてい}}や、約30年政治を放り出した{{明|みん}}の{{万暦帝|ばんれきてい}}である。" +
-              "このページでは、民を苦しめた「暴君」と、国を{{衰|おとろ}}えさせた「暗君」をそれぞれ5人ずつ選び、何をしたのかと、近年の研究による再評価や異説をあわせて紹介する。"
-            }
-          />
+          <RubyText text={L("中国史で暴君の代表とされるのは、「酒池肉林」の{{殷|いん}}の{{紂王|ちゅうおう}}と、大運河と{{高句麗|こうくり}}遠征で{{隋|ずい}}を{{滅|ほろ}}ぼした{{煬帝|ようだい}}。暗君の代表は、官位を売って{{黄巾|こうきん}}の乱を招いた後漢の{{霊帝|れいてい}}や、約30年政治を放り出した{{明|みん}}の{{万暦帝|ばんれきてい}}である。" +
+              "このページでは、民を苦しめた「暴君」と、国を{{衰|おとろ}}えさせた「暗君」をそれぞれ5人ずつ選び、何をしたのかと、近年の研究による再評価や異説をあわせて紹介する。")} />
         </p>
 
         <InArticleAd />
@@ -347,7 +348,7 @@ export default function TyrantsPage() {
               <div key={k.label} style={{ display: "contents" }}>
                 <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
                 <dd style={{ color: COLORS.inkSoft }}>
-                  <RubyText text={k.text} />
+                  <RubyText text={L(k.text)} />
                 </dd>
               </div>
             ))}
@@ -369,31 +370,31 @@ export default function TyrantsPage() {
 
         <h2 id="tyrants" style={h2Style}>暴君ランキング TOP5</h2>
         <p style={pStyle}>
-          <RubyText text="{{残虐|ざんぎゃく}}な刑罰や{{無謀|むぼう}}な工事・戦争で、民を積極的に苦しめた君主たち。" />
+          <RubyText text={L("{{残虐|ざんぎゃく}}な刑罰や{{無謀|むぼう}}な工事・戦争で、民を積極的に苦しめた君主たち。")} />
         </p>
         <div className="flex flex-col gap-4">
           {TYRANTS_R.map((e, i) => (
-            <RankCard key={e.id} e={e} rank={i + 1} />
+            <RankCard key={e.id} e={{ ...e, key: L(e.key), body: L(e.body), fact: L(e.fact) }} rank={i + 1} />
           ))}
         </div>
 
         <h2 id="ankun" style={h2Style}>暗君ランキング TOP5</h2>
         <p style={pStyle}>
-          <RubyText text="政治を{{怠|おこた}}ったり、{{側近|そっきん}}や{{寵姫|ちょうき}}の言いなりになったりして、国を{{滅亡|めつぼう}}へ向かわせた君主たち。" />
+          <RubyText text={L("政治を{{怠|おこた}}ったり、{{側近|そっきん}}や{{寵姫|ちょうき}}の言いなりになったりして、国を{{滅亡|めつぼう}}へ向かわせた君主たち。")} />
         </p>
         <div className="flex flex-col gap-4">
           {ANKUN_R.map((e, i) => (
-            <RankCard key={e.id} e={e} rank={i + 1} />
+            <RankCard key={e.id} e={{ ...e, key: L(e.key), body: L(e.body), fact: L(e.fact) }} rank={i + 1} />
           ))}
         </div>
 
         <h2 id="reeval" style={h2Style}>番外：本当に暗君？評価が分かれる皇帝</h2>
         <p style={pStyle}>
-          <RubyText text="暗君の代名詞として語られながら、見直しが進んでいる人物もいる。" />
+          <RubyText text={L("暗君の代名詞として語られながら、見直しが進んでいる人物もいる。")} />
         </p>
         <div className="flex flex-col gap-4">
           {REEVAL_R.map((e) => (
-            <RankCard key={e.id} e={e} />
+            <RankCard key={e.id} e={{ ...e, key: L(e.key), body: L(e.body), fact: L(e.fact) }} />
           ))}
         </div>
 
@@ -405,7 +406,7 @@ export default function TyrantsPage() {
                 Q. <RubyText text={f.q} />
               </h3>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
-                <RubyText text={f.a} />
+                <RubyText text={L(f.a)} />
               </p>
             </div>
           ))}
@@ -413,7 +414,7 @@ export default function TyrantsPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
-            <RubyText text="暗君のそばで権力を握った{{宦官|かんがん}}や、各王朝の歴代{{皇帝|こうてい}}の一覧もあわせてどうぞ。" />
+            <RubyText text={L("暗君のそばで権力を握った{{宦官|かんがん}}や、各王朝の歴代{{皇帝|こうてい}}の一覧もあわせてどうぞ。")} />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/great-rulers" variant="solid">名君ランキング</NavButton>

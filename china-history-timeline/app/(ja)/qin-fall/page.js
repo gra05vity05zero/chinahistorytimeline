@@ -6,6 +6,7 @@ import { bilingualAlternates } from "@/lib/en";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 import { authorship } from "@/lib/site";
 import { getArticleMeta } from "@/lib/articleMeta";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 
 const PATH = "/qin-fall";
 const title = "秦はなぜ滅亡したのか？わずか15年で滅びた5つの理由";
@@ -244,6 +245,8 @@ function RelationDiagram() {
 }
 
 export default function QinFallPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）
+  const L = createPersonLinker({ eraId: "qin" }).link;
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -292,18 +295,14 @@ export default function QinFallPage() {
         </div>
 
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
-          <RubyText
-            text={
-              "紀元前221年、{{始皇帝|しこうてい}}は500年以上続いた戦乱を終わらせ、中国をはじめて一つの国にまとめた。自らの子孫が「万世」にわたって{{皇帝|こうてい}}を{{継|つ}}ぐことを望んだが、" +
+          <RubyText text={L("紀元前221年、{{始皇帝|しこうてい}}は500年以上続いた戦乱を終わらせ、中国をはじめて一つの国にまとめた。自らの子孫が「万世」にわたって{{皇帝|こうてい}}を{{継|つ}}ぐことを望んだが、" +
               "{{秦|しん}}は{{始皇帝|しこうてい}}の死からわずか4年、統一からは15年で{{滅|ほろ}}んでしまう。最強の軍隊と{{精密|せいみつ}}な法を持っていた帝国は、なぜこれほど早く崩れたのか。" +
-              "その5つの理由を、年表・人物相関図・比較表とあわせて見ていく。"
-            }
-          />
+              "その5つの理由を、年表・人物相関図・比較表とあわせて見ていく。")} />
         </p>
 
         <InArticleAd />
 
-        <KeyFacts heading="{{秦|しん}}の{{滅亡|めつぼう}}を一言でいうと" items={KEY_FACTS} />
+        <KeyFacts heading="{{秦|しん}}の{{滅亡|めつぼう}}を一言でいうと" items={KEY_FACTS.map((f) => ({ ...f, a: L(f.a) }))} />
 
         <nav aria-label="目次" style={{ backgroundColor: "#FBF8F0", border: `1px solid #DCD3B8`, padding: "14px 18px", marginBottom: 32 }}>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 11, letterSpacing: "0.15em", color: COLORS.gold, marginBottom: 8 }}>目次</div>
@@ -336,13 +335,9 @@ export default function QinFallPage() {
             <ruby>始皇帝<rt>しこうてい</rt></ruby>による中国統一（紀元前221年）
           </h3>
           <p style={pStyle}>
-            <RubyText
-              text={
-                "{{秦|しん}}は{{周|しゅう}}の時代から西方にあった諸侯の国で、戦国時代に{{商鞅|しょうおう}}の改革で力をつけた。{{秦王政|しんおうせい}}（のちの{{始皇帝|しこうてい}}）は前230年の{{韓|かん}}を皮切りに、" +
+            <RubyText text={L("{{秦|しん}}は{{周|しゅう}}の時代から西方にあった諸侯の国で、戦国時代に{{商鞅|しょうおう}}の改革で力をつけた。{{秦王政|しんおうせい}}（のちの{{始皇帝|しこうてい}}）は前230年の{{韓|かん}}を皮切りに、" +
                 "{{趙|ちょう}}・{{魏|ぎ}}・{{楚|そ}}・{{燕|えん}}と{{次々|つぎつぎ}}に{{滅|ほろ}}ぼし、前221年に最後の{{斉|せい}}を降して天下を統一した。王に代わる「{{皇帝|こうてい}}」の{{称号|しょうごう}}を作り、" +
-                "全国を36の郡に分けて中央から役人を送る郡県制を{{敷|し}}き、{{度量衡|どりょうこう}}・文字・貨幣・車の{{幅|はば}}まで統一した。都は{{咸陽|かんよう}}（現在の{{陝西省|せんせいしょう}}西安市の北西）。"
-              }
-            />
+                "全国を36の郡に分けて中央から役人を送る郡県制を{{敷|し}}き、{{度量衡|どりょうこう}}・文字・貨幣・車の{{幅|はば}}まで統一した。都は{{咸陽|かんよう}}（現在の{{陝西省|せんせいしょう}}西安市の北西）。")} />
           </p>
 
           <h3 style={{ ...h3Style, marginTop: 18 }}>
@@ -354,12 +349,12 @@ export default function QinFallPage() {
               <div key={i} style={{ ...cardStyle, padding: "10px 14px" }}>
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
-                    <RubyText text={e.name} />
+                    <RubyText text={L(e.name)} />
                   </span>
                   <span style={{ fontSize: 11.5, color: COLORS.gold }}>{e.reign}</span>
                 </div>
                 <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
-                  <RubyText text={e.note} />
+                  <RubyText text={L(e.note)} />
                 </p>
               </div>
             ))}
@@ -372,12 +367,8 @@ export default function QinFallPage() {
             <ruby>秦<rt>しん</rt></ruby>の<ruby>滅亡<rt>めつぼう</rt></ruby>（紀元前206年）
           </h3>
           <p style={pStyle}>
-            <RubyText
-              text={
-                "前207年、{{趙高|ちょうこう}}を殺して{{秦王|しんおう}}となった{{子嬰|しえい}}のもとへ、{{項羽|こうう}}より先に{{関中|かんちゅう}}へ入った{{劉邦|りゅうほう}}が{{迫|せま}}る。{{子嬰|しえい}}は白い{{車|くるま}}に乗り、首に{{紐|ひも}}をかけ、{{皇帝|こうてい}}の{{印|いん}}を差し出して{{降伏|こうふく}}した。" +
-                "これが前206年（漢の元年）で、{{秦|しん}}の{{滅亡|めつぼう}}とされる。その後{{咸陽|かんよう}}に入った{{項羽|こうう}}は{{子嬰|しえい}}と{{秦|しん}}の王族を殺し、宮殿に火を放った。"
-              }
-            />
+            <RubyText text={L("前207年、{{趙高|ちょうこう}}を殺して{{秦王|しんおう}}となった{{子嬰|しえい}}のもとへ、{{項羽|こうう}}より先に{{関中|かんちゅう}}へ入った{{劉邦|りゅうほう}}が{{迫|せま}}る。{{子嬰|しえい}}は白い{{車|くるま}}に乗り、首に{{紐|ひも}}をかけ、{{皇帝|こうてい}}の{{印|いん}}を差し出して{{降伏|こうふく}}した。" +
+                "これが前206年（漢の元年）で、{{秦|しん}}の{{滅亡|めつぼう}}とされる。その後{{咸陽|かんよう}}に入った{{項羽|こうう}}は{{子嬰|しえい}}と{{秦|しん}}の王族を殺し、宮殿に火を放った。")} />
           </p>
           {eventFall && (
             <a href={`/events/${eventFall.slug}`} style={{ ...linkStyle, fontSize: 12 }}>
@@ -410,7 +401,7 @@ export default function QinFallPage() {
                 </h3>
                 {r.body.map((t, j) => (
                   <p key={j} style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginBottom: j < r.body.length - 1 ? 8 : 0 }}>
-                    <RubyText text={t} />
+                    <RubyText text={L(t)} />
                   </p>
                 ))}
               </div>
@@ -450,10 +441,10 @@ export default function QinFallPage() {
                     </td>
                     <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>{row.when}</td>
                     <td style={tdStyle}>
-                      <RubyText text={row.who} />
+                      <RubyText text={L(row.who)} />
                     </td>
                     <td style={tdStyle}>
-                      <RubyText text={row.effect} />
+                      <RubyText text={L(row.effect)} />
                     </td>
                   </tr>
                 ))}
@@ -487,7 +478,7 @@ export default function QinFallPage() {
                       paddingLeft: 12,
                     }}
                   >
-                    <RubyText text={text} />
+                    <RubyText text={L(text)} />
                   </div>
                 </div>
               );
@@ -503,28 +494,16 @@ export default function QinFallPage() {
             もし<ruby>始皇帝<rt>しこうてい</rt></ruby>が長生きしていたら？
           </h2>
           <p style={pStyle}>
-            <RubyText
-              text={
-                "歴史に「もしも」はないが、この問いは{{秦|しん}}の{{滅亡|めつぼう}}の原因を考えるうえで役に立つ。{{始皇帝|しこうてい}}が亡くなったのは50{{歳|さい}}。あと10年生きていたら、少なくとも③の{{後継者|こうけいしゃ}}問題と④の{{趙高|ちょうこう}}の{{専横|せんおう}}は起きなかった可能性が高い。" +
-                "{{始皇帝|しこうてい}}自身が{{扶蘇|ふそ}}を正式な{{後継|こうけい}}に定め、{{蒙恬|もうてん}}の軍とともに{{帝位|ていい}}を{{継|つ}}がせることもできたはずだ。"
-              }
-            />
+            <RubyText text={L("歴史に「もしも」はないが、この問いは{{秦|しん}}の{{滅亡|めつぼう}}の原因を考えるうえで役に立つ。{{始皇帝|しこうてい}}が亡くなったのは50{{歳|さい}}。あと10年生きていたら、少なくとも③の{{後継者|こうけいしゃ}}問題と④の{{趙高|ちょうこう}}の{{専横|せんおう}}は起きなかった可能性が高い。" +
+                "{{始皇帝|しこうてい}}自身が{{扶蘇|ふそ}}を正式な{{後継|こうけい}}に定め、{{蒙恬|もうてん}}の軍とともに{{帝位|ていい}}を{{継|つ}}がせることもできたはずだ。")} />
           </p>
           <p style={pStyle}>
-            <RubyText
-              text={
-                "一方で、①の厳しい法治と重税、②の大規模な土木事業は、ほかならぬ{{始皇帝|しこうてい}}自身の政策だった。{{張良|ちょうりょう}}による暗殺未遂や「{{始皇帝|しこうてい}}死して地分かれん」の{{隕石|いんせき}}事件が示すように、不満は{{生前|せいぜん}}から{{表面化|ひょうめんか}}していた。" +
-                "強い{{皇帝|こうてい}}が{{健在|けんざい}}なうちは反乱を{{抑|おさ}}え込めたとしても、政策を改めないまま代替わりを迎えれば、同じ道をたどったかもしれない。"
-              }
-            />
+            <RubyText text={L("一方で、①の厳しい法治と重税、②の大規模な土木事業は、ほかならぬ{{始皇帝|しこうてい}}自身の政策だった。{{張良|ちょうりょう}}による暗殺未遂や「{{始皇帝|しこうてい}}死して地分かれん」の{{隕石|いんせき}}事件が示すように、不満は{{生前|せいぜん}}から{{表面化|ひょうめんか}}していた。" +
+                "強い{{皇帝|こうてい}}が{{健在|けんざい}}なうちは反乱を{{抑|おさ}}え込めたとしても、政策を改めないまま代替わりを迎えれば、同じ道をたどったかもしれない。")} />
           </p>
           <p style={pStyle}>
-            <RubyText
-              text={
-                "つまり{{秦|しん}}の運命を分けたのは、{{始皇帝|しこうてい}}の{{寿命|じゅみょう}}そのものより、「戦時のやり方を平時のやり方に切り替えられる{{後継者|こうけいしゃ}}にバトンを渡せたかどうか」だったと言える。" +
-                "（この節は史料にもとづく推測です）"
-              }
-            />
+            <RubyText text={L("つまり{{秦|しん}}の運命を分けたのは、{{始皇帝|しこうてい}}の{{寿命|じゅみょう}}そのものより、「戦時のやり方を平時のやり方に切り替えられる{{後継者|こうけいしゃ}}にバトンを渡せたかどうか」だったと言える。" +
+                "（この節は史料にもとづく推測です）")} />
           </p>
         </section>
 
@@ -536,12 +515,8 @@ export default function QinFallPage() {
             <ruby>項羽<rt>こうう</rt></ruby>と<ruby>劉邦<rt>りゅうほう</rt></ruby>の<ruby>楚漢<rt>そかん</rt></ruby>戦争（前206年-前202年）
           </h3>
           <p style={pStyle}>
-            <RubyText
-              text={
-                "{{秦|しん}}を{{倒|たお}}した反乱軍の{{盟主|めいしゅ}}{{項羽|こうう}}は、自ら「西{{楚|そ}}の{{覇王|はおう}}」と名乗り、{{諸将|しょしょう}}を18の王に{{封|ほう}}じた。{{劉邦|りゅうほう}}は辺境の{{漢中|かんちゅう}}に{{押|お}}し込められて「漢王」となるが、" +
-                "{{封|ほう}}じ方への不満から各地で戦いが再燃し、天下は再び{{項羽|こうう}}と{{劉邦|りゅうほう}}の争いに。前202年、{{垓下|がいか}}の戦いで「四面{{楚歌|そか}}」の状態に追い込まれた{{項羽|こうう}}は{{烏江|うこう}}で自害し、{{劉邦|りゅうほう}}が{{皇帝|こうてい}}に{{即位|そくい}}して漢王朝が始まった。"
-              }
-            />
+            <RubyText text={L("{{秦|しん}}を{{倒|たお}}した反乱軍の{{盟主|めいしゅ}}{{項羽|こうう}}は、自ら「西{{楚|そ}}の{{覇王|はおう}}」と名乗り、{{諸将|しょしょう}}を18の王に{{封|ほう}}じた。{{劉邦|りゅうほう}}は辺境の{{漢中|かんちゅう}}に{{押|お}}し込められて「漢王」となるが、" +
+                "{{封|ほう}}じ方への不満から各地で戦いが再燃し、天下は再び{{項羽|こうう}}と{{劉邦|りゅうほう}}の争いに。前202年、{{垓下|がいか}}の戦いで「四面{{楚歌|そか}}」の状態に追い込まれた{{項羽|こうう}}は{{烏江|うこう}}で自害し、{{劉邦|りゅうほう}}が{{皇帝|こうてい}}に{{即位|そくい}}して漢王朝が始まった。")} />
           </p>
           <h3 style={{ ...h3Style, marginTop: 18 }}>
             漢は<ruby>秦<rt>しん</rt></ruby>の失敗から何を学んだか
@@ -561,7 +536,7 @@ export default function QinFallPage() {
                   <RubyText text={head} />
                 </div>
                 <p style={{ fontSize: 12, lineHeight: 1.75, color: COLORS.inkSoft }}>
-                  <RubyText text={text} />
+                  <RubyText text={L(text)} />
                 </p>
               </div>
             ))}
@@ -585,19 +560,15 @@ export default function QinFallPage() {
                 <li key={t} className="flex gap-2">
                   <span aria-hidden style={{ color: COLORS.vermilion }}>・</span>
                   <span>
-                    <RubyText text={t} />
+                    <RubyText text={L(t)} />
                   </span>
                 </li>
               ))}
             </ul>
           </div>
           <p style={{ ...pStyle, marginTop: 12 }}>
-            <RubyText
-              text={
-                "前漢の学者{{賈誼|かぎ}}は『{{過秦論|かしんろん}}』で、{{秦|しん}}の{{滅亡|めつぼう}}の原因を「{{仁義|じんぎ}}施さずして、{{攻守|こうしゅ}}の勢い異なればなり」とまとめた。天下を取るときと守るときでは必要なものが違うのに、" +
-                "{{秦|しん}}は統一後も戦時の{{厳|きび}}しいやり方を改めなかった、という意味だ。5つの理由はすべて、この「攻めから守りへの切り替えの失敗」に行き着く。"
-              }
-            />
+            <RubyText text={L("前漢の学者{{賈誼|かぎ}}は『{{過秦論|かしんろん}}』で、{{秦|しん}}の{{滅亡|めつぼう}}の原因を「{{仁義|じんぎ}}施さずして、{{攻守|こうしゅ}}の勢い異なればなり」とまとめた。天下を取るときと守るときでは必要なものが違うのに、" +
+                "{{秦|しん}}は統一後も戦時の{{厳|きび}}しいやり方を改めなかった、という意味だ。5つの理由はすべて、この「攻めから守りへの切り替えの失敗」に行き着く。")} />
           </p>
         </section>
 
@@ -610,7 +581,7 @@ export default function QinFallPage() {
                   Q. <RubyText text={f.q} />
                 </div>
                 <p style={{ fontSize: 12, lineHeight: 1.75, color: COLORS.inkSoft }}>
-                  <RubyText text={f.a} />
+                  <RubyText text={L(f.a)} />
                 </p>
               </div>
             ))}

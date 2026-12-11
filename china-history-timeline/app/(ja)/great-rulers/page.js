@@ -1,5 +1,6 @@
 import { ERAS, personSlug, getEraFigures, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -302,6 +303,7 @@ function Links({ e }) {
   );
 }
 
+// カードの本文は親（ページ本体）で L を通して渡す（子コンポーネントは親より後に描画されるため、ここで L を呼ぶと「最初の1か所」の順序が崩れる）
 function RankCard({ e, rank }) {
   return (
     <div id={e.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
@@ -332,6 +334,9 @@ function RankCard({ e, rank }) {
 }
 
 export default function GreatRulersPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）。
+  // 複数の時代を扱うページなので、あいまいな名前と1文字の名前はリンクしない（eraId: null）
+  const L = createPersonLinker({ eraId: null }).link;
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <PageJsonLd path="/great-rulers" title={title} description={description} breadcrumbName="中国の名君ランキング" faq={FAQ} />
@@ -343,12 +348,8 @@ export default function GreatRulersPage() {
         </h1>
         <ArticleDates path="/great-rulers" />
         <p style={pStyle}>
-          <RubyText
-            text={
-              "中国史で名君の代表とされるのは、臣下の{{諫言|かんげん}}を受け入れて「{{貞観|じょうがん}}の治」を築いた{{唐|とう}}の{{太宗|たいそう}}（{{李世民|りせいみん}}）と、61年にわたって清を治め最盛期を開いた{{康熙帝|こうきてい}}である。" +
-                "このページでは、民の暮らしを安定させ、後の時代に残る仕組みを作った皇帝を10人選んでランキング形式で紹介する。あわせて、名君と呼ばれる皇帝にも残る「影」の部分と、功績も罪も大きく評価が分かれる皇帝も取り上げる。"
-            }
-          />
+          <RubyText text={L("中国史で名君の代表とされるのは、臣下の{{諫言|かんげん}}を受け入れて「{{貞観|じょうがん}}の治」を築いた{{唐|とう}}の{{太宗|たいそう}}（{{李世民|りせいみん}}）と、61年にわたって清を治め最盛期を開いた{{康熙帝|こうきてい}}である。" +
+                "このページでは、民の暮らしを安定させ、後の時代に残る仕組みを作った皇帝を10人選んでランキング形式で紹介する。あわせて、名君と呼ばれる皇帝にも残る「影」の部分と、功績も罪も大きく評価が分かれる皇帝も取り上げる。")} />
         </p>
 
         <InArticleAd />
@@ -360,7 +361,7 @@ export default function GreatRulersPage() {
               <div key={k.label} style={{ display: "contents" }}>
                 <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
                 <dd style={{ color: COLORS.inkSoft }}>
-                  <RubyText text={k.text} />
+                  <RubyText text={L(k.text)} />
                 </dd>
               </div>
             ))}
@@ -393,17 +394,17 @@ export default function GreatRulersPage() {
         <h2 id="ranking" style={h2Style}>名君ランキングTOP10</h2>
         <div className="flex flex-col gap-4">
           {RULERS.map((e, i) => (
-            <RankCard key={e.id} e={e} rank={i + 1} />
+            <RankCard key={e.id} e={{ ...e, key: L(e.key), body: L(e.body), shadow: L(e.shadow) }} rank={i + 1} />
           ))}
         </div>
 
         <h2 id="mixed" style={h2Style}>番外：名君か暴君か、評価が分かれる皇帝</h2>
         <p style={pStyle}>
-          <RubyText text="歴史を大きく動かした功績がある一方で、民に重い負担を強いたり恐怖で国を治めたりしたため、「名君」とも「暴君」とも言い切れない皇帝たち。" />
+          <RubyText text={L("歴史を大きく動かした功績がある一方で、民に重い負担を強いたり恐怖で国を治めたりしたため、「名君」とも「暴君」とも言い切れない皇帝たち。")} />
         </p>
         <div className="flex flex-col gap-4">
           {MIXED.map((e) => (
-            <RankCard key={e.id} e={e} />
+            <RankCard key={e.id} e={{ ...e, key: L(e.key), body: L(e.body), shadow: L(e.shadow) }} />
           ))}
         </div>
 
@@ -415,7 +416,7 @@ export default function GreatRulersPage() {
                 Q. <RubyText text={f.q} />
               </h3>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
-                <RubyText text={f.a} />
+                <RubyText text={L(f.a)} />
               </p>
             </div>
           ))}
@@ -423,7 +424,7 @@ export default function GreatRulersPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
-            <RubyText text="名君の反対、国を傾けた暴君・暗君のランキングや、歴代皇帝の一覧もあわせてどうぞ。" />
+            <RubyText text={L("名君の反対、国を傾けた暴君・暗君のランキングや、歴代皇帝の一覧もあわせてどうぞ。")} />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/tyrants" variant="solid">暴君・暗君ランキング</NavButton>

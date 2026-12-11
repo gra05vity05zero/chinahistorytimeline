@@ -14,7 +14,12 @@ import {
   getAdjacentEventsEn,
   displayYearEn,
   bilingualAlternates,
+  getEventPeopleEn,
+  getPersonLinkCandidatesEn,
 } from "@/lib/en";
+import { RubyText } from "@/components/Ruby";
+import { EventPeopleSection, firstSentence } from "@/components/PersonLinks";
+import { createPersonLinkerEn, linkEventDetail } from "@/lib/autoLinkPeople";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
 import { getEventDetailEn } from "@/lib/en/eventDetails";
 import EventArticle from "@/components/EventArticle";
@@ -72,9 +77,26 @@ export default function EnglishEventPage({ params }) {
   const cat = CATEGORY_STYLE[event.category] || CATEGORY_STYLE["文化"];
   const year = displayYearEn(event.year);
   const detail = getEventDetailEn(event.slug);
-  const groups = ["building", "artifact", "figure"]
+  // People are shown together in "People Involved in This Event" (from each event's people in lib/data.js)
+  const groups = ["building", "artifact"]
     .map((type) => ({ type, items: event.heritage.filter((h) => h.type === type) }))
     .filter((g) => g.items.length > 0);
+
+  const peopleSection = (
+    <EventPeopleSection
+      heading="People Involved in This Event"
+      people={getEventPeopleEn(event.slug).map((p) => ({
+        href: p.href,
+        name: p.name,
+        summary: firstSentence(p.description, "en"),
+        imageUrl: p.imageUrl,
+      }))}
+    />
+  );
+  // Link the first mention of each person in the text (display copy only; the data is not changed)
+  const linker = createPersonLinkerEn({ candidates: getPersonLinkCandidatesEn(), eraId: era.id });
+  const summary = linker.link(event.summary);
+  const linkedDetail = detail ? linkEventDetail(detail, linker.link) : null;
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -127,11 +149,13 @@ export default function EnglishEventPage({ params }) {
 
         <h1 style={{ ...serif, fontSize: 28, fontWeight: 900, color: COLORS.ink, lineHeight: 1.3, marginTop: 14 }}>{event.title}</h1>
 
-        <p style={{ fontSize: 16, lineHeight: 1.9, color: COLORS.ink, marginTop: 16 }}>{event.summary}</p>
+        <p style={{ fontSize: 16, lineHeight: 1.9, color: COLORS.ink, marginTop: 16 }}>
+          <RubyText text={summary} />
+        </p>
 
         <InArticleAd lang="en" />
 
-        {detail && <EventArticle detail={detail} lang="en" />}
+        {linkedDetail ? <EventArticle detail={linkedDetail} lang="en" peopleSection={peopleSection} /> : peopleSection}
 
         {groups.map((g) => (
           <section key={g.type} className="mt-8">

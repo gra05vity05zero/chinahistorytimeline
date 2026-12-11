@@ -1,6 +1,7 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
-import { ERAS, SITE_URL, getEraFigures, personSlug, stripRuby, buildOpenGraph, buildTwitter } from "@/lib/data";
+import { ERAS, SITE_URL, getEraFigures, getConnectedPeople, personSlug, stripRuby, buildOpenGraph, buildTwitter } from "@/lib/data";
+import { ClosePeopleSection, NameLinksSection } from "@/components/PersonLinks";
 import { leadWithSubject, personSubject } from "@/lib/constants";
 import PersonDetail from "@/components/PersonDetail";
 import { formatLifeYear, lifeAge } from "@/lib/personDetails";
@@ -28,6 +29,40 @@ function buildLifeRows(life) {
     text,
     kind: i === 0 ? (born === null ? null : "birth") : i === life.length - 1 ? "death" : null,
   }));
+}
+
+const personHref = (p) => `/people/${p.eraId}/${encodeURIComponent(personSlug(p.name))}`;
+
+// 「関わりの深い人物」（同じ出来事に関わった人物。最大12人）と「同じ時代のほかの人物」。
+// 関わりの深い人物がいなければ、従来どおり「同じ時代の人物」を1つだけ出す（relatedPeople）
+function buildPeopleSections(era, person) {
+  const close = getConnectedPeople(person.id).slice(0, 12);
+  const closeIds = new Set(close.map((c) => c.person.id));
+  const others = getEraFigures(era).filter((p) => p.bio && p.id !== person.id && !closeIds.has(p.id));
+  if (close.length === 0) {
+    return { relatedPeople: others.map((p) => ({ href: personHref(p), label: p.name })), peopleSections: null };
+  }
+  return {
+    relatedPeople: [],
+    peopleSections: (
+      <>
+        <ClosePeopleSection
+          heading="関わりの深い人物"
+          people={close.map(({ person: p, shared }) => ({
+            href: personHref(p),
+            name: p.name,
+            imageUrl: p.imageUrl,
+            note: `共通の出来事：${shared[0].title}${shared.length > 1 ? ` ほか${shared.length - 1}件` : ""}`,
+          }))}
+        />
+        <NameLinksSection
+          heading="同じ時代のほかの人物"
+          people={others.map((p) => ({ href: personHref(p), label: p.name }))}
+          more={{ href: `/people/${era.id}`, label: `${era.name}の人物一覧 →` }}
+        />
+      </>
+    ),
+  };
 }
 
 function findPerson(eraId, personName) {
@@ -90,6 +125,7 @@ export default function PersonPage({ params }) {
   const path = `/people/${era.id}/${personSlug(person.name)}`;
 
   const dates = personDates(era, person);
+  const { relatedPeople, peopleSections } = buildPeopleSections(era, person);
   const personEntity = {
     "@type": "Person",
     name,
@@ -133,15 +169,14 @@ export default function PersonPage({ params }) {
           <Breadcrumbs
             items={[
               { name: "ホーム", href: "/" },
-              { name: "人物一覧", href: "/people" },
+              { name: "人物事典", href: "/people" },
               { name: era.name, href: `/people/${era.id}` },
               { name, href: path },
             ]}
           />
         }
-        relatedPeople={getEraFigures(era)
-          .filter((p) => p.bio && p.name !== person.name)
-          .map((p) => ({ href: `/people/${era.id}/${personSlug(p.name)}`, label: p.name }))}
+        relatedPeople={relatedPeople}
+        peopleSections={peopleSections}
         idiomsSection={
           <IdiomBacklinks
             heading={`${name}にまつわる故事成語`}

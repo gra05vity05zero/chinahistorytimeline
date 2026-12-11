@@ -1,5 +1,6 @@
 import { ERAS, personSlug, getEraFigures, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -211,6 +212,7 @@ const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDe
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "12px 14px" };
 const labelStyle = { fontSize: 11, fontWeight: 700, color: COLORS.gold, marginRight: 6, whiteSpace: "nowrap" };
 
+// text は親（ページ本体）で L を通して渡す（子コンポーネントは親より後に描画されるため）
 function Para({ text }) {
   return (
     <p style={pStyle}>
@@ -229,6 +231,9 @@ function Badge({ verdict }) {
 }
 
 export default function SanguoYanyiPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）。
+  // 三国時代の記事として、あいまいな名前は三国の人物だけリンクする
+  const L = createPersonLinker({ eraId: "sanguo" }).link;
   const counts = Object.fromEntries(Object.keys(VERDICT).map((k) => [k, SCENES.filter((s) => s.verdict === k).length]));
   const chibiHref = ERAS.find((e) => e.id === "sanguo")?.events.some((ev) => ev.slug === "sanguo--0") ? "/events/sanguo--0" : null;
 
@@ -243,10 +248,10 @@ export default function SanguoYanyiPage() {
         </h1>
         <ArticleDates path="/sanguo-yanyi" />
         <Para
-          text={
+          text={L(
             "「三国志」と呼ばれるものには、大きく分けて2つある。3世紀に{{陳寿|ちんじゅ}}が書いた歴史書の正史『{{三国志|さんごくし}}』と、それから1000年ほどのちの元末〜明初に{{羅貫中|らかんちゅう}}がまとめた小説『{{三国志演義|さんごくしえんぎ}}』である。" +
             "日本で親しまれている小説・漫画・ゲームの三国志はほとんどが演義をもとにしているため、{{桃園|とうえん}}の誓いや{{諸葛亮|しょかつりょう}}が東南の風を呼ぶ場面を史実だと思っている人も多い。ここでは、両者の成り立ちの違いと、有名な場面がどこまで史実なのかを一覧にして紹介する。"
-          }
+          )}
         />
 
         <InArticleAd />
@@ -254,10 +259,10 @@ export default function SanguoYanyiPage() {
         <div style={{ ...cardStyle, marginBottom: 8 }}>
           <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論</div>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.9 }}>
-            <RubyText text="正史＝魏を正統とする歴史書、演義＝{{蜀|しょく}}の{{劉備|りゅうび}}を主人公にした小説" />
+            <RubyText text={L("正史＝魏を正統とする歴史書、演義＝{{蜀|しょく}}の{{劉備|りゅうび}}を主人公にした小説")} />
           </div>
           <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>
-            <RubyText text="演義は「七分の事実に三分の虚構」。大筋は史実どおりだが、名場面とキャラクターに創作が多い。" />
+            <RubyText text={L("演義は「七分の事実に三分の虚構」。大筋は史実どおりだが、名場面とキャラクターに創作が多い。")} />
           </div>
         </div>
         <nav className="flex gap-x-4 gap-y-1 flex-wrap" style={{ fontSize: 12, marginBottom: 8 }}>
@@ -283,10 +288,10 @@ export default function SanguoYanyiPage() {
                 <tr key={k}>
                   <td style={{ ...tdStyle, fontWeight: 700, color: COLORS.ink, whiteSpace: "nowrap" }}>{k}</td>
                   <td style={tdStyle}>
-                    <RubyText text={a} />
+                    <RubyText text={L(a)} />
                   </td>
                   <td style={tdStyle}>
-                    <RubyText text={b} />
+                    <RubyText text={L(b)} />
                   </td>
                 </tr>
               ))}
@@ -296,7 +301,7 @@ export default function SanguoYanyiPage() {
 
         <h2 id="scenes" style={h2Style}>有名な場面は史実？創作？{SCENES.length}の名場面を判定</h2>
         <Para
-          text={`物語の順に、演義の名場面が正史ではどう書かれているかを比べた。判定は「創作」（正史に元の話がない）${counts.fiction}件、「脚色」（元になる事実はあるが大きく話をふくらませた）${counts.embellished}件、「ほぼ史実」${counts.history}件。`}
+          text={L(`物語の順に、演義の名場面が正史ではどう書かれているかを比べた。判定は「創作」（正史に元の話がない）${counts.fiction}件、「脚色」（元になる事実はあるが大きく話をふくらませた）${counts.embellished}件、「ほぼ史実」${counts.history}件。`)}
         />
         <div className="flex flex-col gap-2">
           {SCENES.map((s) => (
@@ -307,11 +312,11 @@ export default function SanguoYanyiPage() {
               </h3>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginBottom: 4 }}>
                 <span style={labelStyle}>演義</span>
-                <RubyText text={s.novel} />
+                <RubyText text={L(s.novel)} />
               </p>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
                 <span style={labelStyle}>正史</span>
-                <RubyText text={s.history} />
+                <RubyText text={L(s.history)} />
               </p>
             </div>
           ))}
@@ -328,7 +333,7 @@ export default function SanguoYanyiPage() {
         )}
 
         <h2 id="people" style={h2Style}>演義と正史で人物像はこんなに違う</h2>
-        <Para text="演義は{{劉備|りゅうび}}の側を善、曹操の側を悪として描くため、人物の性格づけが正史とはかなり変わっている。とくに{{蜀|しょく}}と争った{{呉|ご}}の人物は、引き立て役として損な描かれ方をしている。" />
+        <Para text={L("演義は{{劉備|りゅうび}}の側を善、曹操の側を悪として描くため、人物の性格づけが正史とはかなり変わっている。とくに{{蜀|しょく}}と争った{{呉|ご}}の人物は、引き立て役として損な描かれ方をしている。")} />
         <div className="flex flex-col gap-2">
           {PEOPLE.map((p) => {
             const href = personHref(p.name);
@@ -339,11 +344,11 @@ export default function SanguoYanyiPage() {
                 </h3>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginBottom: 4 }}>
                   <span style={labelStyle}>演義</span>
-                  <RubyText text={p.novel} />
+                  <RubyText text={L(p.novel)} />
                 </p>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
                   <span style={labelStyle}>正史</span>
-                  <RubyText text={p.history} />
+                  <RubyText text={L(p.history)} />
                 </p>
                 {href && (
                   <a href={href} style={{ ...linkStyle, fontSize: 12 }}>
@@ -358,8 +363,8 @@ export default function SanguoYanyiPage() {
         <h2 id="peisongzhi" style={h2Style}>
           <RubyText text="正史と演義をつなぐ「{{裴松之|はいしょうし}}の注」" />
         </h2>
-        <Para text="{{陳寿|ちんじゅ}}の正史は信頼できる記録だけを選んで簡潔に書かれているため、面白い逸話はあまり入っていない。そこで約130年後の429年、南朝{{宋|そう}}の{{裴松之|はいしょうし}}が、200種ほどの書物から本文に{{漏|も}}れた記録を集めて注として書き加えた。注の分量は本文に{{匹敵|ひってき}}するほどある。" />
-        <Para text="「死せる{{孔明|こうめい}}、生ける{{仲達|ちゅうたつ}}を走らす」「{{七縦七擒|しちしょうしちきん}}」、曹操を評した「治世の能臣、乱世の{{奸雄|かんゆう}}」など、演義の名場面の元ネタの多くはこの注のほうにある。{{裴松之|はいしょうし}}は疑わしい話には「これは信じがたい」と自分の意見も添えており、空城の計の元になった話もその一つだった。演義はこうした注の逸話と、宋・元の講談や芝居で育った物語を組み合わせて作られている。" />
+        <Para text={L("{{陳寿|ちんじゅ}}の正史は信頼できる記録だけを選んで簡潔に書かれているため、面白い逸話はあまり入っていない。そこで約130年後の429年、南朝{{宋|そう}}の{{裴松之|はいしょうし}}が、200種ほどの書物から本文に{{漏|も}}れた記録を集めて注として書き加えた。注の分量は本文に{{匹敵|ひってき}}するほどある。")} />
+        <Para text={L("「死せる{{孔明|こうめい}}、生ける{{仲達|ちゅうたつ}}を走らす」「{{七縦七擒|しちしょうしちきん}}」、曹操を評した「治世の能臣、乱世の{{奸雄|かんゆう}}」など、演義の名場面の元ネタの多くはこの注のほうにある。{{裴松之|はいしょうし}}は疑わしい話には「これは信じがたい」と自分の意見も添えており、空城の計の元になった話もその一つだった。演義はこうした注の逸話と、宋・元の講談や芝居で育った物語を組み合わせて作られている。")} />
 
         <h2 id="faq" style={h2Style}>三国志演義と正史についてよくある疑問</h2>
         <div className="flex flex-col gap-3">
@@ -369,7 +374,7 @@ export default function SanguoYanyiPage() {
                 Q. <RubyText text={f.q} />
               </h3>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
-                <RubyText text={f.a} />
+                <RubyText text={L(f.a)} />
               </p>
             </div>
           ))}
@@ -377,7 +382,7 @@ export default function SanguoYanyiPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
-            <RubyText text="魏・{{呉|ご}}・{{蜀|しょく}}の国力の違いや、三国がどう{{滅|ほろ}}んで{{晋|しん}}に統一されたのか、ゲームの三国志が史実とどう違うのかも解説しています。" />
+            <RubyText text={L("魏・{{呉|ご}}・{{蜀|しょく}}の国力の違いや、三国がどう{{滅|ほろ}}んで{{晋|しん}}に統一されたのか、ゲームの三国志が史実とどう違うのかも解説しています。")} />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/sanguo-comparison" variant="solid">魏・呉・蜀の違い</NavButton>

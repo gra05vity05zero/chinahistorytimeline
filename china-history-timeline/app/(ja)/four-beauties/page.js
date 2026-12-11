@@ -1,5 +1,6 @@
 import { ERAS, stripRuby, personSlug, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -124,6 +125,9 @@ const RESOLVED = BEAUTIES.map((b) => ({
 const linkStyle = { fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 
 export default function FourBeautiesPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）。
+  // 複数の時代を扱うページなので、あいまいな名前と1文字の名前はリンクしない（eraId: null）
+  const L = createPersonLinker({ eraId: null }).link;
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <div className="max-w-2xl mx-auto px-6 py-12">
@@ -135,14 +139,10 @@ export default function FourBeautiesPage() {
         <ArticleDates path="/four-beauties" />
         <ArticleJsonLd path="/four-beauties" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
-          <RubyText
-            text={
-              "{{西施|せいし}}・{{王昭君|おうしょうくん}}・{{貂蝉|ちょうせん}}・{{楊貴妃|ようきひ}}の四人は、中国の歴史と物語に登場する女性の中でも特に美しかったとして" +
+          <RubyText text={L("{{西施|せいし}}・{{王昭君|おうしょうくん}}・{{貂蝉|ちょうせん}}・{{楊貴妃|ようきひ}}の四人は、中国の歴史と物語に登場する女性の中でも特に美しかったとして" +
               "「中国四大美女」と呼ばれる。四人の美しさは「{{沈魚落雁|ちんぎょらくがん}}、{{閉月羞花|へいげつしゅうか}}」という言葉で表され、" +
               "魚が{{沈|しず}}み、{{雁|がん}}が落ち、月が{{隠|かく}}れ、花が{{恥|は}}じらうほどだったという。" +
-              "いずれも美しさだけでなく、国の興亡や外交、{{権力争|けんりょくあらそ}}いに深く関わった人物として語り{{継|つ}}がれてきた。"
-            }
-          />
+              "いずれも美しさだけでなく、国の興亡や外交、{{権力争|けんりょくあらそ}}いに深く関わった人物として語り{{継|つ}}がれてきた。")} />
         </p>
 
         <InArticleAd />
@@ -206,19 +206,19 @@ export default function FourBeautiesPage() {
                   <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.period} /></span>
                 </div>
                 <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
-                  <RubyText text={b.key} />
+                  <RubyText text={L(b.key)} />
                 </p>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
-                  <RubyText text={b.body} />
+                  <RubyText text={L(b.body)} />
                 </p>
                 <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
                   <div>
                     <span style={{ fontWeight: 700, color: COLORS.ink }}>「<RubyText text={b.epithet} />」の由来：</span>
-                    <RubyText text={b.epithetNote} />
+                    <RubyText text={L(b.epithetNote)} />
                   </div>
                   <div style={{ marginTop: 4 }}>
                     <span style={{ fontWeight: 700, color: COLORS.ink }}>史実では：</span>
-                    <RubyText text={b.fact} />
+                    <RubyText text={L(b.fact)} />
                   </div>
                 </div>
                 <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10 }}>
@@ -244,7 +244,7 @@ export default function FourBeautiesPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
-            <RubyText text="{{貂蝉|ちょうせん}}が活躍する『{{三国志演義|さんごくしえんぎ}}』を含む「四大名著」や、中国が生んだ「四大発明」も別ページで紹介しています。" />
+            <RubyText text={L("{{貂蝉|ちょうせん}}が活躍する『{{三国志演義|さんごくしえんぎ}}』を含む「四大名著」や、中国が生んだ「四大発明」も別ページで紹介しています。")} />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/four-great-novels" variant="solid">中国の四大名著を見る</NavButton>

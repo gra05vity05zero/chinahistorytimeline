@@ -4,7 +4,8 @@ import { EnThemeLinks } from "@/components/en/EnMiscLinks";
 import { notFound } from "next/navigation";
 import { COLORS } from "@/lib/constants";
 import { SealMark, HeritageThumb, InArticleAd, ArticleEndAd } from "@/components/Shared";
-import { SITE_URL, SITE_NAME_EN, getPeopleByEraEn, findPersonEn, displayYearEn, displayPeriodEn } from "@/lib/en";
+import { SITE_URL, SITE_NAME_EN, getPeopleByEraEn, findPersonEn, displayYearEn, displayPeriodEn, getConnectedPeopleEn } from "@/lib/en";
+import { ClosePeopleSection, NameLinksSection } from "@/components/PersonLinks";
 import { formatLifeYearEn } from "@/lib/en/people";
 import { lifeAge } from "@/lib/personDetails";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
@@ -59,9 +60,13 @@ export default function EnglishPersonPage({ params }) {
   const paragraphs = person.bio.split("\n\n").filter(Boolean);
   const lifeRows = buildLifeRows(person.life);
   const showAge = lifeRows.some((r) => r.age !== null);
+  // "Closely Connected Figures": people who share events with this person (up to 12), most shared events first.
+  // The rest of the era goes in "Other Figures of This Era". With no connected figures, keep the single era list.
+  const close = getConnectedPeopleEn(person.id).slice(0, 12);
+  const closeIds = new Set(close.map((c) => c.person.id));
   const others = getPeopleByEraEn()
     .find((r) => r.era.id === era.id)
-    .people.filter((p) => p.slug !== person.slug);
+    .people.filter((p) => p.slug !== person.slug && !closeIds.has(`${era.id}/${p.jaSlug}`));
   const jaPath = `/people/${era.id}/${encodeURIComponent(person.jaSlug)}`;
 
   const personJsonLd = {
@@ -180,7 +185,26 @@ export default function EnglishPersonPage({ params }) {
           </section>
         )}
 
-        {others.length > 0 && (
+        {close.length > 0 && (
+          <>
+            <ClosePeopleSection
+              heading="Closely Connected Figures"
+              people={close.map(({ person: p, shared }) => ({
+                href: p.href,
+                name: p.name,
+                imageUrl: p.imageUrl,
+                note: `Shared events: ${shared[0].title}${shared.length > 1 ? ` and ${shared.length - 1} more` : ""}`,
+              }))}
+            />
+            <NameLinksSection
+              heading="Other Figures of This Era"
+              people={others.map((p) => ({ href: p.href, label: p.name }))}
+              more={{ href: `/en/people#era-${era.id}`, label: `All figures of the ${era.name} era →` }}
+            />
+          </>
+        )}
+
+        {close.length === 0 && others.length > 0 && (
           <section className="mt-10">
             <h2 style={h2}>Other people of the {era.name} era</h2>
             <ul className="flex flex-col">

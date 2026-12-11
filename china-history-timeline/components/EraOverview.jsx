@@ -353,7 +353,7 @@ export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCal
           <HeritageGrid items={figures} eraId={era.id} />
           <div className="mt-3" style={{ fontSize: 13 }}>
             <Link href={`/people/${era.id}`} style={linkStyle}>
-              <RubyText text={era.name} />の人物一覧を見る →
+              <RubyText text={era.name} />の人物一覧（全{figures.filter((f) => f.bio).length}人）→
             </Link>
           </div>
         </section>

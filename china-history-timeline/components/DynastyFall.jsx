@@ -8,6 +8,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 import { authorship } from "@/lib/site";
 import { getArticleMeta } from "@/lib/articleMeta";
+import { createPersonLinker, linkFallArticle } from "@/lib/autoLinkPeople";
 
 const serif = "var(--font-serif), serif";
 const h2Style = { fontFamily: serif, fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 12 };
@@ -193,7 +194,9 @@ function BasicBlock({ block, first }) {
   );
 }
 
-export function DynastyFallArticle({ a }) {
+export function DynastyFallArticle({ a: data }) {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（表示用の写し。構造化データは元のデータから作る）
+  const a = linkFallArticle(data, createPersonLinker({ eraId: data.id }).link);
   const url = `${SITE_URL}${a.path}`;
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -215,7 +218,7 @@ export function DynastyFallArticle({ a }) {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: a.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    mainEntity: data.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   };
 
   const toc = [

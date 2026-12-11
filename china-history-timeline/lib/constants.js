@@ -172,7 +172,8 @@ export const GA_MEASUREMENT_ID = "G-GRELCCWWNV";
 // ルビ記法 {{漢字|ふりがな}} を除去し、素のテキストを返す（メタデータ用）
 export function stripRuby(text) {
   if (!text) return text;
-  return text.replace(/\{\{(.+?)\|(.+?)\}\}/g, "$1");
+  // 本文の人名自動リンク（lib/autoLinkPeople.js）のリンク記法 ⟦href⟧中身⟦/⟧ も中身だけにする
+  return text.replace(/⟦[^⟧]+⟧(.*?)⟦\/⟧/g, "$1").replace(/\{\{(.+?)\|(.+?)\}\}/g, "$1");
 }
 
 // 出来事データの年表記（"c. 2070 BC"・"356 BC"・"AD 23"・"4世紀 BC"・"630s"・"755-763"）を、

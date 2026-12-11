@@ -1,8 +1,8 @@
 import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
-import { ERAS, ERA_ALIASES, COLORS, stripRuby, SITE_URL, SITE_NAME, getEraFigures, buildOpenGraph, buildTwitter } from "@/lib/data";
-import { SealMark, PersonGrid, BackToTopButton, MiscLinksSection } from "@/components/Shared";
+import { ERAS, ERA_ALIASES, COLORS, stripRuby, getEraFigures, buildOpenGraph, buildTwitter, displayPeriod } from "@/lib/data";
+import { SealMark, PersonGrid, MiscLinksSection } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 
 export function generateStaticParams() {
@@ -15,11 +15,11 @@ export function generateMetadata({ params }) {
   const alias = stripRuby(ERA_ALIASES[era.id]);
   const eraName = stripRuby(era.name);
   const title = `${eraName}の人物一覧${alias ? `（${alias}）` : ""}`;
-  const description = `${eraName}（${era.period}）に登場する主要人物と、ゆかりの出来事をまとめて紹介します。${
+  const description = `${eraName}（${displayPeriod(era.period)}）に登場する主要人物と、ゆかりの出来事をまとめて紹介します。${
     alias ? `${alias}` : eraName
   }の人物について知りたい方はこちら。`;
   const path = `/people/${era.id}`;
-  const image = { title: `${eraName}の人物一覧`, subtitle: alias || "", kicker: era.period, seal: era.seal };
+  const image = { title: `${eraName}の人物一覧`, subtitle: alias || "", kicker: displayPeriod(era.period), seal: era.seal };
   const hasFigures = getEraFigures(era).length > 0;
   return {
     title,
@@ -44,20 +44,14 @@ export default function EraPeoplePage({ params }) {
         <Breadcrumbs
           items={[
             { name: "ホーム", href: "/" },
-            { name: "人物一覧", href: "/people" },
-            { name: era.name, href: `/people/${era.id}` },
+            { name: "人物事典", href: "/people" },
+            { name: `${era.name}の人物`, href: `/people/${era.id}` },
           ]}
         />
-        <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
-          <BackToTopButton />
-          <Link href="/people" style={{ color: COLORS.vermilion, fontSize: 13 }}>
-            ← 人物一覧トップへ
-          </Link>
-        </div>
 
         <div className="flex items-center gap-3 mt-5 mb-4">
           <SealMark char={era.seal} active />
-          <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={era.period} /></div>
+          <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
         </div>
 
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 24, fontWeight: 900, color: COLORS.ink }}>
@@ -70,6 +64,10 @@ export default function EraPeoplePage({ params }) {
         {era.description && (
           <p style={{ fontSize: 13, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}><RubyText text={era.description} /></p>
         )}
+
+        <Link href={`/eras/${era.id}`} className="inline-block mt-3" style={{ color: COLORS.vermilion, fontSize: 13, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+          この時代の流れを読む →
+        </Link>
 
         <div className="mt-8">
           {people.length > 0 ? (

@@ -8,7 +8,9 @@ import { RubyText } from "@/components/Ruby";
 // idiomsSection: この人物にまつわる故事成語（サーバー側で描画したもの）。無ければ null
 // breadcrumbs: パンくずリスト（サーバー側で描画したもの）
 // dates: 公開日・更新日 / endMatter: 参考文献と誤りの報告（どちらもサーバー側で描画したもの）
-export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], idiomsSection = null, breadcrumbs = null, dates = null, endMatter = null }) {
+// peopleSections: 「関わりの深い人物」「同じ時代のほかの人物」（サーバー側で描画したもの）。
+//                 無いとき（関わりの深い人物が0人）は relatedPeople を「同じ時代の人物」として出す
+export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], peopleSections = null, idiomsSection = null, breadcrumbs = null, dates = null, endMatter = null }) {
   const bioParagraphs = (person.bio || "").split("\n\n").filter(Boolean);
   const showAge = lifeRows.some((r) => r.age !== null);
 
@@ -131,6 +133,8 @@ export default function PersonDetail({ person, era, lifeRows = [], relatedPeople
             </div>
           </div>
         )}
+
+        {peopleSections}
 
         {relatedPeople.length > 0 && (
           <div className="mt-10 pt-6" style={{ borderTop: `1px solid ${COLORS.mist}` }}>

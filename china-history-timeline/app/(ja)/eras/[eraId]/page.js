@@ -15,6 +15,7 @@ import { getDramaIndex, toDramaCard } from "@/lib/dramas";
 import { DramaBacklinks } from "@/components/DramaBlocks";
 import { getIdiomsByEra } from "@/lib/idioms";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
+import { createPersonLinker, linkEraOverview } from "@/lib/autoLinkPeople";
 
 export function generateStaticParams() {
   return ERAS.map((era) => ({ eraId: era.id }));
@@ -139,7 +140,7 @@ export default function EraEventsPage({ params }) {
 
           <EraOverview
             era={era}
-            overview={overview}
+            overview={linkEraOverview(overview, createPersonLinker({ eraId: era.id }).link)}
             figures={getEraFigures(era)}
             prevEra={ERAS[idx - 1]}
             nextEra={ERAS[idx + 1]}

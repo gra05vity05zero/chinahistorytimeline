@@ -40,7 +40,11 @@ function isSongYuanEvent(era, event) {
 // idiomsSection: この出来事から生まれた故事成語（サーバー側で描画したもの）。無ければ null
 // breadcrumbs: パンくずリスト（サーバー側で描画したもの）
 // endMatter: 本文の最後に置く誤りの報告リンク（サーバー側で描画したもの）
-export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null, breadcrumbs = null, endMatter = null }) {
+// peopleSection: 「この出来事に関わった人物」。詳しい解説がある出来事では article の中（よくある質問の前）に入れるので、
+//                ここで受け取るのは解説の無い出来事のときだけ
+export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null, breadcrumbs = null, endMatter = null, peopleSection = null }) {
+  // 人物は「この出来事に関わった人物」にまとめて出すので、建造物・国宝の欄には入れない
+  const heritage = (event.heritage || []).filter((h) => h.type !== "figure");
   const siblingEvents = era.events
     .filter((ev) => ev.slug !== event.slug)
     .map((ev) => ({ href: `/events/${ev.slug}`, year: displayEventYear(ev.year), label: ev.title }));
@@ -92,6 +96,8 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
         <InArticleAd />
 
         {article}
+
+        {!article && peopleSection}
 
         {endMatter}
 
@@ -166,16 +172,16 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           <JapanTimelineCallout eraName={era.name} href={japanTimeline.href} japaneseEras={japanTimeline.japaneseEras} />
         )}
 
-        {event.heritage && event.heritage.length > 0 && (
+        {heritage.length > 0 && (
           <div className="mt-10 pt-6" style={{ borderTop: `1px solid ${COLORS.mist}` }}>
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13, color: COLORS.vermilion, letterSpacing: "0.15em", marginBottom: 4 }}>
-              関連する建造物・国宝・人物
+              関連する建造物・国宝
             </div>
             <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 12 }}>
               ※ 画像はWikimedia Commonsのパブリックドメイン／CCライセンス素材を使用しています（各画像下にクレジット表記）
             </div>
             {Object.keys(HERITAGE_TYPES).map((typeKey) => {
-              const items = event.heritage.filter((h) => h.type === typeKey);
+              const items = heritage.filter((h) => h.type === typeKey);
               if (!items.length) return null;
               return (
                 <div key={typeKey} className="mb-5 last:mb-0">

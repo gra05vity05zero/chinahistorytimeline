@@ -5,6 +5,7 @@ import { HeritageGrid, InArticleAd } from "@/components/Shared";
 import { yearNumber } from "@/components/EraOverview";
 import { CATEGORY_LABEL_EN, displayYearEn } from "@/lib/en";
 import { formatYearEn } from "@/lib/en/overviews";
+import { RubyText } from "@/components/Ruby";
 
 // English counterpart of components/EraOverview.jsx (server component).
 
@@ -91,7 +92,7 @@ function TimelineMilestone({ item }) {
       <span className="shrink-0" style={{ ...serif, minWidth: 64, fontSize: 12.5, color: COLORS.gold, fontWeight: 700 }}>
         {item.year}
       </span>
-      <span style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.inkSoft }}>{item.text}</span>
+      <span style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.inkSoft }}><RubyText text={item.text} /></span>
     </li>
   );
 }
@@ -133,7 +134,7 @@ function EraTimeline({ era, overview }) {
                   </span>
                 </div>
                 <h3 style={{ ...serif, fontSize: 18, fontWeight: 700, color: COLORS.ink, marginTop: 4, marginBottom: 6, lineHeight: 1.35 }}>{phase.headline}</h3>
-                <p style={bodyText}>{phase.text}</p>
+                <p style={bodyText}><RubyText text={phase.text} /></p>
               </div>
               {items.length > 0 && (
                 <ol className="mt-4 flex flex-col gap-3">
@@ -164,7 +165,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
 
   return (
     <>
-      <p style={{ ...bodyText, fontSize: 16, color: COLORS.ink, marginTop: 12 }}>{overview.lead}</p>
+      <p style={{ ...bodyText, fontSize: 16, color: COLORS.ink, marginTop: 12 }}><RubyText text={overview.lead} /></p>
 
       <InArticleAd lang="en" className="mt-6" />
 
@@ -189,7 +190,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
               <dt className="shrink-0" style={{ width: 96, fontSize: 12.5, color: COLORS.gold, ...serif, fontWeight: 700, paddingTop: 1 }}>
                 {f.label}
               </dt>
-              <dd style={{ fontSize: 14, color: COLORS.ink, lineHeight: 1.6 }}>{f.value}</dd>
+              <dd style={{ fontSize: 14, color: COLORS.ink, lineHeight: 1.6 }}><RubyText text={f.value} /></dd>
             </div>
           ))}
         </dl>
@@ -200,7 +201,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
             {overview.keyPoints.map((pt, i) => (
               <li key={i} className="flex gap-2.5" style={{ fontSize: 14.5, lineHeight: 1.75, color: COLORS.inkSoft }}>
                 <span style={{ ...serif, color: COLORS.vermilion, fontWeight: 700 }}>{i + 1}</span>
-                <span>{pt}</span>
+                <span><RubyText text={pt} /></span>
               </li>
             ))}
           </ol>
@@ -229,7 +230,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
           <div className="flex flex-col gap-3">
             {t.paragraphs.map((para, i) => (
               <p key={i} style={bodyText}>
-                {para}
+                <RubyText text={para} />
               </p>
             ))}
           </div>
@@ -241,7 +242,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
           <SectionHeading id="japan" kicker="JAPAN">
             {overview.japan.title || "Relations with Japan"}
           </SectionHeading>
-          <p style={bodyText}>{overview.japan.intro}</p>
+          <p style={bodyText}><RubyText text={overview.japan.intro} /></p>
           {overview.japan.items.length > 0 && (
             <ol className="mt-4" style={panel}>
               {overview.japan.items.map((it, i) => (
@@ -249,7 +250,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
                   <span className="shrink-0" style={{ ...serif, minWidth: 64, fontSize: 13, color: COLORS.vermilion, fontWeight: 700 }}>
                     {it.yearLabel}
                   </span>
-                  <span style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.ink }}>{it.text}</span>
+                  <span style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.ink }}><RubyText text={it.text} /></span>
                 </li>
               ))}
             </ol>
@@ -269,7 +270,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
                   <span style={{ ...serif, fontSize: 18, fontWeight: 900, color: COLORS.vermilion }}>{i + 1}</span>
                   <span style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink }}>{f.title}</span>
                 </div>
-                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>{f.text}</p>
+                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}><RubyText text={f.text} /></p>
               </div>
             ))}
           </div>
@@ -282,6 +283,11 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
             Key figures
           </SectionHeading>
           <HeritageGrid items={figures} />
+          <div className="mt-3" style={{ fontSize: 13 }}>
+            <Link href={`/en/people#era-${era.id}`} style={linkStyle}>
+              All {figures.length} figures of the {era.name} era →
+            </Link>
+          </div>
         </section>
       )}
 
@@ -293,7 +299,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
           {overview.faq.map((f, i) => (
             <div key={i} style={{ ...panel, padding: 14 }}>
               <h3 style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>Q. {f.q}</h3>
-              <p style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.inkSoft }}>{f.a}</p>
+              <p style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.inkSoft }}><RubyText text={f.a} /></p>
             </div>
           ))}
         </div>

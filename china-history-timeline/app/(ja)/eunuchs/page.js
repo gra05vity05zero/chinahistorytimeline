@@ -1,6 +1,7 @@
 import { ERAS, stripRuby, personSlug, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd, HeritageThumb } from "@/components/Shared";
 import { EUNUCH_HERO, EUNUCH_PORTRAITS, eunuchCredit } from "@/lib/eunuchImages";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -205,6 +206,9 @@ const smallLinkStyle = { ...linkStyle, fontSize: 12 };
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 
 export default function EunuchsPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）。
+  // 複数の時代を扱うページなので、あいまいな名前と1文字の名前はリンクしない（eraId: null）
+  const L = createPersonLinker({ eraId: null }).link;
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <PageJsonLd path="/eunuchs" title={title} description={description} breadcrumbName="宦官とは" faq={FAQ} />
@@ -216,12 +220,8 @@ export default function EunuchsPage() {
         </h1>
         <ArticleDates path="/eunuchs" />
         <p style={pStyle}>
-          <RubyText
-            text={
-              "{{宦官|かんがん}}とは、{{去勢|きょせい}}されたうえで皇帝や{{後宮|こうきゅう}}に{{仕|つか}}えた男性のこと。後宮の女性たちと接しても問題が起きないよう{{去勢|きょせい}}された者だけが宮殿の奥に入ることを許され、皇帝の身の回りの世話や命令の取り次ぎを担った。" +
-              "皇帝にもっとも近い存在だったため、ときに皇帝を{{操|あやつ}}って国を動かし、王朝の{{滅亡|めつぼう}}の原因になることもあった。中国では遅くとも{{周|しゅう}}の時代から清の終わりまで、二千年以上にわたって存在した。"
-            }
-          />
+          <RubyText text={L("{{宦官|かんがん}}とは、{{去勢|きょせい}}されたうえで皇帝や{{後宮|こうきゅう}}に{{仕|つか}}えた男性のこと。後宮の女性たちと接しても問題が起きないよう{{去勢|きょせい}}された者だけが宮殿の奥に入ることを許され、皇帝の身の回りの世話や命令の取り次ぎを担った。" +
+              "皇帝にもっとも近い存在だったため、ときに皇帝を{{操|あやつ}}って国を動かし、王朝の{{滅亡|めつぼう}}の原因になることもあった。中国では遅くとも{{周|しゅう}}の時代から清の終わりまで、二千年以上にわたって存在した。")} />
         </p>
 
         <figure style={{ marginBottom: 16 }}>
@@ -245,7 +245,7 @@ export default function EunuchsPage() {
               <div key={k.label} style={{ display: "contents" }}>
                 <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
                 <dd style={{ color: COLORS.inkSoft }}>
-                  <RubyText text={k.text} />
+                  <RubyText text={L(k.text)} />
                 </dd>
               </div>
             ))}
@@ -291,13 +291,13 @@ export default function EunuchsPage() {
                 </figure>
               )}
               <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
-                <RubyText text={e.key} />
+                <RubyText text={L(e.key)} />
               </p>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
-                <RubyText text={e.body} />
+                <RubyText text={L(e.body)} />
               </p>
               <div style={{ clear: "both", marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
-                <RubyText text={e.fact} />
+                <RubyText text={L(e.fact)} />
               </div>
               <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10 }}>
                 {e.eventHref && (
@@ -323,7 +323,7 @@ export default function EunuchsPage() {
                 Q. <RubyText text={f.q} />
               </h3>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
-                <RubyText text={f.a} />
+                <RubyText text={L(f.a)} />
               </p>
             </div>
           ))}
@@ -331,7 +331,7 @@ export default function EunuchsPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
-            <RubyText text="{{宦官|かんがん}}が仕えた後宮の女性たちの位や、{{宦官|かんがん}}と権力を争った{{官僚|かんりょう}}を選ぶ科挙のしくみも解説しています。" />
+            <RubyText text={L("{{宦官|かんがん}}が仕えた後宮の女性たちの位や、{{宦官|かんがん}}と権力を争った{{官僚|かんりょう}}を選ぶ科挙のしくみも解説しています。")} />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/harem-ranks" variant="solid">後宮の位一覧</NavButton>

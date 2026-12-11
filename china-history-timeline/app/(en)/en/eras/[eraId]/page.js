@@ -3,7 +3,8 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
 import { SealMark, HeritageGrid, ArticleEndAd, BackToTimelineLink } from "@/components/Shared";
-import { ERAS_EN, SITE_URL, SITE_NAME_EN, CATEGORY_LABEL_EN, findEraEn, getEraFiguresEn, displayYearEn, displayPeriodEn, bilingualAlternates } from "@/lib/en";
+import { ERAS_EN, SITE_URL, SITE_NAME_EN, CATEGORY_LABEL_EN, findEraEn, getEraFiguresEn, displayYearEn, displayPeriodEn, bilingualAlternates, getPersonLinkCandidatesEn } from "@/lib/en";
+import { createPersonLinkerEn, linkEraOverview } from "@/lib/autoLinkPeople";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
 import { getEraOverviewEn } from "@/lib/en/overviews";
 import { EnEraOverview } from "@/components/en/EnEraOverview";
@@ -100,7 +101,7 @@ export default function EnglishEraPage({ params }) {
         {overview ? (
           <>
             <h1 style={{ ...serif, fontSize: 26, fontWeight: 900, color: COLORS.ink, lineHeight: 1.35 }}>{overview.title}</h1>
-            <EnEraOverview era={era} overview={overview} figures={figures} prevEra={prevEra} nextEra={nextEra} />
+            <EnEraOverview era={era} overview={linkEraOverview(overview, createPersonLinkerEn({ candidates: getPersonLinkCandidatesEn(), eraId: era.id }).link)} figures={figures} prevEra={prevEra} nextEra={nextEra} />
             <ArticleEndAd lang="en" />
           </>
         ) : (

@@ -34,7 +34,7 @@ export const ARTICLE_CATEGORIES = [
     title: "人物事典",
     desc: "{{皇帝|こうてい}}・武将・思想家など歴史上の人物を紹介。",
     links: [
-      { href: "/people", label: "時代別の人物一覧" },
+      { href: "/people", label: "人物事典" },
       { href: "/emperors", label: "歴代{{皇帝|こうてい}}一覧" },
       { href: "/qinshihuang", label: "{{始皇帝|しこうてい}}とは" },
       { href: "/women-rulers", label: "女帝・権力を握った女性" },

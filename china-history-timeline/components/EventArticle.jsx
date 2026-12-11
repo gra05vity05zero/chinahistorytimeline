@@ -324,7 +324,8 @@ function Block({ block, lang }) {
 
 // lang="en" は英語版の出来事ページ（app/(en)/en/events/[slug]）で使う
 // era を渡すと「主な出典」の下に時代共通の概説書と参考文献一覧へのリンクを出す
-export default function EventArticle({ detail, lang = "ja", era = null }) {
+// peopleSection: 「この出来事に関わった人物」（本文の最後のセクションの後、よくある質問の前に置く）
+export default function EventArticle({ detail, lang = "ja", era = null, peopleSection = null }) {
   const t = LABELS[lang];
   return (
     <div className="mt-8">
@@ -360,6 +361,8 @@ export default function EventArticle({ detail, lang = "ja", era = null }) {
           </div>
         </section>
       ))}
+
+      {peopleSection}
 
       {detail.faq && detail.faq.length > 0 && (
         <section className="mt-9">

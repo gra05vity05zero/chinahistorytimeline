@@ -566,7 +566,7 @@ export default function FunnyEpisodesPage() {
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/idioms" variant="solid">故事成語を見る</NavButton>
-            <NavButton href="/people" variant="outline">人物一覧を見る</NavButton>
+            <NavButton href="/people" variant="outline">人物事典を見る</NavButton>
             <NavButton href="/eras" variant="outline">時代一覧を見る</NavButton>
           </div>
         </section>

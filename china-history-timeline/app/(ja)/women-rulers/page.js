@@ -1,5 +1,6 @@
 import { ERAS, stripRuby, personSlug, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
@@ -235,6 +236,9 @@ function Badge({ text }) {
 }
 
 export default function WomenRulersPage() {
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（lib/autoLinkPeople.js。表示の順に L を通す）。
+  // 複数の時代を扱うページなので、あいまいな名前と1文字の名前はリンクしない（eraId: null）
+  const L = createPersonLinker({ eraId: null }).link;
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <PageJsonLd path="/women-rulers" title={title} description={description} breadcrumbName="中国の女帝と三大悪女" faq={FAQ} />
@@ -246,12 +250,8 @@ export default function WomenRulersPage() {
         </h1>
         <ArticleDates path="/women-rulers" />
         <p style={pStyle}>
-          <RubyText
-            text={
-              "中国の長い歴史の中で、正式に皇帝となった女性は{{武則天|ぶそくてん}}ただ一人しかいない。しかし皇帝の母や妻として、皇帝に代わって国を動かした女性は数多くいた。" +
-              "幼い皇帝の後ろで政治を行った皇太后、皇帝と並んで政治に加わった皇后、自ら軍を率いた太后まで、時代順に紹介する。"
-            }
-          />
+          <RubyText text={L("中国の長い歴史の中で、正式に皇帝となった女性は{{武則天|ぶそくてん}}ただ一人しかいない。しかし皇帝の母や妻として、皇帝に代わって国を動かした女性は数多くいた。" +
+              "幼い皇帝の後ろで政治を行った皇太后、皇帝と並んで政治に加わった皇后、自ら軍を率いた太后まで、時代順に紹介する。")} />
         </p>
 
         <InArticleAd />
@@ -261,11 +261,11 @@ export default function WomenRulersPage() {
           <div style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.ink }}>
             <div>
               <span style={{ fontWeight: 700 }}>中国唯一の女帝：</span>
-              <RubyText text="{{武則天|ぶそくてん}}（{{唐|とう}}、690〜705年に在位）" />
+              <RubyText text={L("{{武則天|ぶそくてん}}（{{唐|とう}}、690〜705年に在位）")} />
             </div>
             <div>
               <span style={{ fontWeight: 700 }}>中国三大悪女：</span>
-              <RubyText text="{{呂后|りょこう}}・{{武則天|ぶそくてん}}・{{西太后|せいたいこう}}" />
+              <RubyText text={L("{{呂后|りょこう}}・{{武則天|ぶそくてん}}・{{西太后|せいたいこう}}")} />
             </div>
           </div>
         </div>
@@ -302,14 +302,14 @@ export default function WomenRulersPage() {
                 </span>
               </div>
               <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
-                <RubyText text={w.key} />
+                <RubyText text={L(w.key)} />
               </p>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
-                <RubyText text={w.body} />
+                <RubyText text={L(w.body)} />
               </p>
               {w.fact && (
                 <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
-                  <RubyText text={w.fact} />
+                  <RubyText text={L(w.fact)} />
                 </div>
               )}
               <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10 }}>
@@ -341,7 +341,7 @@ export default function WomenRulersPage() {
                 Q. <RubyText text={f.q} />
               </h3>
               <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
-                <RubyText text={f.a} />
+                <RubyText text={L(f.a)} />
               </p>
             </div>
           ))}
@@ -349,7 +349,7 @@ export default function WomenRulersPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
-            <RubyText text="皇后や{{妃|ひ}}たちの後宮での位、歴史に名を残した四大美女、後宮の女性を{{描|えが}}いたドラマの史実も解説しています。" />
+            <RubyText text={L("皇后や{{妃|ひ}}たちの後宮での位、歴史に名を残した四大美女、後宮の女性を{{描|えが}}いたドラマの史実も解説しています。")} />
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/harem-ranks" variant="solid">後宮の位一覧</NavButton>

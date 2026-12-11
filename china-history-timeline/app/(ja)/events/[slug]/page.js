@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { bilingualAlternates } from "@/lib/en";
-import { ERAS, findEventBySlug, getNextEvent, getPrevEvent, stripRuby, SITE_URL, SITE_NAME, buildOpenGraph, buildTwitter, displayEventYear } from "@/lib/data";
+import { ERAS, findEventBySlug, getNextEvent, getPrevEvent, stripRuby, SITE_URL, SITE_NAME, buildOpenGraph, buildTwitter, displayEventYear, getEventPeople, personSlug } from "@/lib/data";
+import { EventPeopleSection, nameReading, firstSentence } from "@/components/PersonLinks";
+import { createPersonLinker, linkEventDetail } from "@/lib/autoLinkPeople";
 import EventDetail from "@/components/EventDetail";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import EventArticle from "@/components/EventArticle";
@@ -69,6 +71,23 @@ export default function EventPage({ params }) {
   const next = getNextEvent(event.slug);
   const prev = getPrevEvent(event.slug);
   const detail = getEventDetail(event.slug);
+  // 本文の人名を、最初に出てきた1か所だけ人物ページへのリンクにする（表示用の写し。元のデータは書き換えない）。
+  // 表示される順（要約 → ざっくり言うと → 各セクション → よくある質問）に通す
+  const linker = createPersonLinker({ eraId: era.id });
+  const linkedEvent = { ...event, summary: linker.link(event.summary) };
+  const linkedDetail = detail ? linkEventDetail(detail, linker.link) : null;
+  const peopleSection = (
+    <EventPeopleSection
+      heading="この出来事に関わった人物"
+      people={getEventPeople(event.slug).map((p) => ({
+        href: `/people/${p.eraId}/${encodeURIComponent(personSlug(p.name))}`,
+        name: p.name,
+        reading: nameReading(p.name),
+        summary: firstSentence(p.description),
+        imageUrl: p.imageUrl,
+      }))}
+    />
+  );
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -113,13 +132,14 @@ export default function EventPage({ params }) {
         dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(articleJsonLd)) }}
       />
       <EventDetail
-        event={event}
+        event={linkedEvent}
         era={era}
         prev={prev}
         next={next}
         japanTimeline={{ href: japanChinaTimelineHref(era.id), japaneseEras: japaneseErasDuring(era.id) }}
         dramas={(getDramaIndex().byEvent.get(event.slug) || []).map(toDramaCard)}
-        article={detail ? <EventArticle detail={detail} era={era} /> : null}
+        article={detail ? <EventArticle detail={linkedDetail} era={era} peopleSection={peopleSection} /> : null}
+        peopleSection={detail ? null : peopleSection}
         endMatter={<ReportErrorLink path={`/events/${event.slug}`} />}
         breadcrumbs={
           <Breadcrumbs

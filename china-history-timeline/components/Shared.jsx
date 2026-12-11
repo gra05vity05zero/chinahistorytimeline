@@ -285,6 +285,9 @@ export function HeritageGrid({ items, eraId }) {
   );
 }
 
+// 人物カードに出す「関連する出来事」の最大件数（年代順。それより多い場合は「ほか○件」）
+const PERSON_CARD_MAX_EVENTS = 3;
+
 export function PersonCard({ person, eraId }) {
   const href = eraId && person.bio ? `/people/${eraId}/${encodeURIComponent(personSlug(person.name))}` : null;
   return (
@@ -313,7 +316,7 @@ export function PersonCard({ person, eraId }) {
           <div className="mt-2.5 pt-2" style={{ borderTop: `1px solid ${COLORS.mist}` }}>
             <div style={{ fontSize: 10, color: COLORS.gold, marginBottom: 4, letterSpacing: "0.05em" }}>関連する出来事</div>
             <div className="flex flex-col gap-1">
-              {person.events.map((ev, i) => (
+              {person.events.slice(0, PERSON_CARD_MAX_EVENTS).map((ev, i) => (
                 <Link
                   key={i}
                   href={`/events/${ev.slug}`}
@@ -322,6 +325,9 @@ export function PersonCard({ person, eraId }) {
                   <RubyText text={displayEventYear(ev.year)} />　<RubyText text={ev.title} />
                 </Link>
               ))}
+              {person.events.length > PERSON_CARD_MAX_EVENTS && (
+                <span style={{ fontSize: 11, color: COLORS.inkSoft }}>ほか{person.events.length - PERSON_CARD_MAX_EVENTS}件</span>
+              )}
             </div>
           </div>
         )}

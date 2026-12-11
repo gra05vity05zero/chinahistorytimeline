@@ -94,7 +94,7 @@ export default function IdiomsPage() {
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/eras" variant="solid">時代一覧を見る</NavButton>
-            <NavButton href="/people" variant="outline">人物一覧を見る</NavButton>
+            <NavButton href="/people" variant="outline">人物事典を見る</NavButton>
             <NavButton href="/mnemonics" variant="outline">王朝の覚え方を見る</NavButton>
             <NavButton href="/funny-episodes" variant="outline">笑えるエピソード集を見る</NavButton>
           </div>

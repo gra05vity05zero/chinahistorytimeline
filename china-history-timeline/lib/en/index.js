@@ -2,7 +2,7 @@
 // lib/data.js stays the single source for years, slugs, categories and images;
 // the files in lib/en/eras/ supply only the English text (name, description,
 // event title/summary, heritage [name, description]) and are merged onto it here.
-import { ERAS, stripRuby, personSlug, SITE_URL } from "@/lib/data";
+import { ERAS, stripRuby, personSlug, SITE_URL, getEraFigures, getEventPeople, getConnectedPeople, getPersonById } from "@/lib/data";
 import { PERSON_DETAILS } from "@/lib/personDetails";
 import { PEOPLE_EN, enPersonSlug } from "./people";
 import { FEATURE_SLUGS, EXTRA_PAIRED } from "./features";
@@ -179,17 +179,52 @@ export function getAdjacentEventsEn(slug) {
   return { prev: idx > 0 ? FLAT[idx - 1] : null, next: idx >= 0 && idx < FLAT.length - 1 ? FLAT[idx + 1] : null };
 }
 
-// Key figures of an era (heritage type "figure"), de-duplicated by name, with the events they appear in.
-export function getEraFiguresEn(era) {
-  const map = new Map();
-  era.events.forEach((ev) => {
+// English figure items by person ID ("eraId/<Japanese person slug>", as in lib/data.js)
+const EN_PERSON_BY_ID = new Map();
+ERAS_EN.forEach((era) =>
+  era.events.forEach((ev) =>
     ev.heritage.forEach((h) => {
-      if (h.type !== "figure") return;
-      if (!map.has(h.name)) map.set(h.name, { ...h, events: [] });
-      map.get(h.name).events.push({ slug: ev.slug, year: ev.year, title: ev.title });
-    });
-  });
-  return Array.from(map.values());
+      if (h.type === "figure" && h.jaSlug) EN_PERSON_BY_ID.set(`${era.id}/${h.jaSlug}`, { ...h, id: `${era.id}/${h.jaSlug}`, eraId: era.id });
+    })
+  )
+);
+
+// Event links in English: [{ slug, year, title }]. The person–event relation lives in lib/data.js (each event's people).
+function eventsEn(events) {
+  return events.map((ev) => ({ slug: ev.slug, year: ev.year, title: findEventEn(ev.slug)?.event.title ?? stripRuby(ev.title), eraId: ev.eraId }));
+}
+
+function personEn(jaPerson) {
+  const en = EN_PERSON_BY_ID.get(jaPerson.id);
+  return en ? { ...en, events: eventsEn(jaPerson.events) } : null;
+}
+
+// Key figures of an era (defined in that era's heritage), with all the events they are linked to (oldest first).
+export function getEraFiguresEn(era) {
+  const ja = ERAS.find((e) => e.id === era.id);
+  return getEraFigures(ja).map(personEn).filter(Boolean);
+}
+
+// People involved in an event, by year of birth
+export function getEventPeopleEn(slug) {
+  return getEventPeople(slug).map(personEn).filter(Boolean);
+}
+
+// People who share events with this person, most shared events first: [{ person, shared }]
+export function getConnectedPeopleEn(id) {
+  return getConnectedPeople(id)
+    .map(({ person, shared }) => ({ person: personEn(person), shared: eventsEn(shared) }))
+    .filter((c) => c.person);
+}
+
+export function getPersonEnById(id) {
+  const ja = getPersonById(id);
+  return ja ? personEn(ja) : null;
+}
+
+// Candidates for linking person names in English text (lib/autoLinkPeople.js)
+export function getPersonLinkCandidatesEn() {
+  return Array.from(EN_PERSON_BY_ID.values()).map((p) => ({ id: p.id, eraId: p.eraId, name: p.name.replace(/\s*\(.*\)\s*$/, "").trim(), href: p.href }));
 }
 
 function ordinal(n) {
