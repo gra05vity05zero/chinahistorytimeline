@@ -4,6 +4,7 @@ import Link from "next/link";
 import { COLORS, CATEGORY_STYLE, HERITAGE_TYPES, resolveMediaUrl, stripRuby, displayEventYear, displayPeriod } from "@/lib/constants";
 import { SealMark, HeritageGrid, A8AdBlock, InArticleAd, ArticleEndAd, MiscLinksSection, JapanTimelineCallout } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
+import { PAGE_TYPE_ADS } from "@/lib/ads";
 import { DramaBacklinks } from "@/components/DramaBlocks";
 
 const MEDIA_TYPES = [
@@ -245,9 +246,12 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
 
         <ArticleEndAd />
 
-        {/* 内容に合わせたA8バナー（史跡があれば海外ツアー、関連作品があればAudible）。ページの種類ごとのバナーはフッターの前（FooterAds）に出す */}
+        {/* 内容に合わせたA8バナー（史跡があれば海外ツアー、関連作品があればAudible）。
+            フッターの前（FooterAds）に出す出来事ページ共通のバナーと同じものは、ここでは出さない */}
         <A8AdBlock
-          ad={[event.heritage?.length > 0 && "travelWest", event.media?.length > 0 && "audible"].filter(Boolean)}
+          ad={[event.heritage?.length > 0 && "travelWest", event.media?.length > 0 && "audible"]
+            .filter(Boolean)
+            .filter((key) => !PAGE_TYPE_ADS.events.includes(key))}
           className="mt-10"
         />
 

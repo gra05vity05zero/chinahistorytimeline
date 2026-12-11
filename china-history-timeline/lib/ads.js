@@ -12,33 +12,25 @@
 export const A8_BANNERS = {
   // ---- ページの種類ごとに出すバナー（PAGE_TYPE_ADS で使う） ----
 
-  // ドラマのページ：動画配信サービス
+  // ドラマのページ：動画配信サービス（WOWOWオンデマンド）
   videoStreaming: {
-    alt: "",
-    href: "", // 【動画配信のバナー：A8のタグを貼る】
-    imgSrc: "",
-    gifSrc: "",
+    alt: "WOWOWオンデマンドの広告バナー",
+    href: "https://px.a8.net/svt/ejp?a8mat=4BIINT+7118VM+5DFW+601S1",
+    imgSrc: "https://www21.a8.net/svt/bgt?aid=261204473425&wid=001&eno=01&mid=s00000025070001008000&mc=1",
+    gifSrc: "https://www10.a8.net/0.gif?a8mat=4BIINT+7118VM+5DFW+601S1",
     width: "300",
     height: "250",
   },
-  // ドラマ以外のページ：中国語学習
+  // ドラマ以外のページ：中国語学習（CCレッスン）
   chineseLesson: {
-    alt: "",
-    href: "", // 【中国語学習のバナー：A8のタグを貼る】
-    imgSrc: "",
-    gifSrc: "",
+    alt: "オンライン中国語 CCレッスンの広告バナー",
+    href: "https://px.a8.net/svt/ejp?a8mat=4BEL1P+53YYPE+54CO+5ZEMP",
+    imgSrc: "https://www25.a8.net/svt/bgt?aid=261020941309&wid=001&eno=01&mid=s00000023892001005000&mc=1",
+    gifSrc: "https://www17.a8.net/0.gif?a8mat=4BEL1P+53YYPE+54CO+5ZEMP",
     width: "300",
     height: "250",
   },
-  // ドラマ以外のページ：中国旅行
-  chinaTravel: {
-    alt: "",
-    href: "", // 【中国旅行のバナー：A8のタグを貼る】
-    imgSrc: "",
-    gifSrc: "",
-    width: "300",
-    height: "250",
-  },
+  // ドラマ以外のページの中国旅行の枠は、下の travelWest（トラベルウエストの海外ツアー）を使う
 
   // ---- 記事の内容に合わせて、本文の最後に個別に置くバナー（A8AdBlock の ad にキーを指定する） ----
 
@@ -60,7 +52,7 @@ export const A8_BANNERS = {
     width: "300",
     height: "250",
   },
-  // 出来事に関連する建造物・国宝の下に添える：トラベルウエスト（海外ツアー）
+  // 海外ツアー：トラベルウエスト。ドラマ以外のページの「中国旅行」の枠として PAGE_TYPE_ADS で使う
   travelWest: {
     alt: "トラベルウエストの海外ツアーの広告バナー",
     href: "https://px.a8.net/svt/ejp?a8mat=4BA6D9+BE7OKY+4R2M+TSQTT",
@@ -75,11 +67,11 @@ export const A8_BANNERS = {
 // 導入文の直後（目次の前）にはA8のバナーを置かない
 export const PAGE_TYPE_ADS = {
   dramas: ["videoStreaming"], // /dramas と /dramas/*
-  eras: ["chineseLesson", "chinaTravel"], // /eras と /eras/*
-  people: ["chineseLesson", "chinaTravel"], // /people と /people/*
-  events: ["chineseLesson", "chinaTravel"], // /events/*
-  articles: ["chineseLesson", "chinaTravel"], // /articles と記事ページ（lib/articleMeta.js にあるページ）
-  other: ["chineseLesson", "chinaTravel"], // それ以外（トップ・年表・検索など）
+  eras: ["chineseLesson", "travelWest"], // /eras と /eras/*
+  people: ["chineseLesson", "travelWest"], // /people と /people/*
+  events: ["chineseLesson", "travelWest"], // /events/*
+  articles: ["chineseLesson", "travelWest"], // /articles と記事ページ（lib/articleMeta.js にあるページ）
+  other: ["chineseLesson", "travelWest"], // それ以外（トップ・年表・検索など）
 };
 
 const matches = (pathname, base) => pathname === base || pathname.startsWith(`${base}/`);
