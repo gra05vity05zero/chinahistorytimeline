@@ -5,6 +5,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { AmazonBookShelf } from "@/components/AmazonBookShelf";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "封神演義とは？あらすじ・登場人物と、殷周革命の史実との違いをわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -170,6 +171,7 @@ export default function HoushinEngiPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           封神演義とは？
         </h1>
+        <ArticleDates path="/houshin-engi" />
         <Para
           text={
             "『{{封神演義|ほうしんえんぎ}}』とは、明代に書かれた中国の長編小説。紀元前11世紀、{{殷|いん}}の{{紂王|ちゅうおう}}が{{妲己|だっき}}に{{溺|おぼ}}れて暴政を行い、{{周|しゅう}}の{{武王|ぶおう}}に{{滅|ほろ}}ぼされた「{{殷周|いんしゅう}}革命」を舞台に、{{太公望|たいこうぼう}}・{{哪吒|なた}}・{{楊戩|ようせん}}ら仙人とその弟子たちが、{{殷|いん}}と{{周|しゅう}}に分かれて不思議な術や武器で戦う物語である。" +
@@ -367,6 +369,9 @@ export default function HoushinEngiPage() {
         </section>
 
         <AmazonBookShelf books={BOOKS} />
+
+        <ArticleEndMatter path="/houshin-engi" />
+
 
         <ArticleEndAd />
 

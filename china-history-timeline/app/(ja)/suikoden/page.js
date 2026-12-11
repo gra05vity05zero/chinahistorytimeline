@@ -5,6 +5,9 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import HistoryRegionMap from "@/components/HistoryRegionMap";
 import { SUIKODEN_MAP_SPEC } from "@/lib/mapSpecs";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "水滸伝とは？梁山泊・108人の好漢・史実の宋江をわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -349,6 +352,7 @@ export default function SuikodenPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/suikoden")),
     headline: title,
     description,
     about: ["水滸伝", "梁山泊", "宋江", "北宋", "四大名著"],
@@ -383,6 +387,7 @@ export default function SuikodenPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           <ruby>水滸伝<rt>すいこでん</rt></ruby>とは？
         </h1>
+        <ArticleDates path="/suikoden" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           <ruby>梁山泊<rt>りょうざんぱく</rt></ruby>に集う108人の好漢と、史実の<ruby>宋江<rt>そうこう</rt></ruby>
         </p>
@@ -733,6 +738,9 @@ export default function SuikodenPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/suikoden" />
+
 
         <ArticleEndAd />
 

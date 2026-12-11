@@ -131,6 +131,8 @@ for (const idiom of ALL_IDIOMS) {
     if (!idiom.examples?.length) err(s, "examples（例文）がありません");
     if (idiom.kind === "history" && !idiom.storyEraId) err(s, "歴史の故事には storyEraId（舞台の時代）が必要です");
     (idiom.faq || []).forEach((f) => (f.q && f.a) || err(s, "faq の q と a は両方必要です"));
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(idiom.publishedAt || "") || !/^\d{4}-\d{2}-\d{2}$/.test(idiom.updatedAt || ""))
+      err(s, "publishedAt / updatedAt（公開日・更新日 YYYY-MM-DD）がありません");
     if (!idiom.checked) warn(s, "出典の確認（checked）が記録されていません。§10.2 のチェックリストで確認してください");
   }
 }

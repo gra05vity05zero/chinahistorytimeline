@@ -5,6 +5,9 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import HistoryRegionMap from "@/components/HistoryRegionMap";
 import { YANG_MAP_SPEC } from "@/lib/mapSpecs";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "楊家将とは？北方謙三『楊家将』で読む宋と遼の戦い";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -371,6 +374,7 @@ export default function YangjiajiangPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/yangjiajiang")),
     headline: title,
     description,
     about: ["楊家将", "楊業", "北宋", "遼", "北方謙三"],
@@ -405,6 +409,7 @@ export default function YangjiajiangPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           <ruby>楊家将<rt>ようかしょう</rt></ruby>とは？
         </h1>
+        <ArticleDates path="/yangjiajiang" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           <ruby>北方謙三<rt>きたかたけんぞう</rt></ruby>『<ruby>楊家将<rt>ようかしょう</rt></ruby>』で読む<ruby>宋<rt>そう</rt></ruby>と<ruby>遼<rt>りょう</rt></ruby>の戦い
         </p>
@@ -673,6 +678,9 @@ export default function YangjiajiangPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/yangjiajiang" />
+
 
         <ArticleEndAd />
 

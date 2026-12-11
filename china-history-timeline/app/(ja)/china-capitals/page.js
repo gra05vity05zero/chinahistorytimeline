@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国 歴代王朝の都（古都）一覧";
 const fullTitle = `中国 歴代王朝の都（古都）一覧 | ${SITE_NAME}`;
@@ -524,6 +525,7 @@ export default function ChinaCapitalsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国 歴代王朝の都（古都）一覧
         </h1>
+        <ArticleDates path="/china-capitals" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           中国では王朝が交代するたびに、あるいは同じ王朝の中でも遷都によって、都の位置がたびたび移り変わってきました。
           ここでは、夏の二里頭から<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>の北京まで、歴代王朝の都を移り変わりの順に紹介します。
@@ -613,6 +615,9 @@ export default function ChinaCapitalsPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/china-capitals" />
+
 
         <ArticleEndAd />
 

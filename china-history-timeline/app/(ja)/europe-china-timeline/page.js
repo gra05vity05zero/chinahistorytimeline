@@ -6,6 +6,7 @@ import { PageJsonLd } from "@/components/JsonLd";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国史・ヨーロッパ史 対照年表｜王朝と同じ頃のヨーロッパ早見表";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -30,6 +31,7 @@ export default function Page() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国史・ヨーロッパ史 対照年表
         </h1>
+        <ArticleDates path="/europe-china-timeline" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText text="{{秦|しん}}が中国を統一した頃のヨーロッパは共和政ローマ、三国志の頃はローマ帝国、{{唐|とう}}の頃は中世前期、明の頃はルネサンスと大航海時代です。このページでは、王朝ごとの早見表と、両方の出来事を実際の年代順に1本に並べた年表で、中国とヨーロッパの歴史の重なりをたどります。" />
         </p>
@@ -45,6 +47,9 @@ export default function Page() {
             <NavButton href="/silk-road" variant="outline">シルクロード</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/europe-china-timeline" />
+
 
         <ArticleEndAd />
 

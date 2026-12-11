@@ -3,6 +3,9 @@ import { BackToTopButton, NavButton, EventListItem, MiscLinksSection, KeyFacts, 
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const PATH = "/hundred-schools";
 const title = "諸子百家とは？儒家・道家・法家・墨家・兵家の思想と系譜をマップで解説";
@@ -356,6 +359,7 @@ export default function HundredSchoolsPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/hundred-schools")),
     headline: title,
     description,
     inLanguage: "ja",
@@ -394,6 +398,7 @@ export default function HundredSchoolsPage() {
           <ruby>諸子百家<rt>しょしひゃっか</rt></ruby>とは？
           <span style={{ display: "block", fontSize: 17, marginTop: 4 }}>思想の系譜をマップで読む</span>
         </h1>
+        <ArticleDates path="/hundred-schools" />
         <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
           春秋時代末〜戦国時代（前6世紀〜前3世紀）
         </div>
@@ -579,6 +584,9 @@ export default function HundredSchoolsPage() {
             <NavButton href="/keju" variant="outline">科挙とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/hundred-schools" />
+
 
         <ArticleEndAd />
 

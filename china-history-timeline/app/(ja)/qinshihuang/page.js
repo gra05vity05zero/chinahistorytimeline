@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageGrid, EventListItem, MiscLinksSecti
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "始皇帝とは？生涯・中国統一・兵馬俑まで徹底解説";
 const fullTitle = `始皇帝とは？生涯・中国統一・兵馬俑まで徹底解説 | ${SITE_NAME}`;
@@ -143,6 +145,8 @@ export default function QinShiHuangPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           <ruby>始皇帝<rt>しこうてい</rt></ruby>とは？
         </h1>
+        <ArticleDates path="/qinshihuang" />
+        <ArticleJsonLd path="/qinshihuang" title={title} description={description} />
         <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
           前259年 – 前210年　<ruby>秦王<rt>しんおう</rt></ruby>：前247年-前221年　皇帝：前221年-前210年
         </div>
@@ -554,6 +558,9 @@ export default function QinShiHuangPage() {
             <NavButton href="/kingdom" variant="outline">漫画『キングダム』と史実</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/qinshihuang" />
+
 
         <ArticleEndAd />
 

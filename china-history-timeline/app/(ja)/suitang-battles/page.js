@@ -4,6 +4,8 @@ import { RubyText } from "@/components/Ruby";
 import { SuitangBorderMap } from "@/components/SuitangBorderMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "隋唐・五代 合戦マップ";
 const fullTitle = `隋唐・五代 合戦マップ | ${SITE_NAME}`;
@@ -494,6 +496,8 @@ export default function SuitangBattlesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           <ruby>隋唐<rt>ずいとう</rt></ruby>・五代 合戦マップ
         </h1>
+        <ArticleDates path="/suitang-battles" />
+        <ArticleJsonLd path="/suitang-battles" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           589年、<ruby>隋<rt>ずい</rt></ruby>が約270年ぶりに南北を統一してから、979年に<ruby>宋<rt>そう</rt></ruby>が五代十国の分裂を終わらせるまで——この約400年は、
           世界帝国・<ruby>唐<rt>とう</rt></ruby>の繁栄と、安史の乱・黄巣の乱を経た崩壊、そして目まぐるしく王朝が入れ替わる五代十国の動乱が続いた時代です。
@@ -612,6 +616,9 @@ export default function SuitangBattlesPage() {
             <NavButton href="/yangjiajiang" variant="outline"><ruby>楊家将<rt>ようかしょう</rt></ruby>の特集を見る</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/suitang-battles" />
+
 
         <ArticleEndAd />
 

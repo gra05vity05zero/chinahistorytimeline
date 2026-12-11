@@ -2,6 +2,8 @@
 const SUI_TANG_LATER = [
   {
     slug: "suiko",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{推敲|すいこう}}",
     reading: "すいこう",
@@ -50,6 +52,8 @@ const SUI_TANG_LATER = [
   },
   {
     slug: "hakuhatsu-sanzenjo",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{白髪三千丈|はくはつさんぜんじょう}}",
     reading: "はくはつさんぜんじょう",

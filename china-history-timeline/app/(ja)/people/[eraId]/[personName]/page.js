@@ -7,6 +7,16 @@ import { formatLifeYear, lifeAge } from "@/lib/personDetails";
 import { englishPersonPath } from "@/lib/en";
 import { getIdiomsByPerson } from "@/lib/idioms";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
+import { PERSON_DATES } from "@/lib/personDates";
+import { authorship } from "@/lib/site";
+import { PublishedDates, ContentEndMatter } from "@/components/TrustBlocks";
+
+function personDates(era, person) {
+  const key = `${era.id}/${personSlug(person.name)}`;
+  const dates = PERSON_DATES[key];
+  if (!dates) throw new Error(`人物ページの公開日がありません（lib/personDates.js に追加してください）: ${key}`);
+  return dates;
+}
 
 // 生涯年表の行を表示用に整える（先頭行=誕生、最後の行=死去）
 function buildLifeRows(life) {
@@ -79,16 +89,31 @@ export default function PersonPage({ params }) {
   const description = stripRuby(person.description);
   const path = `/people/${era.id}/${personSlug(person.name)}`;
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
+  const dates = personDates(era, person);
+  const personEntity = {
     "@type": "Person",
     name,
     description,
     ...(person.imageUrl ? { image: person.imageUrl } : {}),
+  };
+  const personJsonLd = {
+    "@context": "https://schema.org",
+    ...personEntity,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `${SITE_URL}${path}`,
     },
+  };
+  // 人物そのもの（Person）とは別に、このページ自体の情報（書き手・公開日）を WebPage として出す
+  const webPageJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}${path}`,
+    url: `${SITE_URL}${path}`,
+    name: person.seoTitle ?? `${name}とは？生涯と業績`,
+    inLanguage: "ja",
+    about: personEntity,
+    ...authorship(dates),
   };
 
   return (
@@ -97,10 +122,13 @@ export default function PersonPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(personJsonLd)) }}
       />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(webPageJsonLd)) }} />
       <PersonDetail
         person={person}
         era={era}
         lifeRows={buildLifeRows(person.life)}
+        dates={<PublishedDates publishedAt={dates.publishedAt} updatedAt={dates.updatedAt} className="mb-4" style={{ marginTop: -6 }} />}
+        endMatter={<ContentEndMatter path={path} eras={[era]} />}
         breadcrumbs={
           <Breadcrumbs
             items={[

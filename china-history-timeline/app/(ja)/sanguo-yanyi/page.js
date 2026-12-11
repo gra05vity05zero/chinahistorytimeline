@@ -5,6 +5,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { AmazonBookShelf } from "@/components/AmazonBookShelf";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "三国志演義と正史の違いとは？桃園の誓い・赤壁・空城の計はどこまで史実か";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -240,6 +241,7 @@ export default function SanguoYanyiPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           三国志演義と正史の違い
         </h1>
+        <ArticleDates path="/sanguo-yanyi" />
         <Para
           text={
             "「三国志」と呼ばれるものには、大きく分けて2つある。3世紀に{{陳寿|ちんじゅ}}が書いた歴史書の正史『{{三国志|さんごくし}}』と、それから1000年ほどのちの元末〜明初に{{羅貫中|らかんちゅう}}がまとめた小説『{{三国志演義|さんごくしえんぎ}}』である。" +
@@ -387,6 +389,9 @@ export default function SanguoYanyiPage() {
         </section>
 
         <AmazonBookShelf books={BOOKS} />
+
+        <ArticleEndMatter path="/sanguo-yanyi" />
+
 
         <ArticleEndAd />
 

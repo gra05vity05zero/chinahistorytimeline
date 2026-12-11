@@ -5,6 +5,8 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { HeritageGallery } from "@/components/HeritageGallery";
 import { CASTLE_GALLERY } from "@/lib/castleGallery";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国の城まとめ";
 const fullTitle = `中国の城まとめ | ${SITE_NAME}`;
@@ -166,6 +168,8 @@ export default function ChinaCastlesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の城まとめ
         </h1>
+        <ArticleDates path="/china-castles" />
+        <ArticleJsonLd path="/china-castles" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           中国史には、都を守る城壁や国境を分かつ長城、<ruby>要衝<rt>ようしょう</rt></ruby>を<ruby>扼<rt>やく</rt></ruby>する関所など、数多くの「城」が登場します。
           ここでは、このサイトの年表に登場する<ruby>城郭<rt>じょうかく</rt></ruby>・関所を、由来となった時代とあわせて紹介します。
@@ -265,6 +269,9 @@ export default function ChinaCastlesPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/china-castles" />
+
 
         <ArticleEndAd />
 

@@ -6,6 +6,8 @@ import { RubyText } from "@/components/Ruby";
 import { TimelineIcon } from "@/components/TimelineIcons";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 // 「中国王朝 年表 日本」「唐 日本何時代」のような検索が多いため、王朝と日本の時代の対応表があることをタイトルにも出す
 const title = "日本史・中国史 対照年表｜中国の王朝と日本の時代 対応表";
@@ -182,6 +184,8 @@ export default function JapanChinaTimelinePage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           日本史・中国史 対照年表
         </h1>
+        <ArticleDates path="/japan-china-timeline" />
+        <ArticleJsonLd path="/japan-china-timeline" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           日本と中国では時代区分の年代がそれぞれ異なるため、無理に時代同士を横並びにせず、中国の出来事と日本の出来事を実際の年代順に1本の年表として並べました。
           <ruby>遣隋使<rt>けんずいし</rt></ruby>や<ruby>元寇<rt>げんこう</rt></ruby>のように、両国の出来事が近い時期に重なっていることも見えてきます。中国側の出来事や王朝名、日本側の「中国側：」から、それぞれの詳しい解説へ進めます。
@@ -229,6 +233,9 @@ export default function JapanChinaTimelinePage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/japan-china-timeline" />
+
 
         <ArticleEndAd />
 

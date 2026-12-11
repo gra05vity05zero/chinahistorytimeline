@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国の女帝と三大悪女とは？呂后・武則天・西太后ら権力を握った女性を解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -243,6 +244,7 @@ export default function WomenRulersPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の女帝と権力を握った女性たち
         </h1>
+        <ArticleDates path="/women-rulers" />
         <p style={pStyle}>
           <RubyText
             text={
@@ -357,6 +359,9 @@ export default function WomenRulersPage() {
             <NavButton href="/dramas/the-legend-of-mi-yue" variant="outline">ドラマ『ミーユエ』の史実</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/women-rulers" />
+
 
         <ArticleEndAd />
 

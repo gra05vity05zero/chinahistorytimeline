@@ -5,6 +5,8 @@ import FourKoma from "@/components/FourKoma";
 import { MANGA } from "./manga";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国史の笑えるエピソード・おもしろ逸話集";
 const fullTitle = `中国史の笑えるエピソード・おもしろ逸話集 | ${SITE_NAME}`;
@@ -455,6 +457,8 @@ export default function FunnyEpisodesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国史の笑えるエピソード・おもしろ<ruby>逸話集<rt>いつわしゅう</rt></ruby>
         </h1>
+        <ArticleDates path="/funny-episodes" />
+        <ArticleJsonLd path="/funny-episodes" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText
             text={
@@ -566,6 +570,9 @@ export default function FunnyEpisodesPage() {
             <NavButton href="/eras" variant="outline">時代一覧を見る</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/funny-episodes" />
+
 
         <ArticleEndAd />
 

@@ -6,6 +6,7 @@ import { DynastyTerritoryMap } from "@/components/DynastyTerritoryMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国 歴代王朝の領土（版図）の変遷を地図で見る";
 const fullTitle = `中国 歴代王朝の領土（版図）の変遷を地図で見る | ${SITE_NAME}`;
@@ -53,6 +54,7 @@ export default function DynastyTerritoryMapPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国 歴代王朝の領土（<ruby>版図<rt>はんと</rt></ruby>）の変遷を地図で見る
         </h1>
+        <ArticleDates path="/dynasty-territory-map" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           「中国」の範囲は、時代によって大きく変わってきました。黄河中流域の小さな王朝から始まり、<ruby>秦<rt>しん</rt></ruby>・漢で中国本土の原型ができ、
           <ruby>唐<rt>とう</rt></ruby>や元、清の時代には中央アジアやモンゴル高原にまで広がります。
@@ -135,6 +137,9 @@ export default function DynastyTerritoryMapPage() {
             <NavButton href="/suitang-battles" variant="outline"><ruby>隋唐<rt>ずいとう</rt></ruby>の合戦マップ</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/dynasty-territory-map" />
+
 
         <ArticleEndAd />
 

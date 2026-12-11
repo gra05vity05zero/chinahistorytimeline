@@ -5,6 +5,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国料理の起源と歴史｜麻婆豆腐・北京ダック・餃子はいつ生まれた？";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -168,6 +169,7 @@ export default function ChineseFoodPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国料理の起源と歴史
         </h1>
+        <ArticleDates path="/chinese-food" />
         <p style={P}>
           <RubyText
             text={
@@ -301,6 +303,9 @@ export default function ChineseFoodPage() {
             <NavButton href="/kusuriya" variant="outline">『薬屋のひとりごと』のモデル</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/chinese-food" />
+
 
         <ArticleEndAd />
 

@@ -6,6 +6,7 @@ import { BackToTopButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/
 import { RubyText } from "@/components/Ruby";
 import { PageJsonLd } from "@/components/JsonLd";
 import { DramaRanking } from "@/components/DramaRanking";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 // ドラマ年表の作品に、豆瓣の評価数・評点をつなげる。豆瓣のデータがない作品はランキングに出さない
 function buildItems() {
@@ -122,6 +123,7 @@ export default function DramaRankingPage() {
         <h1 className="mt-6" style={{ fontFamily: "var(--font-serif), serif", fontSize: 24, fontWeight: 900, color: COLORS.ink, lineHeight: 1.6 }}>
           中国時代劇ドラマ人気ランキング
         </h1>
+        <ArticleDates path="/drama-ranking" />
         <p style={{ ...pStyle, marginTop: 10 }}>
           中国の歴史ドラマ{ITEMS.length}作を、中国最大のレビューサイト「豆瓣（ドウバン）」で作品を評価した人の数が多い順に並べました。評価した人の数は、どれだけ多くの人に見られたかの目安になります。
           {t(byVotes[0])}（{man(byVotes[0].votes)}）と{t(byVotes[1])}（{man(byVotes[1].votes)}）がほぼ並んで首位を争い、{t(byVotes[2])}、{t(byVotes[3])}が続きます。評点（10点満点）の順にも並べ替えられます。
@@ -169,6 +171,9 @@ export default function DramaRankingPage() {
           </Link>
           をどうぞ。
         </p>
+
+        <ArticleEndMatter path="/drama-ranking" />
+
 
         <ArticleEndAd />
 

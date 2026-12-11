@@ -3,6 +3,7 @@ import Link from "next/link";
 import { COLORS, stripRuby, wikimediaThumb } from "@/lib/constants";
 import { CHINA_OUTLINE } from "@/lib/chinaOutline";
 import { RubyText } from "@/components/Ruby";
+import { EventSourcesNote } from "@/components/TrustBlocks";
 
 // 出来事ページの詳しい解説（lib/eventDetails.js に登録された出来事のみ）。
 // 文章・箇条書き・表・流れ図・比較カードを、内容に合わせて組み合わせて表示する
@@ -322,7 +323,8 @@ function Block({ block, lang }) {
 }
 
 // lang="en" は英語版の出来事ページ（app/(en)/en/events/[slug]）で使う
-export default function EventArticle({ detail, lang = "ja" }) {
+// era を渡すと「主な出典」の下に時代共通の概説書と参考文献一覧へのリンクを出す
+export default function EventArticle({ detail, lang = "ja", era = null }) {
   const t = LABELS[lang];
   return (
     <div className="mt-8">
@@ -397,6 +399,7 @@ export default function EventArticle({ detail, lang = "ja" }) {
           </>
         )}
       </p>
+      {era && <EventSourcesNote era={era} lang={lang} />}
     </div>
   );
 }

@@ -2,6 +2,8 @@
 const ZHANGUO = [
   {
     slug: "kanpeki",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{完璧|かんぺき}}",
     reading: "かんぺき",
@@ -47,6 +49,8 @@ const ZHANGUO = [
   },
   {
     slug: "gojippo-hyappo",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{五十歩百歩|ごじっぽひゃっぽ}}",
     reading: "ごじっぽひゃっぽ",
@@ -86,6 +90,8 @@ const ZHANGUO = [
   },
   {
     slug: "mujun",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{矛盾|むじゅん}}",
     reading: "むじゅん",
@@ -125,6 +131,8 @@ const ZHANGUO = [
   },
   {
     slug: "kiyu",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{杞憂|きゆう}}",
     reading: "きゆう",
@@ -165,6 +173,8 @@ const ZHANGUO = [
   },
   {
     slug: "gyofu-no-ri",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{漁夫の利|ぎょふのり}}",
     reading: "ぎょふのり",
@@ -213,6 +223,8 @@ const ZHANGUO = [
   },
   {
     slug: "dasoku",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{蛇足|だそく}}",
     reading: "だそく",
@@ -256,6 +268,8 @@ const ZHANGUO = [
   },
   {
     slug: "josho",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{助長|じょちょう}}",
     reading: "じょちょう",
@@ -301,6 +315,8 @@ const ZHANGUO = [
   },
   {
     slug: "keiko-gyugo",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{鶏口牛後|けいこうぎゅうご}}",
     reading: "けいこうぎゅうご",
@@ -352,6 +368,8 @@ const ZHANGUO = [
   },
   {
     slug: "kai-yori-hajimeyo",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{隗より始めよ|かいよりはじめよ}}",
     reading: "かいよりはじめよ",
@@ -403,6 +421,8 @@ const ZHANGUO = [
   },
   {
     slug: "keimei-kuto",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{鶏鳴狗盗|けいめいくとう}}",
     reading: "けいめいくとう",
@@ -451,6 +471,8 @@ const ZHANGUO = [
   },
   {
     slug: "funkei-no-majiwari",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{刎頸の交わり|ふんけいのまじわり}}",
     reading: "ふんけいのまじわり",
@@ -499,6 +521,8 @@ const ZHANGUO = [
   },
   {
     slug: "bojaku-bujin",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{傍若無人|ぼうじゃくぶじん}}",
     reading: "ぼうじゃくぶじん",

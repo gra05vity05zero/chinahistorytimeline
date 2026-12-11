@@ -2,6 +2,8 @@
 const QIN_HAN = [
   {
     slug: "shimen-soka",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{四面楚歌|しめんそか}}",
     reading: "しめんそか",
@@ -52,6 +54,8 @@ const QIN_HAN = [
   },
   {
     slug: "haisui-no-jin",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{背水の陣|はいすいのじん}}",
     reading: "はいすいのじん",
@@ -97,6 +101,8 @@ const QIN_HAN = [
   },
   {
     slug: "hafu-chinshu",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{破釜沈舟|はふちんしゅう}}",
     reading: "はふちんしゅう",
@@ -143,6 +149,8 @@ const QIN_HAN = [
   // 寓話なので舞台の時代は持たない（出典の『淮南子』が前漢の書物なのでこのファイルに置く）
   {
     slug: "saiou-ga-uma",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{塞翁が馬|さいおうがうま}}",
     reading: "さいおうがうま",
@@ -187,6 +195,8 @@ const QIN_HAN = [
   },
   {
     slug: "kokushi-muso",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{国士無双|こくしむそう}}",
     reading: "こくしむそう",
@@ -236,6 +246,8 @@ const QIN_HAN = [
   },
   {
     slug: "hyakubun-wa-ikken-ni-shikazu",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{百聞は一見に如かず|ひゃくぶんはいっけんにしかず}}",
     reading: "ひゃくぶんはいっけんにしかず",
@@ -279,6 +291,8 @@ const QIN_HAN = [
   },
   {
     slug: "koketsu-ni-irazunba-koji-wo-ezu",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{虎穴に入らずんば虎子を得ず|こけつにいらずんばこじをえず}}",
     reading: "こけつにいらずんばこじをえず",
@@ -323,6 +337,8 @@ const QIN_HAN = [
   },
   {
     slug: "sakinzureba-hito-wo-seisu",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{先|さき}}んずれば{{人|ひと}}を{{制|せい}}す",
     reading: "さきんずればひとをせいす",
@@ -370,6 +386,8 @@ const QIN_HAN = [
   },
   {
     slug: "komon-no-kai",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{鴻門の会|こうもんのかい}}",
     reading: "こうもんのかい",
@@ -419,6 +437,8 @@ const QIN_HAN = [
   },
   {
     slug: "kendo-chorai",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{捲土重来|けんどちょうらい}}",
     reading: "けんどちょうらい",
@@ -471,6 +491,8 @@ const QIN_HAN = [
   },
   {
     slug: "yaro-jidai",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{夜郎自大|やろうじだい}}",
     reading: "やろうじだい",

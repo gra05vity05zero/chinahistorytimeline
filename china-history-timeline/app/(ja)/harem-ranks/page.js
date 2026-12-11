@@ -5,6 +5,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "後宮の位（妃の階級）一覧｜皇后・皇貴妃・貴妃の違いを清・唐・漢で解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -115,6 +116,7 @@ export default function HaremRanksPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           後宮の位（妃の階級）一覧
         </h1>
+        <ArticleDates path="/harem-ranks" />
         <Para
           text={
             "{{後宮|こうきゅう}}とは、皇帝の妻や{{側室|そくしつ}}たちが暮らした宮殿の奥の空間のこと。そこに住む女性には細かな位が定められ、位によって住む宮殿、{{仕|つか}}える{{侍女|じじょ}}の数、年俸、着る服の色までが決められていた。" +
@@ -324,6 +326,9 @@ export default function HaremRanksPage() {
             <NavButton href="/eunuchs" variant="outline">後宮に仕えた宦官とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/harem-ranks" />
+
 
         <ArticleEndAd />
 

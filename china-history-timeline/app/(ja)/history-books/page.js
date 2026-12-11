@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, A8AdBlock,
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国の歴史書（史書）とは？史記・漢書・三国志・資治通鑑などを紹介";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -205,6 +207,8 @@ export default function HistoryBooksPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の歴史書（史書）を読む
         </h1>
+        <ArticleDates path="/history-books" />
+        <ArticleJsonLd path="/history-books" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText
             text={
@@ -344,6 +348,9 @@ export default function HistoryBooksPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/history-books" />
+
 
         <ArticleEndAd />
 

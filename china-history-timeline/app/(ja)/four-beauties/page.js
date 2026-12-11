@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, InArticleA
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国四大美女とは？西施・王昭君・貂蝉・楊貴妃を解説";
 const fullTitle = `中国四大美女とは？西施・王昭君・貂蝉・楊貴妃を解説 | ${SITE_NAME}`;
@@ -130,6 +132,8 @@ export default function FourBeautiesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国四大美女とは？
         </h1>
+        <ArticleDates path="/four-beauties" />
+        <ArticleJsonLd path="/four-beauties" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           <RubyText
             text={
@@ -247,6 +251,9 @@ export default function FourBeautiesPage() {
             <NavButton href="/four-inventions" variant="outline">中国の四大発明とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/four-beauties" />
+
 
         <ArticleEndAd />
 

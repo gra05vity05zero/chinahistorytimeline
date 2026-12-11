@@ -39,7 +39,8 @@ function isSongYuanEvent(era, event) {
 // article: 詳しい解説（EventArticle）。サーバー側で描画したものを受け取る。無い出来事は null
 // idiomsSection: この出来事から生まれた故事成語（サーバー側で描画したもの）。無ければ null
 // breadcrumbs: パンくずリスト（サーバー側で描画したもの）
-export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null, breadcrumbs = null }) {
+// endMatter: 本文の最後に置く誤りの報告リンク（サーバー側で描画したもの）
+export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null, breadcrumbs = null, endMatter = null }) {
   const siblingEvents = era.events
     .filter((ev) => ev.slug !== event.slug)
     .map((ev) => ({ href: `/events/${ev.slug}`, year: displayEventYear(ev.year), label: ev.title }));
@@ -91,6 +92,8 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
         <InArticleAd />
 
         {article}
+
+        {endMatter}
 
         <div className="flex items-center gap-3 mt-5" style={{ fontSize: 12 }}>
           <Link href={`/people/${era.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>

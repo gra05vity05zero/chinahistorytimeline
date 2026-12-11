@@ -4,6 +4,7 @@ import { PageJsonLd } from "@/components/JsonLd";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "『薬屋のひとりごと』のモデルの時代は？｜後宮・宦官・毒見・花街を中国史で解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -148,6 +149,7 @@ export default function KusuriyaPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           『<RubyText text="{{薬屋|くすりや}}" />のひとりごと』のモデルの時代と制度
         </h1>
+        <ArticleDates path="/kusuriya" />
         <Para
           text={
             "{{日向夏|ひゅうがなつ}}の小説『{{薬屋|くすりや}}のひとりごと』は、薬と毒に{{詳|くわ}}しい少女{{猫猫|マオマオ}}が、{{後宮|こうきゅう}}で起こる事件の{{謎|なぞ}}を解いていく物語。漫画とアニメでも人気を集めている。" +
@@ -487,6 +489,9 @@ export default function KusuriyaPage() {
             <NavButton href="/women-rulers" variant="outline">女帝と権力を握った女性</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/kusuriya" />
+
 
         <ArticleEndAd />
 

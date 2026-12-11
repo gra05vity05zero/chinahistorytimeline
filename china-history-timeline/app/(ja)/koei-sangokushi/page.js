@@ -3,6 +3,9 @@ import { BackToTopButton, NavButton, MiscLinksSection, A8AdBlock, HeritageThumb,
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "コーエー『三國志』シリーズ一覧｜最新作・歴史・シブサワ・コウとおすすめの選び方";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -279,6 +282,7 @@ export default function KoeiSangokushiPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/koei-sangokushi")),
     headline: title,
     description,
     about: ["三國志 (ゲーム)", "コーエーテクモゲームス", "シブサワ・コウ", "三国志", "歴史シミュレーションゲーム"],
@@ -315,6 +319,7 @@ export default function KoeiSangokushiPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           コーエー『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズとは？
         </h1>
+        <ArticleDates path="/koei-sangokushi" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           40年続く歴史シミュレーションの歩みと最新作
         </p>
@@ -605,6 +610,9 @@ export default function KoeiSangokushiPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/koei-sangokushi" />
+
 
         <ArticleEndAd />
 

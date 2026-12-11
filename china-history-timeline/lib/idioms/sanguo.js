@@ -2,6 +2,8 @@
 const SANGUO = [
   {
     slug: "sanko-no-rei",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{三顧の礼|さんこのれい}}",
     reading: "さんこのれい",
@@ -55,6 +57,8 @@ const SANGUO = [
   },
   {
     slug: "naite-bashoku-wo-kiru",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{泣いて馬謖を斬る|ないてばしょくをきる}}",
     reading: "ないてばしょくをきる",
@@ -107,6 +111,8 @@ const SANGUO = [
   },
   {
     slug: "hiniku-no-tan",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{髀肉の嘆|ひにくのたん}}",
     reading: "ひにくのたん",
@@ -156,6 +162,8 @@ const SANGUO = [
   },
   {
     slug: "hakubi",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{白眉|はくび}}",
     reading: "はくび",
@@ -204,6 +212,8 @@ const SANGUO = [
   },
   {
     slug: "suigyo-no-majiwari",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{水魚の交わり|すいぎょのまじわり}}",
     reading: "すいぎょのまじわり",
@@ -248,6 +258,8 @@ const SANGUO = [
   },
   {
     slug: "goka-no-amo",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{呉下の阿蒙|ごかのあもう}}",
     reading: "ごかのあもう",
@@ -299,6 +311,8 @@ const SANGUO = [
   },
   {
     slug: "keiroku",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{鶏肋|けいろく}}",
     reading: "けいろく",
@@ -351,6 +365,8 @@ const SANGUO = [
   },
   {
     slug: "shichiho-no-sai",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{七歩の才|しちほのさい}}",
     reading: "しちほのさい",
@@ -399,6 +415,8 @@ const SANGUO = [
   },
   {
     slug: "kikyu-sonbo-no-toki",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{危急存亡の秋|ききゅうそんぼうのとき}}",
     reading: "ききゅうそんぼうのとき",
@@ -446,6 +464,8 @@ const SANGUO = [
   },
   {
     slug: "shiseru-komei",
+    publishedAt: "2026-12-07",
+    updatedAt: "2026-12-07",
     status: "published",
     phrase: "{{死せる孔明生ける仲達を走らす|しせるこうめいいけるちゅうたつをはしらす}}",
     reading: "しせるこうめいいけるちゅうたつをはしらす",

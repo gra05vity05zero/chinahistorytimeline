@@ -3,6 +3,9 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const PATH = "/wuxia-games";
 const title = "中国発の武侠・神話ゲームと元ネタの歴史｜黒神話：悟空・風燕伝・Phantom Blade Zeroの時代背景";
@@ -358,6 +361,7 @@ export default function WuxiaGamesPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/wuxia-games")),
     headline: title,
     description,
     about: ["黒神話：悟空", "風燕伝", "燕雲十六声", "Phantom Blade Zero", "明末：ウツロノハネ", "黒神話：鍾馗", "武侠"],
@@ -392,6 +396,7 @@ export default function WuxiaGamesPage() {
         <h1 style={{ fontFamily: serif, fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           中国発の武侠・神話ゲームと元ネタの歴史
         </h1>
+        <ArticleDates path="/wuxia-games" />
         <p style={{ fontFamily: serif, fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           <RubyText text="黒神話：{{悟空|ごくう}}・{{風燕伝|ふうえんでん}}・Phantom Blade Zeroの時代背景" />
         </p>
@@ -558,6 +563,9 @@ export default function WuxiaGamesPage() {
             <NavButton href="/dramas" variant="outline">中国歴史ドラマの史実</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/wuxia-games" />
+
 
         <ArticleEndAd />
 

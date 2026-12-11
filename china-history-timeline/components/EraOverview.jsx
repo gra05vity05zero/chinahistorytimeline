@@ -1,3 +1,4 @@
+import { LabeledText, SourceLabel } from "@/components/SourceLabel";
 import Link from "next/link";
 import { COLORS, CATEGORY_STYLE, displayEventYear } from "@/lib/constants";
 
@@ -191,7 +192,7 @@ function EraTimeline({ era, overview }) {
   );
 }
 
-export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCallout }) {
+export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCallout, endMatter = null }) {
   const toc = [
     { href: "#facts", label: "基本データ" },
     ...(hasEraTerritoryMap(era.id) ? [{ href: "#map", label: "地図" }] : []),
@@ -233,7 +234,8 @@ export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCal
                 <RubyText text={f.label} />
               </dt>
               <dd style={{ fontSize: 13.5, color: COLORS.ink, lineHeight: 1.7 }}>
-                <RubyText text={f.value} />
+                <LabeledText text={f.value} />
+                {f.sourceLabel && <SourceLabel kind={f.sourceLabel} />}
               </dd>
             </div>
           ))}
@@ -280,7 +282,7 @@ export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCal
           <div className="flex flex-col gap-3">
             {t.paragraphs.map((para, i) => (
               <p key={i} style={bodyText}>
-                <RubyText text={para} />
+                <LabeledText text={para} />
               </p>
             ))}
           </div>
@@ -374,6 +376,9 @@ export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCal
           ))}
         </div>
       </section>
+
+      {/* 参考文献・誤りの報告（本文の最後、関連記事の前） */}
+      {endMatter}
 
       <section className="mt-12">
         <SectionHeading kicker="RELATED">もっと詳しく</SectionHeading>

@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageGrid, MiscLinksSection, A8AdBlock, 
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "兵馬俑・始皇帝陵の謎";
 const fullTitle = `兵馬俑・始皇帝陵の謎 | ${SITE_NAME}`;
@@ -30,6 +32,8 @@ export default function TerracottaArmyPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           <ruby>兵馬俑<rt>へいばよう</rt></ruby>・<ruby>始皇帝陵<rt>しこうていりょう</rt></ruby>の謎
         </h1>
+        <ArticleDates path="/terracotta-army" />
+        <ArticleJsonLd path="/terracotta-army" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText text="中国を初めて統一した{{始皇帝|しこうてい}}が{{眠|ねむ}}るとされる{{巨大|きょだい}}な{{陵墓|りょうぼ}}と、その{{副葬|ふくそう}}として作られた{{兵馬俑|へいばよう}}には、今なお解明されていない{{謎|なぞ}}が数多く残されています。発見の{{経緯|けいい}}から本体の{{陵墓|りょうぼ}}が{{未発掘|みはっくつ}}のままである理由まで、まとめて{{紹介|しょうかい}}します。" />
         </p>
@@ -101,6 +105,9 @@ export default function TerracottaArmyPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/terracotta-army" />
+
 
         <ArticleEndAd />
 

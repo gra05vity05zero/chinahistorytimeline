@@ -3,8 +3,11 @@
 // 未登録の王朝は従来どおり出来事一覧のみのページになる。
 //
 // 各ファイルの項目:
+//   publishedAt / updatedAt … 公開日・更新日 "YYYY-MM-DD"（大きく直したときだけ updatedAt を変える）
+//   titleLabel  … タイトル付近に出す史実・伝承ラベルの kind（components/SourceLabel.jsx。省略可）
 //   title / metaDescription / lead … ページタイトル・説明文・導入文
-//   facts       … 基本データ表 [{ label, value }]
+//   facts       … 基本データ表 [{ label, value, sourceLabel? }]（sourceLabel は値の後ろに付けるラベルの kind）
+//                 facts の value と themes の paragraphs では、文中に [[tradition]] のように書くとその位置にラベルを出す
 //   keyPoints   … 「3行でわかる」[文, 文, 文]
 //   milestones  … 年表に出来事と並べる補足項目 [{ year, text }]（出来事ページが無いもの）
 //   phases      … 時代区分 [{ name, start, end, endLabel?, headline, text }]

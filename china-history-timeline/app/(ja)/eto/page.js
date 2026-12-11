@@ -4,6 +4,8 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { EtoCalculator } from "@/components/EtoCalculator";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "干支（十二支）の由来とは？中国史で読む十干十二支と2027年の未年";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -107,6 +109,8 @@ export default function EtoPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           干支（十二支）の由来とは？
         </h1>
+        <ArticleDates path="/eto" />
+        <ArticleJsonLd path="/eto" title={title} description={description} />
         <p style={P}>
           <RubyText
             text={
@@ -285,6 +289,9 @@ export default function EtoPage() {
             <NavButton href="/japan-china-timeline" variant="outline">日中関係年表</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/eto" />
+
 
         <ArticleEndAd />
 

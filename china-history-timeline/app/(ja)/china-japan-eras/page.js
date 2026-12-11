@@ -7,6 +7,7 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { PageJsonLd } from "@/components/JsonLd";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 // 「秦の始皇帝 日本は何時代」「宋の時代 日本は何時代」のように、王朝を1つ指定して日本の時代を聞く検索向けのページ。
 // 出来事を並べた年表は /japan-china-timeline が受け持つ。日本語の検索専用なので英語版は作らない
@@ -70,6 +71,7 @@ export default function ChinaJapanErasPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 25, fontWeight: 900, color: COLORS.ink, lineHeight: 1.4, marginTop: 16, marginBottom: 14 }}>
           中国の◯◯時代、日本は何時代？
         </h1>
+        <ArticleDates path="/china-japan-eras" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 24 }}>
           <RubyText text="{{秦|しん}}の{{始皇帝|しこうてい}}の頃の日本は{{弥生|やよい}}時代、三国志の頃は{{卑弥呼|ひみこ}}の時代、{{唐|とう}}の頃は飛鳥〜平安時代、明の頃は室町〜江戸時代です。中国の王朝別に日本の時代を一問一答でまとめました。日本の時代からの逆引きや、人物・作品からの早見もあります。" />
         </p>
@@ -147,6 +149,9 @@ export default function ChinaJapanErasPage() {
             <NavButton href="/mnemonics" variant="outline">王朝の覚え方</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/china-japan-eras" />
+
 
         <ArticleEndAd />
 

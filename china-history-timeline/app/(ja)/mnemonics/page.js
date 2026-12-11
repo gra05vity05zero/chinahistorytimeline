@@ -5,6 +5,8 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 // 「五代十国 覚え方」「中学 歴史 中国 覚え方」での表示が多いため、その2つもタイトルに含める
 const title = "中国王朝の覚え方｜順番の語呂合わせ（中学生向け・五代十国も）";
@@ -118,6 +120,8 @@ export default function MnemonicsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国王朝の覚え方（語呂合わせ）
         </h1>
+        <ArticleDates path="/mnemonics" />
+        <ArticleJsonLd path="/mnemonics" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 }}>
           中学・高校の定期テストや大学入試の世界史では、中国の王朝を正しい順番で答えさせる問題が繰り返し出題されます。
           <ruby>殷<rt>いん</rt></ruby>から<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>までの流れを語呂合わせで一気に暗記し、続く一覧と暗記のコツで理解を固めましょう。
@@ -265,6 +269,9 @@ export default function MnemonicsPage() {
             <NavButton href="/printable-timeline" variant="outline">印刷できる一枚年表</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/mnemonics" />
+
 
         <ArticleEndAd />
 

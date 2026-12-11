@@ -24,6 +24,12 @@ export default function EnFooter() {
       {sep}
       <Link href="/en/about" style={linkStyle}>About</Link>
       {sep}
+      <Link href="/en/editorial-policy" style={linkStyle}>Editorial Policy</Link>
+      {sep}
+      <Link href="/en/sources" style={linkStyle}>References</Link>
+      {sep}
+      <Link href="/en/contact" style={linkStyle}>Contact</Link>
+      {sep}
       <Link href="/en/privacy" style={linkStyle}>Privacy Policy</Link>
       {sep}
       <LanguageSwitch lang="en" />

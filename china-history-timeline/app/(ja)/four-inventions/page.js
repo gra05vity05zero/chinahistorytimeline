@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, InArticleA
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国の四大発明とは？紙・印刷術・火薬・羅針盤を解説";
 const fullTitle = `中国の四大発明とは？紙・印刷術・火薬・羅針盤を解説 | ${SITE_NAME}`;
@@ -94,6 +96,8 @@ export default function FourInventionsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の四大発明とは？
         </h1>
+        <ArticleDates path="/four-inventions" />
+        <ArticleJsonLd path="/four-inventions" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText
             text={
@@ -180,6 +184,9 @@ export default function FourInventionsPage() {
             <NavButton href="/great-wall" variant="outline">万里の長城とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/four-inventions" />
+
 
         <ArticleEndAd />
 

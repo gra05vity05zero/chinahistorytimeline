@@ -4,6 +4,9 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { CHINA_OUTLINE, TAIWAN_OUTLINE } from "@/lib/chinaOutline";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "中国の古城めぐり｜平遥・麗江など城壁に囲まれた古い町並みと歴史";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -521,6 +524,7 @@ export default function AncientTownsPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/ancient-towns")),
     headline: title,
     description,
     about: ["中国の古城", "中国四大古城", ...TOWNS.map((t) => stripRuby(t.name))],
@@ -552,6 +556,7 @@ export default function AncientTownsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           中国の古城めぐり
         </h1>
+        <ArticleDates path="/ancient-towns" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           城壁に囲まれた古い町並みと、そこで起きた歴史
         </p>
@@ -654,6 +659,9 @@ export default function AncientTownsPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/ancient-towns" />
+
 
         <ArticleEndAd />
 

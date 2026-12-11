@@ -3,6 +3,9 @@ import { BackToTopButton, NavButton, MiscLinksSection, A8AdBlock, InArticleAd, A
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "漫画『キングダム』の史実｜登場人物は実在した？史実との違い・アニメ・映画まとめ";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -266,6 +269,7 @@ export default function KingdomPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/kingdom")),
     headline: title,
     description,
     about: ["キングダム (漫画)", "原泰久", "始皇帝", "李信", "戦国時代 (中国)"],
@@ -300,6 +304,7 @@ export default function KingdomPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           漫画『キングダム』と<ruby>史実<rt>しじつ</rt></ruby>
         </h1>
+        <ArticleDates path="/kingdom" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           登場人物は実在した？ 物語と『<ruby>史記<rt>しき</rt></ruby>』を<ruby>比<rt>くら</rt></ruby>べる
         </p>
@@ -578,6 +583,9 @@ export default function KingdomPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/kingdom" />
+
 
         <ArticleEndAd />
 

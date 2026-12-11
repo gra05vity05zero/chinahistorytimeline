@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "春節（旧正月）とは？由来と歴史、2027年はいつ？";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -90,6 +92,8 @@ export default function ShunsetsuPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           春節（旧正月）とは？
         </h1>
+        <ArticleDates path="/shunsetsu" />
+        <ArticleJsonLd path="/shunsetsu" title={title} description={description} />
         <p style={P}>
           <RubyText
             text={
@@ -202,6 +206,9 @@ export default function ShunsetsuPage() {
             <NavButton href="/japan-china-timeline" variant="outline">日中関係年表</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/shunsetsu" />
+
 
         <ArticleEndAd />
 

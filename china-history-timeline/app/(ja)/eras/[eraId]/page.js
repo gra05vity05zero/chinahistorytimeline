@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { bilingualAlternates } from "@/lib/en";
 import { notFound } from "next/navigation";
-import { ERAS, ERA_ALIASES, COLORS, stripRuby, buildOpenGraph, buildTwitter, getEraFigures, displayPeriod } from "@/lib/data";
+import { ERAS, ERA_ALIASES, COLORS, SITE_URL, SITE_NAME, stripRuby, buildOpenGraph, buildTwitter, buildOgImageUrl, getEraFigures, displayPeriod } from "@/lib/data";
+import { authorship } from "@/lib/site";
+import { SourceLabel } from "@/components/SourceLabel";
+import { PublishedDates, ContentEndMatter } from "@/components/TrustBlocks";
 import { getEraOverview } from "@/lib/eraOverviews";
 import { EraOverview } from "@/components/EraOverview";
 import { SealMark, EventListItem, BackToTimelineLink, MiscLinksSection, JapanTimelineCallout, ArticleEndAd } from "@/components/Shared";
@@ -15,6 +18,12 @@ import { IdiomBacklinks } from "@/components/IdiomBlocks";
 
 export function generateStaticParams() {
   return ERAS.map((era) => ({ eraId: era.id }));
+}
+
+// 解説ページのOGP画像（メタデータとArticleの構造化データで同じものを使う）
+function eraOgImage(era) {
+  const alias = stripRuby(ERA_ALIASES[era.id]);
+  return { title: `${stripRuby(era.name)}とはどんな時代？`, subtitle: alias || "", kicker: displayPeriod(era.period), seal: era.seal };
 }
 
 export function generateMetadata({ params }) {
@@ -31,7 +40,7 @@ export function generateMetadata({ params }) {
   if (overview) {
     const title = stripRuby(overview.title);
     const description = overview.metaDescription + japanNote;
-    const image = { title: `${eraName}とはどんな時代？`, subtitle: alias || "", kicker: displayPeriod(era.period), seal: era.seal };
+    const image = eraOgImage(era);
     return {
       title,
       description,
@@ -80,6 +89,20 @@ export default function EraEventsPage({ params }) {
 
   if (overview) {
     const idx = ERAS.indexOf(era);
+    const path = `/eras/${era.id}`;
+    const japaneseEras = japaneseErasDuring(era.id).map(stripRuby);
+    const articleJsonLd = {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      headline: stripRuby(overview.title),
+      description: overview.metaDescription + (japaneseEras.length > 0 ? `同じ頃の日本は${japaneseEras.join("・")}。` : ""),
+      image: `${SITE_URL}${buildOgImageUrl({ title: stripRuby(overview.title), image: eraOgImage(era) })}`,
+      inLanguage: "ja",
+      ...authorship(overview),
+      articleSection: stripRuby(era.name),
+      isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
+      mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${path}` },
+    };
     const faqJsonLd = {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -92,6 +115,7 @@ export default function EraEventsPage({ params }) {
 
     return (
       <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <div className="max-w-2xl mx-auto px-6 py-10">
           <Breadcrumbs items={crumbs} />
@@ -109,7 +133,9 @@ export default function EraEventsPage({ params }) {
 
           <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 24, fontWeight: 900, color: COLORS.ink, lineHeight: 1.6 }}>
             <RubyText text={overview.title} />
+            {overview.titleLabel && <SourceLabel kind={overview.titleLabel} />}
           </h1>
+          <PublishedDates publishedAt={overview.publishedAt} updatedAt={overview.updatedAt} />
 
           <EraOverview
             era={era}
@@ -118,6 +144,7 @@ export default function EraEventsPage({ params }) {
             prevEra={ERAS[idx - 1]}
             nextEra={ERAS[idx + 1]}
             japanCallout={japanCallout}
+            endMatter={<ContentEndMatter path={path} eras={[era]} />}
           />
 
           <ArticleEndAd />

@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 // 「水滸伝 西遊記 王朝」「〜が成立したのは何という王朝の時代」といった検索が多いため、
 // タイトルと説明文の冒頭で「どの王朝の時代に成立したか」に答える
@@ -96,6 +97,7 @@ export default function FourGreatNovelsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の四大名著とは？
         </h1>
+        <ArticleDates path="/four-great-novels" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText
             text={
@@ -219,6 +221,9 @@ export default function FourGreatNovelsPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/four-great-novels" />
+
 
         <ArticleEndAd />
 

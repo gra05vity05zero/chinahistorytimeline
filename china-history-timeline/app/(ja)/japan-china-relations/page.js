@@ -5,6 +5,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { AmazonBookShelf } from "@/components/AmazonBookShelf";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "日中交流史をわかりやすく：金印・卑弥呼・遣唐使・元寇・勘合貿易まで";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -345,6 +346,7 @@ export default function JapanChinaRelationsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           日中交流史：金印から遣唐使・元寇まで
         </h1>
+        <ArticleDates path="/japan-china-relations" />
         <Para
           text={
             "日本と中国の交流は、少なくとも2000年前までさかのぼる。日本の名前が初めて記録されたのも、{{卑弥呼|ひみこ}}の姿が伝えられたのも中国の歴史書の中であり、漢字や仏教、{{律令|りつりょう}}、都のつくり方、茶や{{禅|ぜん}}まで、日本の文化の多くは中国から海を渡ってきた。" +
@@ -449,6 +451,9 @@ export default function JapanChinaRelationsPage() {
         </section>
 
         <AmazonBookShelf books={BOOKS} />
+
+        <ArticleEndMatter path="/japan-china-relations" />
+
 
         <ArticleEndAd />
 

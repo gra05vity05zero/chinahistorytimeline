@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { COLORS } from "@/lib/data";
 
+// 存在しないURLのタイトル（トップページと同じにしない）と noindex
+export const metadata = {
+  title: { absolute: "ページが見つかりません | 中国五千年史" },
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <div

@@ -4,6 +4,9 @@ import { RubyText } from "@/components/Ruby";
 import { SanguoBorderMap } from "@/components/SanguoBorderMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "魏・呉・蜀の違いとは？三国の国力・君主・人物を比較";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -204,6 +207,7 @@ export default function SanguoComparisonPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/sanguo-comparison")),
     headline: title,
     description,
     about: ["魏", "呉", "蜀", "三国時代"],
@@ -240,6 +244,7 @@ export default function SanguoComparisonPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           <ruby>魏<rt>ぎ</rt></ruby>・<ruby>呉<rt>ご</rt></ruby>・<ruby>蜀<rt>しょく</rt></ruby>の違いとは？
         </h1>
+        <ArticleDates path="/sanguo-comparison" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
           <RubyText
             text={
@@ -455,6 +460,9 @@ export default function SanguoComparisonPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/sanguo-comparison" />
+
 
         <ArticleEndAd />
 

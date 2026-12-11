@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国 歴代皇帝一覧｜始皇帝から清の宣統帝（溥儀）まで";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -538,6 +540,8 @@ export default function EmperorsPage() {
         <h1 style={{ fontFamily: SERIF, fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国 歴代皇帝一覧
         </h1>
+        <ArticleDates path="/emperors" />
+        <ArticleJsonLd path="/emperors" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 }}>
           「皇帝」という称号は、紀元前221年に<ruby>秦<rt>しん</rt></ruby>の<ruby>始皇帝<rt>しこうてい</rt></ruby>が初めて名乗り、1912年に清の<ruby>宣統帝<rt>せんとうてい</rt></ruby>（<ruby>溥儀<rt>ふぎ</rt></ruby>）が退位するまで、約2100年にわたって受け継がれました。
           分裂期の<ruby>諸国<rt>しょこく</rt></ruby>まで数えると、その数は400人前後にのぼるといわれます。
@@ -647,6 +651,9 @@ export default function EmperorsPage() {
             <NavButton href="/mnemonics" variant="outline">王朝の覚え方</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/emperors" />
+
 
         <ArticleEndAd />
 

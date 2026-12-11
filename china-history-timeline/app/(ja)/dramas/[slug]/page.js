@@ -16,6 +16,9 @@ import { StarRating, CharacterTypeBadge, DramaCard } from "@/components/DramaBlo
 import { RubyText } from "@/components/Ruby";
 import { bilingualAlternates } from "@/lib/en";
 import { getIdiomsByWork } from "@/lib/idioms";
+import { authorship } from "@/lib/site";
+import { PublishedDates } from "@/components/TrustBlocks";
+import { SourceLabel } from "@/components/SourceLabel";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
 
 const serif = { fontFamily: "var(--font-serif), serif" };
@@ -145,8 +148,7 @@ export default function DramaPage({ params }) {
     "@type": "Article",
     headline: h1,
     description: dramaDescription(drama),
-    datePublished: drama.publishedAt,
-    dateModified: drama.updatedAt,
+    ...authorship(drama),
     about: { "@type": "TVSeries", name: stripRuby(drama.titleJa), alternateName: [stripRuby(drama.titleOriginal), ...drama.aliases] },
     articleSection: "中国歴史ドラマ",
     isPartOf: { "@type": "WebSite", name: SITE_NAME, url: SITE_URL },
@@ -204,6 +206,7 @@ export default function DramaPage({ params }) {
         <h1 className="mt-5" style={{ ...serif, fontSize: 22, fontWeight: 900, color: COLORS.ink, lineHeight: 1.6 }}>
           『<RubyText text={drama.titleJa} />』は史実？実在モデルと史実との違いを解説
         </h1>
+        <PublishedDates publishedAt={drama.publishedAt} updatedAt={drama.updatedAt} />
 
         {/* 結論ボックス */}
         <section className="mt-6" style={{ backgroundColor: "#fff", border: `1.5px solid ${COLORS.vermilion}`, padding: "14px 16px" }}>
@@ -362,7 +365,10 @@ export default function DramaPage({ params }) {
               <div key={i}>
                 <h3 className="flex items-baseline gap-2" style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                   <span style={{ color: COLORS.vermilion, fontSize: 13 }}>{i + 1}.</span>
-                  <span><RubyText text={d.title} /></span>
+                  <span>
+                    <RubyText text={d.title} />
+                    <SourceLabel kind="fiction" />
+                  </span>
                 </h3>
                 <p style={{ ...bodyText, marginTop: 4 }}>
                   <RubyText text={d.body} />

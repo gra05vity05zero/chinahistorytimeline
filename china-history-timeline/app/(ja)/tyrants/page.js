@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国の暴君・暗君ランキング｜紂王・煬帝から徽宗・万暦帝まで国を傾けた皇帝を解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -325,6 +326,7 @@ export default function TyrantsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の暴君・暗君ランキング
         </h1>
+        <ArticleDates path="/tyrants" />
         <p style={pStyle}>
           <RubyText
             text={
@@ -421,6 +423,9 @@ export default function TyrantsPage() {
             <NavButton href="/women-rulers" variant="outline">権力を握った女性</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/tyrants" />
+
 
         <ArticleEndAd />
 

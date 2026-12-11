@@ -3,6 +3,9 @@ import { BackToTopButton, NavButton, MiscLinksSection, HeritageThumb, InArticleA
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "『真・三國無双』シリーズ一覧と史実｜最新作ORIGINS・武将や武器は本当？を解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -239,6 +242,7 @@ export default function MusouPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/musou")),
     headline: title,
     description,
     about: ["真・三國無双", "コーエーテクモゲームス", "三国志", "三国志演義"],
@@ -275,6 +279,7 @@ export default function MusouPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           ゲーム『真・<RubyText text="{{三國無双|さんごくむそう}}" />』シリーズとは？
         </h1>
+        <ArticleDates path="/musou" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           作品一覧と、武将・武器・名場面の史実
         </p>
@@ -529,6 +534,9 @@ export default function MusouPage() {
             <NavButton href="/four-great-novels" variant="outline">中国の四大名著とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/musou" />
+
 
         <ArticleEndAd />
 

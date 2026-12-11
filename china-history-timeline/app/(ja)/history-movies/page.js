@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国歴史映画おすすめ27選｜時代順に史実との違いを解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -738,6 +739,7 @@ export default function HistoryMoviesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国歴史映画おすすめ27選
         </h1>
+        <ArticleDates path="/history-movies" />
         <p style={pStyle}>
           <RubyText
             text={
@@ -848,6 +850,9 @@ export default function HistoryMoviesPage() {
             <NavButton href="/wuxia-games" variant="outline">武侠・神話ゲーム</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/history-movies" />
+
 
         <ArticleEndAd />
 

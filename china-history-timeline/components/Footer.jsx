@@ -23,6 +23,12 @@ export default function Footer() {
       <span style={{ color: COLORS.mist }}>|</span>
       <Link href="/about" style={linkStyle}>このサイトについて</Link>
       <span style={{ color: COLORS.mist }}>|</span>
+      <Link href="/editorial-policy" style={linkStyle}>編集方針</Link>
+      <span style={{ color: COLORS.mist }}>|</span>
+      <Link href="/sources" style={linkStyle}>参考文献</Link>
+      <span style={{ color: COLORS.mist }}>|</span>
+      <Link href="/contact" style={linkStyle}>お問い合わせ</Link>
+      <span style={{ color: COLORS.mist }}>|</span>
       <Link href="/privacy" style={linkStyle}>プライバシーポリシー</Link>
       <span style={{ color: COLORS.mist }}>|</span>
       <LanguageSwitch lang="ja" />

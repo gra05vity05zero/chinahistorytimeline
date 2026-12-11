@@ -4,6 +4,8 @@ import { RubyText } from "@/components/Ruby";
 import { ZhanguoBorderMap } from "@/components/ZhanguoBorderMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "春秋・戦国時代 合戦マップ";
 const fullTitle = `春秋・戦国時代 合戦マップ | ${SITE_NAME}`;
@@ -481,6 +483,8 @@ export default function ChunqiuZhanguoBattlesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           春秋・戦国時代 合戦マップ
         </h1>
+        <ArticleDates path="/chunqiu-zhanguo-battles" />
+        <ArticleJsonLd path="/chunqiu-zhanguo-battles" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           紀元前770年の周の<ruby>東遷<rt>とうせん</rt></ruby>から、紀元前221年の<ruby>秦<rt>しん</rt></ruby>による中国統一まで——550年におよぶ春秋・戦国時代は、
           数十の国が興亡を繰り返した中国史上もっとも長い分裂の時代です。このページでは前半の「春秋時代」と
@@ -594,6 +598,9 @@ export default function ChunqiuZhanguoBattlesPage() {
             <NavButton href="/kingdom" variant="outline">漫画『キングダム』と史実</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/chunqiu-zhanguo-battles" />
+
 
         <ArticleEndAd />
 

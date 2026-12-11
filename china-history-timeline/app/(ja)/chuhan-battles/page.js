@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, MiscLinksSection, HeritageThumb, InArticleA
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "楚漢戦争 合戦マップ";
 const fullTitle = `楚漢戦争 合戦マップ | ${SITE_NAME}`;
@@ -286,6 +288,8 @@ export default function ChuHanBattlesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           <ruby>楚漢戦争<rt>そかんせんそう</rt></ruby> 合戦マップ
         </h1>
+        <ArticleDates path="/chuhan-battles" />
+        <ArticleJsonLd path="/chuhan-battles" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           紀元前209年の<ruby>陳勝<rt>ちんしょう</rt></ruby>・<ruby>呉広<rt>ごこう</rt></ruby>の乱に始まり、紀元前202年の<ruby>垓下<rt>がいか</rt></ruby>の戦いで幕を閉じるまで——<ruby>秦<rt>しん</rt></ruby>の滅亡から漢の統一までのわずか数年間は、
           <ruby>項羽<rt>こうう</rt></ruby>と<ruby>劉邦<rt>りゅうほう</rt></ruby>という対照的な二人の英雄が天下を賭けて戦った、中国史でも屈指の劇的な時代です。
@@ -433,6 +437,9 @@ export default function ChuHanBattlesPage() {
             <NavButton href="/sanguo-battles" variant="outline">三国時代 合戦マップを見る</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/chuhan-battles" />
+
 
         <ArticleEndAd />
 

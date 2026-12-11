@@ -5,6 +5,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 // 検索クエリ（Search Console）は「宦官とは」の定義確認が大半で、次いで「いつからいつまで」「九千歳」
 // 「去勢された男性を何という」（学校の問題の答え探し）「官僚との違い」が多いため、タイトルと説明文の頭で答える
@@ -213,6 +214,7 @@ export default function EunuchsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           宦官（かんがん）とは？
         </h1>
+        <ArticleDates path="/eunuchs" />
         <p style={pStyle}>
           <RubyText
             text={
@@ -337,6 +339,9 @@ export default function EunuchsPage() {
             <NavButton href="/history-books" variant="outline">中国の歴史書とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/eunuchs" />
+
 
         <ArticleEndAd />
 

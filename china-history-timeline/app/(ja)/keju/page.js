@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "科挙とは？しくみ・倍率・カンニングまで中国の官僚試験をわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -121,6 +122,7 @@ export default function KejuPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           科挙とは？
         </h1>
+        <ArticleDates path="/keju" />
         <Para
           text={
             "科挙とは、{{隋|ずい}}の時代に始まり、清の1905年に{{廃止|はいし}}されるまで約1300年続いた、中国の{{官僚|かんりょう}}を選ぶための試験制度のこと。" +
@@ -281,6 +283,9 @@ export default function KejuPage() {
             <NavButton href="/emperors" variant="outline">歴代皇帝一覧</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/keju" />
+
 
         <ArticleEndAd />
 

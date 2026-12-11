@@ -3,6 +3,9 @@ import { BackToTopButton, NavButton, EventListItem, MiscLinksSection, KeyFacts, 
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const PATH = "/qin-fall";
 const title = "秦はなぜ滅亡したのか？わずか15年で滅びた5つの理由";
@@ -244,6 +247,7 @@ export default function QinFallPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/qin-fall")),
     headline: title,
     description,
     inLanguage: "ja",
@@ -282,6 +286,7 @@ export default function QinFallPage() {
           <ruby>秦<rt>しん</rt></ruby>はなぜ<ruby>滅亡<rt>めつぼう</rt></ruby>したのか？
           <span style={{ display: "block", fontSize: 17, marginTop: 4 }}>わずか15年で滅びた5つの理由</span>
         </h1>
+        <ArticleDates path="/qin-fall" />
         <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
           統一：前221年　<ruby>滅亡<rt>めつぼう</rt></ruby>：前206年　都：<ruby>咸陽<rt>かんよう</rt></ruby>
         </div>
@@ -631,6 +636,9 @@ export default function QinFallPage() {
             <NavButton href="/eunuchs" variant="outline"><ruby>宦官<rt>かんがん</rt></ruby>とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/qin-fall" />
+
 
         <ArticleEndAd />
 

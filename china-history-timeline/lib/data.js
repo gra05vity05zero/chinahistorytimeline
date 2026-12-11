@@ -5,6 +5,7 @@
 export * from "./constants";
 import { stripRuby, personSlug } from "./constants";
 import { PERSON_DETAILS } from "./personDetails";
+import { buildEraSources } from "./eraSources";
 
 // 戦国時代末期〜秦の統一を描く漫画『キングダム』関連作品（アフィリエイトリンク付き）
 export const KINGDOM_MEDIA = [
@@ -911,6 +912,11 @@ export const ERAS = [
     ],
   },
 ];
+
+// ---- 時代ごとの参考文献（lib/eraSources.js）を era.sources として合流させる ----
+ERAS.forEach((era) => {
+  era.sources = buildEraSources(era.id);
+});
 
 // ---- 人物の個別ページ用データ（lib/personDetails）を人物データへ合流させる ----
 // data.js に bio が無い人物は personDetails の bio を使う。各ページの「bio があればリンク」判定もこれで揃う

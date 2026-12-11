@@ -96,6 +96,8 @@ lib/idioms/
 
   faq: [{ q: "…", a: "…" }],           // 実際にページに出す Q&A。無ければ空
   checked: { date: "2026-12", note: "史記・越王勾践世家で確認" },   // 事実確認の記録。§10.2 の確認が済むまでは null（検証で警告が出る）
+  publishedAt: "2026-12-05",            // 公開日（slug の直後に書く）。H1 の下と Article の datePublished に出す
+  updatedAt: "2026-12-05",              // 大きく直したときだけ変える。dateModified に出す
 }
 ```
 
@@ -266,7 +268,7 @@ lib/idioms/
 |---|---|---|
 | `DefinedTerm` | 常に | name（熟語）、alternateName（読み）、description（意味）、inDefinedTermSet（`/idioms`） |
 | `BreadcrumbList` | 常に | トップ ＞ 故事成語 ＞ 熟語 |
-| `Article` | 由来の物語の節があるとき | headline、dateModified（`checked.date`）、author と publisher はサイト名 |
+| `Article` | 由来の物語の節があるとき | headline、datePublished／dateModified（`publishedAt`／`updatedAt`）、author は運営者（Person）、publisher はサイト名（lib/site.js の `authorship`） |
 | `FAQPage` | `faq` が1件以上あり、ページに表示しているとき | 表示している Q&A と同じ文 |
 
 - FAQ を付けても、Google の検索結果で特別な表示になるとは限らない（現在、Google は FAQ のリッチリザルトをごく一部のサイトにしか出していない）。表示されることを当てにして FAQ を作らない。

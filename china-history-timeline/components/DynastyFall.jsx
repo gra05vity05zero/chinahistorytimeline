@@ -5,6 +5,9 @@ import { stripRuby, COLORS, SITE_URL } from "@/lib/data";
 import { BackToTopButton, NavButton, EventListItem, MiscLinksSection, KeyFacts, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const serif = "var(--font-serif), serif";
 const h2Style = { fontFamily: serif, fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 12 };
@@ -198,6 +201,7 @@ export function DynastyFallArticle({ a }) {
     headline: a.title,
     description: a.description,
     inLanguage: "ja",
+    ...authorship(getArticleMeta(a.path)),
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
   };
   const breadcrumbJsonLd = {
@@ -240,6 +244,7 @@ export function DynastyFallArticle({ a }) {
             <RubyText text={a.h1Sub} />
           </span>
         </h1>
+        <ArticleDates path={a.path} />
         <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: serif, marginBottom: 14 }}>
           <RubyText text={a.meta} />
         </div>
@@ -478,6 +483,9 @@ export function DynastyFallArticle({ a }) {
             ))}
           </div>
         </section>
+
+        <ArticleEndMatter path={a.path} />
+
 
         <ArticleEndAd />
 

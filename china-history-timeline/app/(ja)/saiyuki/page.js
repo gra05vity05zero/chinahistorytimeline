@@ -4,6 +4,9 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import XuanzangRouteMap from "@/components/XuanzangRouteMap";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "西遊記とは？あらすじ・登場人物と、モデルになった玄奘三蔵の旅をわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -348,6 +351,7 @@ export default function SaiyukiPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/saiyuki")),
     headline: title,
     description,
     about: ["西遊記", "孫悟空", "玄奘", "唐", "四大名著"],
@@ -382,6 +386,7 @@ export default function SaiyukiPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           西遊記とは？
         </h1>
+        <ArticleDates path="/saiyuki" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           <ruby>孫悟空<rt>そんごくう</rt></ruby>たちの<ruby>天竺<rt>てんじく</rt></ruby>への旅と、史実の<ruby>玄奘三蔵<rt>げんじょうさんぞう</rt></ruby>
         </p>
@@ -665,6 +670,9 @@ export default function SaiyukiPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/saiyuki" />
+
 
         <ArticleEndAd />
 

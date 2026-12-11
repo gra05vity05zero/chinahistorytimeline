@@ -2,6 +2,8 @@
 const CHUNQIU = [
   {
     slug: "gashin-shotan",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{臥薪嘗胆|がしんしょうたん}}",
     reading: "がしんしょうたん",
@@ -55,6 +57,8 @@ const CHUNQIU = [
   },
   {
     slug: "goetsu-doshu",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{呉越同舟|ごえつどうしゅう}}",
     reading: "ごえつどうしゅう",
@@ -100,6 +104,8 @@ const CHUNQIU = [
   },
   {
     slug: "kanpo-no-majiwari",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{管鮑の交わり|かんぽうのまじわり}}",
     reading: "かんぽうのまじわり",
@@ -148,6 +154,8 @@ const CHUNQIU = [
   },
   {
     slug: "shuchi-nikurin",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{酒池肉林|しゅちにくりん}}",
     reading: "しゅちにくりん",
@@ -196,6 +204,8 @@ const CHUNQIU = [
   },
   {
     slug: "kuchibiru-horobite-ha-samushi",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{唇亡|くちびるほろ}}びて{{歯寒|はさむ}}し",
     reading: "くちびるほろびてはさむし",
@@ -239,6 +249,8 @@ const CHUNQIU = [
   },
   {
     slug: "sansha-wo-sakeru",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{三舎|さんしゃ}}を{{避|さ}}ける",
     reading: "さんしゃをさける",
@@ -282,6 +294,8 @@ const CHUNQIU = [
   },
   {
     slug: "sojo-no-jin",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{宋襄の仁|そうじょうのじん}}",
     reading: "そうじょうのじん",
@@ -333,6 +347,8 @@ const CHUNQIU = [
   },
   {
     slug: "kanae-no-keicho-wo-tou",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{鼎|かなえ}}の{{軽重|けいちょう}}を{{問|と}}う",
     reading: "かなえのけいちょうをとう",
@@ -380,6 +396,8 @@ const CHUNQIU = [
   },
   {
     slug: "shokushi-ga-ugoku",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{食指|しょくし}}が{{動|うご}}く",
     reading: "しょくしがうごく",
@@ -427,6 +445,8 @@ const CHUNQIU = [
   },
   {
     slug: "yamai-koko-ni-iru",
+    publishedAt: "2026-12-08",
+    updatedAt: "2026-12-08",
     status: "published",
     phrase: "{{病膏肓に入る|やまいこうこうにいる}}",
     reading: "やまいこうこうにいる",

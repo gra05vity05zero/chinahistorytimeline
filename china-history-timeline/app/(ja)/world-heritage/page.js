@@ -5,6 +5,8 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { HeritageGallery } from "@/components/HeritageGallery";
 import { WORLD_HERITAGE_GALLERY } from "@/lib/worldHeritageGallery";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国の世界遺産まとめ";
 const fullTitle = `中国の世界遺産まとめ | ${SITE_NAME}`;
@@ -148,6 +150,8 @@ export default function WorldHeritagePage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の世界遺産まとめ
         </h1>
+        <ArticleDates path="/world-heritage" />
+        <ArticleJsonLd path="/world-heritage" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           中国には数多くのユネスコ世界遺産がありますが、その多くは特定の王朝の歴史と深く結びついています。
           ここでは、このサイトの年表に登場する世界遺産を、由来となった時代とあわせて紹介します。
@@ -228,6 +232,9 @@ export default function WorldHeritagePage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/world-heritage" />
+
 
         <ArticleEndAd />
 

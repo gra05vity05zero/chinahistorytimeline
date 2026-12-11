@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国史の用語集｜世界史の頻出用語（郡県制・均田制・両税法・一条鞭法など）と違いを解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -127,6 +129,8 @@ export default function GlossaryPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国史の用語集
         </h1>
+        <ArticleDates path="/glossary" />
+        <ArticleJsonLd path="/glossary" title={title} description={description} />
         <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 16 }}>
           <RubyText text="世界史の中国史でよく出る用語を、分野ごとに時代順で並べました。制度の名前は、前の時代の何を受け{{継|つ}}ぎ、何を改めたのかという流れで覚えると忘れにくくなります。まぎらわしい用語の違いは最初の表にまとめています。" />
         </p>
@@ -213,6 +217,9 @@ export default function GlossaryPage() {
             <NavButton href="/keju" variant="outline">科挙とは</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/glossary" />
+
 
         <ArticleEndAd />
 

@@ -4,6 +4,8 @@ import { RubyText } from "@/components/Ruby";
 import { SanguoBorderMap } from "@/components/SanguoBorderMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "三国時代 合戦マップ";
 const fullTitle = `三国時代 合戦マップ | ${SITE_NAME}`;
@@ -314,6 +316,8 @@ export default function SanguoBattlesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           三国時代 合戦マップ
         </h1>
+        <ArticleDates path="/sanguo-battles" />
+        <ArticleJsonLd path="/sanguo-battles" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           184年の<ruby>黄巾の乱<rt>こうきんのらん</rt></ruby>に始まり、280年の天下統一で幕を閉じるまで——三国時代は中国史上もっとも語り継がれる乱世です。
           このページでは、後漢の滅亡から<ruby>西晋<rt>せいしん</rt></ruby>による再統一までの流れを、<ruby>官渡<rt>かんと</rt></ruby>・<ruby>赤壁<rt>せきへき</rt></ruby>・<ruby>夷陵<rt>いりょう</rt></ruby>・<ruby>五丈原<rt>ごじょうげん</rt></ruby>など8つの主要な合戦と、
@@ -476,6 +480,9 @@ export default function SanguoBattlesPage() {
             <NavButton href="/suitang-battles" variant="outline"><ruby>隋唐<rt>ずいとう</rt></ruby>・五代 合戦マップを見る</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/sanguo-battles" />
+
 
         <ArticleEndAd />
 

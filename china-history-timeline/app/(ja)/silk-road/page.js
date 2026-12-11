@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, A8AdBlock,
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "シルクロードとは？ルートとオアシス都市、日本との関わりをわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -544,6 +546,8 @@ export default function SilkRoadPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           シルクロードとは？
         </h1>
+        <ArticleDates path="/silk-road" />
+        <ArticleJsonLd path="/silk-road" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           <RubyText
             text={
@@ -800,6 +804,9 @@ export default function SilkRoadPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/silk-road" />
+
 
         <ArticleEndAd />
 

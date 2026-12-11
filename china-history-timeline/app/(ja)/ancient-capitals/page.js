@@ -4,6 +4,9 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { CHINA_OUTLINE, TAIWAN_OUTLINE } from "@/lib/chinaOutline";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { authorship } from "@/lib/site";
+import { getArticleMeta } from "@/lib/articleMeta";
 
 const title = "古都からたどる現在の中国の都市｜長安・洛陽は今どんな街？歴史と観光地";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -584,6 +587,7 @@ export default function AncientCapitalsPage() {
   const articleJsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
+    ...authorship(getArticleMeta("/ancient-capitals")),
     headline: title,
     description,
     about: ["中国の古都", "八大古都", "長安", "洛陽", "西安", "南京", "北京", "開封", "杭州"],
@@ -615,6 +619,7 @@ export default function AncientCapitalsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           古都からたどる現在の中国の都市
         </h1>
+        <ArticleDates path="/ancient-capitals" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
           <ruby>長安<rt>ちょうあん</rt></ruby>・<ruby>洛陽<rt>らくよう</rt></ruby>は今どんな街？ 歴史と観光地ガイド
         </p>
@@ -716,6 +721,9 @@ export default function AncientCapitalsPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/ancient-capitals" />
+
 
         <ArticleEndAd />
 

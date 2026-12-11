@@ -6,6 +6,7 @@ import { PageJsonLd } from "@/components/JsonLd";
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国史・世界史 対照年表｜王朝と同じ頃の世界がわかる早見表";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -30,6 +31,7 @@ export default function Page() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国史・世界史 対照年表
         </h1>
+        <ArticleDates path="/world-china-timeline" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           <RubyText text="{{秦|しん}}の頃のインドはマウリヤ朝、{{唐|とう}}の頃の西アジアはウマイヤ朝とアッバース朝、明の頃のアメリカ大陸ではアステカとインカが栄えていました。このページでは、中国の王朝ごとに世界の5つの地域を並べた早見表と、中国と世界の出来事を年代順に1本に並べた年表で、世界史の「ヨコのつながり」を整理します。" />
         </p>
@@ -45,6 +47,9 @@ export default function Page() {
             <NavButton href="/printable-timeline" variant="outline">印刷できる一枚年表</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/world-china-timeline" />
+
 
         <ArticleEndAd />
 

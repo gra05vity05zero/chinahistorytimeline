@@ -2,6 +2,8 @@ import { ERAS, stripRuby, COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from
 import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国史 年号ゴロ合わせ集";
 const fullTitle = `中国史 年号ゴロ合わせ集 | ${SITE_NAME}`;
@@ -131,6 +133,8 @@ export default function YearMnemonicsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国史 年号ゴロ合わせ集
         </h1>
+        <ArticleDates path="/year-mnemonics" />
+        <ArticleJsonLd path="/year-mnemonics" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 14 }}>
           中学・高校のテストや大学入試の世界史では、王朝の順番だけでなく、建国・滅亡の年号そのものを問われることもあります。
           数字の音を言葉に置き換えるゴロ合わせで、重要な年号を覚えてしまいましょう。
@@ -173,6 +177,9 @@ export default function YearMnemonicsPage() {
             <NavButton href="/quiz" variant="outline">年号クイズに挑戦</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/year-mnemonics" />
+
 
         <ArticleEndAd />
 

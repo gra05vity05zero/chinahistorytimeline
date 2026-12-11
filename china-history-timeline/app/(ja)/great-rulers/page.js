@@ -5,6 +5,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { AmazonBookShelf } from "@/components/AmazonBookShelf";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 const title = "中国の名君ランキングTOP10｜唐の太宗・康熙帝・漢の文帝から名君の条件まで解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -340,6 +341,7 @@ export default function GreatRulersPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国の名君ランキングTOP10
         </h1>
+        <ArticleDates path="/great-rulers" />
         <p style={pStyle}>
           <RubyText
             text={
@@ -431,6 +433,9 @@ export default function GreatRulersPage() {
         </section>
 
         <AmazonBookShelf books={BOOKS} />
+
+        <ArticleEndMatter path="/great-rulers" />
+
 
         <ArticleEndAd />
 

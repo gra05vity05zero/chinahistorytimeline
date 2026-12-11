@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { COLORS } from "@/lib/constants";
 
+export const metadata = {
+  title: { absolute: "Page not found | Chinese History Timeline" },
+  robots: { index: false, follow: true },
+};
+
 export default function EnglishNotFound() {
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "70vh" }} className="flex flex-col items-center justify-center px-6 text-center">

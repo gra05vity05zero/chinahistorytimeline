@@ -9,6 +9,8 @@ import { getDramaIndex, toDramaCard } from "@/lib/dramas";
 import { japanChinaTimelineHref, japaneseErasDuring } from "@/lib/japanChinaTimeline";
 import { getIdiomsByEvent } from "@/lib/idioms";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
+import { authorship } from "@/lib/site";
+import { ReportErrorLink } from "@/components/TrustBlocks";
 
 // ビルド時に全イベントの静的ページを生成（SSG）
 export function generateStaticParams() {
@@ -74,7 +76,7 @@ export default function EventPage({ params }) {
     headline: `${title}（${displayEventYear(event.year)}）`,
     description,
     about: era.name,
-    ...(detail && { datePublished: detail.publishedAt, dateModified: detail.updatedAt }),
+    ...authorship(detail),
     articleSection: era.name,
     isPartOf: {
       "@type": "WebSite",
@@ -117,7 +119,8 @@ export default function EventPage({ params }) {
         next={next}
         japanTimeline={{ href: japanChinaTimelineHref(era.id), japaneseEras: japaneseErasDuring(era.id) }}
         dramas={(getDramaIndex().byEvent.get(event.slug) || []).map(toDramaCard)}
-        article={detail ? <EventArticle detail={detail} /> : null}
+        article={detail ? <EventArticle detail={detail} era={era} /> : null}
+        endMatter={<ReportErrorLink path={`/events/${event.slug}`} />}
         breadcrumbs={
           <Breadcrumbs
             items={[

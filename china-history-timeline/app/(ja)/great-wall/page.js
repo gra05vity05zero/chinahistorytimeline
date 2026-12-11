@@ -4,6 +4,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
 // 「万里の長城 いつ作られた」「作った人」「豆知識」といった検索が多いため、タイトルでそれに答える
 const title = "万里の長城とは？いつ・誰が作ったか、歴史と豆知識をわかりやすく解説";
@@ -197,6 +198,7 @@ export default function GreatWallPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           万里の長城とは？
         </h1>
+        <ArticleDates path="/great-wall" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           <RubyText
             text={
@@ -403,6 +405,9 @@ export default function GreatWallPage() {
         </section>
 
         <A8AdBlock ad="agoda" className="mt-10" />
+
+        <ArticleEndMatter path="/great-wall" />
+
 
         <ArticleEndAd />
 

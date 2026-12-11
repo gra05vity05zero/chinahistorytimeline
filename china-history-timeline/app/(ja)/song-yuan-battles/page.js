@@ -4,6 +4,8 @@ import { RubyText } from "@/components/Ruby";
 import { SongYuanBorderMap } from "@/components/SongYuanBorderMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "宋・金・元 合戦マップ";
 const fullTitle = `宋・金・元 合戦マップ | ${SITE_NAME}`;
@@ -559,6 +561,8 @@ export default function SongYuanBattlesPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           <ruby>宋<rt>そう</rt></ruby>・金・元 合戦マップ
         </h1>
+        <ArticleDates path="/song-yuan-battles" />
+        <ArticleJsonLd path="/song-yuan-battles" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           960年に<ruby>宋<rt>そう</rt></ruby>が建国してから、1279年の<ruby>崖山<rt>がいざん</rt></ruby>の戦いで<ruby>南宋<rt>なんそう</rt></ruby>が滅びるまで——この約300年は、
           経済と文化が大きく花開いた<ruby>宋<rt>そう</rt></ruby>が、<ruby>遼<rt>りょう</rt></ruby>・<ruby>西夏<rt>せいか</rt></ruby>・金、そしてモンゴルと、北方の強国に次々と立ち向かった時代です。
@@ -677,6 +681,9 @@ export default function SongYuanBattlesPage() {
             <NavButton href="/japan-china-timeline" variant="outline">日中対照年表を見る</NavButton>
           </div>
         </section>
+
+        <ArticleEndMatter path="/song-yuan-battles" />
+
 
         <ArticleEndAd />
 

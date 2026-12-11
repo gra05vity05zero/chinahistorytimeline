@@ -2,6 +2,8 @@
 const JIN_NANBEI = [
   {
     slug: "keisetsu-no-ko",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{蛍雪の功|けいせつのこう}}",
     reading: "けいせつのこう",
@@ -54,6 +56,8 @@ const JIN_NANBEI = [
   },
   {
     slug: "hachiku-no-ikioi",
+    publishedAt: "2026-12-05",
+    updatedAt: "2026-12-05",
     status: "published",
     phrase: "{{破竹の勢い|はちくのいきおい}}",
     reading: "はちくのいきおい",

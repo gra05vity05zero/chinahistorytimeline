@@ -24,6 +24,8 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { IdiomTimelineBand, IdiomCard, DifficultyBadge } from "@/components/IdiomBlocks";
 import { bilingualAlternates } from "@/lib/en";
+import { authorship } from "@/lib/site";
+import { PublishedDates } from "@/components/TrustBlocks";
 
 const serif = { fontFamily: "var(--font-serif), serif" };
 const panel = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -142,9 +144,7 @@ export default function IdiomPage({ params }) {
       headline: `${name}（${idiom.reading}）の意味と由来`,
       description,
       inLanguage: "ja",
-      ...(idiom.checked?.date ? { dateModified: idiom.checked.date } : {}),
-      author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-      publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      ...authorship(idiom),
       mainEntityOfPage: { "@type": "WebPage", "@id": url },
     },
     ...(idiom.faq.length
@@ -188,6 +188,7 @@ export default function IdiomPage({ params }) {
           <span style={{ color: COLORS.vermilion }}>{name}</span>
           <span style={{ fontSize: 15, fontWeight: 700 }}>（{idiom.reading}）</span>の意味と由来
         </h1>
+        <PublishedDates publishedAt={idiom.publishedAt} updatedAt={idiom.updatedAt} />
 
         <p className="mt-4" style={{ ...bodyText, fontSize: 14, color: COLORS.ink }}>
           <RubyText text={leadText(idiom)} />

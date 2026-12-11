@@ -7,7 +7,8 @@ import { RubyText } from "@/components/Ruby";
 
 // idiomsSection: この人物にまつわる故事成語（サーバー側で描画したもの）。無ければ null
 // breadcrumbs: パンくずリスト（サーバー側で描画したもの）
-export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], idiomsSection = null, breadcrumbs = null }) {
+// dates: 公開日・更新日 / endMatter: 参考文献と誤りの報告（どちらもサーバー側で描画したもの）
+export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], idiomsSection = null, breadcrumbs = null, dates = null, endMatter = null }) {
   const bioParagraphs = (person.bio || "").split("\n\n").filter(Boolean);
   const showAge = lifeRows.some((r) => r.age !== null);
 
@@ -31,6 +32,7 @@ export default function PersonDetail({ person, era, lifeRows = [], relatedPeople
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginBottom: 14 }}>
           <RubyText text={person.name} />
         </h1>
+        {dates}
 
         <p style={{ fontSize: 15, lineHeight: 1.9, color: COLORS.inkSoft, fontWeight: 600 }}>
           <RubyText text={leadWithSubject(personSubject(person), person.description)} />
@@ -103,6 +105,9 @@ export default function PersonDetail({ person, era, lifeRows = [], relatedPeople
             )}
           </div>
         )}
+
+        {/* 参考文献・誤りの報告（本文の最後、関連記事の前） */}
+        {endMatter}
 
         {person.events && person.events.length > 0 && (
           <div className="mt-10 pt-6" style={{ borderTop: `1px solid ${COLORS.mist}` }}>

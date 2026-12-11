@@ -3,6 +3,8 @@ import { BackToTopButton, NavButton, MiscLinksSection, A8AdBlock, InArticleAd, A
 import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
+import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { ArticleJsonLd } from "@/components/JsonLd";
 
 const title = "中国史を題材にした日本人小説家一覧";
 const fullTitle = `中国史を題材にした日本人小説家一覧 | ${SITE_NAME}`;
@@ -157,6 +159,8 @@ export default function NovelistsPage() {
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>
           中国史を題材にした日本人小説家一覧
         </h1>
+        <ArticleDates path="/novelists" />
+        <ArticleJsonLd path="/novelists" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           日本では<ruby>江戸時代<rt>えどじだい</rt></ruby>の『三国志演義』翻訳以来、中国の歴史は多くの小説家たちを<ruby>魅了<rt>みりょう</rt></ruby>してきました。
           代表作とあわせて紹介しますので、興味のある時代の一冊から手に取ってみてください。
@@ -242,6 +246,9 @@ export default function NovelistsPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <ArticleEndMatter path="/novelists" />
+
 
         <ArticleEndAd />
 
