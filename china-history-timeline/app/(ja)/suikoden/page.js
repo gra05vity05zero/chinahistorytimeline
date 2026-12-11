@@ -8,6 +8,7 @@ import { bilingualAlternates } from "@/lib/en";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 import { authorship } from "@/lib/site";
 import { getArticleMeta } from "@/lib/articleMeta";
+import { SUIKODEN_CHARACTERS, suikodenCharacterPath } from "@/lib/suikodenCharacters";
 
 const title = "水滸伝とは？梁山泊・108人の好漢・史実の宋江をわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -62,10 +63,19 @@ const HREF_JIN = findEventHref("northernsong", "金の建国");
 const HREF_JINGKANG = findEventHref("northernsong", "靖康の変");
 
 const HUIZONG = findFigure("徽宗");
+const SONG_JIANG = findFigure("宋江");
+
+// 好漢の名前（ルビなし）→ 個別ページ。宋江は史実の人物ページ、ほかの好漢は物語人物ページ（/suikoden/[slug]）
+function heroHref(plain) {
+  if (plain === "宋江") return SONG_JIANG.href;
+  const c = SUIKODEN_CHARACTERS.find((x) => x.ja.plain === plain);
+  return c ? suikodenCharacterPath(c.slug) : null;
+}
 
 // 物語の好漢の画像は、清代に刊行された金聖嘆本（『第五才子書水滸伝』）の挿絵を用いる
 const JSS_CREDIT = "清代（1883年）刊本『第五才子書{{水滸伝|すいこでん}}』{{挿絵|さしえ}} / Wikimedia Commons（パブリックドメイン）";
-const jssImage = (name) => ({
+const jssImage = (name, plain = name) => ({
+  href: heroHref(plain),
   imageUrl: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(`${name}（第五才子書水滸傳）.jpg`)}`,
   credit: JSS_CREDIT,
 });
@@ -180,7 +190,7 @@ const PEOPLE = [
     color: HERO_COLOR,
     members: [
       { name: "{{宋江|そうこう}}", role: "第1位・{{天魁星|てんかいせい}}「{{呼保義|こほうぎ}}」", note: "{{鄆城県|うんじょうけん}}の小役人。困った人に{{惜|お}}しみなく{{施|ほどこ}}すことから「{{及時雨|きゅうじう}}（{{恵|めぐ}}みの雨）」と{{慕|した}}われた。{{晁蓋|ちょうがい}}の死後、{{梁山泊|りょうざんぱく}}の首領となり、招安を実現させる。", ...jssImage("宋江") },
-      { name: "{{呉用|ごよう}}", role: "第3位・天機星「{{智多星|ちたせい}}」", note: "村の{{塾|じゅく}}の教師だった{{梁山泊|りょうざんぱく}}の軍師。{{生辰綱|せいしんこう}}{{強奪|ごうだつ}}の計略を立て、以後も数々の作戦を指揮する。", ...jssImage("吳用") },
+      { name: "{{呉用|ごよう}}", role: "第3位・天機星「{{智多星|ちたせい}}」", note: "村の{{塾|じゅく}}の教師だった{{梁山泊|りょうざんぱく}}の軍師。{{生辰綱|せいしんこう}}{{強奪|ごうだつ}}の計略を立て、以後も数々の作戦を指揮する。", ...jssImage("吳用", "呉用") },
       { name: "{{林冲|りんちゅう}}", role: "第6位・{{天雄星|てんゆうせい}}「{{豹子頭|ひょうしとう}}」", note: "80万禁軍の{{槍棒|そうぼう}}{{師範|しはん}}。{{高俅|こうきゅう}}の養子に妻を{{狙|ねら}}われ、{{罠|わな}}にかけられて流罪となり、{{梁山泊|りょうざんぱく}}へ落ちのびる。", ...jssImage("林冲") },
       { name: "{{魯智深|ろちしん}}", role: "第13位・{{天孤星|てんこせい}}「{{花和尚|かおしょう}}」", note: "もとは軍官で、弱い者を助けるために人を殺めて出家した{{豪傑僧|ごうけっそう}}。全身に花の{{刺青|いれずみ}}がある。", ...jssImage("魯智深") },
       { name: "{{武松|ぶしょう}}", role: "第14位・天傷星「{{行者|ぎょうじゃ}}」", note: "景陽岡で素手で{{虎|とら}}を打ち殺した{{英雄|えいゆう}}。兄を毒殺した{{潘金蓮|はんきんれん}}と{{西門慶|せいもんけい}}への{{仇討|あだう}}ちでも知られる。", ...jssImage("武松") },
@@ -194,9 +204,9 @@ const PEOPLE = [
     color: COURT_COLOR,
     members: [
       { name: "{{徽宗|きそう}}", role: "{{北宋|ほくそう}}第8代{{皇帝|こうてい}}", note: "書画の天才だったが政治を{{顧|かえり}}みず、{{奸臣|かんしん}}たちに国政を委ねた。物語では好漢の忠義を理解しながらも、{{奸臣|かんしん}}に{{欺|あざむ}}かれる{{皇帝|こうてい}}として{{描|えが}}かれる。", ...HUIZONG },
-      { name: "{{高俅|こうきゅう}}", role: "{{殿帥府|でんすいふ}}{{太尉|たいい}}（物語の最大の悪役）", note: "{{徽宗|きそう}}が{{即位|そくい}}する前に{{蹴鞠|けまり}}の{{腕|うで}}を{{見込|みこ}}まれて取り立てられた人物。史実でも軍の高官に上ったが、物語では好漢たちを追い{{詰|つ}}める{{奸臣|かんしん}}の筆頭とされた。" },
-      { name: "{{張叔夜|ちょうしゅくや}}", role: "海州の知州", note: "『{{宋史|そうし}}』によれば、海州に{{侵入|しんにゅう}}した{{宋江|そうこう}}の船団を焼き{{払|はら}}って{{降伏|こうふく}}させた。のちに{{靖康の変|せいこうのへん}}で金軍と戦い、{{捕|と}}らえられて北へ送られる{{途中|とちゅう}}で世を去った。" },
-      { name: "{{方臘|ほうろう}}", role: "{{江南|こうなん}}の反乱指導者", note: "1120年に{{睦州|ぼくしゅう}}で{{蜂起|ほうき}}し、一時は{{江南|こうなん}}の広い{{範囲|はんい}}を支配した。翌年、{{童貫|どうかん}}の率いる官軍に{{捕|と}}らえられて{{処刑|しょけい}}された。" },
+      { name: "{{高俅|こうきゅう}}", role: "{{殿帥府|でんすいふ}}{{太尉|たいい}}（物語の最大の悪役）", note: "{{徽宗|きそう}}が{{即位|そくい}}する前に{{蹴鞠|けまり}}の{{腕|うで}}を{{見込|みこ}}まれて取り立てられた人物。史実でも軍の高官に上ったが、物語では好漢たちを追い{{詰|つ}}める{{奸臣|かんしん}}の筆頭とされた。", ...findFigure("高俅") },
+      { name: "{{張叔夜|ちょうしゅくや}}", role: "海州の知州", note: "『{{宋史|そうし}}』によれば、海州に{{侵入|しんにゅう}}した{{宋江|そうこう}}の船団を焼き{{払|はら}}って{{降伏|こうふく}}させた。のちに{{靖康の変|せいこうのへん}}で金軍と戦い、{{捕|と}}らえられて北へ送られる{{途中|とちゅう}}で世を去った。", ...findFigure("張叔夜") },
+      { name: "{{方臘|ほうろう}}", role: "{{江南|こうなん}}の反乱指導者", note: "1120年に{{睦州|ぼくしゅう}}で{{蜂起|ほうき}}し、一時は{{江南|こうなん}}の広い{{範囲|はんい}}を支配した。翌年、{{童貫|どうかん}}の率いる官軍に{{捕|と}}らえられて{{処刑|しょけい}}された。", ...findFigure("方臘") },
     ],
   },
 ];
@@ -531,6 +541,9 @@ export default function SuikodenPage() {
           <p style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10 }}>
             好漢の肖像: <RubyText text={JSS_CREDIT} />。<ruby>徽宗<rt>きそう</rt></ruby>: <RubyText text={HUIZONG.credit} />
           </p>
+          <p style={{ fontSize: 12.5, color: COLORS.inkSoft, marginTop: 10 }}>
+            名前をクリックすると、それぞれの人物を詳しく解説したページが開きます。<ruby>宋江<rt>そうこう</rt></ruby>・<ruby>徽宗<rt>きそう</rt></ruby>・<ruby>高俅<rt>こうきゅう</rt></ruby>・<ruby>張叔夜<rt>ちょうしゅくや</rt></ruby>・<ruby>方臘<rt>ほうろう</rt></ruby>は史実の人物として、ほかの好漢は物語の登場人物として紹介しています。
+          </p>
         </section>
 
         <section style={{ marginBottom: 36 }} id="108-stars">
@@ -563,7 +576,13 @@ export default function SuikodenPage() {
                     <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, fontFamily: "var(--font-serif), serif" }}><RubyText text={r.rank} /></td>
                     <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft }}><RubyText text={r.star} /></td>
                     <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.ink, fontWeight: 700 }}>
-                      <RubyText text={r.name} />
+                      {heroHref(stripRuby(r.name)) ? (
+                        <a href={heroHref(stripRuby(r.name))} style={linkStyle}>
+                          <RubyText text={r.name} />
+                        </a>
+                      ) : (
+                        <RubyText text={r.name} />
+                      )}
                     </td>
                     <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.ink }}><RubyText text={r.nickname} /></td>
                   </tr>

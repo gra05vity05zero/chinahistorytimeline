@@ -4,6 +4,7 @@ import { getEventDetail } from "@/lib/eventDetails";
 import { getPeopleByEraEn } from "@/lib/en";
 import { FEATURE_SLUGS } from "@/lib/en/features";
 import { IDIOMS, idiomPath } from "@/lib/idioms";
+import { SUIKODEN_CHARACTERS } from "@/lib/suikodenCharacters";
 
 export default function sitemap() {
   // lastModifiedは付けない。ビルド日時（new Date()）を入れると毎デプロイで全ページが
@@ -70,6 +71,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/song-yuan-battles`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/yangjiajiang`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/suikoden`, changeFrequency: "yearly", priority: 0.5 },
+    ...SUIKODEN_CHARACTERS.map((c) => ({ url: `${SITE_URL}/suikoden/${c.slug}`, changeFrequency: "yearly", priority: 0.5 })),
     { url: `${SITE_URL}/saiyuki`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/houshin-engi`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/koei-sangokushi`, changeFrequency: "yearly", priority: 0.5 },
@@ -150,6 +152,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/en/contact`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${SITE_URL}/en/news`, changeFrequency: "weekly", priority: 0.4 },
     ...FEATURE_SLUGS.map((s) => ({ url: `${SITE_URL}/en/${s}`, changeFrequency: "yearly", priority: 0.6 })),
+    ...(FEATURE_SLUGS.includes("suikoden") ? SUIKODEN_CHARACTERS.map((c) => ({ url: `${SITE_URL}/en/suikoden/${c.slug}`, changeFrequency: "yearly", priority: 0.5 })) : []),
     ...(FEATURE_SLUGS.includes("dramas") ? DRAMAS.map((d) => ({ url: `${SITE_URL}/en/dramas/${d.slug}`, changeFrequency: "yearly", priority: 0.5 })) : []),
     ...getPeopleByEraEn().flatMap(({ people }) => people.map((p) => ({ url: `${SITE_URL}${p.href}`, changeFrequency: "yearly", priority: 0.5 }))),
   ];

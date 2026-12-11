@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
-import { SITE_NAME_EN, bilingualAlternates, figureEnByJa } from "@/lib/en";
+import { SITE_NAME_EN, bilingualAlternates, figureEnByJa, englishPersonPath } from "@/lib/en";
+import { SUIKODEN_CHARACTERS, suikodenCharacterPath } from "@/lib/suikodenCharacters";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
 import HistoryRegionMap from "@/components/HistoryRegionMap";
 import { SUIKODEN_MAP_SPEC } from "@/lib/mapSpecs";
@@ -24,6 +25,12 @@ const ev = (key) => {
   return s ? `/en/events/${s}` : null;
 };
 const HUIZONG = figureEnByJa("northernsong", "徽宗");
+
+// Japanese name → detail page: Song Jiang and the court figures are historical person pages, the other heroes character pages
+function heroHref(ja) {
+  const c = SUIKODEN_CHARACTERS.find((x) => x.image === ja || x.ja.plain === ja);
+  return c ? suikodenCharacterPath(c.slug, "en") : englishPersonPath("northernsong", ja);
+}
 const COURT_COLOR = "#4F6FA0";
 const JSS_CREDIT = "Illustrations from the 1883 Qing edition of The Fifth Book of Genius: Water Margin / Wikimedia Commons (public domain)";
 const jss = (name) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(`${name}（第五才子書水滸傳）.jpg`)}`;
@@ -63,10 +70,10 @@ const HEROES = [
 ];
 
 const COURT = [
-  { name: "Emperor Huizong", role: "Eighth emperor of the Northern Song", note: "A genius of calligraphy and painting who neglected government and left affairs of state to treacherous ministers. The novel shows him as an emperor who understands the heroes’ loyalty but is deceived by his ministers.", img: HUIZONG },
-  { name: "Gao Qiu", role: "Grand Marshal (the novel’s chief villain)", note: "Taken up by Huizong before his accession for his skill at kickball. In history too he rose to high military office, but the novel makes him the foremost of the treacherous ministers who hound the heroes." },
-  { name: "Zhang Shuye", role: "Prefect of Haizhou", note: "According to the History of Song, he burned Song Jiang’s fleet when it raided Haizhou and forced him to surrender. Later he fought the Jin in the Jingkang Incident, was captured, and died on the way north." },
-  { name: "Fang La", role: "Rebel leader in Jiangnan", note: "He rose at Muzhou in 1120 and for a time controlled much of Jiangnan, before being captured by Tong Guan’s government army the following year and executed." },
+  { name: "Emperor Huizong", ja: "徽宗", role: "Eighth emperor of the Northern Song", note: "A genius of calligraphy and painting who neglected government and left affairs of state to treacherous ministers. The novel shows him as an emperor who understands the heroes’ loyalty but is deceived by his ministers.", img: HUIZONG },
+  { name: "Gao Qiu", ja: "高俅", role: "Grand Marshal (the novel’s chief villain)", note: "Taken up by Huizong before his accession for his skill at kickball. In history too he rose to high military office, but the novel makes him the foremost of the treacherous ministers who hound the heroes." },
+  { name: "Zhang Shuye", ja: "張叔夜", role: "Prefect of Haizhou", note: "According to the History of Song, he burned Song Jiang’s fleet when it raided Haizhou and forced him to surrender. Later he fought the Jin in the Jingkang Incident, was captured, and died on the way north." },
+  { name: "Fang La", ja: "方臘", role: "Rebel leader in Jiangnan", note: "He rose at Muzhou in 1120 and for a time controlled much of Jiangnan, before being captured by Tong Guan’s government army the following year and executed." },
 ];
 
 const TOP_TEN = [
@@ -182,7 +189,7 @@ function SuikodenMapCard() {
   );
 }
 
-function PersonCard({ name, role, note, imageUrl }) {
+function PersonCard({ name, role, note, imageUrl, href }) {
   return (
     <div className="flex gap-3 p-3" style={cardStyle}>
       {imageUrl && (
@@ -191,7 +198,15 @@ function PersonCard({ name, role, note, imageUrl }) {
         </div>
       )}
       <div className="flex-1 min-w-0">
-        <div style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{name}</div>
+        <div style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
+          {href ? (
+            <Link href={href} style={{ color: COLORS.ink, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+              {name}
+            </Link>
+          ) : (
+            name
+          )}
+        </div>
         <div style={{ fontSize: 12, color: COLORS.vermilion, marginTop: 2 }}>{role}</div>
         <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}>{note}</p>
       </div>
@@ -263,13 +278,14 @@ export default function EnglishSuikodenPage() {
       <Section title="Main characters">
         <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: "#B5452F", marginBottom: 8 }}>The heroes of Mount Liang</div>
         <div className="flex flex-col gap-3">
-          {HEROES.map((h) => <PersonCard key={h.name} {...h} imageUrl={jss(h.ja)} />)}
+          {HEROES.map((h) => <PersonCard key={h.name} {...h} imageUrl={jss(h.ja)} href={heroHref(h.ja)} />)}
         </div>
         <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: COURT_COLOR, margin: "20px 0 8px" }}>The court and historical figures</div>
         <div className="flex flex-col gap-3">
-          {COURT.map((c) => <PersonCard key={c.name} {...c} imageUrl={c.img?.imageUrl} />)}
+          {COURT.map((c) => <PersonCard key={c.name} {...c} imageUrl={c.img?.imageUrl} href={heroHref(c.ja)} />)}
         </div>
         <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 8 }}>Hero portraits: {JSS_CREDIT}.{HUIZONG?.credit ? ` Huizong: ${HUIZONG.credit}` : ""}</p>
+        <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 10 }}>Click a name for a page on that person: Song Jiang, Huizong, Gao Qiu, Zhang Shuye and Fang La as historical figures, the other heroes as characters of the novel.</p>
       </Section>
 
       <Section title="The 108 stars">

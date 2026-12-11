@@ -69,6 +69,6 @@ const READY = new Set(["great-wall", "silk-road", "terracotta-army", "qinshihuan
 export const FEATURES_READY = FEATURES_EN.filter((f) => READY.has(f.slug));
 export const FEATURE_SLUGS = FEATURES_READY.map((f) => f.slug);
 
-// Sub-pages paired along with a ready feature (every drama has an English page)
+// Sub-pages paired along with a ready feature (every drama and Water Margin hero has an English page)
 export const SITE_PAGES = ["about", "privacy", "search", "news", "timeline", "editorial-policy", "contact", "sources"];
-export const EXTRA_PAIRED = [...(READY.has("dramas") ? [/^\/dramas\/[^/]+$/] : []), ...SITE_PAGES.map((p) => new RegExp(`^/${p}$`))];
+export const EXTRA_PAIRED = [...(READY.has("dramas") ? [/^\/dramas\/[^/]+$/] : []), ...(READY.has("suikoden") ? [/^\/suikoden\/[^/]+$/] : []), ...SITE_PAGES.map((p) => new RegExp(`^/${p}$`))];
