@@ -1,5 +1,5 @@
 import { ERAS, stripRuby, getEraFigures, personSlug, COLORS, SITE_URL, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
-import { BackToTopButton, NavButton, HeritageThumb, MiscLinksSection, A8AdBlock, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { BackToTopButton, NavButton,MiscLinksSection, A8AdBlock, InArticleAd, ArticleEndAd } from "@/components/Shared";
 import { RubyText } from "@/components/Ruby";
 import { SanguoBorderMap } from "@/components/SanguoBorderMap";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
@@ -343,18 +343,9 @@ export default function SanguoComparisonPage() {
           <h2 style={sectionHeading}>それぞれの国の特徴</h2>
           <div className="flex flex-col gap-5">
             {KINGDOMS.map((k) => {
-              const founder = findFigure(k.founder);
               return (
                 <div key={k.id} id={k.id} style={{ ...card, borderTop: `4px solid ${k.color}`, scrollMarginTop: 16 }}>
                   <div className="flex gap-3 p-4">
-                    {founder.imageUrl && (
-                      <div
-                        className="flex items-center justify-center shrink-0"
-                        style={{ width: 88, height: 104, backgroundColor: "#EFE7D0", border: `1px solid ${COLORS.mist}`, overflow: "hidden" }}
-                      >
-                        <HeritageThumb imageUrl={founder.imageUrl} name={k.founder} type="figure" />
-                      </div>
-                    )}
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2">
                         <KingdomBadge kingdom={k} size={30} />
@@ -364,12 +355,6 @@ export default function SanguoComparisonPage() {
                         </h3>
                       </div>
                       <p style={{ fontSize: 13, fontWeight: 700, color: k.color, marginTop: 8 }}><RubyText text={k.catch} /></p>
-                      {founder.imageUrl && (
-                        <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 6 }}>
-                          肖像：<RubyText text={k.founder} />
-                          {founder.credit && <span> ／ <RubyText text={founder.credit} /></span>}
-                        </p>
-                      )}
                     </div>
                   </div>
                   <div style={{ padding: "0 16px 16px" }}>
