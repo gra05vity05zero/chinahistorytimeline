@@ -1,21 +1,17 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { COLORS, A8_ADS } from "@/lib/constants";
-import { A8Banner, isSingleAdBlockPage } from "@/components/Shared";
+import { PAGE_TYPE_ADS, getPageType } from "@/lib/ads";
+import { A8AdBlock } from "@/components/Shared";
 
-// 全ページ共通のフッターバナー。出来事・人物ページは本文の後ろのA8AdBlockにまとめるため出さない。
-// ドラマのページは航空券の広告が内容と合わないので出さない
-export default function FooterAds() {
+// 本文の最後〜フッターの前に置く、ページの種類ごとのA8バナー（lib/ads.js の PAGE_TYPE_ADS）。
+// articlePaths は記事ページのパスの一覧。記事ページかどうかの判定に使う
+export default function FooterAds({ articlePaths }) {
   const pathname = usePathname();
-  if (isSingleAdBlockPage(pathname) || pathname.startsWith("/dramas")) return null;
+  const ads = PAGE_TYPE_ADS[getPageType(pathname, articlePaths)] ?? [];
   return (
-    <div style={{ width: "100%", textAlign: "center" }}>
-      <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 6 }}>広告</div>
-      <A8Banner {...A8_ADS.travelist} />
-      <div style={{ marginTop: 10 }}>
-        <A8Banner {...A8_ADS.solahapi} />
-      </div>
+    <div className="no-print max-w-2xl mx-auto px-5">
+      <A8AdBlock ad={ads} className="py-8" />
     </div>
   );
 }

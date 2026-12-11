@@ -245,9 +245,9 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
 
         <ArticleEndAd />
 
-        {/* アフィリエイト広告は本文の後ろにこの1ブロックだけ置く（史跡があれば海外ツアー、関連作品があればAudible） */}
+        {/* 内容に合わせたA8バナー（史跡があれば海外ツアー、関連作品があればAudible）。ページの種類ごとのバナーはフッターの前（FooterAds）に出す */}
         <A8AdBlock
-          ad={[event.heritage?.length > 0 && "travelWest", event.media?.length > 0 && "audible", "travelist"].filter(Boolean)}
+          ad={[event.heritage?.length > 0 && "travelWest", event.media?.length > 0 && "audible"].filter(Boolean)}
           className="mt-10"
         />
 

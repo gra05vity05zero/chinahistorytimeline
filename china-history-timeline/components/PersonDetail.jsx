@@ -170,8 +170,8 @@ export default function PersonDetail({ person, era, lifeRows = [], relatedPeople
 
         <ArticleEndAd />
 
-        {/* アフィリエイト広告は本文の後ろにこの1ブロックだけ置く */}
-        <A8AdBlock ad={["audible", "travelist"]} className="mt-10" />
+        {/* 内容に合わせたA8バナー。ページの種類ごとのバナーはフッターの前（FooterAds）に出す */}
+        <A8AdBlock ad="audible" className="mt-10" />
 
         <div className="mt-10 pt-6" style={{ borderTop: `1px solid ${COLORS.mist}` }}>
           <MiscLinksSection />

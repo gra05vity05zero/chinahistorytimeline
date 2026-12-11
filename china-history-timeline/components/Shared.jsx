@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { createPortal } from "react-dom";
-import { COLORS, CATEGORY_STYLE, ADSENSE_CLIENT_ID, ADSENSE_SLOT_IN_ARTICLE, ADSENSE_SLOT_MID_ARTICLE, ADSENSE_SLOT_ARTICLE_END, A8_ADS, stripRuby, wikimediaThumb, personSlug, displayEventYear } from "@/lib/constants";
+import { getA8Banner } from "@/lib/ads";
+import { COLORS, CATEGORY_STYLE, ADSENSE_CLIENT_ID, ADSENSE_SLOT_IN_ARTICLE, ADSENSE_SLOT_MID_ARTICLE, ADSENSE_SLOT_ARTICLE_END, stripRuby, wikimediaThumb, personSlug, displayEventYear } from "@/lib/constants";
 import { RubyText } from "@/components/Ruby";
 import { MISC_SECTIONS } from "@/lib/miscLinks";
 
@@ -396,8 +397,18 @@ export function A8Banner({ href, imgSrc, gifSrc, width, height, alt }) {
           style={{ display: "inline-block", maxWidth: "100%", height: "auto" }}
         />
       </a>
+      {/* A8の計測用の1x1画像（消さない）。display:none だと loading="lazy" の画像は読み込まれないので、
+          1pxのブロックとして置き、バナーと同じく画面に近づいたときに読み込ませる */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img border="0" width="1" height="1" src={gifSrc} alt="" style={{ display: "none" }} />
+      <img
+        border="0"
+        width="1"
+        height="1"
+        src={gifSrc}
+        alt=""
+        loading="lazy"
+        style={{ display: "block", width: 1, height: 1, margin: "0 auto" }}
+      />
     </div>
   );
 }
@@ -450,9 +461,10 @@ export function KeyFacts({ heading, items, className = "mb-8" }) {
   );
 }
 
-// 「広告」ラベル付きのA8.netバナー枠。ad には A8_ADS のキー（複数並べる場合はキーの配列）を指定する
+// 「広告」ラベル付きのA8.netバナー枠。ad には lib/ads.js の A8_BANNERS のキー（複数並べる場合はキーの配列）を指定する。
+// タグがまだ貼られていないバナーは出さず、1枚もなければ枠ごと出さない
 export function A8AdBlock({ ad, className = "mt-8" }) {
-  const banners = [].concat(ad).map((key) => A8_ADS[key]).filter(Boolean);
+  const banners = [].concat(ad).map(getA8Banner).filter(Boolean);
   if (banners.length === 0) return null;
   return (
     <div className={className}>
@@ -464,11 +476,6 @@ export function A8AdBlock({ ad, className = "mt-8" }) {
       </div>
     </div>
   );
-}
-
-// 出来事ページ・人物ページはフッターの共通バナーを出さず、本文の後ろの1ブロックにまとめる
-export function isSingleAdBlockPage(pathname) {
-  return pathname.startsWith("/events/") || /^\/people\/[^/]+\/[^/]+/.test(pathname);
 }
 
 // 記事の導入文の直後に置くAdSense広告枠。ページを移ったときに新しい広告を読み込むよう、パスごとに作り直す。
