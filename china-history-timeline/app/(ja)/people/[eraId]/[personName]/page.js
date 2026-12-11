@@ -1,3 +1,4 @@
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { ERAS, SITE_URL, getEraFigures, personSlug, stripRuby, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { leadWithSubject, personSubject } from "@/lib/constants";
@@ -90,31 +91,26 @@ export default function PersonPage({ params }) {
     },
   };
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "人物一覧", item: `${SITE_URL}/people` },
-      { "@type": "ListItem", position: 3, name: era.name, item: `${SITE_URL}/people/${era.id}` },
-      { "@type": "ListItem", position: 4, name, item: `${SITE_URL}${path}` },
-    ],
-  };
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(personJsonLd)) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(breadcrumbJsonLd)) }}
-      />
       <PersonDetail
         person={person}
         era={era}
         lifeRows={buildLifeRows(person.life)}
+        breadcrumbs={
+          <Breadcrumbs
+            items={[
+              { name: "ホーム", href: "/" },
+              { name: "人物一覧", href: "/people" },
+              { name: era.name, href: `/people/${era.id}` },
+              { name, href: path },
+            ]}
+          />
+        }
         relatedPeople={getEraFigures(era)
           .filter((p) => p.bio && p.name !== person.name)
           .map((p) => ({ href: `/people/${era.id}/${personSlug(p.name)}`, label: p.name }))}

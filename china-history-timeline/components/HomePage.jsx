@@ -1,13 +1,12 @@
-// トップページ（/）。中国史の各コンテンツへの入口と、全24時代の軽量な年表だけを置く。
-// 出来事の要約・時代の解説本文は各時代ページ（/eras/<id>）・出来事ページ（/events/<slug>）に任せる。
+// トップページ（/）。中国史を学ぶための総合案内（入口）。狙う検索語は「中国史 わかりやすく」「中国の歴史」。
+// 「中国史年表」の役割は /timeline（全24時代・全出来事の完全年表）に任せ、ここには出来事ページへのリンクを置かない。
+// 時代は時代ページ（/eras/<id>）、人物は人物ページへのリンクだけを並べる。
 //
 // サーバーコンポーネントなので、年表データ（lib/data.js）はクライアントのJSバンドルに入らない。
-// 24時代・全出来事へのリンクはすべて初期HTMLに出力する（JavaScriptで後から生成しない）。
 import Link from "next/link";
-import { ERAS, COLORS, ADSENSE_SLOT_TIMELINE, displayPeriod, displayEventYear, getEraFigures, personSlug, stripRuby } from "@/lib/data";
-import { getEraOverview } from "@/lib/eraOverviews";
+import { ERAS, COLORS, ADSENSE_SLOT_TIMELINE, displayPeriod, getEraFigures, personSlug } from "@/lib/data";
 import { ARTICLE_CATEGORIES } from "@/lib/articles";
-import { SealMark, AdSenseSlot } from "@/components/Shared";
+import { AdSenseSlot } from "@/components/Shared";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
 import HeroImage from "@/components/HeroImage";
 import { RubyText } from "@/components/Ruby";
@@ -17,11 +16,11 @@ const serif = "var(--font-serif), serif";
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist, textUnderlineOffset: 3 };
 
-// ③ 目的別の入口。カード全体が記事一覧ページ（/articles）の該当カテゴリへのリンク。
+// ② 目的別の入口。カード全体が記事一覧ページ（/articles）の該当カテゴリへのリンク。
 //   7枚目（作品で楽しむ中国史）は3列表示の3段目中央に置く（.hp-purpose-last）
 const PURPOSE_CARDS = ARTICLE_CATEGORIES;
 
-// ④ よく読まれている記事。Search Console の過去90日（〜2026年11月）の実測から選定：
+// ⑤ よく読まれている記事。Search Console の過去90日（〜2026年11月）の実測から選定：
 //   クリック数上位3件（日中対照年表・故事成語・後宮の位）／表示回数が多く順位改善の余地がある記事（宦官）／
 //   主要人物への入口（始皇帝）／独自性の高い合戦地図（春秋・戦国の合戦マップ）
 const POPULAR_ARTICLES = [
@@ -33,32 +32,72 @@ const POPULAR_ARTICLES = [
   { href: "/chunqiu-zhanguo-battles", title: "春秋・戦国時代 合戦マップ", desc: "{{秦|しん}}の統一までの約550年を主要な合戦と地図でたどる。" },
 ];
 
-// 年表の各時代に「〜とはどんな時代？」と並べて出す特集記事へのリンク
-const ERA_FEATURE_LINKS = {
-  qin: [{ href: "/qin-fall", label: "{{秦|しん}}はなぜ15年で{{滅亡|めつぼう}}したのか？" }],
-  sanguo: [{ href: "/sanguo-fall", label: "三国はなぜ{{滅|ほろ}}び、{{晋|しん}}が統一したのか？" }],
-  tang: [{ href: "/tang-fall", label: "{{唐|とう}}はなぜ{{滅亡|めつぼう}}したのか？" }],
-  ming: [{ href: "/ming-fall", label: "明はなぜ{{滅亡|めつぼう}}したのか？" }],
-  qing: [{ href: "/qing-fall", label: "{{清|しん}}はなぜ{{滅亡|めつぼう}}したのか？" }],
+// 「時代から探す」カードの一言説明（30字以内）。時代ページの導入文は長いので、カード用に短くまとめたもの
+const ERA_TAGLINES = {
+  neolithic: "黄河・長江の流域で農耕と土器の文化が生まれる",
+  xia: "{{禹|う}}が開いたと伝わる、中国最古の王朝",
+  shang: "甲骨文字が残る、実在が確かな最古の王朝",
+  westernzhou: "「天命」を掲げ、封建制で諸侯を治めた王朝",
+  chunqiu: "周の力が衰え、覇者が諸侯を率いた時代",
+  zhanguo: "七つの強国が生き残りをかけて争った乱世",
+  qin: "{{始皇帝|しこうてい}}が初めて中国を統一した帝国",
+  westernhan: "{{劉邦|りゅうほう}}が開き、武帝の代に最盛期を迎えた王朝",
+  xin: "{{王莽|おうもう}}が漢を奪って開いた短命の王朝",
+  easternhan: "{{劉秀|りゅうしゅう}}が再興した漢。紙が改良される",
+  sanguo: "魏・呉・蜀が天下を三分した乱世",
+  westernjin: "司馬氏が三国を統一するも、八王の乱で崩れる",
+  sixteenkingdoms: "華北に諸国が乱立し、江南に東晋が続いた時代",
+  nanbei: "南朝と北朝が並び立った約170年の分裂期",
+  sui: "南北を統一し、大運河と科挙を生んだ王朝",
+  tang: "長安が国際都市として栄えた大帝国",
+  wudai: "五つの短命王朝と十の国が興亡した時代",
+  northernsong: "文治主義のもと経済と文化が栄えた王朝",
+  southernsong: "江南の{{臨安|りんあん}}に都を移して続いた宋",
+  yuan: "モンゴルのクビライが開いた統一王朝",
+  ming: "{{朱元璋|しゅげんしょう}}が建て、{{鄭和|ていわ}}の大航海を行った王朝",
+  qing: "満州族が建てた、中国最後の統一王朝",
+  roc: "辛亥革命で生まれた共和国。内戦と戦争の時代",
+  prc: "1949年に建国され、改革開放を経て大国へ",
 };
 
-// 時代ページの導入文（lead）の最初の1文を、年表の1行説明として使う
-function eraOneLiner(era) {
-  const lead = getEraOverview(era.id)?.lead;
-  if (!lead) return null;
-  const end = lead.indexOf("。");
-  return end > 0 ? lead.slice(0, end + 1) : lead;
+// 「人物から探す」に並べる主要人物（[時代id, 人物ページのslug]）。人物データにいない人は自動で除く
+const FEATURED_PEOPLE = [
+  ["chunqiu", "孔子"],
+  ["qin", "始皇帝"],
+  ["qin", "項羽"],
+  ["westernhan", "劉邦"],
+  ["sanguo", "曹操"],
+  ["sanguo", "劉備"],
+  ["sanguo", "諸葛亮"],
+  ["tang", "唐太宗"],
+  ["tang", "武則天"],
+  ["tang", "楊貴妃"],
+  ["ming", "朱元璋"],
+  ["qing", "西太后"],
+];
+
+const EVENT_COUNT = ERAS.reduce((n, era) => n + era.events.length, 0);
+const ALL_PEOPLE = ERAS.flatMap((era) => getEraFigures(era).filter((p) => p.bio).map((p) => ({ era, p })));
+
+// 人物の説明文の最初の1文（カードでは2行に収まる長さだけ見せる）
+function firstSentence(text) {
+  const end = text.indexOf("。");
+  return end > 0 ? text.slice(0, end + 1) : text;
 }
 
-// 主要人物：個別ページ（bioあり）がある人物のうち、登場する出来事が多い順に最大3人
-function eraKeyFigures(era) {
-  return getEraFigures(era)
-    .map((p, i) => ({ p, i }))
-    .filter(({ p }) => p.bio)
-    .sort((a, b) => b.p.events.length - a.p.events.length || a.i - b.i)
-    .slice(0, 3)
-    .map(({ p }) => ({ href: `/people/${era.id}/${personSlug(p.name)}`, name: p.name.replace(/（.*?）$/, "") }));
+function featuredPeople() {
+  return FEATURED_PEOPLE.map(([eraId, slug]) => ALL_PEOPLE.find(({ era, p }) => era.id === eraId && personSlug(p.name) === slug))
+    .filter(Boolean)
+    .map(({ era, p }) => ({
+      href: `/people/${era.id}/${personSlug(p.name)}`,
+      name: p.name.replace(/（.*?）$/, ""),
+      eraName: era.name,
+      desc: firstSentence(p.description || ""),
+    }));
 }
+
+// 外部から旧アンカー（/#era-qin など）で来た人を、年表ページの同じ時代（/timeline#era-qin）へ移す
+const LEGACY_HASH_REDIRECT = `if(location.hash.indexOf("#era-")===0)location.replace("/timeline"+location.hash);`;
 
 // ⑧ 記事一覧：記事一覧ページと同じ7カテゴリで、全記事のタイトルだけを並べる（説明文なし）
 function ArticleIndex() {
@@ -100,28 +139,6 @@ function SectionHeading({ id, children, sub }) {
       </h2>
       {sub && <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>{sub}</p>}
     </div>
-  );
-}
-
-function EraChips() {
-  return (
-    <nav aria-label="時代から探す" className="mt-6 text-left">
-      <div className="flex items-baseline justify-between gap-3" style={{ marginBottom: 8 }}>
-        <span style={{ fontFamily: serif, fontSize: 13, fontWeight: 700, color: COLORS.ink }}>全{ERAS.length}時代から探す</span>
-        <a href="#timeline" style={{ ...linkStyle, fontSize: 12 }}>年表で見る ↓</a>
-      </div>
-      {/* スマホは2段の横スクロール、PCは全24時代を格子で一覧（すべて初期HTMLのリンク） */}
-      <ol className="era-chips">
-        {ERAS.map((era, i) => (
-          <li key={era.id}>
-            <Link href={`/eras/${era.id}`} className="hp-chip">
-              <span aria-hidden>{i + 1}</span>
-              {stripRuby(era.name)}
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </nav>
   );
 }
 
@@ -175,62 +192,68 @@ function PopularArticles() {
   );
 }
 
-function EraTimelineCard({ era }) {
-  const oneLiner = eraOneLiner(era);
-  const figures = eraKeyFigures(era);
-  const eraName = stripRuby(era.name);
+function EraTiles() {
   return (
-    <section id={`era-${era.id}`} aria-labelledby={`era-h-${era.id}`} className="hp-card hp-era">
-      <div className="flex items-start gap-3">
-        <SealMark char={era.seal} />
-        <div className="min-w-0">
-          <h3 id={`era-h-${era.id}`} className="hp-era-name">
-            <Link href={`/eras/${era.id}`}>
-              <RubyText text={era.name} />
-            </Link>
-          </h3>
-          <p className="hp-era-period">
-            <RubyText text={displayPeriod(era.period)} />
-          </p>
-        </div>
-      </div>
-      {oneLiner && (
-        <p className="hp-era-lead">
-          <RubyText text={oneLiner} />
-        </p>
-      )}
-      {figures.length > 0 && (
-        <p className="hp-era-people">
-          <b>主要人物</b>
-          {figures.map((f, i) => (
-            <span key={f.href}>
-              {i > 0 && "・"}
-              <Link href={f.href} className="hp-link">
-                <RubyText text={f.name} />
-              </Link>
-            </span>
-          ))}
-        </p>
-      )}
-      <ol className="hp-events">
-        {era.events.map((ev) => (
-          <li key={ev.slug}>
-            <span>{displayEventYear(ev.year)}</span>
-            <Link href={`/events/${ev.slug}`}>
-              <RubyText text={ev.title} />
+    <section aria-labelledby="eras" className="max-w-4xl mx-auto px-5 pt-12">
+      <SectionHeading id="eras" sub="新石器時代から中華人民共和国まで。時代名を選ぶと、その時代の流れ・人物・出来事をまとめた解説ページを読めます。">
+        時代から探す
+      </SectionHeading>
+      <ol className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+        {ERAS.map((era) => (
+          <li key={era.id} className="min-w-0">
+            <Link href={`/eras/${era.id}`} className="hp-tile">
+              <span className="hp-tile-name">
+                <RubyText text={era.name} />
+              </span>
+              <span className="hp-tile-period">
+                <RubyText text={displayPeriod(era.period)} />
+              </span>
+              {ERA_TAGLINES[era.id] && (
+                <span className="hp-tile-desc">
+                  <RubyText text={ERA_TAGLINES[era.id]} />
+                </span>
+              )}
             </Link>
           </li>
         ))}
       </ol>
-      <div className="hp-era-more">
-        <Link href={`/eras/${era.id}`} className="hp-link">
-          {eraName}の時代を詳しく読む →
+      <div className="mt-6 text-center">
+        <Link href="/timeline" className="hp-cta">
+          全{ERAS.length}時代・{EVENT_COUNT}の出来事を年表で見る<span aria-hidden>&nbsp;→</span>
         </Link>
-        {(ERA_FEATURE_LINKS[era.id] || []).map((item) => (
-          <Link key={item.href} href={item.href} className="hp-link">
-            <RubyText text={item.label} /> →
-          </Link>
+      </div>
+    </section>
+  );
+}
+
+function PeopleTiles() {
+  const people = featuredPeople();
+  return (
+    <section aria-labelledby="people" className="max-w-4xl mx-auto px-5 pt-12">
+      <SectionHeading id="people" sub="中国史を動かした皇帝・武将・思想家たち。名前を選ぶと、生涯と業績の解説を読めます。">
+        人物から探す
+      </SectionHeading>
+      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+        {people.map((person) => (
+          <li key={person.href} className="min-w-0">
+            <Link href={person.href} className="hp-tile">
+              <span className="hp-tile-name">
+                <RubyText text={person.name} />
+              </span>
+              <span className="hp-tile-period">
+                <RubyText text={person.eraName} />
+              </span>
+              <span className="hp-tile-desc line-clamp-2">
+                <RubyText text={person.desc} />
+              </span>
+            </Link>
+          </li>
         ))}
+      </ul>
+      <div className="mt-6 text-center">
+        <Link href="/people" className="hp-all-articles">
+          人物事典で全{ALL_PEOPLE.length}人を見る<span aria-hidden> →</span>
+        </Link>
       </div>
     </section>
   );
@@ -239,7 +262,8 @@ function EraTimelineCard({ era }) {
 export default function HomePage({ latestNews = [] }) {
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-      {/* ① ヒーロー ＋ ② 24時代クイックナビ */}
+      <script dangerouslySetInnerHTML={{ __html: LEGACY_HASH_REDIRECT }} />
+      {/* ① ヒーロー（H1・サイト内検索） */}
       <div className="relative max-w-4xl mx-auto px-5 pt-8 pb-2">
         <div className="absolute" style={{ top: 10, right: 16 }}>
           <LanguageSwitch lang="ja" style={{ fontSize: 13 }} />
@@ -247,9 +271,9 @@ export default function HomePage({ latestNews = [] }) {
         <div className="text-center">
           <div style={{ fontFamily: serif, fontSize: 12, letterSpacing: "0.3em", color: COLORS.vermilion }}>CHINESE HISTORY TIMELINE</div>
           <h1 style={{ fontFamily: serif, fontWeight: 900, color: COLORS.ink, marginTop: 6, lineHeight: 1.35 }}>
-            <span className="block" style={{ fontSize: 32 }}>中国史年表</span>
-            <span className="sr-only">｜</span>
-            <span className="block" style={{ fontSize: 17, fontWeight: 700, marginTop: 2 }}>五千年を時代・人物・出来事でたどる</span>
+            <span className="block" style={{ fontSize: 30 }}>中国史をわかりやすく</span>
+            <span className="sr-only"> — </span>
+            <span className="block" style={{ fontSize: 17, fontWeight: 700, marginTop: 2 }}>王朝・人物・出来事で学ぶ五千年</span>
           </h1>
           <p className="max-w-xl mx-auto" style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
             中国の歴史を、古代から現代まで時代・王朝・人物・出来事から分かりやすく紹介します。
@@ -273,37 +297,22 @@ export default function HomePage({ latestNews = [] }) {
             </button>
           </form>
         </div>
-        <EraChips />
         <div className="mt-6" style={{ border: `1.5px solid ${COLORS.gold}` }}>
           <HeroImage />
         </div>
       </div>
 
-      {/* ③ 目的別の入口 */}
+      {/* ② 目的から探す */}
       <PurposeCards />
 
-      {/* ④ よく読まれている記事 */}
-      <PopularArticles />
+      {/* ③ 時代から探す（24時代のカード ＋ 年表ページへのボタン） */}
+      <EraTiles />
 
-      {/* ⑤ 中国史年表（全24時代）。各時代は1行説明・主要人物・全出来事の見出しだけ（本文は時代・出来事ページ） */}
-      <section aria-labelledby="timeline" className="max-w-4xl mx-auto px-5 pt-12">
-        <SectionHeading
-          id="timeline"
-          sub="新石器時代から中華人民共和国まで、各時代の主な人物と出来事を年代順にまとめました。出来事名を選ぶと背景や影響の解説、時代名を選ぶとその時代の詳しい解説を読めます。"
-        >
-          中国史年表（全{ERAS.length}時代）
-        </SectionHeading>
-        <p style={{ marginTop: -4, marginBottom: 14 }}>
-          <Link href="/timeline" className="hp-all-articles" style={{ fontSize: 14, minHeight: 40, padding: "0 16px" }}>
-            出来事の要約つきでスクロールして辿る<span aria-hidden> →</span>
-          </Link>
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-          {ERAS.map((era) => (
-            <EraTimelineCard key={era.id} era={era} />
-          ))}
-        </div>
-      </section>
+      {/* ④ 人物から探す */}
+      <PeopleTiles />
+
+      {/* ⑤ よく読まれている記事 */}
+      <PopularArticles />
 
       {/* ⑦ 考古学・歴史の最新ニュース（最新記事が60日以内のときだけ） */}
       {latestNews.length > 0 && (

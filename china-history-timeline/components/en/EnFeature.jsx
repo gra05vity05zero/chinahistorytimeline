@@ -20,7 +20,7 @@ export function FeaturePage({ title, intro, jaPath, children, related: relatedAl
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <article className="max-w-2xl mx-auto px-6 py-10">
         <nav className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }} aria-label="Breadcrumb">
-          <Link href="/en" style={{ color: COLORS.vermilion }}>Timeline</Link>
+          <Link href="/en" style={{ color: COLORS.vermilion }}>Home</Link>
           <span style={{ color: COLORS.mist }}>›</span>
           <Link href="/en/topics" style={{ color: COLORS.vermilion }}>Topics</Link>
         </nav>

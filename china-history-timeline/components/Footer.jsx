@@ -13,6 +13,8 @@ export default function Footer() {
     >
       <AmazonSearchLink />
       <FooterAds />
+      <Link href="/timeline" style={linkStyle}>年表</Link>
+      <span style={{ color: COLORS.mist }}>|</span>
       <Link href="/eras" style={linkStyle}>時代一覧</Link>
       <span style={{ color: COLORS.mist }}>|</span>
       <Link href="/people" style={linkStyle}>人物事典</Link>

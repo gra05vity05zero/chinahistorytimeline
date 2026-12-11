@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { bilingualAlternates } from "@/lib/en";
 import { ERAS, findEventBySlug, getNextEvent, getPrevEvent, stripRuby, SITE_URL, SITE_NAME, buildOpenGraph, buildTwitter, displayEventYear } from "@/lib/data";
 import EventDetail from "@/components/EventDetail";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import EventArticle from "@/components/EventArticle";
 import { getEventDetail } from "@/lib/eventDetails";
 import { getDramaIndex, toDramaCard } from "@/lib/dramas";
@@ -86,15 +87,6 @@ export default function EventPage({ params }) {
     },
   };
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: era.name, item: `${SITE_URL}/#${era.id}` },
-      { "@type": "ListItem", position: 3, name: title, item: `${SITE_URL}/events/${event.slug}` },
-    ],
-  };
 
   // 詳しい解説のある出来事だけ、よくある質問を構造化データにも載せる
   const faqJsonLd = detail?.faq?.length
@@ -118,10 +110,6 @@ export default function EventPage({ params }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(articleJsonLd)) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(breadcrumbJsonLd)) }}
-      />
       <EventDetail
         event={event}
         era={era}
@@ -130,6 +118,16 @@ export default function EventPage({ params }) {
         japanTimeline={{ href: japanChinaTimelineHref(era.id), japaneseEras: japaneseErasDuring(era.id) }}
         dramas={(getDramaIndex().byEvent.get(event.slug) || []).map(toDramaCard)}
         article={detail ? <EventArticle detail={detail} /> : null}
+        breadcrumbs={
+          <Breadcrumbs
+            items={[
+              { name: "ホーム", href: "/" },
+              { name: "中国史年表", href: "/timeline" },
+              { name: era.name, href: `/eras/${era.id}` },
+              { name: event.title, href: `/events/${event.slug}` },
+            ]}
+          />
+        }
         idiomsSection={
           <IdiomBacklinks
             heading="この出来事から生まれた故事成語"

@@ -382,7 +382,7 @@ export default function YangjiajiangPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "{{楊家将|ようかしょう}}とは", item: `${SITE_URL}/yangjiajiang` },
     ],
   };

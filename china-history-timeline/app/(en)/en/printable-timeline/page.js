@@ -134,7 +134,7 @@ export default function EnglishPrintableTimelinePage() {
       <div className="print-page max-w-3xl mx-auto px-4 sm:px-6 py-12">
         <div className="no-print">
           <div className="flex justify-between flex-wrap gap-2" style={{ fontSize: 13 }}>
-            <Link href="/en" style={{ color: COLORS.vermilion }}>← Timeline</Link>
+            <Link href="/en/timeline" style={{ color: COLORS.vermilion }}>← Timeline</Link>
             <Link href="/printable-timeline" hrefLang="ja" style={{ color: COLORS.vermilion }}>日本語で読む</Link>
           </div>
           <h1 style={{ ...serif, fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 14 }}>Printable Timeline of Chinese Dynasties</h1>

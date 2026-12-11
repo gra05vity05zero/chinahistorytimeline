@@ -6,6 +6,7 @@ import { ERAS, COLORS, ADSENSE_SLOT_TIMELINE, displayPeriod } from "@/lib/data";
 import { SealMark, AdSenseSlot, MiscLinksSection } from "@/components/Shared";
 import { TimelineEvent, TimelineMilestone, yearNumber, formatYear } from "@/components/EraOverview";
 import { RubyText } from "@/components/Ruby";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 // 年表の各時代見出しの下に「〜とはどんな時代？」と並べて出す特集記事へのリンク
 const ERA_FEATURE_LINKS = {
@@ -130,12 +131,18 @@ export default function ScrollTimeline({ milestonesByEra = {} }) {
       )}
 
       <div className="max-w-2xl mx-auto px-5 pt-8 pb-4">
-        <Link href="/" className="hover:underline" style={{ fontSize: 13, color: COLORS.vermilion }}>
-          ← トップに戻る
-        </Link>
+        <Breadcrumbs
+          items={[
+            { name: "ホーム", href: "/" },
+            { name: "中国史年表", href: "/timeline" },
+          ]}
+        />
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, lineHeight: 1.4 }}>
-          スクロールで辿る中国史年表
+          中国史年表 — 新石器時代から現代まで全{ERAS.length}時代
         </h1>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
+          スクロールで辿る中国史
+        </p>
         <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginTop: 10 }}>
           新石器時代から中華人民共和国まで、全{ERAS.length}時代の出来事を要約つきで年代順に並べた年表です。上の帯をタップすると、王朝一覧から好きな時代へ移動できます。
         </p>

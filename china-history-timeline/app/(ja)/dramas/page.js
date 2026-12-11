@@ -98,7 +98,7 @@ export default function DramasPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "中国歴史ドラマ", item: `${SITE_URL}/dramas` },
     ],
   };

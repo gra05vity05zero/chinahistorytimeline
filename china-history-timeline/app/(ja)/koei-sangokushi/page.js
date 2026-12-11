@@ -290,7 +290,7 @@ export default function KoeiSangokushiPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "コーエー『三國志』シリーズ", item: `${SITE_URL}/koei-sangokushi` },
     ],
   };

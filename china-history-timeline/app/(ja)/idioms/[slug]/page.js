@@ -131,7 +131,7 @@ export default function IdiomPage({ params }) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+        { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
         { "@type": "ListItem", position: 2, name: "故事成語", item: `${SITE_URL}/idioms` },
         { "@type": "ListItem", position: 3, name, item: url },
       ],
@@ -166,7 +166,7 @@ export default function IdiomPage({ params }) {
       <article className="max-w-2xl mx-auto px-6 py-10">
         <nav aria-label="パンくずリスト" style={{ fontSize: 12, color: COLORS.inkSoft }}>
           <Link href="/" style={linkStyle}>
-            年表トップ
+            ホーム
           </Link>
           <span className="mx-1.5">＞</span>
           <Link href="/idioms" style={linkStyle}>

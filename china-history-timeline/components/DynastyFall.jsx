@@ -204,7 +204,7 @@ export function DynastyFallArticle({ a }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: a.breadcrumb, item: url },
     ],
   };

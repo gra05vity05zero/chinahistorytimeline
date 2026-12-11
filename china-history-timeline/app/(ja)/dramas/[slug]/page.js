@@ -156,7 +156,7 @@ export default function DramaPage({ params }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "中国歴史ドラマ", item: `${SITE_URL}/dramas` },
       { "@type": "ListItem", position: 3, name: `『${stripRuby(drama.titleShort)}』`, item: `${SITE_URL}${path}` },
     ],
@@ -188,7 +188,7 @@ export default function DramaPage({ params }) {
         <nav aria-label="パンくずリスト" style={{ fontSize: 12, color: COLORS.inkSoft }}>
           <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <li>
-              <Link href="/" style={linkStyle}>トップ</Link>
+              <Link href="/" style={linkStyle}>ホーム</Link>
             </li>
             <li aria-hidden style={{ color: COLORS.mist }}>›</li>
             <li>

@@ -1,8 +1,9 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { EnThemeLinks } from "@/components/en/EnMiscLinks";
 import { notFound } from "next/navigation";
 import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
-import { SealMark, HeritageGrid, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { SealMark, HeritageGrid, InArticleAd, ArticleEndAd, BackToTimelineLink } from "@/components/Shared";
 import {
   ERAS_EN,
   SITE_URL,
@@ -86,20 +87,10 @@ export default function EnglishEventPage({ params }) {
     isPartOf: { "@type": "WebSite", name: SITE_NAME_EN, url: `${SITE_URL}/en` },
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}/en/events/${event.slug}` },
   };
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Timeline", item: `${SITE_URL}/en` },
-      { "@type": "ListItem", position: 2, name: era.name, item: `${SITE_URL}/en/eras/${era.id}` },
-      { "@type": "ListItem", position: 3, name: event.title, item: `${SITE_URL}/en/events/${event.slug}` },
-    ],
-  };
 
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       {detail?.faq?.length > 0 && (
         <script
           type="application/ld+json"
@@ -113,11 +104,18 @@ export default function EnglishEventPage({ params }) {
         />
       )}
       <article className="max-w-2xl mx-auto px-6 py-8">
-        <nav className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }} aria-label="Breadcrumb">
-          <Link href="/en" style={{ color: COLORS.vermilion }}>Timeline</Link>
-          <span style={{ color: COLORS.mist }}>›</span>
-          <Link href={`/en/eras/${era.id}`} style={{ color: COLORS.vermilion }}>{era.name}</Link>
-        </nav>
+        <Breadcrumbs
+          lang="en"
+          items={[
+            { name: "Home", href: "/en" },
+            { name: "Chinese History Timeline", href: "/en/timeline" },
+            { name: era.name, href: `/en/eras/${era.id}` },
+            { name: event.title, href: `/en/events/${event.slug}` },
+          ]}
+        />
+        <div className="mt-3">
+          <BackToTimelineLink lang="en" eraId={era.id} label="See the events before and after on the timeline" />
+        </div>
 
         <div className="flex items-center gap-3 mt-5">
           <SealMark char={era.seal} active />

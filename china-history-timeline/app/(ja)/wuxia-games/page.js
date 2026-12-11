@@ -369,7 +369,7 @@ export default function WuxiaGamesPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "中国発の武侠・神話ゲーム", item: `${SITE_URL}${PATH}` },
     ],
   };

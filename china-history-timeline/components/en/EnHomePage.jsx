@@ -1,16 +1,14 @@
-// English top page (/en). Same structure as the Japanese top page (components/HomePage.jsx): a hub of entry points
-// plus a light timeline of all 24 eras. Event summaries and era essays live on the era and event pages,
-// and the scrolling timeline with summaries is at /en/timeline.
+// English top page (/en). Same structure as the Japanese top page (components/HomePage.jsx): a guide to the whole site
+// ("Chinese history made easy"). The full timeline of every era and event belongs to /en/timeline, so this page
+// links to era pages and person pages only, never to event pages.
 //
-// Server component: the era data stays out of the client bundle, and every era and event link is in the initial HTML.
+// Server component: the era data stays out of the client bundle.
 import Link from "next/link";
 import { COLORS } from "@/lib/constants";
-import { ERAS_EN, displayPeriodEn, displayYearEn, getEraFiguresEn } from "@/lib/en";
-import { getEraOverviewEn } from "@/lib/en/overviews";
+import { ERAS_EN, displayPeriodEn, getEraFiguresEn } from "@/lib/en";
 import { FEATURES_READY } from "@/lib/en/features";
 import { formatNewsDateEn } from "@/lib/en/news";
 import { EN_ARTICLE_CATEGORIES } from "@/lib/en/articles";
-import { SealMark } from "@/components/Shared";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
 
 const serif = "var(--font-serif), serif";
@@ -22,32 +20,66 @@ const POPULAR_SLUGS = ["kingdom", "qin-fall", "idioms", "saiyuki", "dramas", "ch
 const FEATURE_BY_SLUG = new Map(FEATURES_READY.map((f) => [f.slug, f]));
 const POPULAR_ARTICLES = POPULAR_SLUGS.map((s) => FEATURE_BY_SLUG.get(s)).filter(Boolean);
 
-// Feature articles shown next to "Explore the … era" in the timeline
-const ERA_FEATURE_LINKS = {
-  qin: FEATURE_BY_SLUG.has("qin-fall") ? [{ href: "/en/qin-fall", label: "Why did the Qin fall in only 15 years?" }] : [],
-  sanguo: FEATURE_BY_SLUG.has("sanguo-fall") ? [{ href: "/en/sanguo-fall", label: "Why did the Three Kingdoms fall to the Jin?" }] : [],
-  tang: FEATURE_BY_SLUG.has("tang-fall") ? [{ href: "/en/tang-fall", label: "Why did the Tang fall?" }] : [],
-  ming: FEATURE_BY_SLUG.has("ming-fall") ? [{ href: "/en/ming-fall", label: "Why did the Ming fall?" }] : [],
-  qing: FEATURE_BY_SLUG.has("qing-fall") ? [{ href: "/en/qing-fall", label: "Why did the Qing fall?" }] : [],
+// One-line summaries for the "Browse by Era" cards (the era pages' leads are too long for a card)
+const ERA_TAGLINES = {
+  neolithic: "Farming and pottery cultures along the Yellow and Yangtze rivers",
+  xia: "The first dynasty of tradition, said to be founded by Yu",
+  shang: "The earliest attested dynasty, known from oracle bones",
+  westernzhou: "Kings who ruled through the Mandate of Heaven and vassal states",
+  chunqiu: "Zhou power fades and hegemons lead the feudal lords",
+  zhanguo: "Seven great states fight for survival",
+  qin: "Qin Shi Huang unifies China for the first time",
+  westernhan: "Founded by Liu Bang, at its height under Emperor Wu",
+  xin: "Wang Mang’s short-lived dynasty between the two Hans",
+  easternhan: "The restored Han, when papermaking was improved",
+  sanguo: "Wei, Shu and Wu divide the empire in three",
+  westernjin: "The Sima clan reunites China, then falls apart",
+  sixteenkingdoms: "Rival states in the north, the Eastern Jin in the south",
+  nanbei: "Southern and Northern courts split China for 170 years",
+  sui: "Reunification, the Grand Canal and the exams",
+  tang: "A cosmopolitan empire centred on Chang’an",
+  wudai: "Five short dynasties and ten kingdoms",
+  northernsong: "Civil government and a flourishing economy and culture",
+  southernsong: "The Song carries on from its new capital, Lin’an",
+  yuan: "Kublai Khan’s Mongol dynasty rules all of China",
+  ming: "Zhu Yuanzhang’s dynasty and Zheng He’s great voyages",
+  qing: "The Manchu dynasty, China’s last imperial house",
+  roc: "A young republic beset by warlords and war",
+  prc: "Founded in 1949, transformed by reform and opening",
 };
 
-// First sentence of the era page's lead (falls back to the era description)
-function eraOneLiner(era) {
-  const text = getEraOverviewEn(era.id)?.lead || era.description;
-  if (!text) return null;
+// People shown in "Browse by Person" ([era id, Japanese person slug]); anyone missing from the data is skipped
+const FEATURED_PEOPLE = [
+  ["chunqiu", "孔子"],
+  ["qin", "始皇帝"],
+  ["qin", "項羽"],
+  ["westernhan", "劉邦"],
+  ["sanguo", "曹操"],
+  ["sanguo", "劉備"],
+  ["sanguo", "諸葛亮"],
+  ["tang", "唐太宗"],
+  ["tang", "武則天"],
+  ["tang", "楊貴妃"],
+  ["ming", "朱元璋"],
+  ["qing", "西太后"],
+];
+
+const EVENT_COUNT = ERAS_EN.reduce((n, era) => n + era.events.length, 0);
+const ALL_PEOPLE = ERAS_EN.flatMap((era) => getEraFiguresEn(era).filter((p) => p.href).map((p) => ({ era, p })));
+
+function firstSentence(text) {
   const m = text.match(/^(.+?[.!?])\s+(?=[A-Z“"])/);
   return m ? m[1] : text;
 }
 
-// Key figures: people with their own page, by number of events they appear in, at most 3
-function eraKeyFigures(era) {
-  return getEraFiguresEn(era)
-    .map((p, i) => ({ p, i }))
-    .filter(({ p }) => p.href)
-    .sort((a, b) => b.p.events.length - a.p.events.length || a.i - b.i)
-    .slice(0, 3)
-    .map(({ p }) => ({ href: p.href, name: p.name }));
+function featuredPeople() {
+  return FEATURED_PEOPLE.map(([eraId, jaSlug]) => ALL_PEOPLE.find(({ era, p }) => era.id === eraId && p.jaSlug === jaSlug))
+    .filter(Boolean)
+    .map(({ era, p }) => ({ href: p.href, name: p.name.replace(/\s*\(.*?\)$/, ""), eraName: era.name, desc: firstSentence(p.description || "") }));
 }
+
+// Visitors arriving on an old anchor (/en#era-qin) are sent to the same era on the timeline page
+const LEGACY_HASH_REDIRECT = `if(location.hash.indexOf("#era-")===0)location.replace("/en/timeline"+location.hash);`;
 
 // All articles, titles only, in the same 7 categories as /en/topics (no blurbs)
 function ArticleIndex() {
@@ -87,27 +119,6 @@ function SectionHeading({ id, children, sub }) {
       </h2>
       {sub && <p style={{ fontSize: 13, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>{sub}</p>}
     </div>
-  );
-}
-
-function EraChips() {
-  return (
-    <nav aria-label="Browse by era" className="mt-6 text-left">
-      <div className="flex items-baseline justify-between gap-3" style={{ marginBottom: 8 }}>
-        <span style={{ fontFamily: serif, fontSize: 13, fontWeight: 700, color: COLORS.ink }}>Browse all {ERAS_EN.length} eras</span>
-        <a href="#timeline" style={{ ...linkStyle, fontSize: 12 }}>See the timeline ↓</a>
-      </div>
-      <ol className="era-chips era-chips-wrap">
-        {ERAS_EN.map((era, i) => (
-          <li key={era.id}>
-            <Link href={`/en/eras/${era.id}`} className="hp-chip" style={{ fontSize: 13 }}>
-              <span aria-hidden>{i + 1}</span>
-              {era.name}
-            </Link>
-          </li>
-        ))}
-      </ol>
-    </nav>
   );
 }
 
@@ -155,51 +166,54 @@ function PopularArticles() {
   );
 }
 
-function EraTimelineCard({ era }) {
-  const oneLiner = eraOneLiner(era);
-  const figures = eraKeyFigures(era);
+function EraTiles() {
   return (
-    <section id={`era-${era.id}`} aria-labelledby={`era-h-${era.id}`} className="hp-card hp-era">
-      <div className="flex items-start gap-3">
-        <SealMark char={era.seal} />
-        <div className="min-w-0">
-          <h3 id={`era-h-${era.id}`} className="hp-era-name">
-            <Link href={`/en/eras/${era.id}`}>{era.name}</Link>
-          </h3>
-          <p className="hp-era-period">{displayPeriodEn(era.period)}</p>
-        </div>
-      </div>
-      {oneLiner && <p className="hp-era-lead" style={{ fontSize: 13, lineHeight: 1.6 }}>{oneLiner}</p>}
-      {figures.length > 0 && (
-        <p className="hp-era-people" style={{ fontSize: 13, lineHeight: 1.6 }}>
-          <b>Key figures:</b>
-          {figures.map((f, i) => (
-            <span key={f.href}>
-              {i > 0 && ", "}
-              <Link href={f.href} className="hp-link">
-                {f.name}
-              </Link>
-            </span>
-          ))}
-        </p>
-      )}
-      <ol className="hp-events">
-        {era.events.map((ev) => (
-          <li key={ev.slug} style={{ lineHeight: 1.45 }}>
-            <span>{displayYearEn(ev.year)}</span>
-            <Link href={`/en/events/${ev.slug}`}>{ev.title}</Link>
+    <section aria-labelledby="eras" className="max-w-4xl mx-auto px-5 pt-12">
+      <SectionHeading id="eras" sub="From the Neolithic to the People’s Republic. Pick an era to read how it unfolded, who shaped it and what happened.">
+        Browse by Era
+      </SectionHeading>
+      <ol className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+        {ERAS_EN.map((era) => (
+          <li key={era.id} className="min-w-0">
+            <Link href={`/en/eras/${era.id}`} className="hp-tile">
+              <span className="hp-tile-name">{era.name}</span>
+              <span className="hp-tile-period">{displayPeriodEn(era.period)}</span>
+              {ERA_TAGLINES[era.id] && <span className="hp-tile-desc" style={{ fontSize: 12.5, lineHeight: 1.5 }}>{ERA_TAGLINES[era.id]}</span>}
+            </Link>
           </li>
         ))}
       </ol>
-      <div className="hp-era-more">
-        <Link href={`/en/eras/${era.id}`} className="hp-link">
-          Explore the {era.name} era →
+      <div className="mt-6 text-center">
+        <Link href="/en/timeline" className="hp-cta">
+          See all {ERAS_EN.length} eras and {EVENT_COUNT} events on the timeline<span aria-hidden>&nbsp;→</span>
         </Link>
-        {(ERA_FEATURE_LINKS[era.id] || []).map((item) => (
-          <Link key={item.href} href={item.href} className="hp-link">
-            {item.label} →
-          </Link>
+      </div>
+    </section>
+  );
+}
+
+function PeopleTiles() {
+  const people = featuredPeople();
+  return (
+    <section aria-labelledby="people" className="max-w-4xl mx-auto px-5 pt-12">
+      <SectionHeading id="people" sub="The emperors, generals and thinkers who shaped Chinese history. Pick a name to read about their life and legacy.">
+        Browse by Person
+      </SectionHeading>
+      <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5">
+        {people.map((person) => (
+          <li key={person.href} className="min-w-0">
+            <Link href={person.href} className="hp-tile">
+              <span className="hp-tile-name">{person.name}</span>
+              <span className="hp-tile-period">{person.eraName}</span>
+              <span className="hp-tile-desc line-clamp-2" style={{ fontSize: 12.5, lineHeight: 1.5 }}>{person.desc}</span>
+            </Link>
+          </li>
         ))}
+      </ul>
+      <div className="mt-6 text-center">
+        <Link href="/en/people" className="hp-all-articles">
+          See all {ALL_PEOPLE.length} people<span aria-hidden> →</span>
+        </Link>
       </div>
     </section>
   );
@@ -208,7 +222,8 @@ function EraTimelineCard({ era }) {
 export default function EnHomePage({ latestNews = [] }) {
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-      {/* Hero + quick navigation to all 24 eras */}
+      <script dangerouslySetInnerHTML={{ __html: LEGACY_HASH_REDIRECT }} />
+      {/* Hero (H1 and site search) */}
       <div className="relative max-w-4xl mx-auto px-5 pt-8 pb-2">
         <div className="absolute" style={{ top: 10, right: 16 }}>
           <LanguageSwitch lang="en" style={{ fontSize: 13 }} />
@@ -216,7 +231,7 @@ export default function EnHomePage({ latestNews = [] }) {
         <div className="text-center">
           <div style={{ fontFamily: serif, fontSize: 12, letterSpacing: "0.3em", color: COLORS.vermilion }}>5,000 YEARS OF CHINA</div>
           <h1 style={{ fontFamily: serif, fontWeight: 900, color: COLORS.ink, marginTop: 6, lineHeight: 1.25 }}>
-            <span className="block" style={{ fontSize: 32 }}>Chinese History Timeline</span>
+            <span className="block" style={{ fontSize: 32 }}>Chinese History Made Easy</span>
             <span className="sr-only">: </span>
             <span className="block" style={{ fontSize: 17, fontWeight: 700, marginTop: 4 }}>5,000 Years of Dynasties, People and Events</span>
           </h1>
@@ -242,7 +257,6 @@ export default function EnHomePage({ latestNews = [] }) {
             </button>
           </form>
         </div>
-        <EraChips />
         <div className="mt-6" style={{ border: `1.5px solid ${COLORS.gold}` }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -258,27 +272,11 @@ export default function EnHomePage({ latestNews = [] }) {
 
       <PurposeCards />
 
-      <PopularArticles />
+      <EraTiles />
 
-      {/* Timeline of all 24 eras: one line, key figures and every event title per era (details on era and event pages) */}
-      <section aria-labelledby="timeline" className="max-w-4xl mx-auto px-5 pt-12">
-        <SectionHeading
-          id="timeline"
-          sub="From the Neolithic to the People’s Republic, the key people and events of each era in chronological order. Pick an event to read its background and significance, or an era for the full story of that period."
-        >
-          Timeline of Chinese History ({ERAS_EN.length} Eras)
-        </SectionHeading>
-        <p style={{ marginTop: -4, marginBottom: 14 }}>
-          <Link href="/en/timeline" className="hp-all-articles" style={{ fontSize: 14, minHeight: 40, padding: "0 16px" }}>
-            Scroll through every event with summaries<span aria-hidden> →</span>
-          </Link>
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 items-start">
-          {ERAS_EN.map((era) => (
-            <EraTimelineCard key={era.id} era={era} />
-          ))}
-        </div>
-      </section>
+      <PeopleTiles />
+
+      <PopularArticles />
 
       {/* Latest archaeology and history news (only while the newest item is within 60 days) */}
       {latestNews.length > 0 && (

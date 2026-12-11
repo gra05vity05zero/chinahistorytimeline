@@ -10,7 +10,7 @@ export default function EnFooter() {
       className="flex flex-wrap items-center justify-center gap-4 px-6 py-8"
       style={{ backgroundColor: COLORS.paperDeep, borderTop: `1px solid ${COLORS.mist}`, fontSize: 12 }}
     >
-      <Link href="/en" style={linkStyle}>Timeline</Link>
+      <Link href="/en/timeline" style={linkStyle}>Timeline</Link>
       {sep}
       <Link href="/en/eras" style={linkStyle}>All Eras</Link>
       {sep}

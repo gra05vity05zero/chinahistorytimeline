@@ -43,7 +43,7 @@ export default function IdiomsPage() {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+        { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
         { "@type": "ListItem", position: 2, name: "故事成語", item: `${SITE_URL}/idioms` },
       ],
     },

@@ -250,7 +250,7 @@ export default function MusouPage() {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
+      { "@type": "ListItem", position: 1, name: "ホーム", item: `${SITE_URL}/` },
       { "@type": "ListItem", position: 2, name: "ゲーム『真・三國無双』シリーズ", item: `${SITE_URL}/musou` },
     ],
   };

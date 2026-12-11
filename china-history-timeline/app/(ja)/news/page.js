@@ -36,7 +36,7 @@ export default function NewsPage() {
 
         <section style={{ marginTop: 32 }}>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <NavButton href="/" variant="solid">中国史年表を見る</NavButton>
+            <NavButton href="/timeline" variant="solid">中国史年表を見る</NavButton>
             <NavButton href="/world-heritage" variant="outline">中国の世界遺産</NavButton>
           </div>
         </section>

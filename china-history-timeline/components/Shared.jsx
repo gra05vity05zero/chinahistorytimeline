@@ -38,7 +38,21 @@ export function BackToTopButton() {
       className="inline-flex items-center gap-1.5"
       style={{ color: COLORS.vermilion, fontFamily: "var(--font-serif), serif", fontSize: 13 }}
     >
-      <span aria-hidden>←</span> 年表トップへ戻る
+      <span aria-hidden>←</span> ホームへ戻る
+    </Link>
+  );
+}
+
+// 年表ページ（/timeline）の、指定した時代の位置（#era-<id>）へ戻るリンク
+export function BackToTimelineLink({ eraId, label = "中国史年表へ戻る", lang = "ja" }) {
+  const base = lang === "en" ? "/en/timeline" : "/timeline";
+  return (
+    <Link
+      href={eraId ? `${base}#era-${eraId}` : base}
+      className="inline-flex items-center gap-1.5"
+      style={{ color: COLORS.vermilion, fontFamily: "var(--font-serif), serif", fontSize: 13 }}
+    >
+      <span aria-hidden>←</span> {label}
     </Link>
   );
 }

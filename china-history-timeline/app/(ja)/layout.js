@@ -11,11 +11,9 @@ import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID, SITE_URL, SITE_NAME, SITE_DESCRIP
 const serif = Noto_Serif_JP({ weight: ["500", "700", "900"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif" });
 const sans = Noto_Sans_JP({ weight: ["400", "500"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-sans" });
 
-// ホームページの<title>は検索されやすい語を先頭に置き、ブランド名（SITE_NAME）は
-// 他ページと違いあえて付けない（末尾に付けると文字数が伸びSERP上で見切れやすくなるため）。
-// サイト自体のブランド名はWebSiteのJSON-LD（name）やOGP（siteName）側で担保する。
-// 「中国史」「中国の歴史（中国歴史）」の両方の検索語に対応するよう、両表記を含める。
-const DEFAULT_TITLE = "中国史年表｜中国の歴史五千年を王朝・人物・出来事でわかりやすく";
+// titleを指定していないページ（404など）とOGPの既定値。トップページ自身のtitleは app/(ja)/page.js で指定する。
+// 「中国史年表」の語は年表ページ（/timeline）に任せ、ここには入れない。
+const DEFAULT_TITLE = "中国の歴史をわかりやすく解説｜王朝・人物・出来事で学ぶ中国史 | 中国五千年史";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

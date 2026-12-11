@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { EnThemeLinks } from "@/components/en/EnMiscLinks";
 import { notFound } from "next/navigation";
 import { COLORS } from "@/lib/constants";
@@ -71,29 +72,20 @@ export default function EnglishPersonPage({ params }) {
     ...(person.imageUrl ? { image: person.imageUrl } : {}),
     mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${person.href}` },
   };
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Timeline", item: `${SITE_URL}/en` },
-      { "@type": "ListItem", position: 2, name: "People", item: `${SITE_URL}/en/people` },
-      { "@type": "ListItem", position: 3, name: era.name, item: `${SITE_URL}/en/eras/${era.id}` },
-      { "@type": "ListItem", position: 4, name: person.name, item: `${SITE_URL}${person.href}` },
-    ],
-  };
 
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <article className="max-w-2xl mx-auto px-6 py-8">
-        <nav className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }} aria-label="Breadcrumb">
-          <Link href="/en" style={{ color: COLORS.vermilion }}>Timeline</Link>
-          <span style={{ color: COLORS.mist }}>›</span>
-          <Link href={`/en/people#${era.id}`} style={{ color: COLORS.vermilion }}>People</Link>
-          <span style={{ color: COLORS.mist }}>›</span>
-          <Link href={`/en/eras/${era.id}`} style={{ color: COLORS.vermilion }}>{era.name}</Link>
-        </nav>
+        <Breadcrumbs
+          lang="en"
+          items={[
+            { name: "Home", href: "/en" },
+            { name: "People", href: "/en/people" },
+            { name: era.name, href: `/en/eras/${era.id}` },
+            { name: person.name, href: person.href },
+          ]}
+        />
 
         <div className="flex items-center gap-3 mt-5">
           <SealMark char={era.seal} active />

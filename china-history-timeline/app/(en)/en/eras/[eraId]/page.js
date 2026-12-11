@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
-import { SealMark, HeritageGrid, ArticleEndAd } from "@/components/Shared";
+import { SealMark, HeritageGrid, ArticleEndAd, BackToTimelineLink } from "@/components/Shared";
 import { ERAS_EN, SITE_URL, SITE_NAME_EN, CATEGORY_LABEL_EN, findEraEn, getEraFiguresEn, displayYearEn, displayPeriodEn, bilingualAlternates } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
 import { getEraOverviewEn } from "@/lib/en/overviews";
@@ -62,19 +63,9 @@ export default function EnglishEraPage({ params }) {
   const period = displayPeriodEn(era.period);
   const overview = getEraOverviewEn(era.id);
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Timeline", item: `${SITE_URL}/en` },
-      { "@type": "ListItem", position: 2, name: "Chinese Dynasties and Eras", item: `${SITE_URL}/en/eras` },
-      { "@type": "ListItem", position: 3, name: era.name, item: `${SITE_URL}/en/eras/${era.id}` },
-    ],
-  };
 
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       {overview && (
         <script
           type="application/ld+json"
@@ -88,8 +79,16 @@ export default function EnglishEraPage({ params }) {
         />
       )}
       <div className="max-w-2xl mx-auto px-6 py-10">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <Link href="/en" style={{ color: COLORS.vermilion, ...serif, fontSize: 13 }}>← Back to the timeline</Link>
+        <Breadcrumbs
+          lang="en"
+          items={[
+            { name: "Home", href: "/en" },
+            { name: "Chinese Dynasties and Eras", href: "/en/eras" },
+            { name: era.name, href: `/en/eras/${era.id}` },
+          ]}
+        />
+        <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
+          <BackToTimelineLink lang="en" eraId={era.id} label="Back to the Chinese history timeline" />
           <Link href="/en/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>All eras</Link>
         </div>
 

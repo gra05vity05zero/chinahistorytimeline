@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { bilingualAlternates } from "@/lib/en";
 import { notFound } from "next/navigation";
-import { ERAS, ERA_ALIASES, COLORS, stripRuby, SITE_URL, buildOpenGraph, buildTwitter, getEraFigures, displayPeriod } from "@/lib/data";
+import { ERAS, ERA_ALIASES, COLORS, stripRuby, buildOpenGraph, buildTwitter, getEraFigures, displayPeriod } from "@/lib/data";
 import { getEraOverview } from "@/lib/eraOverviews";
 import { EraOverview } from "@/components/EraOverview";
-import { SealMark, EventListItem, BackToTopButton, MiscLinksSection, JapanTimelineCallout, ArticleEndAd } from "@/components/Shared";
+import { SealMark, EventListItem, BackToTimelineLink, MiscLinksSection, JapanTimelineCallout, ArticleEndAd } from "@/components/Shared";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { japanChinaTimelineHref, japaneseErasDuring } from "@/lib/japanChinaTimeline";
 import { RubyText } from "@/components/Ruby";
 import { getDramaIndex, toDramaCard } from "@/lib/dramas";
@@ -58,6 +59,11 @@ export default function EraEventsPage({ params }) {
   if (!era) notFound();
   const alias = ERA_ALIASES[era.id];
   const overview = getEraOverview(era.id);
+  const crumbs = [
+    { name: "ホーム", href: "/" },
+    { name: "中国の王朝・時代一覧", href: "/eras" },
+    { name: overview ? `${era.name}とはどんな時代？` : era.name, href: `/eras/${era.id}` },
+  ];
   const dramaBlock = (
     <>
       <DramaBacklinks heading="この時代を描いたドラマ" dramas={(getDramaIndex().byEra.get(era.id) || []).map(toDramaCard)} />
@@ -83,23 +89,14 @@ export default function EraEventsPage({ params }) {
         acceptedAnswer: { "@type": "Answer", text: stripRuby(f.a) },
       })),
     };
-    const overviewBreadcrumbJsonLd = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
-        { "@type": "ListItem", position: 2, name: "中国の王朝・時代一覧", item: `${SITE_URL}/eras` },
-        { "@type": "ListItem", position: 3, name: `${era.name}とはどんな時代？`, item: `${SITE_URL}/eras/${era.id}` },
-      ],
-    };
 
     return (
       <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(overviewBreadcrumbJsonLd)) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
         <div className="max-w-2xl mx-auto px-6 py-10">
-          <div className="flex items-center justify-between flex-wrap gap-2">
-            <BackToTopButton />
+          <Breadcrumbs items={crumbs} />
+          <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
+            <BackToTimelineLink eraId={era.id} />
             <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
               ← 時代一覧へ
             </Link>
@@ -135,27 +132,14 @@ export default function EraEventsPage({ params }) {
     );
   }
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "中国の王朝・時代一覧", item: `${SITE_URL}/eras` },
-      { "@type": "ListItem", position: 3, name: era.name, item: `${SITE_URL}/eras/${era.id}` },
-    ],
-  };
-
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(breadcrumbJsonLd)) }}
-      />
       <div className="max-w-2xl mx-auto px-6 py-10">
-        <div className="flex items-center justify-between flex-wrap gap-2">
-          <BackToTopButton />
+        <Breadcrumbs items={crumbs} />
+        <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
+          <BackToTimelineLink eraId={era.id} />
           <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
-            ← 出来事一覧トップへ
+            ← 時代一覧へ
           </Link>
         </div>
 

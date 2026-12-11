@@ -146,5 +146,20 @@ rt {
 .hp-events a:hover { text-decoration: underline; }
 .hp-era-more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 12.5px; }
 
+/* トップページの「時代から探す」「人物から探す」のカード（24時代・十数人で繰り返すためクラスで指定） */
+.hp-tile {
+  display: flex; flex-direction: column; height: 100%; min-width: 0; padding: 10px 12px;
+  background: #FBF8F0; border: 1px solid #DCD3B8; border-left: 3px solid #A9822F; transition: box-shadow 0.15s;
+}
+.hp-tile:hover { box-shadow: 0 2px 8px rgba(33, 29, 24, 0.1); border-left-color: #A6332A; }
+.hp-tile-name { font-family: var(--font-serif), serif; font-size: 15px; font-weight: 700; line-height: 1.4; color: #211D18; overflow-wrap: anywhere; }
+.hp-tile-period { font-family: var(--font-serif), serif; font-size: 11.5px; line-height: 1.5; color: #A9822F; }
+.hp-tile-desc { margin-top: 4px; font-size: 12px; line-height: 1.65; color: #4A443B; overflow-wrap: anywhere; }
+.hp-cta {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
+  background: #A6332A; color: #fff; font-family: var(--font-serif), serif; font-size: 15px; font-weight: 700; letter-spacing: 0.03em; text-align: center;
+}
+.hp-cta:hover { background: #8A2921; }
+
 /* 記事内のAdSense枠。広告が配信されなかったときは「広告」ラベルごと隠して空白を残さない */
 .in-article-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }

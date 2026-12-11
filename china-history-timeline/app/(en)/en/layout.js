@@ -13,7 +13,8 @@ const serif = Noto_Serif({ weight: ["400", "700", "900"], subsets: ["latin"], di
 const sans = Noto_Sans({ weight: ["400", "500"], subsets: ["latin"], display: "swap", variable: "--font-sans-latin" });
 const serifCjk = Noto_Serif_JP({ weight: ["700"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif-cjk" });
 
-const DEFAULT_TITLE = "Chinese History Timeline | 5,000 Years of Dynasties, People and Events";
+// Default for pages without their own title (the top page sets its own in app/(en)/en/page.js)
+const DEFAULT_TITLE = "Chinese History Made Easy | Dynasties, People and Events | Chinese History Timeline";
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),

@@ -6,7 +6,8 @@ import { SealMark, HeritageThumb, MiscLinksSection, A8AdBlock, InArticleAd, Arti
 import { RubyText } from "@/components/Ruby";
 
 // idiomsSection: この人物にまつわる故事成語（サーバー側で描画したもの）。無ければ null
-export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], idiomsSection = null }) {
+// breadcrumbs: パンくずリスト（サーバー側で描画したもの）
+export default function PersonDetail({ person, era, lifeRows = [], relatedPeople = [], idiomsSection = null, breadcrumbs = null }) {
   const bioParagraphs = (person.bio || "").split("\n\n").filter(Boolean);
   const showAge = lifeRows.some((r) => r.age !== null);
 
@@ -19,6 +20,7 @@ export default function PersonDetail({ person, era, lifeRows = [], relatedPeople
       </div>
 
       <div className="max-w-2xl mx-auto px-6 py-8">
+        {breadcrumbs && <div className="mb-5">{breadcrumbs}</div>}
         <div className="flex items-center gap-3 mb-5">
           <SealMark char={era.seal} active />
           <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>

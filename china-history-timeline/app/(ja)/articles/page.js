@@ -77,7 +77,7 @@ export default function ArticlesPage() {
 
         <div className="mt-12 text-center">
           <Link href="/" className="hover:underline" style={{ fontSize: 14, color: COLORS.vermilion }}>
-            ← 中国史年表（トップ）に戻る
+            ← ホームに戻る
           </Link>
         </div>
       </div>

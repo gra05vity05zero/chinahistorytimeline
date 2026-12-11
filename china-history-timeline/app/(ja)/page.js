@@ -3,12 +3,13 @@ import { bilingualAlternates } from "@/lib/en";
 import { buildOpenGraph, buildTwitter } from "@/lib/data";
 import { getFreshNews } from "@/lib/news";
 
-// <title> はルートlayoutの既定値（DEFAULT_TITLE）を使う
-const title = "中国史年表｜中国の歴史五千年を王朝・人物・出来事でわかりやすく";
+// 総合案内としてのトップページ。「中国史年表」は /timeline に任せるため、titleとH1に「年表」を入れない
+const title = "中国の歴史をわかりやすく解説｜王朝・人物・出来事で学ぶ中国史 | 中国五千年史";
 const description =
-  "中国史（中国の歴史）を新石器時代から現代まで年表形式で紹介。夏・殷・周・秦・漢・唐・宋・元・明・清などの王朝、歴史上の人物、合戦、重要な出来事を時代別にわかりやすく解説します。";
+  "中国の歴史を新石器時代から現代まで、王朝・人物・出来事から学べる中国史の総合ガイド。全24時代の解説、人物事典、合戦、故事成語、華流ドラマの史実解説まで、目的に合わせて探せます。";
 
 export const metadata = {
+  title: { absolute: title },
   description,
   alternates: bilingualAlternates("/", "ja"),
   openGraph: buildOpenGraph({ title, description, path: "/" }),

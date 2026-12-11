@@ -38,7 +38,8 @@ function isSongYuanEvent(era, event) {
 
 // article: 詳しい解説（EventArticle）。サーバー側で描画したものを受け取る。無い出来事は null
 // idiomsSection: この出来事から生まれた故事成語（サーバー側で描画したもの）。無ければ null
-export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null }) {
+// breadcrumbs: パンくずリスト（サーバー側で描画したもの）
+export default function EventDetail({ event, era, prev, next, japanTimeline, dramas, article, idiomsSection = null, breadcrumbs = null }) {
   const siblingEvents = era.events
     .filter((ev) => ev.slug !== event.slug)
     .map((ev) => ({ href: `/events/${ev.slug}`, year: displayEventYear(ev.year), label: ev.title }));
@@ -47,13 +48,14 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <div className="sticky top-0 z-20 px-5 py-3" style={{ backgroundColor: COLORS.paperDeep, borderBottom: `1px solid ${COLORS.mist}` }}>
-        {/* トップページの年表のうち、この出来事の時代（#era-<id>）へ戻る */}
-        <Link href={`/#era-${era.id}`} className="flex items-center gap-2" style={{ color: COLORS.vermilion, fontFamily: "var(--font-serif), serif", fontSize: 13 }}>
-          <span aria-hidden>←</span> 年表に戻る
+        {/* 年表ページ（/timeline）のうち、この出来事の時代（#era-<id>）へ戻る */}
+        <Link href={`/timeline#era-${era.id}`} className="flex items-center gap-2" style={{ color: COLORS.vermilion, fontFamily: "var(--font-serif), serif", fontSize: 13 }}>
+          <span aria-hidden>←</span> 年表で前後の出来事を見る
         </Link>
       </div>
 
       <div className="max-w-2xl mx-auto px-6 py-8">
+        {breadcrumbs && <div className="mb-5">{breadcrumbs}</div>}
         <Link href={`/eras/${era.id}`} className="inline-flex items-center gap-3 mb-5 hover:opacity-80">
           <SealMark char={era.seal} active />
           <div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { ERAS, ERA_ALIASES, COLORS, stripRuby, SITE_URL, SITE_NAME, getEraFigures, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { SealMark, PersonGrid, BackToTopButton, MiscLinksSection } from "@/components/Shared";
@@ -37,24 +38,17 @@ export default function EraPeoplePage({ params }) {
   const people = getEraFigures(era);
   const alias = ERA_ALIASES[era.id];
 
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "年表", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "人物一覧", item: `${SITE_URL}/people` },
-      { "@type": "ListItem", position: 3, name: era.name, item: `${SITE_URL}/people/${era.id}` },
-    ],
-  };
-
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(breadcrumbJsonLd)) }}
-      />
       <div className="max-w-2xl mx-auto px-6 py-10">
-        <div className="flex items-center justify-between flex-wrap gap-2">
+        <Breadcrumbs
+          items={[
+            { name: "ホーム", href: "/" },
+            { name: "人物一覧", href: "/people" },
+            { name: era.name, href: `/people/${era.id}` },
+          ]}
+        />
+        <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
           <BackToTopButton />
           <Link href="/people" style={{ color: COLORS.vermilion, fontSize: 13 }}>
             ← 人物一覧トップへ

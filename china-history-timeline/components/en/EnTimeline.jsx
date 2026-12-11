@@ -5,6 +5,7 @@ import Link from "next/link";
 import { EnThemeLinks } from "@/components/en/EnMiscLinks";
 import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
 import { SealMark } from "@/components/Shared";
+import Breadcrumbs from "@/components/Breadcrumbs";
 
 const serif = { fontFamily: "var(--font-serif), serif" };
 const LINE_X = 20;
@@ -139,10 +140,15 @@ export default function EnTimeline({ eras }) {
       )}
 
       <div className="max-w-2xl mx-auto px-5 pt-8 pb-4">
-        <Link href="/en" className="hover:underline" style={{ fontSize: 13, color: COLORS.vermilion, ...serif }}>
-          ← Back to the top page
-        </Link>
-        <h1 style={{ ...serif, fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, lineHeight: 1.3 }}>Scroll Through the Timeline</h1>
+        <Breadcrumbs
+          lang="en"
+          items={[
+            { name: "Home", href: "/en" },
+            { name: "Chinese History Timeline", href: "/en/timeline" },
+          ]}
+        />
+        <h1 style={{ ...serif, fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, lineHeight: 1.3 }}>Chinese History Timeline: From the Neolithic to Today</h1>
+        <p style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>Scroll through every era, event by event</p>
         <p style={{ fontSize: 14, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 10 }}>
           Every era from the Neolithic to the People’s Republic, with each event in order and a short summary. Tap the bar at the top to jump to any dynasty.
         </p>
