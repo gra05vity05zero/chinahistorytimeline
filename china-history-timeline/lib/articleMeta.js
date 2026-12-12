@@ -29,6 +29,7 @@ export const ARTICLE_META = {
   "/harem-ranks": { publishedAt: "2026-11-01", updatedAt: "2026-11-01", eraIds: [] },
   "/history-books": { publishedAt: "2026-10-19", updatedAt: "2026-10-19", eraIds: [] },
   "/history-movies": { publishedAt: "2026-11-28", updatedAt: "2026-11-28", eraIds: [] },
+  "/history-manga": { publishedAt: "2026-12-12", updatedAt: "2026-12-12", eraIds: [] },
   "/houshin-engi": { publishedAt: "2026-12-10", updatedAt: "2026-12-10", eraIds: [] },
   "/hundred-schools": { publishedAt: "2026-11-09", updatedAt: "2026-11-09", eraIds: [] },
   "/japan-china-relations": { publishedAt: "2026-12-09", updatedAt: "2026-12-09", eraIds: [] },

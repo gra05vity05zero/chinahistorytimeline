@@ -846,6 +846,7 @@ export default function HistoryMoviesPage() {
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/dramas" variant="solid">中国歴史ドラマの史実</NavButton>
             <NavButton href="/kingdom" variant="outline">『キングダム』と史実</NavButton>
+            <NavButton href="/history-manga" variant="outline">中国史の歴史漫画</NavButton>
             <NavButton href="/four-great-novels" variant="outline">中国四大奇書</NavButton>
             <NavButton href="/wuxia-games" variant="outline">武侠・神話ゲーム</NavButton>
           </div>

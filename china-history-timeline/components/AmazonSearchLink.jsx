@@ -64,6 +64,7 @@ const PAGE_KEYWORDS = {
   "harem-ranks": "後宮 中国",
   "history-books": "史記",
   "history-movies": "中国 歴史映画",
+  "history-manga": "中国史 漫画",
   "hundred-schools": "諸子百家",
   idioms: "故事成語",
   "japan-china-timeline": "日中関係史",

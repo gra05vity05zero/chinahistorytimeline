@@ -105,6 +105,7 @@ export default {
   ],
 
   related: [
+    { href: "/history-manga", label: "中国史の歴史漫画おすすめ", note: "横山光輝『三国志』『蒼天航路』と史実" },
     { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い", note: "{{桃園|とうえん}}の誓い・{{赤壁|せきへき}}・空城の計は史実？" },
     { href: "/japan-china-relations", label: "日中交流史", note: "{{卑弥呼|ひみこ}}と『{{魏志倭人伝|ぎしわじんでん}}』" },
     { href: "/history-movies", label: "中国歴史映画おすすめ", note: "『レッドクリフ』と史実の{{赤壁|せきへき}}" },

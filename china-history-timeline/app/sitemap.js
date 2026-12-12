@@ -83,6 +83,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/dramas`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/drama-ranking`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${SITE_URL}/history-movies`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/history-manga`, changeFrequency: "yearly", priority: 0.6 },
   ];
 
   // ドラマの解説ページは本文の更新日（updatedAt）を持っているので、ここだけlastModifiedを付ける

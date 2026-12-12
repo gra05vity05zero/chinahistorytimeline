@@ -115,6 +115,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/dramas", label: "中国時代劇ドラマ年表と史実" },
       { href: "/drama-ranking", label: "中国時代劇ドラマ人気ランキング" },
       { href: "/history-movies", label: "中国歴史映画おすすめ" },
+      { href: "/history-manga", label: "中国史の歴史漫画おすすめ" },
       { href: "/kingdom", label: "漫画『キングダム』と史実" },
       { href: "/kusuriya", label: "『{{薬屋|くすりや}}のひとりごと』のモデル" },
       { href: "/koei-sangokushi", label: "ゲーム『{{三國志|さんごくし}}』シリーズ" },
