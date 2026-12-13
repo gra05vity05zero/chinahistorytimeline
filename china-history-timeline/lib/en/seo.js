@@ -29,12 +29,20 @@ export function buildTwitterEn({ title, description }) {
 }
 
 // Cut the summary at a sentence boundary for meta descriptions (about 155 characters).
-export function leadSentencesEn(text, maxLength = 155) {
+// When whole sentences would leave it shorter than minLength (e.g. a short first
+// sentence such as "Late Ming eunuch." followed by a long one), the next sentence is
+// cut at a word boundary and ended with "…", so search results still get a real summary.
+export function leadSentencesEn(text, maxLength = 155, minLength = 70) {
   const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text];
   let lead = "";
-  for (const s of sentences) {
-    if ((lead + s).length > maxLength) break;
-    lead += s;
+  let i = 0;
+  for (; i < sentences.length; i++) {
+    if ((lead + sentences[i]).length > maxLength) break;
+    lead += sentences[i];
   }
-  return (lead || `${text.slice(0, maxLength - 1)}…`).trim();
+  if (lead.trim().length >= minLength || i >= sentences.length) return lead.trim();
+  const rest = sentences.slice(i).join("").slice(0, maxLength - 1 - lead.length);
+  const space = rest.lastIndexOf(" ");
+  const cut = (space > 0 ? rest.slice(0, space) : rest).replace(/[\s,;:—–-]+$/, "");
+  return `${lead}${cut}…`.trim();
 }

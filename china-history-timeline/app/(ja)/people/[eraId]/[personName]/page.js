@@ -83,13 +83,49 @@ export function generateStaticParams() {
   );
 }
 
+// 伝記の1文目が「管仲（名は夷吾）は春秋時代の斉の宰相である。」のように人物を言い直す文か。
+// 紹介文の「管仲とは、…」と内容が重なるので、descriptionには足さない。
+// 「晋の文公」→「文公は」のように「〜の」を省いた書き出しや、括弧内の別名（重耳は）も同じ人物とみなす。
+const stripParenNo = (s) => s.replace(/（[^）]*）/g, "").replace(/の/g, "");
+function restatesSubject(sentence, names) {
+  const m = sentence.match(/^([^（、。]{1,20}?)(（[^）]*）)?は/);
+  if (!m) return false;
+  const head = stripParenNo(m[1]);
+  if (!head) return false;
+  return names.some((n) => {
+    const v = stripParenNo(n);
+    return v === head || v.endsWith(head) || [...n.matchAll(/（([^）]*)）/g)].some((a) => stripParenNo(a[1]) === head);
+  });
+}
+
+// 日本語の文を max 字以内に収める。読点で切れるならそこで切り、末尾に「…」を付ける。
+// 閉じていない括弧（「酒… のような形）が残る場合は、その括弧の手前で切る。
+function cutSentence(s, max) {
+  if (s.length <= max) return s;
+  let head = s.slice(0, max);
+  const comma = head.lastIndexOf("、");
+  if (comma > max / 2) head = head.slice(0, comma);
+  for (const [open, close] of [["（", "）"], ["「", "」"], ["『", "』"]]) {
+    const i = head.lastIndexOf(open);
+    if (i >= 0 && head.indexOf(close, i) < 0) head = head.slice(0, i);
+  }
+  return `${head.replace(/[、，]+$/, "")}…`;
+}
+
 // 人物カード用の短い紹介文（description）だけだと50字に満たない人物がいる。
 // その場合は伝記本文の冒頭から文を足して、検索結果に出る説明を80字前後にそろえる。
-function withBioLead(description, bio) {
+// 足す文が長すぎて70字に届かないときは、その文を途中で切って足す。
+function withBioLead(description, bio, names) {
   if (!bio || description.length >= 70) return description;
+  let sentences = stripRuby(bio.split("\n\n")[0]).split(/(?<=。)/).filter(Boolean);
+  if (sentences.length && restatesSubject(sentences[0], names)) sentences = sentences.slice(1);
   let out = description;
-  for (const s of stripRuby(bio.split("\n\n")[0]).split(/(?<=。)/)) {
-    if (out.length >= 80 || out.length + s.length > 160) break;
+  for (const s of sentences) {
+    if (out.length >= 80) break;
+    if (out.length + s.length > 160) {
+      if (out.length < 70) out += cutSentence(s, 110 - out.length);
+      break;
+    }
     out += s;
   }
   return out;
@@ -102,7 +138,11 @@ export function generateMetadata({ params }) {
   const name = stripRuby(person.name);
   // 検索される呼び名が見出しの表記と違う人物（例: 唐太宗→李世民）は、データ側のseoTitleを優先する
   const title = person.seoTitle ?? `${name}とは？生涯と業績`;
-  const description = withBioLead(stripRuby(leadWithSubject(personSubject(person), person.description)), person.bio);
+  const description = withBioLead(
+    stripRuby(leadWithSubject(personSubject(person), person.description)),
+    person.bio,
+    [stripRuby(personSubject(person)), name]
+  );
   const path = `/people/${era.id}/${personSlug(person.name)}`;
   const image = { title: `${name}とは？`, subtitle: "生涯と業績", kicker: `${stripRuby(era.name)}の人物`, seal: era.seal };
   // 英語版の人物ページがある人物は hreflang で対にする（英語版はURLの人物名が英語表記）
