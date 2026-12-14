@@ -10,7 +10,7 @@ import { getArticleMeta } from "@/lib/articleMeta";
 const title = "コーエー『三國志』シリーズ一覧｜最新作・歴史・シブサワ・コウとおすすめの選び方";
 const fullTitle = `${title} | ${SITE_NAME}`;
 const description =
-  "1985年に始まったコーエー（コーエーテクモゲームス）の歴史シミュレーション『三國志』シリーズを、初代から『三國志14』『三國志8 REMAKE』までの作品一覧で解説。最新作の情報、君主プレイと武将プレイの違い、生みの親シブサワ・コウ（襟川陽一）の紹介、ゲームの次に読みたい三国志の本も紹介します。";
+  "1985年に始まったコーエー（コーエーテクモゲームス）の歴史シミュレーション『三國志』シリーズを、初代から『三國志14』『三國志8 REMAKE』までの作品一覧で解説。2026年12月に制作が発表された『三國志15』など最新作の情報、君主プレイと武将プレイの違い、生みの親シブサワ・コウ（襟川陽一）の紹介、ゲームの次に読みたい三国志の本も紹介します。";
 
 export const metadata = {
   title,
@@ -98,7 +98,7 @@ const HISTORY = [
   {
     period: "2010年代〜現在",
     title: "30周年・40周年へ",
-    body: "『12』（2012年）はオンライン対戦を、30周年記念作の『13』（2016年）は武将同士の{{絆|きずな}}を重視した全武将プレイを打ち出した。『14』（2020年）は土地を{{塗|ぬ}}り広げる一枚マップと1000人超の武将で人気を集め、2024年には『{{三國志|さんごくし}}8 REMAKE』でシリーズ初の本格リメイクに{{挑|いど}}んだ。2025年にシリーズは40周年を{{迎|むか}}え、世界累計販売は950万本を{{超|こ}}えている。",
+    body: "『12』（2012年）はオンライン対戦を、30周年記念作の『13』（2016年）は武将同士の{{絆|きずな}}を重視した全武将プレイを打ち出した。『14』（2020年）は土地を{{塗|ぬ}}り広げる一枚マップと1000人超の武将で人気を集め、2024年には『{{三國志|さんごくし}}8 REMAKE』でシリーズ初の本格リメイクに{{挑|いど}}んだ。2025年にシリーズは40周年を{{迎|むか}}え、世界累計販売は950万本を{{超|こ}}えている。2026年12月には、ナンバリング最新作『{{三國志|さんごくし}}15』の制作が発表された。",
   },
 ];
 
@@ -209,7 +209,11 @@ const BOOKS = [
 const FAQ = [
   {
     q: "コーエーの『{{三國志|さんごくし}}』は何作出ていますか？",
-    a: "ナンバリング作品は1985年の初代から2020年の『{{三國志|さんごくし}}14』まで14作あります。これに2024年のリメイク作『{{三國志|さんごくし}}8 REMAKE』が加わり、多くの作品には追加要素を収めた「パワーアップキット」版も発売されています。",
+    a: "ナンバリング作品は1985年の初代から2020年の『{{三國志|さんごくし}}14』まで14作あります。これに2024年のリメイク作『{{三國志|さんごくし}}8 REMAKE』が加わり、2026年12月には15作目となる『{{三國志|さんごくし}}15』の制作も発表されました。多くの作品には追加要素を収めた「パワーアップキット」版も発売されています。",
+  },
+  {
+    q: "『{{三國志|さんごくし}}15』はいつ発売されますか？",
+    a: "『{{三國志|さんごくし}}15』は2026年12月12日に制作が発表されましたが、2026年12月時点では発売日・対応機種・価格は発表されていません。続報はコーエーテクモゲームスの公式サイトやシリーズ公式Xで告知される見込みです。",
   },
   {
     q: "初心者はどの作品から遊ぶのがおすすめですか？",
@@ -356,8 +360,17 @@ export default function KoeiSangokushiPage() {
         <section style={{ marginBottom: 36 }} id="latest">
           <h2 style={sectionHeading}>最新作（2026年）</h2>
           <p style={{ ...bodyText, marginBottom: 14 }}>
-            <RubyText text="40周年を記念して、2026年には人気作の決定版が2本発売されました。新作のナンバリング『15』は、2026年10月時点では発表されていません。" />
+            <RubyText text="40周年を記念して、2026年には人気作の決定版が2本発売されました。そして2026年12月12日には、ナンバリング最新作『{{三國志|さんごくし}}15』の制作が発表されました。" />
           </p>
+          <div className="p-4 mb-3" style={{ ...card, borderLeft: `3px solid ${COLORS.gold}` }}>
+            <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
+              <ruby>三國志<rt>さんごくし</rt></ruby>15（制作発表）
+            </div>
+            <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>2026年12月12日発表 ／ 発売日・対応機種は未発表</div>
+            <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
+              <RubyText text="2026年12月12日、シリーズ40周年記念コンサートに合わせて制作告知ムービーが公開され、『{{三國志|さんごくし}}15』の制作が正式に発表された。ムービーはシリーズの歩みを振り返る映像で、「変化を制し、乱世を制す」という言葉が掲げられている。2020年の『14』以来、約7年ぶりのナンバリング新作となるが、発売時期・対応機種・ゲーム内容はまだ明らかにされていない（2026年12月時点）。" />
+            </p>
+          </div>
           <div className="flex flex-col gap-3">
             {LATEST.map((g) => (
               <div key={g.title} className="p-4" style={{ ...card, borderLeft: `3px solid ${COLORS.vermilion}` }}>
@@ -401,6 +414,9 @@ export default function KoeiSangokushiPage() {
               </div>
             ))}
           </div>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
+            ゲームの最初のシナリオになる<ruby>後漢<rt>ごかん</rt></ruby>末の<ruby>混乱<rt>こんらん</rt></ruby>は<a href="/han-fall" style={linkStyle}>漢はなぜ滅亡したのか</a>、最後に<ruby>晋<rt>しん</rt></ruby>が天下を統一するまでの流れは<a href="/sanguo-fall" style={linkStyle}>三国はなぜ滅亡したのか</a>で解説しています。
+          </p>
         </section>
 
         <section style={{ marginBottom: 36 }} id="series">
@@ -480,7 +496,7 @@ export default function KoeiSangokushiPage() {
               <RubyText text="転機は1980年、30{{歳|さい}}の誕生日に妻の{{襟川恵子|えりかわけいこ}}から{{贈|おく}}られたパソコンでした。独学でプログラミングを覚え、1981年に初のゲーム『川中島の合戦』を発表。1983年の『{{信長の野望|のぶながのやぼう}}』、1985年の『{{三國志|さんごくし}}』のヒットで、光栄は{{歴史|れきし}}シミュレーションの代名詞となります。経営面では恵子が二人三脚で会社を支え、のちに社長も務めました。" />
             </p>
             <p>
-              <RubyText text="『{{三國志|さんごくし}}』では長くプロデューサーとしてシリーズを見守り、{{横山光輝|よこやまみつてる}}の漫画『{{三国志|さんごくし}}』の愛読者としても知られます。2009年のテクモとの経営統合後はコーエーテクモホールディングスの経営を担い、2026年にはクリエイター{{活動|かつどう}}45周年と『{{三國志|さんごくし}}』40周年を記念したコンサートも予定されています。" />
+              <RubyText text="『{{三國志|さんごくし}}』では長くプロデューサーとしてシリーズを見守り、{{横山光輝|よこやまみつてる}}の漫画『{{三国志|さんごくし}}』の愛読者としても知られます。2009年のテクモとの経営統合後はコーエーテクモホールディングスの経営を担い、2026年12月にはクリエイター{{活動|かつどう}}45周年と『{{三國志|さんごくし}}』40周年を記念したコンサートが開かれ、これに合わせて『{{三國志|さんごくし}}15』の制作が発表されました。" />
             </p>
           </div>
         </section>
@@ -525,7 +541,7 @@ export default function KoeiSangokushiPage() {
             </p>
           )}
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
-            三国それぞれの国力や人材の違いは<a href="/sanguo-comparison" style={linkStyle}><ruby>魏<rt>ぎ</rt></ruby>・<ruby>呉<rt>ご</rt></ruby>・<ruby>蜀<rt>しょく</rt></ruby>の違い</a>、ゲームのシナリオにもなる名勝負は<a href="/sanguo-battles" style={linkStyle}>三国時代 合戦マップ</a>で紹介しています。
+            三国それぞれの国力や人材の違いは<a href="/sanguo-comparison" style={linkStyle}><ruby>魏<rt>ぎ</rt></ruby>・<ruby>呉<rt>ご</rt></ruby>・<ruby>蜀<rt>しょく</rt></ruby>の違い</a>、ゲームのシナリオにもなる名勝負は<a href="/sanguo-battles" style={linkStyle}>三国時代 合戦マップ</a>で紹介しています。ゲームのイベントのどこまでが史実かは<a href="/sanguo-yanyi" style={linkStyle}><ruby>三国志演義<rt>さんごくしえんぎ</rt></ruby>と正史の違い</a>、『<ruby>演義<rt>えんぎ</rt></ruby>』のヒロイン<ruby>貂蝉<rt>ちょうせん</rt></ruby>は<a href="/four-beauties" style={linkStyle}>中国四大美女</a>のページで詳しく読めます。
           </p>
         </section>
 
@@ -552,6 +568,9 @@ export default function KoeiSangokushiPage() {
               </div>
             ))}
           </div>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
+            中国のメーカーが作った、<ruby>西遊記<rt>さいゆうき</rt></ruby>や<ruby>武侠<rt>ぶきょう</rt></ruby>の世界を舞台にしたゲームは<a href="/wuxia-games" style={linkStyle}>中国発の<ruby>武侠<rt>ぶきょう</rt></ruby>・神話ゲームと元ネタの歴史</a>で紹介しています。
+          </p>
           <AffiliateNote />
         </section>
 
@@ -577,7 +596,7 @@ export default function KoeiSangokushiPage() {
             ))}
           </div>
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
-            『<ruby>三国志演義<rt>さんごくしえんぎ</rt></ruby>』と正史の関係は<a href="/four-great-novels" style={linkStyle}>中国の四大名著とは</a>や<a href="/history-books" style={linkStyle}>中国の<ruby>歴史書<rt>れきししょ</rt></ruby></a>、三国志を書いた作家は<a href="/novelists" style={linkStyle}>中国史を題材にした日本人小説家一覧</a>で詳しく紹介しています。
+            『<ruby>三国志演義<rt>さんごくしえんぎ</rt></ruby>』と正史の関係は<a href="/four-great-novels" style={linkStyle}>中国の四大名著とは</a>や<a href="/history-books" style={linkStyle}>中国の<ruby>歴史書<rt>れきししょ</rt></ruby></a>、三国志を書いた作家は<a href="/novelists" style={linkStyle}>中国史を題材にした日本人小説家一覧</a>で詳しく紹介しています。<ruby>横山光輝<rt>よこやまみつてる</rt></ruby>『<ruby>三国志<rt>さんごくし</rt></ruby>』や『<ruby>蒼天航路<rt>そうてんこうろ</rt></ruby>』などの漫画は<a href="/history-manga" style={linkStyle}>中国史の歴史漫画おすすめ</a>、映画『レッドクリフ』は<a href="/history-movies" style={linkStyle}>中国歴史映画おすすめ</a>、三国志のドラマは<a href="/dramas" style={linkStyle}>中国時代劇ドラマ年表</a>で取り上げています。
           </p>
           <AffiliateNote />
         </section>
@@ -606,6 +625,7 @@ export default function KoeiSangokushiPage() {
             <NavButton href="/people/sanguo" variant="outline">三国の人物一覧を見る</NavButton>
             <NavButton href="/sanguo-battles" variant="outline">三国時代 合戦マップ</NavButton>
             <NavButton href="/sanguo-comparison" variant="outline"><ruby>魏<rt>ぎ</rt></ruby>・<ruby>呉<rt>ご</rt></ruby>・<ruby>蜀<rt>しょく</rt></ruby>の違い</NavButton>
+            <NavButton href="/sanguo-yanyi" variant="outline"><ruby>三国志演義<rt>さんごくしえんぎ</rt></ruby>と正史の違い</NavButton>
           </div>
         </section>
 

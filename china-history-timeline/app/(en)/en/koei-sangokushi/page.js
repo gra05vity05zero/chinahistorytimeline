@@ -7,7 +7,7 @@ import { FeaturePage, Section, Paras, DataTable, NoteCard, cardStyle, serif } fr
 
 const title = "Koei’s Romance of the Three Kingdoms Series: Every Game, the Latest Releases and Kou Shibusawa";
 const description =
-  "Koei Tecmo’s historical strategy series Romance of the Three Kingdoms (Sangokushi), from the 1985 original to Romance of the Three Kingdoms XIV and 8 Remake: the full list of games, the latest releases, ruler play versus officer play, its creator Kou Shibusawa (Yoichi Erikawa), and the real history behind the famous officers.";
+  "Koei Tecmo’s historical strategy series Romance of the Three Kingdoms (Sangokushi), from the 1985 original to Romance of the Three Kingdoms XIV and 8 Remake: the full list of games, the latest releases including the December 2026 announcement of Romance of the Three Kingdoms XV, ruler play versus officer play, its creator Kou Shibusawa (Yoichi Erikawa), and the real history behind the famous officers.";
 
 export const metadata = {
   title,
@@ -36,7 +36,7 @@ const HISTORY = [
   { period: "2000s", title: "Officer play and the single map",
     body: "VII (2000) introduced “all-officer play,” letting you play not only as a ruler but as a free officer or a vassal; VIII (2001) even portrayed marriage and raising children. IX (2003), by contrast, returned to ruler play, showing all of China on a single map with factions moving simultaneously in semi-real time, and 11 (2006) won acclaim for its 3D single map on which you place facilities. From then on, ruler-play and officer-play games tended to alternate." },
   { period: "2010s to today", title: "Toward the 30th and 40th anniversaries",
-    body: "12 (2012) featured online battles, and the 30th-anniversary 13 (2016) all-officer play centered on the bonds between officers. XIV (2020) won fans with its color-spreading single map and 1,000-plus officers, and in 2024 Romance of the Three Kingdoms 8 Remake was the series’ first full-scale remake. The series reached its 40th anniversary in 2025, with worldwide sales of more than 9.5 million." },
+    body: "12 (2012) featured online battles, and the 30th-anniversary 13 (2016) all-officer play centered on the bonds between officers. XIV (2020) won fans with its color-spreading single map and 1,000-plus officers, and in 2024 Romance of the Three Kingdoms 8 Remake was the series’ first full-scale remake. The series reached its 40th anniversary in 2025, with worldwide sales of more than 9.5 million. In December 2026 a new numbered game, Romance of the Three Kingdoms XV, was announced." },
 ];
 
 const SERIES = [
@@ -83,7 +83,8 @@ const SPINOFFS = [
 ];
 
 const FAQ = [
-  { q: "How many Romance of the Three Kingdoms games are there?", a: "There are fourteen numbered games, from the 1985 original to Romance of the Three Kingdoms XIV in 2020, plus the 2024 remake Romance of the Three Kingdoms 8 Remake. Most also have “Power Up Kit” editions with added content." },
+  { q: "How many Romance of the Three Kingdoms games are there?", a: "There are fourteen numbered games, from the 1985 original to Romance of the Three Kingdoms XIV in 2020, plus the 2024 remake Romance of the Three Kingdoms 8 Remake; a fifteenth, Romance of the Three Kingdoms XV, was announced in December 2026. Most also have “Power Up Kit” editions with added content." },
+  { q: "When will Romance of the Three Kingdoms XV be released?", a: "Romance of the Three Kingdoms XV was announced on December 12, 2026, but as of December 2026 no release date, platforms or price have been announced. Further news is expected on Koei Tecmo’s official site and the series’ official X account." },
   { q: "Which game should a beginner start with?", a: "Romance of the Three Kingdoms XIV or 8 Remake: both run on current hardware and have good tutorials. If you want to enjoy running a state, choose ruler-play XIV; if you want to become your favorite officer, officer-play 8 Remake." },
   { q: "Why is the Japanese title written 三國志 rather than 三国志?", a: "國 is the traditional form of the character 国 (“country”). Koei’s games have used the traditional form for their official title since the original, which also marks them off from the novel and the history." },
   { q: "Are the games historically accurate?", a: "Most of the characters and events are based on the Ming novel Romance of the Three Kingdoms. Great events such as the Battle of Red Cliffs are historical, but scenes such as Zhuge Liang summoning the wind are fiction. Recent games also draw on the official Records of the Three Kingdoms, so both the historical and the fictional faces of the era appear." },
@@ -101,10 +102,14 @@ export default function EnglishKoeiSangokushiPage() {
         { href: "/en/sanguo-battles", label: "Three Kingdoms battle map" },
         { href: "/en/sanguo-comparison", label: "Wei, Wu and Shu compared" },
         { href: "/en/musou", label: "Dynasty Warriors" },
+        { href: "/en/sanguo-yanyi", label: "The novel vs. history" },
       ]}
     >
       <Section title="The latest releases (2026)" id="latest">
-        <Paras items={["For the 40th anniversary, definitive editions of two popular games were released in 2026. As of October 2026, no new numbered title (XV) had been announced."]} />
+        <Paras items={["For the 40th anniversary, definitive editions of two popular games were released in 2026. Then on December 12, 2026, Koei Tecmo announced that a new numbered game, Romance of the Three Kingdoms XV, is in development."]} />
+        <div style={{ marginTop: 12 }}>
+          <NoteCard title="Romance of the Three Kingdoms XV — announced December 12, 2026">The making of Romance of the Three Kingdoms XV was officially announced on December 12, 2026, with a teaser movie released around the series’ 40th-anniversary concert. The movie looks back over the history of the series under the Japanese line “変化を制し、乱世を制す” (roughly, “master change, master the age of chaos”). It will be the first numbered game in about seven years, since XIV in 2020, but as of December 2026 its release date, platforms and gameplay have not been revealed.</NoteCard>
+        </div>
         <div className="flex flex-col gap-3" style={{ marginTop: 12 }}>
           {LATEST.map((l) => <NoteCard key={l.title} title={`${l.title} — ${l.date}`}>{l.body}</NoteCard>)}
         </div>
@@ -114,6 +119,9 @@ export default function EnglishKoeiSangokushiPage() {
         <div className="flex flex-col gap-3">
           {HISTORY.map((h) => <NoteCard key={h.title} title={`${h.title} (${h.period})`}>{h.body}</NoteCard>)}
         </div>
+        <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 12 }}>
+          The chaos of the late Eastern Han, where the games’ first scenarios begin, is explained in <Link href="/en/han-fall" style={{ color: COLORS.vermilion }}>Why did the Han dynasty fall?</Link>, and the road to reunification under the Jin in <Link href="/en/sanguo-fall" style={{ color: COLORS.vermilion }}>Why did the Three Kingdoms fall?</Link>.
+        </p>
       </Section>
 
       <Section title="Every game in the series" id="series">
@@ -142,7 +150,7 @@ export default function EnglishKoeiSangokushiPage() {
         <Paras items={[
           "Kou Shibusawa is the game-designer name of Yoichi Erikawa, founder of Koei Tecmo. Born in 1950 in Ashikaga, Tochigi, he graduated from Keio University and in 1978 founded Koei in Ashikaga as a wholesaler of dyes and industrial chemicals.",
           "The turning point came in 1980, when his wife Keiko Erikawa gave him a personal computer for his thirtieth birthday. He taught himself programming and in 1981 released his first game, Kawanakajima no Kassen. The hits Nobunaga’s Ambition (1983) and Sangokushi (1985) made Koei synonymous with historical simulation. On the business side Keiko supported the company alongside him and later served as its president.",
-          "He oversaw the Sangokushi series as producer for many years and is known as a devoted reader of Yokoyama Mitsuteru’s Three Kingdoms manga. After the 2009 merger with Tecmo he has led Koei Tecmo Holdings, and a concert marking 45 years of his creative work and the 40th anniversary of Sangokushi was planned for 2026.",
+          "He oversaw the Sangokushi series as producer for many years and is known as a devoted reader of Yokoyama Mitsuteru’s Three Kingdoms manga. After the 2009 merger with Tecmo he has led Koei Tecmo Holdings, and a concert marking 45 years of his creative work and the 40th anniversary of Sangokushi was held in December 2026, where the making of Romance of the Three Kingdoms XV was announced.",
         ]} />
       </Section>
 
@@ -171,7 +179,7 @@ export default function EnglishKoeiSangokushiPage() {
           })}
         </div>
         <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 12 }}>
-          The differences in strength and talent between the three kingdoms are covered in <Link href="/en/sanguo-comparison" style={{ color: COLORS.vermilion }}>Wei, Wu and Shu compared</Link>, and the great battles that become the games’ scenarios in <Link href="/en/sanguo-battles" style={{ color: COLORS.vermilion }}>the Three Kingdoms battle map</Link>.
+          The differences in strength and talent between the three kingdoms are covered in <Link href="/en/sanguo-comparison" style={{ color: COLORS.vermilion }}>Wei, Wu and Shu compared</Link>, and the great battles that become the games’ scenarios in <Link href="/en/sanguo-battles" style={{ color: COLORS.vermilion }}>the Three Kingdoms battle map</Link>. How much of the games’ events is history is covered in <Link href="/en/sanguo-yanyi" style={{ color: COLORS.vermilion }}>the novel versus the history</Link>, and the novel’s heroine Diaochan in <Link href="/en/four-beauties" style={{ color: COLORS.vermilion }}>the Four Beauties of ancient China</Link>.
         </p>
       </Section>
 
@@ -184,6 +192,9 @@ export default function EnglishKoeiSangokushiPage() {
             </NoteCard>
           ))}
         </div>
+        <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 12 }}>
+          Games from Chinese studios set in the worlds of Journey to the West and wuxia are covered in <Link href="/en/wuxia-games" style={{ color: COLORS.vermilion }}>Chinese wuxia and mythology games</Link>.
+        </p>
       </Section>
 
       <Section title="What to read after the games" id="books">
@@ -191,7 +202,7 @@ export default function EnglishKoeiSangokushiPage() {
           "Once the games have taught you the officers’ names, meeting them in fiction and history makes the next playthrough all the richer. In English, the novel Romance of the Three Kingdoms is available in full translations such as Moss Roberts’s; the official Records of the Three Kingdoms is the source of the games’ officer biographies. In Japan, Yoshikawa Eiji’s novel and Yokoyama Mitsuteru’s 60-volume manga shaped the popular image of the era.",
         ]} />
         <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 12 }}>
-          The relationship between the novel and the official history is explained in <Link href="/en/four-great-novels" style={{ color: COLORS.vermilion }}>The Four Great Classical Novels</Link> and <Link href="/en/history-books" style={{ color: COLORS.vermilion }}>The Great Histories of China</Link>, and Japanese writers of the Three Kingdoms in <Link href="/en/novelists" style={{ color: COLORS.vermilion }}>Japanese novelists of Chinese history</Link>.
+          The relationship between the novel and the official history is explained in <Link href="/en/four-great-novels" style={{ color: COLORS.vermilion }}>The Four Great Classical Novels</Link> and <Link href="/en/history-books" style={{ color: COLORS.vermilion }}>The Great Histories of China</Link>, and Japanese writers of the Three Kingdoms in <Link href="/en/novelists" style={{ color: COLORS.vermilion }}>Japanese novelists of Chinese history</Link>. For the film Red Cliff and other screen versions, see <Link href="/en/history-movies" style={{ color: COLORS.vermilion }}>the best movies about Chinese history</Link> and <Link href="/en/dramas" style={{ color: COLORS.vermilion }}>the Chinese historical drama timeline</Link>.
         </p>
       </Section>
 

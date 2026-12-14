@@ -37,7 +37,7 @@ export const ARTICLE_META = {
   "/japan-china-timeline": { publishedAt: "2026-09-06", updatedAt: "2026-09-06", eraIds: [] },
   "/keju": { publishedAt: "2026-11-01", updatedAt: "2026-11-01", eraIds: [] },
   "/kingdom": { publishedAt: "2026-10-26", updatedAt: "2026-10-26", eraIds: ["zhanguo"] },
-  "/koei-sangokushi": { publishedAt: "2026-10-23", updatedAt: "2026-10-23", eraIds: [] },
+  "/koei-sangokushi": { publishedAt: "2026-10-23", updatedAt: "2026-12-14", eraIds: [] },
   "/kusuriya": { publishedAt: "2026-11-07", updatedAt: "2026-11-07", eraIds: [] },
   "/ming-fall": { publishedAt: "2026-11-27", updatedAt: "2026-11-27", eraIds: ["ming"] },
   "/mnemonics": { publishedAt: "2026-09-06", updatedAt: "2026-09-06", eraIds: [] },
