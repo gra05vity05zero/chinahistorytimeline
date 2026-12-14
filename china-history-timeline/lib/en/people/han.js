@@ -332,4 +332,14 @@ export default {
       "Blocked on his way to join Yuan Shao, he dies of illness",
     ],
   },
+  "easternhan/盧植": {
+    bio: "Lu Zhi, courtesy name Zigan, came from Zhuo County in Zhuo Commandery (present-day Zhuozhou, Hebei). He is said to have been tall with a booming voice. As a young man he studied under the great scholar Ma Rong, sharing a teacher with Zheng Xuan, later the foremost classicist of the age. Singing girls performed at Ma Rong’s banquets, but Lu Zhi reportedly went years without once glancing their way. He later taught in his home district, and among his students were Liu Bei and Gongsun Zan. In 175 he was made governor of Jiujiang to put down a rebellion there, showing that the scholar also had a talent for war.\n\nWhen the Yellow Turban Rebellion broke out in 184, Lu Zhi led the main northern army as General of the Northern Gentlemen of the Household, defeated Zhang Jue’s forces again and again and drove them into Guangzong. But he refused to bribe the eunuch Zuo Feng, who came to inspect the front, and Zuo reported that Lu Zhi was sitting outside the city without attacking. Lu Zhi was carted back to the capital in a prisoner’s cage and convicted. After Huangfu Song, who replaced him, crushed the rebellion, Huangfu told the court that much of the credit belonged to Lu Zhi, and Lu was restored to office as a Master of Writing.\n\nIn 189, when Dong Zhuo, newly arrived in the capital, asked the officials to approve his plan to depose the young emperor and enthrone Emperor Xian, Lu Zhi was the only one who openly objected. Dong Zhuo wanted to kill him, but Cai Yong and others interceded and Lu was merely dismissed. To escape pursuit he hid in the mountains of Shanggu, where he died in 192. Cao Cao later praised him as a model for Confucian scholars and a pillar of the state. In Romance of the Three Kingdoms he appears at the very start of the story as Liu Bei’s teacher.",
+    life: [
+      "Birth date unknown; born in Zhuo Commandery, he studies under Ma Rong",
+      "Appointed governor of Jiujiang to put down a rebellion",
+      "Corners Zhang Jue at Guangzong in the Yellow Turban Rebellion but is recalled after a eunuch slanders him",
+      "Alone opposes Dong Zhuo’s deposition of the emperor and is dismissed",
+      "Dies while living in hiding in Shanggu",
+    ],
+  },
 };

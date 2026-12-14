@@ -429,4 +429,25 @@ export default {
       "Brings down Deng Ai and rebels at Chengdu with Jiang Wei, but is killed",
     ],
   },
+  "sanguo/賈詡": {
+    bio: "Jia Xu, courtesy name Wenhe, came from Wuwei Commandery in Liang Province. He attracted little notice as a young man, though one observer said he had a rare genius like that of Zhang Liang and Chen Ping. He first served in Dong Zhuo’s army. When Dong Zhuo was killed in 192, Dong’s officers Li Jue and Guo Si were ready to disband their troops and flee, but Jia Xu told them that if they ran, any petty official could arrest them, and that they would do better to march on Chang’an. They retook the city. Later historians have sometimes blamed this advice for the long chaos that followed.\n\nJia Xu then became adviser to Zhang Xiu. In 197 Zhang Xiu, who had surrendered to Cao Cao, rose against him at Wancheng, and Cao Cao fled after losing his eldest son Cao Ang and his bodyguard Dian Wei. In 199, when both Yuan Shao and Cao Cao invited Zhang Xiu to join them, Jia Xu argued that the mighty Yuan Shao would not value them while the weaker Cao Cao certainly would, and persuaded Zhang Xiu to surrender to his old enemy. Cao Cao welcomed them warmly. At the Battle of Tong Pass in 211, Jia Xu proposed the ruse of sending Han Sui a letter that looked as though it had been altered, making Ma Chao suspect him, and the alliance of Ma Chao and Han Sui fell apart.\n\nWhen Cao Cao could not decide whether Cao Pi or Cao Zhi should succeed him, Jia Xu sat in silence. Asked why, he said he had been thinking of Yuan Shao and Liu Biao and their sons — two men who had passed over their eldest sons and ruined their houses. With that remark, it is said, Cao Cao settled on Cao Pi. When Cao Pi became emperor of Wei in 220 he made Jia Xu Grand Commandant, and Jia died in 223 at the age of seventy-seven. Having changed masters several times and still lived out his natural span, he ranks among the foremost strategists of the Three Kingdoms.",
+    life: [
+      "Born in Wuwei Commandery, Liang Province",
+      "After Dong Zhuo’s death, urges Li Jue and Guo Si to attack Chang’an",
+      "As Zhang Xiu’s adviser, defeats Cao Cao at Wancheng",
+      "Persuades Zhang Xiu to surrender to Cao Cao, and both enter his service",
+      "Proposes the ruse that splits Ma Chao and Han Sui at the Battle of Tong Pass",
+      "Cao Pi becomes emperor of Wei and appoints him Grand Commandant",
+      "Dies at the age of seventy-seven",
+    ],
+  },
+  "sanguo/甘寧": {
+    bio: "Gan Ning, courtesy name Xingba, came from Linjiang in Ba Commandery, Yi Province. As a young man he loved the life of a knight-errant, leading a band of rowdy youths armed with bows and crossbows and wearing bells at his waist, so that people knew Gan Ning was coming as soon as they heard the jingling. He was so flamboyant that he moored his boats with brocade and cut it away when he left. Later he mended his ways and took up reading, then went with his followers to Liu Biao in Jing Province, who gave him no important post, and was coldly treated as well by Huang Zu in Jiangxia.\n\nGan Ning finally joined Sun Quan and, recommended by Zhou Yu and Lü Meng, rose quickly. He urged Sun Quan to destroy Huang Zu and advance into Jing Province, and in 208 Huang Zu was defeated. After the Battle of Red Cliffs that same year, when Zhou Yu attacked Nan Commandery, held by Cao Ren, Gan Ning seized the city of Yiling with a small force and held it calmly even when surrounded by a large army. In 214 he climbed the walls of Wancheng himself to be the first man in, and in 215, when Zhang Liao launched his surprise attack at Hefei, Gan Ning fought desperately alongside Lü Meng and others to protect Sun Quan.\n\nFacing Cao Cao’s great army at Ruxu, he led some hundred picked men in a night raid on the enemy camp and returned without losing one of them. Sun Quan is said to have rejoiced that Cao Cao had Zhang Liao, but he had Xingba, so they were evenly matched. Gan Ning was violent and sometimes killed men, but he was generous and cared for his troops, who fought for him without regard for their lives. The year of his death is not known for certain.",
+    life: [
+      "Birth date unknown; born in Linjiang, Ba Commandery, he leads a band of rowdy youths who wear bells",
+      "Joins Sun Quan and takes part in the campaign against Huang Zu; after Red Cliffs he holds Yiling",
+      "Is the first over the walls in the attack on Wancheng",
+      "Protects Sun Quan from Zhang Liao’s surprise attack at the Battle of Hefei",
+    ],
+  },
 };

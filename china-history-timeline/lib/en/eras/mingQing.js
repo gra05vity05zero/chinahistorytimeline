@@ -47,6 +47,7 @@ export default {
         heritage: [
           ["Tumu Fortress Site", "An old battlefield in Huailai County, Hebei, known as the scene of the Tumu Crisis, where Emperor Yingzong was captured by the Oirats."],
           ["Emperor Yingzong (Zhengtong Emperor)", "Sixth Ming emperor. At the urging of the eunuch Wang Zhen he campaigned against the Oirats and was routed and captured at Tumu; after his return he regained the throne as the Tianshun Emperor."],
+          ["Yu Qian", "A Ming official. When Emperor Yingzong was captured by the Oirats in the Tumu Crisis, Yu Qian, as Minister of War, rejected calls to move the capital, enthroned the Jingtai Emperor and successfully defended Beijing. He was executed after Yingzong regained the throne."],
         ],
       },
       "ming--5": {
@@ -55,6 +56,7 @@ export default {
           "Toyotomi Hideyoshi, having unified Japan, invaded Korea with the aim of conquering Ming China (the Bunroku campaign, known in Korea as the Imjin War), and the Joseon court appealed for help to the Ming, its suzerain. Bound by the tributary relationship, the Ming sent a great army, and fighting between Japanese and Ming forces seesawed, as in the battle to retake Pyongyang. Peace talks were attempted but broke down over terms, and in 1597 the Japanese invaded again (the Keichō campaign); the Korean navy under Yi Sun-sin famously threatened Japanese supply lines using “turtle ships.” After Hideyoshi’s death in 1598 the Japanese withdrew and the war ended, but the roughly seven years of campaigning severely strained the Ming treasury and gave the Jurchen (the later Later Jin and Qing) room to build their strength in the northeast — regarded as one cause of the Ming decline.",
         heritage: [
           ["Wanli Emperor (Zhu Yijun)", "Fourteenth Ming emperor. Early in his reign Zhang Juzheng’s reforms restored the finances, but once he ruled in person he neglected government for years. The “Three Great Campaigns of Wanli,” including the aid sent against Toyotomi Hideyoshi’s invasions of Korea, drained the treasury, and he is often blamed for setting the Ming on the road to decline."],
+          ["Zhang Juzheng", "A Ming statesman who, as senior grand secretary, ran the government for ten years under the young Wanli Emperor. He restored state finances through strict evaluation of officials, a nationwide land survey and the empire-wide adoption of the Single Whip tax. After his death his family’s property was confiscated."],
         ],
       },
       "ming--6": {
@@ -82,6 +84,7 @@ export default {
         heritage: [
           ["Shanhai Pass", "A strategic pass at the eastern end of the Great Wall, known as the place where Wu Sangui let in the Qing army, beginning Qing rule over China."],
           ["Wu Sangui", "General of the late Ming and early Qing. Guarding Shanhai Pass when Li Zicheng took Beijing, he went over to the Qing, opened the pass and defeated Li Zicheng together with the Qing army. He later became prince of Yunnan, but rose against the Qing in the Revolt of the Three Feudatories."],
+          ["Nurhaci (Taizu of Qing)", "Leader of the Jurchens (Manchus) and founder of the Qing line. He united the Jianzhou Jurchens, created the Eight Banners and founded the Later Jin in 1616. He crushed a large Ming army at Sarhū but died in the year he was defeated at Ningyuan."],
         ],
       },
       "qing--1": {
@@ -95,6 +98,7 @@ export default {
           ["Empress Xiaoxianchun (Fuca clan)", "First empress of the Qianlong Emperor of the Qing. From the great Fuca clan, she was deeply loved by the emperor for her frugal, modest character. She lost two sons in succession and died suddenly at thirty-six. She is the model for Empress Fuca in the drama Story of Yanxi Palace."],
           ["Step Empress (Ula-Nara clan)", "Second empress of the Qianlong Emperor of the Qing. She became empress after Empress Fuca’s death, but on the southern tour of 1765 she cut off her own hair, enraged the emperor and was effectively deposed. She is the model for Ruyi, the heroine of the drama Ruyi’s Royal Love in the Palace."],
           ["Consort Ling (Empress Xiaoyichun)", "Consort of the Qianlong Emperor of the Qing and mother of the Jiaqing Emperor. From a family of palace bondservants, she rose from Concubine Ling to Consort Ling and Noble Consort Ling, and after the Step Empress’s fall ran the harem as Imperial Noble Consort. She was made empress posthumously. She is the model for Wei Yingluo, the heroine of the drama Story of Yanxi Palace."],
+          ["Yongzheng Emperor", "Fifth emperor of the Qing and fourth son of the Kangxi Emperor. Through the secret designation of the heir, confidential palace memorials and the Grand Council he strengthened imperial power, and by restoring state finances he prepared the prosperity of his son the Qianlong Emperor."],
         ],
       },
       "qing--2": {
@@ -130,6 +134,7 @@ export default {
           "Spreading from Shandong, the Boxers (Yihetuan), under the slogan “Support the Qing, destroy the foreign,” attacked churches, foreign missionaries, railways and telegraphs in an anti-foreign movement. The Qing conservatives, especially Empress Dowager Cixi who held real power, at first tried to suppress them but gradually turned to exploiting their momentum, and in 1900 took the extraordinary step of formally declaring war on the foreign powers. Eight nations — Japan, Britain, the United States, France, Germany, Russia, Italy and Austria-Hungary — formed an allied army and occupied Tianjin and Beijing; the foreign legations in Beijing were besieged for nearly two months (the siege known as “55 Days at Peking”), and Cixi and the Guangxu Emperor fled Beijing for Xi’an. The Boxer Protocol of 1901 imposed an astronomical indemnity and the right to station foreign troops in Beijing, decisively destroying the Qing court’s international standing and capacity to govern.",
         heritage: [
           ["Empress Dowager Cixi", "Consort of the Xianfeng Emperor and mother of the Tongzhi Emperor. She held real power over the Qing for nearly half a century and, in the Boxer crisis, declared war on the powers, leading to the occupation of Beijing."],
+          ["Guangxu Emperor", "Eleventh emperor of the Qing. He came to the throne at four, with his aunt Empress Dowager Cixi holding real power. After the defeat in the First Sino-Japanese War he launched the Hundred Days’ Reform with Kang Youwei, but Cixi’s coup left him confined until his death."],
         ],
       },
       "qing--6": {

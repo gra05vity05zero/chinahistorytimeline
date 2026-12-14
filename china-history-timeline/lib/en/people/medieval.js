@@ -479,4 +479,50 @@ export default {
       "Cornered at Langhu Valley near Mount Tai, he dies",
     ],
   },
+  "westernjin/司馬衷": {
+    bio: "Sima Zhong was the second son of Sima Yan (Emperor Wu), founder of the Western Jin, and was named crown prince at the age of eight because his elder brother had died young. From childhood, however, he was thought unable to make political judgments, and some high ministers urged that he be set aside. It is said that when Sima Yan sent him state papers as a test, his consort Jia Nanfeng had someone else write the answers and got him through. He took the throne when his father died in 290, but real power lay with Yang Jun, father of the empress dowager.\n\nIn 291 Empress Jia Nanfeng used imperial princes to kill Yang Jun and began running the government herself. In 300 she was killed by Sima Lun, Prince of Zhao, who in 301 forced Emperor Hui to abdicate and took the throne himself. Other princes raised troops and overthrew Sima Lun, and the emperor was restored after a few months, but the princes went on fighting as though over a prize, each trying to hold the emperor. This was the War of the Eight Princes. At the Battle of Dangyin in 304 the emperor himself was struck in the face by an arrow amid his routed army, and the palace attendant Ji Shao shielded him with his own body and was cut down before his eyes. When someone later tried to wash the bloodstained robe, the emperor reportedly said: “This is Attendant Ji’s blood. Do not wash it away.”\n\nThe story that, on hearing that people were starving for lack of grain, he asked why they did not eat meat porridge comes from the History of Jin and has made him a byword for an incompetent ruler. Under Sima Yue, Prince of Donghai, the last prince to seize power, the emperor died suddenly in the eleventh month of the first year of Guangxi (January 307 in the Western calendar); some say he was poisoned. Years without an emperor able to govern prolonged the princes’ civil war and helped leave the Western Jin unable to hold back the northern peoples who would bring it down.",
+    life: [
+      "Born the second son of Sima Yan",
+      "Named crown prince at the age of eight",
+      "Takes the throne on the death of his father Sima Yan",
+      "Empress Jia Nanfeng kills Yang Jun and seizes power; the War of the Eight Princes begins",
+      "Sima Lun, Prince of Zhao, usurps the throne, but he is restored within a few months",
+      "Struck in the face by an arrow at the Battle of Dangyin; Ji Shao dies shielding him",
+      "Dies suddenly in the eleventh month of the first year of Guangxi (January 307); some say he was poisoned",
+    ],
+  },
+  "westernjin/劉曜": {
+    bio: "Liu Yao, courtesy name Yongming, came from the Xiongnu royal house and was a young kinsman of Liu Yuan, founder of the state of Han (later called Former Zhao). He lost his father as a child and was raised by Liu Yuan. He had extraordinary size and strength and is said to have shot an arrow through an iron plate an inch thick. He also loved books from youth and liked to compare himself to Yue Yi and Xiao He.\n\nAfter Liu Yuan declared independence in 304, Liu Yao fought the Western Jin as one of his leading generals. In 311, together with Wang Mi and Shi Le, he captured the capital Luoyang and took Emperor Huai prisoner — the Disaster of Yongjia. The palaces were burned and many officials and townspeople are said to have been killed. The remnants of the Western Jin then set up Emperor Min in Chang’an and fought on, but in 316 Liu Yao besieged Chang’an, and the emperor, his food exhausted, surrendered. With that the Western Jin came to an end.\n\nIn 318, when Jin Zhun rebelled at the Han court and slaughtered the imperial family, Liu Yao marched in, crushed the revolt and made himself emperor. In 319 he moved the capital to Chang’an and renamed the state Zhao — the Former Zhao. In the same year Shi Le, who had grown powerful in the east, declared his own state of Zhao (Later Zhao), and the two fought for mastery of North China. In 328 Liu Yao met Shi Le in a decisive battle at Luoyang; having drunk heavily before the fighting, he fell from his horse and was captured, and in 329 he was put to death. The Former Zhao soon fell as well.",
+    life: [
+      "Birth date unknown; born into Liu Yuan’s clan and raised by Liu Yuan",
+      "Captures Luoyang and Emperor Huai in the Disaster of Yongjia",
+      "Forces Chang’an to surrender and captures Emperor Min, ending the Western Jin",
+      "Crushes Jin Zhun’s revolt and becomes emperor",
+      "Moves the capital to Chang’an and renames the state Zhao (Former Zhao)",
+      "Defeated and captured by Shi Le at the Battle of Luoyang",
+      "Put to death by Shi Le",
+    ],
+  },
+  "wudai/李克用": {
+    bio: "Li Keyong was born into the chiefly family of the Shatuo, a Turkic nomadic people. His father Zhuye Chixin was granted the name Li Guochang for helping the Tang suppress a rebellion, so the clan bore Li, the surname of the Tang imperial house. Because one of his eyes was small, Li Keyong was called the “One-Eyed Dragon”; he went to war at fifteen and was also known as the “Flying Tiger Cub.” His cavalry, all dressed in black, were feared as the “Crow Army.”\n\nWhen Huang Chao occupied Chang’an in 880, the Tang court summoned Li Keyong from the north. In 883 he defeated Huang Chao’s army and retook Chang’an, and was rewarded with the post of military governor of Hedong, based at Taiyuan. In 884, while pursuing the remnants of Huang Chao’s forces, he stopped at Bianzhou, where Zhu Quanzhong entertained him with a banquet at the Shangyuan post station and then attacked him in the night. Li Keyong escaped over the city wall with the help of a thunderstorm, and from then on the two men were mortal enemies.\n\nMade Prince of Jin in 895, Li Keyong fought Zhu Quanzhong across North China for the rest of his life. Even after Zhu ended the Tang in 907 and founded the Later Liang, Li refused to recognize it and kept using the Tang reign title. Before he died of illness in 908, he is said to have handed his son Li Cunxu three arrows and charged him to take revenge on three enemies: Liu Rengong, Abaoji of the Khitans, who had broken his word, and Zhu Quanzhong. Li Cunxu did so, destroying the Later Liang in 923 and founding the Later Tang, which honored Li Keyong as its Grand Progenitor.",
+    life: [
+      "Born the son of the Shatuo chief Li Guochang",
+      "Defeats Huang Chao’s army, retakes Chang’an and becomes military governor of Hedong",
+      "Attacked by Zhu Quanzhong at the Shangyuan post station in Bianzhou; the two become mortal enemies",
+      "Made Prince of Jin",
+      "Zhu Quanzhong ends the Tang, but Li refuses to recognize him and keeps the Tang reign title",
+      "Dies of illness after entrusting three arrows to his son Li Cunxu",
+    ],
+  },
+  "wudai/馮道": {
+    bio: "Feng Dao, courtesy name Kedao, came from Jingcheng in Yingzhou (in present-day Hebei). He liked to live simply; even in camp on campaign he is said to have lived in a thatched hut and slept on straw. He first served Liu Shouguang of Youzhou, then became a secretary to Li Cunxu, Prince of Jin. After Li Cunxu founded the Later Tang, Feng Dao became chief minister in 927 under the next emperor, Mingzong.\n\nMingzong’s reign was one of the calmer periods of the Five Dynasties, and Feng Dao is said to have admonished the emperor by reciting poems about the hardships of farmers. In 932 he asked that the Confucian classics — the Nine Classics on which learning was based — be printed from woodblocks as a state project. The work went on through changes of dynasty and was completed in 953. It helped printed books spread widely and laid a foundation for the publishing culture of the Song and later.\n\nAs his masters changed one after another — the Later Jin, the Khitan emperor Yelü Deguang who briefly occupied the Central Plain, the Later Han and the Later Zhou — Feng Dao kept his high rank, serving eleven emperors of five dynasties. When the Khitan emperor asked how the people of China could be saved, Feng is said to have replied that not even the Buddha could save them now, only His Majesty could, and so softened the slaughter. In old age he called himself the “Old Man of Everlasting Joy” and proudly wrote out his career. In 954 he argued against Chai Rong’s plan to lead an army in person against the Northern Han, was overruled, and died soon after at seventy-three. The Northern Song historians Ouyang Xiu and Sima Guang condemned him as unprincipled for changing masters again and again, but others have since reassessed him as a statesman who tried to protect the people in a time of chaos.",
+    life: [
+      "Born in Jingcheng, Yingzhou",
+      "Becomes chief minister under Emperor Mingzong of the Later Tang",
+      "Proposes printing the Nine Confucian Classics from woodblocks",
+      "Serves Yelü Deguang, the Khitan emperor who occupies the Central Plain",
+      "The woodblock printing of the Nine Classics is completed",
+      "Argues against Chai Rong’s personal campaign, is overruled, and dies soon after",
+    ],
+  },
 };

@@ -16,6 +16,8 @@ export default {
           "Li Cunxu, son of Li Keyong, Prince of Jin, expanded his power carrying his father’s dying wish — the vow to destroy his enemies entrusted to three arrows — and in 923 finally destroyed the Later Liang, taking the throne himself (as Emperor Zhuangzong) and naming his dynasty Tang (Later Tang). The Later Tang went on to annex Former Shu, building the largest territory of any of the Five Dynasties. But Zhuangzong loved theater and music so much that he is said to have performed on stage himself under the name “Li Tianxia,” neglecting government, and with favorites and eunuchs running wild, discontent grew at court. In 926 he was killed in a mutiny of the palace guard (the Xingjiao Gate Incident) and his adoptive brother Li Siyuan (Emperor Mingzong) took the throne — for all its size, the Later Tang remained unstable throughout.",
         heritage: [
           ["Li Cunxu (Emperor Zhuangzong of Later Tang)", "Founder of the Later Tang. He destroyed the Later Liang and built the largest realm of the Five Dynasties, but neglected government for the performing arts and was killed in a palace-guard mutiny after only a few years on the throne."],
+          ["Li Keyong", "A Shatuo Turkic general of the late Tang, nicknamed the “One-Eyed Dragon” because one of his eyes was small. He retook Chang’an from Huang Chao, became Prince of Jin and fought Zhu Quanzhong for decades. His son Li Cunxu founded the Later Tang."],
+          ["Feng Dao", "A statesman of the Five Dynasties who held high office, often as chief minister, under the Later Tang, the Later Jin, the Khitan Liao, the Later Han and the Later Zhou. He is also known for sponsoring the woodblock printing of the Confucian classics."],
         ],
       },
       "wudai--2": {
@@ -97,6 +99,7 @@ export default {
           "When the Liao emperor Shengzong and his mother Empress Dowager Xiao personally led a great army south to the river opposite Chanzhou (present-day Puyang, Henan), close to the Song capital Kaifeng, panic spread at the Song court, with some even urging that the capital be moved to escape. But the chancellor Kou Zhun strongly urged Emperor Zhenzong to take the field himself, and when Zhenzong appeared on the walls of Chanzhou, Song morale soared; the Liao general Xiao Talin was shot dead beneath the walls, and the situation tipped slightly in the Song’s favor. The two states then made peace: Song and Liao became “brother states” on equal terms, and the border was fixed as it stood, with the Song sending Liao 100,000 taels of silver and 200,000 bolts of silk every year as “annual gifts” (the Treaty of Chanyuan). Sometimes called humiliating, the treaty in fact bought some 120 years of peace and lively trade for a relatively small economic burden, and is sometimes praised as a precedent of pragmatic diplomacy.",
         heritage: [
           ["Kou Zhun", "Northern Song chancellor who, during the Liao invasion, strongly urged Emperor Zhenzong to take the field, bringing about the Treaty of Chanyuan and laying the foundation for some 120 years of peace between Song and Liao."],
+          ["Bao Zheng", "An official of the Northern Song known for refusing all bribes and favors, who made his name as prefect of Kaifeng. Called “Bao Qingtian” (Bao the Clear Sky), he lives on in plays and TV dramas as the model of an upright judge."],
         ],
       },
       "northernsong--3": {
@@ -107,6 +110,7 @@ export default {
           ["Wang Anshi", "Northern Song statesman and man of letters. Appointed by Shenzong, he led the sweeping New Policies to enrich the state and strengthen the army, provoking bitter factional strife over their merits."],
           ["Sima Guang", "Leader of the conservative faction opposed to the New Policies; a statesman also famous as the historian who compiled the chronological history Zizhi Tongjian."],
           ["Su Shi (Su Dongpo)", "The great Northern Song poet, essayist and calligrapher. Opposing Wang Anshi’s New Policies, he was sent to the provinces and later exiled for criticizing the court in his poems, yet in exile at Huangzhou he wrote masterpieces such as the Ode on the Red Cliff. His name also lives on in the dish Dongpo pork."],
+          ["Fan Zhongyan", "A statesman and writer of the Northern Song. He strengthened the northwestern defenses against the Western Xia and, as Assisting Civil Councilor, led the Qingli Reforms. He is remembered for the line “be the first to worry about the world’s troubles and the last to enjoy its pleasures.”"],
         ],
       },
       "northernsong--4": {

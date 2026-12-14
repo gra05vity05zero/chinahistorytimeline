@@ -347,4 +347,27 @@ export default {
       "Captured by government forces under Tong Guan and executed at Kaifeng",
     ],
   },
+  "northernsong/包拯": {
+    bio: "Bao Zheng, courtesy name Xiren, came from Hefei in Luzhou (present-day Hefei, Anhui). He passed the jinshi examination in 1027 but would not leave his aging parents, declining office to care for them. Only after they had died and he had completed the mourning period did he take up a post, about ten years after passing the examination.\n\nAs prefect of Duanzhou, famous for its inkstones, he ended his predecessors’ practice of collecting many times the required number of inkstones under the pretext of tribute and took only the set quota. When his term ended, he is said to have left without taking a single inkstone for himself. Back at court as a censor, he impeached imperial relatives and powerful officials without hesitation and spoke bluntly even to the emperor.\n\nIn 1056 Bao Zheng became acting prefect of the capital, Kaifeng. Until then, people bringing lawsuits had to hand their petitions to clerks at the gate, which invited corruption; Bao opened the main gate so that plaintiffs could state their cases to him directly. People sang that “connections will get you nowhere — there is Old Bao, King of Hell,” and it was said that his smile was rarer than the Yellow River running clear. He was promoted to Vice Commissioner of the Bureau of Military Affairs in 1061 and died in 1062, receiving the posthumous name Xiaosu. He left a family rule that any descendant guilty of corruption was not to be buried in the family graveyard. In later ages he became “Bao Qingtian,” hero of storytelling, Peking opera and fiction, and the black-faced judge with a crescent moon on his brow remains a familiar figure in TV dramas today.",
+    life: [
+      "Born in Hefei, Luzhou",
+      "Passes the jinshi examination but declines office to care for his parents",
+      "Around this time becomes prefect of Duanzhou and is known for his integrity",
+      "Becomes acting prefect of the capital, Kaifeng",
+      "Appointed Vice Commissioner of the Bureau of Military Affairs",
+      "Dies and receives the posthumous name Xiaosu",
+    ],
+  },
+  "northernsong/范仲淹": {
+    bio: "Fan Zhongyan, courtesy name Xiwen, came from Wu County in Suzhou. His father died when he was two, and because his mother remarried he grew up for a time under the surname Zhu. On learning the truth about his birth, he left his mother’s home to study in temples and academies, living in such poverty that he is said to have splashed cold water on his face to stay awake in winter and eaten congealed porridge cut into portions. He passed the jinshi examination in 1015 and later returned to his original surname, Fan.\n\nAs an official, Fan Zhongyan was demoted several times for his outspoken criticism, and each time his reputation grew. After Li Yuanhao founded the Western Xia in 1038 and went to war with the Song, Fan was given charge of the defense of Shaanxi in 1040, where he built forts, strengthened the frontier and reformed the training of troops. The Western Xia are said to have feared that “Old Fan has tens of thousands of soldiers in his breast.”\n\nIn 1043 Emperor Renzong recalled him as Assisting Civil Councilor, and he submitted a ten-point reform program that included changing how officials were selected, weeding out incompetent officials and promoting agriculture. These were the Qingli Reforms, seen as forerunners of Wang Anshi’s later New Policies. Fierce opposition from officials with vested interests drove him from the capital in 1045, and the reforms ended after little more than a year. In his Memorial to Yueyang Tower, written in 1046, the line “be the first to worry about the world’s troubles and the last to enjoy its pleasures” is still well known, and it gave its name to the Kōrakuen gardens in Tokyo. He died in 1052 and received the posthumous name Wenzheng.",
+    life: [
+      "Born in Wu County, Suzhou; his father dies when he is two",
+      "Passes the jinshi examination",
+      "Is given charge of the defense of Shaanxi in the war with the Western Xia",
+      "Becomes Assisting Civil Councilor and launches the Qingli Reforms",
+      "Leaves the capital under attack from his opponents, and the reforms end",
+      "Writes the Memorial to Yueyang Tower",
+      "Dies and receives the posthumous name Wenzheng",
+    ],
+  },
 };

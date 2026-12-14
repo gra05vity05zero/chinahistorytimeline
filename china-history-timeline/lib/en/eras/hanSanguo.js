@@ -51,6 +51,7 @@ export default {
           ["Diaochan", "A beauty in the Romance of the Three Kingdoms and one of the Four Beauties of China (“the one who outshone the moon”). As Wang Yun’s adopted daughter she set Dong Zhuo and Lü Bu against each other and brought about Dong Zhuo’s death. Her name does not appear in the official histories, and she is considered fictional."],
           ["Sun Jian", "General of the late Eastern Han and father of Sun Ce and Sun Quan. Famed for his courage against the Yellow Turbans and in the coalition against Dong Zhuo, he defeated Dong Zhuo’s troops and was among the first to enter Luoyang. He was killed while attacking Liu Biao, but his forces passed to his sons and became the foundation of Wu."],
           ["Yuan Shu", "Warlord of the late Eastern Han from the eminent Yuan clan. Rivaling Yuan Shao, he expanded his power from Nanyang and Shouchun and in 197 declared himself emperor. Extravagance and misrule cost him his support; defeated by Cao Cao and Lü Bu, he died of illness."],
+          ["Lu Zhi", "A scholar and general of the late Eastern Han, remembered as the teacher of Liu Bei and Gongsun Zan. In the Yellow Turban Rebellion he cornered Zhang Jue but was recalled after a eunuch slandered him. Later he alone opposed Dong Zhuo’s deposition of the emperor."],
         ],
       },
     },
@@ -72,6 +73,7 @@ export default {
           ["Lu Su", "Senior Wu minister and strategist who early on envisioned a three-way division of the realm and pursued the alliance with Liu Bei that paved the way to victory at Red Cliffs."],
           ["Red Cliffs Battlefield Site", "The traditional site of the battle in Hubei, with inscriptions carved into the cliff; now developed as a tourist site."],
           ["Liu Biao", "Governor of Jing Province in the late Eastern Han. While war raged in the north, he kept Jing Province stable for some twenty years and welcomed scholars and refugees. He took in Liu Bei after Cao Cao drove him out, but died in 208, and his son and successor Liu Cong surrendered to Cao Cao."],
+          ["Gan Ning", "A general of Wu. As a young man he led a gang that roamed the Yangtze to the sound of bells. Serving Sun Quan, he urged the campaign against Huang Zu and guarded Sun Quan at the Battle of Hefei. He is famous for raiding Cao Cao’s camp at night with only a hundred riders."],
         ],
       },
       "sanguo--1": {
@@ -89,6 +91,7 @@ export default {
           ["Dian Wei", "Cao Cao’s bodyguard commander, a warrior of enormous strength. Wielding a heavy pair of halberds, he was likened to the ancient strongman Elai. When Zhang Xiu rebelled at Wancheng in 197, he held the gate to let Cao Cao escape and died fighting."],
           ["Xu Chu", "Cao Cao’s bodyguard, a general of great strength. Leading the guard after Dian Wei’s death, he foiled a plot to assassinate Cao Cao and shielded him from a hail of arrows from Ma Chao’s army at the Battle of Tong Pass. Loyal and taciturn, he was nicknamed the “Mad Tiger.”"],
           ["Xiahou Yuan", "General who served Cao Cao from his first campaigns, a kinsman of Xiahou Dun. A master of lightning marches, he pacified Guanzhong and Liang Province and was given the defense of Hanzhong. In 219 he was killed by Liu Bei’s general Huang Zhong at the Battle of Mount Dingjun."],
+          ["Jia Xu", "A strategist of the late Han and Cao Wei. As Zhang Xiu’s adviser he defeated Cao Cao, then served Cao Cao and at the Battle of Tong Pass sowed discord between Ma Chao and Han Sui. In the succession dispute he backed Cao Pi, who made him Grand Commandant of Wei."],
         ],
       },
       "sanguo--2": {

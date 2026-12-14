@@ -24,6 +24,7 @@ export default {
           "Emperor Hui, who succeeded Emperor Wu, is said to have been feeble-minded, and when his empress Jia Nanfeng tried to seize power, the imperial princes enfeoffed across the land one after another intervened in the struggle for the throne. Named for the eight princes — of Runan, Chu, Zhao, Qi, Changsha, Chengdu, Hejian and Donghai — who fought in shifting alliances, the War of the Eight Princes lasted on and off for more than a decade, from 291 to about 306. Luoyang and other regions were repeatedly ravaged, and the princes often enlisted the military power of non-Han peoples from the north and west, drawing those peoples deep into the politics and warfare of North China. Western Jin government and wealth were rapidly exhausted, and the hard-won unification came to nothing within a few decades. This turmoil directly set the stage for the age of the Sixteen Kingdoms, when non-Han regimes proliferated.",
         heritage: [
           ["Jia Nanfeng", "Empress of Emperor Hui of Western Jin. Her bid to rule in place of the emperor was one of the triggers of the War of the Eight Princes, which drew in the imperial princes."],
+          ["Sima Zhong (Emperor Hui of Jin)", "Second emperor of the Western Jin and son of Sima Yan. He is said to have been incapable of governing; the domination of his empress Jia Nanfeng set off the War of the Eight Princes, and he was tossed about by the princes’ struggles."],
         ],
       },
       "westernjin--3": {
@@ -38,6 +39,9 @@ export default {
         title: "The Disaster of Yongjia",
         summary:
           "Liu Cong, Liu Yuan’s successor, ordered generals such as Shi Le to step up the attack on the Western Jin and in 311 besieged and took the capital Luoyang. The city was looted and massacred, and Emperor Huai of Jin was captured, taken to the Han (Former Zhao) capital Pingyang, and later killed — a humiliating end. Named for the era name of the time, the Disaster of Yongjia set off a great wave of migration of officials, aristocrats and their dependents fleeing south of the Yangtze, known as “the robes and caps crossing south.” This migration spurred agricultural and economic development in the long-underdeveloped Jiangnan region, and is seen as one starting point of the later southward shift of China’s economic center. Having lost Luoyang, the remnants of the Western Jin fled to Chang’an to survive, but their rule had already shrunk to a part of North China.",
+        heritage: [
+          ["Liu Yao", "A general and later emperor of the Xiongnu-led state of Han (Former Zhao). He took Luoyang in the Disaster of Yongjia and in 316 forced Chang’an to surrender, ending the Western Jin. He was later defeated and killed by Shi Le."],
+        ],
       },
       "westernjin--5": {
         title: "Fall of the Western Jin",
