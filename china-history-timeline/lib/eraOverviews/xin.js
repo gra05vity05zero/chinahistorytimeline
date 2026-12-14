@@ -88,6 +88,7 @@ export default {
   ],
 
   related: [
+    { href: "/han-fall", label: "漢はなぜ{{滅亡|めつぼう}}したのか", note: "{{王莽|おうもう}}による前漢の断絶と後漢の{{滅亡|めつぼう}}" },
     { href: "/emperors#xin", label: "新の{{皇帝|こうてい}}（{{王莽|おうもう}}）", note: "歴代{{皇帝|こうてい}}一覧の中の新" },
     { href: "/funny-episodes", label: "中国史の笑えるエピソード集", note: "中国史の意外な逸話" },
     { href: "/mnemonics", label: "中国王朝の覚え方", note: "前漢・新・後漢の順番" },

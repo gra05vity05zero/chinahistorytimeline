@@ -7,8 +7,12 @@ export const FEATURES_EN = [
   { slug: "terracotta-army", title: "The Terracotta Army", seal: "俑", blurb: "The First Emperor’s buried army: its discovery, its scale and what it tells us." },
   { slug: "qinshihuang", title: "Qin Shi Huang, the First Emperor", seal: "秦", blurb: "The man who unified China in 221 BC, his reforms and his legend." },
   { slug: "qin-fall", title: "Why the Qin Dynasty Fell So Fast", seal: "亡", blurb: "How the first unified empire collapsed only fifteen years after unification." },
+  { slug: "han-fall", title: "Why the Han Dynasty Fell", seal: "漢", blurb: "From consort clans and eunuchs to the Yellow Turbans and Cao Pi: the end of four centuries of Han rule." },
   { slug: "sanguo-fall", title: "Why the Three Kingdoms Fell", seal: "鼎", blurb: "How Shu, Wei and Wu fell one after another and the Sima family’s Jin reunified China." },
+  { slug: "sui-fall", title: "Why the Sui Dynasty Fell", seal: "隋", blurb: "The Grand Canal, the Goguryeo wars and Emperor Yang: how the reunifier of China fell in 37 years." },
   { slug: "tang-fall", title: "Why the Tang Dynasty Fell", seal: "唐", blurb: "From the An Lushan Rebellion to Zhu Quanzhong: how a 290-year empire crumbled." },
+  { slug: "song-fall", title: "Why the Song Dynasty Fell", seal: "宋", blurb: "From the Jingkang Incident to the Battle of Yamen: how the Jin and the Mongols ended the Song." },
+  { slug: "yuan-fall", title: "Why the Yuan Dynasty Fell", seal: "元", blurb: "Succession feuds, paper money and the Red Turbans: why Mongol rule in China lasted under a century." },
   { slug: "ming-fall", title: "Why the Ming Dynasty Fell", seal: "明", blurb: "From the Wanli Emperor’s withdrawal to Li Zicheng and the Qing: the end of the Ming." },
   { slug: "qing-fall", title: "Why the Qing Dynasty Fell", seal: "清", blurb: "From the Opium War to the 1911 Revolution: how China’s last dynasty ended." },
   { slug: "four-inventions", title: "The Four Great Inventions", seal: "明", blurb: "Paper, printing, gunpowder and the compass — and how they changed the world." },
@@ -65,7 +69,7 @@ export const FEATURES_EN = [
 ];
 
 // Only slugs whose English page has been written are paired / listed.
-const READY = new Set(["great-wall", "silk-road", "terracotta-army", "qinshihuang", "qin-fall", "sanguo-fall", "tang-fall", "ming-fall", "qing-fall", "four-inventions", "eto", "shunsetsu", "chinese-food", "emperors", "hundred-schools", "keju", "world-heritage", "four-great-novels", "four-beauties", "eunuchs", "women-rulers", "tyrants", "great-rulers", "harem-ranks", "china-capitals", "ancient-capitals", "dynasty-territory-map", "china-castles", "ancient-towns", "chuhan-battles", "sanguo-battles", "sanguo-comparison", "sanguo-yanyi", "chunqiu-zhanguo-battles", "suitang-battles", "song-yuan-battles", "history-books", "novelists", "suikoden", "yangjiajiang", "saiyuki", "houshin-engi", "kingdom", "wuxia-games", "koei-sangokushi", "musou", "kusuriya", "funny-episodes", "dramas", "history-movies", "glossary", "idioms", "mnemonics", "year-mnemonics", "quiz", "japan-china-timeline", "japan-china-relations", "europe-china-timeline", "world-china-timeline", "printable-timeline"]);
+const READY = new Set(["great-wall", "silk-road", "terracotta-army", "qinshihuang", "qin-fall", "han-fall", "sanguo-fall", "sui-fall", "tang-fall", "song-fall", "yuan-fall", "ming-fall", "qing-fall", "four-inventions", "eto", "shunsetsu", "chinese-food", "emperors", "hundred-schools", "keju", "world-heritage", "four-great-novels", "four-beauties", "eunuchs", "women-rulers", "tyrants", "great-rulers", "harem-ranks", "china-capitals", "ancient-capitals", "dynasty-territory-map", "china-castles", "ancient-towns", "chuhan-battles", "sanguo-battles", "sanguo-comparison", "sanguo-yanyi", "chunqiu-zhanguo-battles", "suitang-battles", "song-yuan-battles", "history-books", "novelists", "suikoden", "yangjiajiang", "saiyuki", "houshin-engi", "kingdom", "wuxia-games", "koei-sangokushi", "musou", "kusuriya", "funny-episodes", "dramas", "history-movies", "glossary", "idioms", "mnemonics", "year-mnemonics", "quiz", "japan-china-timeline", "japan-china-relations", "europe-china-timeline", "world-china-timeline", "printable-timeline"]);
 export const FEATURES_READY = FEATURES_EN.filter((f) => READY.has(f.slug));
 export const FEATURE_SLUGS = FEATURES_READY.map((f) => f.slug);
 

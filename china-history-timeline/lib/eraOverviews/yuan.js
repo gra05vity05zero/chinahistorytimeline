@@ -107,6 +107,7 @@ export default {
     { href: "/japan-china-relations", label: "日中交流史", note: "{{元寇|げんこう}}（{{文永|ぶんえい}}・{{弘安|こうあん}}の役）" },
     { href: "/song-yuan-battles", label: "{{宋|そう}}・金・元 合戦マップ", note: "{{襄陽|じょうよう}}・{{崖山|がいざん}}・{{元寇|げんこう}}を地図で" },
     { href: "/silk-road", label: "シルクロードとは", note: "モンゴル帝国と東西交流" },
+    { href: "/yuan-fall", label: "元はなぜ{{滅亡|めつぼう}}したのか", note: "帝位争いから{{紅巾|こうきん}}の乱まで、5つの理由" },
     { href: "/emperors#yuan", label: "元の歴代{{皇帝|こうてい}}", note: "クビライから順帝まで" },
     { href: "/world-heritage", label: "中国の世界遺産まとめ", note: "元の{{上都|じょうと}}遺跡など" },
     { href: "/japan-china-timeline", label: "日本史・中国史 対照年表", note: "元寇と鎌倉時代" },

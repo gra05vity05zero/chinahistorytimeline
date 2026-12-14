@@ -72,6 +72,7 @@ const PAGE_KEYWORDS = {
   kingdom: "キングダム",
   "koei-sangokushi": "三國志 コーエー",
   kusuriya: "薬屋のひとりごと",
+  "han-fall": "後漢 滅亡",
   "ming-fall": "明 滅亡",
   mnemonics: "世界史 語呂合わせ",
   musou: "真・三國無双",
@@ -87,8 +88,10 @@ const PAGE_KEYWORDS = {
   "sanguo-fall": "三国志",
   shunsetsu: "春節 中国",
   "silk-road": "シルクロード",
+  "song-fall": "南宋 滅亡",
   "song-yuan-battles": "宋 元 歴史",
   suikoden: "水滸伝",
+  "sui-fall": "隋 煬帝",
   "suitang-battles": "隋唐演義",
   "tang-fall": "唐 滅亡",
   "terracotta-army": "兵馬俑",
@@ -100,6 +103,7 @@ const PAGE_KEYWORDS = {
   "wuxia-games": "武侠",
   yangjiajiang: "楊家将",
   "year-mnemonics": "世界史 語呂合わせ",
+  "yuan-fall": "元朝 モンゴル帝国",
 };
 
 function keywordFor(pathname) {

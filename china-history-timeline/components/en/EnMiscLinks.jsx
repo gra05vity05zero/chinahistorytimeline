@@ -30,8 +30,12 @@ const CATEGORIES = [
     links: [
       ["qinshihuang", "Qin Shi Huang"],
       ["qin-fall", "Why the Qin fell"],
+      ["han-fall", "Why the Han fell"],
       ["sanguo-fall", "Why the Three Kingdoms fell"],
+      ["sui-fall", "Why the Sui fell"],
       ["tang-fall", "Why the Tang fell"],
+      ["song-fall", "Why the Song fell"],
+      ["yuan-fall", "Why the Yuan fell"],
       ["ming-fall", "Why the Ming fell"],
       ["qing-fall", "Why the Qing fell"],
       ["terracotta-army", "The Terracotta Army"],

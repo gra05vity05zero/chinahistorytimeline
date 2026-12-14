@@ -111,6 +111,7 @@ export default {
     { href: "/sanguo-battles", label: "三国時代 合戦マップ", note: "{{黄巾|こうきん}}の乱から{{赤壁|せきへき}}の戦いまで" },
     { href: "/four-inventions", label: "中国の四大発明とは", note: "{{蔡倫|さいりん}}の製紙法" },
     { href: "/silk-road", label: "シルクロードとは", note: "{{班超|はんちょう}}の西域経営" },
+    { href: "/han-fall", label: "漢はなぜ{{滅亡|めつぼう}}したのか", note: "{{外戚|がいせき}}と{{宦官|かんがん}}の争いから{{曹丕|そうひ}}の{{禅譲|ぜんじょう}}まで、5つの理由" },
     { href: "/emperors#easternhan", label: "後漢の歴代{{皇帝|こうてい}}", note: "光武帝から{{献帝|けんてい}}まで" },
     { href: "/history-books", label: "中国の歴史書とは", note: "『漢書』『後漢書』" },
     { href: "/four-beauties", label: "中国四大美女とは", note: "{{董卓|とうたく}}と{{呂布|りょふ}}を仲たがいさせた{{貂蝉|ちょうせん}}" },

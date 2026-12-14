@@ -117,6 +117,7 @@ export default {
     { href: "/yangjiajiang", label: "{{楊家将|ようかしょう}}とは", note: "{{宋|そう}}と{{遼|りょう}}の戦いを描いた物語" },
     { href: "/suikoden", label: "水滸伝とは", note: "{{北宋|ほくそう}}末期の{{梁山泊|りょうざんぱく}}の物語" },
     { href: "/four-inventions", label: "中国の四大発明とは", note: "印刷術・{{羅針盤|らしんばん}}・火薬" },
+    { href: "/song-fall", label: "{{宋|そう}}はなぜ{{滅亡|めつぼう}}したのか", note: "{{靖康|せいこう}}の変から{{崖山|がいざん}}の戦いまで、5つの理由" },
     { href: "/emperors#northernsong", label: "{{北宋|ほくそう}}の歴代{{皇帝|こうてい}}", note: "太祖から{{欽宗|きんそう}}まで" },
     { href: "/history-books", label: "中国の歴史書とは", note: "{{司馬光|しばこう}}の『{{資治通鑑|しじつがん}}』" },
     { href: "/china-capitals", label: "歴代王朝の都一覧", note: "{{開封|かいほう}}" },

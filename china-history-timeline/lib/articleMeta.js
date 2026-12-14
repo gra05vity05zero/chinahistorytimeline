@@ -26,6 +26,7 @@ export const ARTICLE_META = {
   "/glossary": { publishedAt: "2026-11-02", updatedAt: "2026-11-02", eraIds: [] },
   "/great-rulers": { publishedAt: "2026-12-10", updatedAt: "2026-12-10", eraIds: [] },
   "/great-wall": { publishedAt: "2026-09-11", updatedAt: "2026-09-11", eraIds: [] },
+  "/han-fall": { publishedAt: "2026-12-14", updatedAt: "2026-12-14", eraIds: ["westernhan", "xin", "easternhan"] },
   "/harem-ranks": { publishedAt: "2026-11-01", updatedAt: "2026-11-01", eraIds: [] },
   "/history-books": { publishedAt: "2026-10-19", updatedAt: "2026-10-19", eraIds: [] },
   "/history-movies": { publishedAt: "2026-11-28", updatedAt: "2026-11-28", eraIds: [] },
@@ -52,8 +53,10 @@ export const ARTICLE_META = {
   "/sanguo-yanyi": { publishedAt: "2026-12-10", updatedAt: "2026-12-10", eraIds: ["sanguo"] },
   "/shunsetsu": { publishedAt: "2026-11-17", updatedAt: "2026-11-17", eraIds: [] },
   "/silk-road": { publishedAt: "2026-09-08", updatedAt: "2026-09-08", eraIds: [] },
+  "/song-fall": { publishedAt: "2026-12-14", updatedAt: "2026-12-14", eraIds: ["northernsong", "southernsong"] },
   "/song-yuan-battles": { publishedAt: "2026-11-09", updatedAt: "2026-11-09", eraIds: [] },
   "/suikoden": { publishedAt: "2026-09-30", updatedAt: "2026-09-30", eraIds: [] },
+  "/sui-fall": { publishedAt: "2026-12-14", updatedAt: "2026-12-14", eraIds: ["sui"] },
   "/suitang-battles": { publishedAt: "2026-10-14", updatedAt: "2026-10-14", eraIds: [] },
   "/tang-fall": { publishedAt: "2026-11-27", updatedAt: "2026-11-27", eraIds: ["tang"] },
   "/terracotta-army": { publishedAt: "2026-09-06", updatedAt: "2026-09-06", eraIds: ["qin"] },
@@ -64,6 +67,7 @@ export const ARTICLE_META = {
   "/wuxia-games": { publishedAt: "2026-11-09", updatedAt: "2026-11-09", eraIds: [] },
   "/yangjiajiang": { publishedAt: "2026-09-28", updatedAt: "2026-09-28", eraIds: [] },
   "/year-mnemonics": { publishedAt: "2026-09-06", updatedAt: "2026-09-06", eraIds: [] },
+  "/yuan-fall": { publishedAt: "2026-12-14", updatedAt: "2026-12-14", eraIds: ["yuan"] },
 };
 
 export function getArticleMeta(path) {
