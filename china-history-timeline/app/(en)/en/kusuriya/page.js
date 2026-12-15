@@ -6,7 +6,7 @@ import { FeaturePage, Section, Paras, DataTable, NoteCard } from "@/components/e
 
 const title = "The Apothecary Diaries and Real Chinese History: The Inner Palace, Eunuchs, Food Tasters and the Pleasure Quarter";
 const description =
-  "Which era inspired The Apothecary Diaries (Kusuriya no Hitorigoto)? The Tang “four consorts” behind the high consorts, food tasters and silver chopsticks, lead poisoning from face powder, eunuchs, the pleasure quarter, palace physicians and Chinese pharmacology — the story’s world compared with real Chinese history.";
+  "Which era inspired The Apothecary Diaries (Kusuriya no Hitorigoto)? The Tang “four consorts” behind the high consorts, food tasters and silver chopsticks, lead poisoning from face powder, eunuchs, the pleasure quarter, the frontier trading cities behind the Western Capital, palace physicians and Chinese pharmacology — the story’s world compared with real Chinese history.";
 
 export const metadata = {
   title,
@@ -29,10 +29,12 @@ const MODELS = [
   ["Palace physicians", "The Tang Imperial Medical Office; the Ming–Qing Imperial Academy of Medicine", "Tang to Qing", "#medicine"],
   ["Knowledge of herbs and poisons", "Shennong’s Classic of Materia Medica, the Newly Revised Materia Medica, the Compendium of Materia Medica", "Han to Ming", "#medicine"],
   ["Officials chosen by examination", "The imperial examinations (keju)", "Sui to Qing", "#others"],
+  ["The Western Capital (Saito), Consort Gyokuyou’s home", "The Hexi Corridor trading cities of Liangzhou and Shazhou (Dunhuang), and Tang Xizhou (Turfan)", "Tang", "#saito"],
   ["Foreign-looking people and trade with the west", "The Silk Road and the “Hu” foreigners of Chang’an (Sogdians and others)", "Tang", "#others"],
 ];
 
 const FAQ = [
+  { q: "What is the model for the Western Capital (Saito) in The Apothecary Diaries?", a: "The author hasn’t named one, but a trading city near the desert that thrives on commerce with western lands is closest to the Tang trading cities of the Hexi Corridor — Liangzhou (modern Wuwei in Gansu) and Shazhou (Dunhuang) — and, further west, Xizhou (Turfan). All were Silk Road caravan towns with large communities of Sogdians and other foreigners." },
   { q: "Which period of Chinese history is The Apothecary Diaries based on?", a: "Its country is fictional and doesn’t copy any one dynasty. But the names of the high consorts’ ranks, the cosmopolitan capital and the lively pleasure quarter read as drawn mainly from the institutions and culture of the Tang (618–907). At the same time, the huge inner palace staffed by many eunuchs and the organization of palace physicians are closer to the Ming and Qing courts. It is best thought of as a Chinese-style world built on the Tang, with elements of later periods mixed in." },
   { q: "Is the order of the high consorts the same as in history?", a: "Under the Tang system the four consorts ranked “Gui, Shu, De, Xian” — Noble Consort first and Worthy Consort last. All four held the same first rank, just below the empress. The story uses the four titles as they are, but their order and balance of power in the story are its own." },
   { q: "Were there really food tasters?", a: "Yes. At the Tang court, the head of the Palace Kitchen Office, which prepared the emperor’s meals, was required to taste each dish himself before serving it. The women officials of the inner palace also had a “Service of Food” that likewise tasted food first. In the Qing palace, silver tokens are said to have been put into dishes to check for discoloration, and eunuchs then tasted them as well." },
@@ -116,6 +118,18 @@ export default function EnglishKusuriyaPage() {
           "The palace physicians also have a real counterpart. The Tang Imperial Medical Office handled medical care and medical education, with professors of medicine, acupuncture, massage and exorcism teaching students, and even had its own herb garden. Under the Ming and Qing, the Imperial Academy of Medicine cared for the emperor and the inner palace, examining consorts too — though there were limits on male doctors touching consorts directly, and women doctors and midwives were relied on for matters such as childbirth.",
           "Maomao’s knowledge of herbs and poisons belongs to the Chinese tradition of bencao, or materia medica. The legendary ruler Shennong is said to have tasted a hundred herbs himself, poisoning himself seventy times in a single day, to discover medicines, and Shennong’s Classic of Materia Medica, bearing his name, was compiled in the Han. In 659 the Tang state produced the Newly Revised Materia Medica, which also reached Japan, and the Compendium of Materia Medica (published 1596), on which Li Shizhen of the Ming spent some thirty years, covers more than 1,800 drugs — the culmination of the tradition. Maomao, testing poisons on her own body, is like a figure from the Shennong legend.",
         ]} />
+      </Section>
+
+      <Section title="The model for the Western Capital (Saito): a Tang trading city on the frontier" id="saito">
+        <Paras items={[
+          "The Western Capital (Saito) is described as Consort Gyokuyou’s home, a city in the west, and later in the novels it becomes a setting Maomao herself visits. It is portrayed as a city near the desert that thrives on trade with western lands. The author hasn’t named a model, but in Tang terms the closest match is the chain of trading cities in the Hexi Corridor, the route running west from Chang’an.",
+          "The Tang called Chang’an the Western Capital and Luoyang the Eastern Capital, but a frontier city like the story’s Saito corresponds better to Liangzhou (modern Wuwei in Gansu) or Shazhou (Dunhuang). Liangzhou, the largest city of the Hexi Corridor, was home to many Sogdian merchants and famous for grape wine and the western-style “Xiliang music.” Wang Han’s poem “Song of Liangzhou” pictures soldiers drinking fine grape wine from luminous cups before riding off to battle.",
+          "Further west lay Xizhou (modern Turfan in Xinjiang), set up after the Tang conquered the kingdom of Gaochang in 640. Tombs at Turfan have yielded contracts between Sogdian and Persian merchants and travel passes (guosuo) for crossing checkpoints, showing camel caravans carrying silk, aromatics and the raw materials of medicine — the kind of foreign drugs Maomao would be curious about, which reached Chang’an along these roads.",
+          "Like the red-haired, jade-eyed Consort Gyokuyou, people of western descent were no rarity in Tang China. Tang artists portrayed westerners as “Hu” with deep-set eyes and high noses in tomb figurines and murals, and in the wine shops of Chang’an western women known as “Hu girls” poured wine and appear in the poems of Li Bai. (The link between Saito and these Tang cities is our own reading of the story’s descriptions; later plot developments are not discussed.)",
+        ]} />
+        <p style={{ fontSize: 13, marginTop: 10 }}>
+          <Link href="/en/silk-road" style={{ color: COLORS.vermilion }}>The Silk Road →</Link> · <Link href="/en/eras/tang" style={{ color: COLORS.vermilion }}>The Tang dynasty →</Link>
+        </p>
       </Section>
 
       <Section title="Other details: examinations and trade with the west" id="others">
