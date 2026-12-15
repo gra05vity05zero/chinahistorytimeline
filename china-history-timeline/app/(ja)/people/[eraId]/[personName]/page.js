@@ -11,6 +11,7 @@ import { IdiomBacklinks } from "@/components/IdiomBlocks";
 import { PERSON_DATES } from "@/lib/personDates";
 import { authorship } from "@/lib/site";
 import { PublishedDates, ContentEndMatter } from "@/components/TrustBlocks";
+import { PERSON_SEO_TITLES } from "@/lib/personSeoTitles";
 
 function personDates(era, person) {
   const key = `${era.id}/${personSlug(person.name)}`;
@@ -137,7 +138,7 @@ export function generateMetadata({ params }) {
   const { era, person } = found;
   const name = stripRuby(person.name);
   // 検索される呼び名が見出しの表記と違う人物（例: 唐太宗→李世民）は、データ側のseoTitleを優先する
-  const title = person.seoTitle ?? `${name}とは？生涯と業績`;
+  const title = person.seoTitle ?? PERSON_SEO_TITLES[`${era.id}/${personSlug(person.name)}`] ?? `${name}とは？生涯と業績`;
   const description = withBioLead(
     stripRuby(leadWithSubject(personSubject(person), person.description)),
     person.bio,

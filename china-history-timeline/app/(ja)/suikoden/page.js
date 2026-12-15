@@ -10,7 +10,7 @@ import { authorship } from "@/lib/site";
 import { getArticleMeta } from "@/lib/articleMeta";
 import { SUIKODEN_CHARACTERS, suikodenCharacterPath } from "@/lib/suikodenCharacters";
 
-const title = "水滸伝とは？梁山泊・108人の好漢・史実の宋江をわかりやすく解説";
+const title = "水滸伝とは？あらすじ・108人の好漢・史実の宋江をわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
 const description =
   "中国四大名著の一つ『水滸伝』を、あらすじ・時代背景・主要人物・百八星の仕組みから解説。舞台となった梁山泊の実像を地図でたどり、史実の宋江の乱と物語の違い、成り立ちと版本、日本での受容や北方謙三『水滸伝』の読む順番も紹介します。";

@@ -9,6 +9,7 @@ import { ClosePeopleSection, NameLinksSection } from "@/components/PersonLinks";
 import { formatLifeYearEn } from "@/lib/en/people";
 import { lifeAge } from "@/lib/personDetails";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
+import { PERSON_SEO_TITLES_EN } from "@/lib/en/personSeoTitles";
 
 const serif = { fontFamily: "var(--font-serif), serif" };
 const h2 = { ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink, marginBottom: 12, paddingBottom: 5, borderBottom: `1.5px solid ${COLORS.gold}` };
@@ -24,7 +25,7 @@ export function generateMetadata({ params }) {
   // Two people romanize to the same name (Lu Xun the Wu general, Lu Xun the writer): add the era so their titles differ.
   const sameName = getPeopleByEraEn().flatMap(({ people }) => people).filter((p) => p.name === person.name).length;
   const label = sameName > 1 ? `${person.name} (${era.name})` : person.name;
-  const title = `${label}: Life and Achievements`;
+  const title = PERSON_SEO_TITLES_EN[`${era.id}/${person.slug}`] ?? `${label}: Life and Achievements`;
   const description = leadSentencesEn(`${person.description} ${person.bio.split("\n\n")[0]}`);
   const jaPath = `/people/${era.id}/${person.jaSlug}`;
   return {
