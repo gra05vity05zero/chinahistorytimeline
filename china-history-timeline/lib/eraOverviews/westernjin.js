@@ -87,6 +87,7 @@ export default {
   ],
 
   related: [
+    { href: "/jin-fall", label: "{{西晋|せいしん}}はなぜ{{滅亡|めつぼう}}したのか", note: "八王の乱・永嘉の乱など5つの理由" },
     { href: "/emperors#westernjin", label: "{{西晋|せいしん}}の歴代{{皇帝|こうてい}}", note: "武帝{{司馬炎|しばえん}}から{{愍帝|びんてい}}まで" },
     { href: "/sanguo-battles", label: "三国時代 合戦マップ", note: "{{晋|しん}}による三国統一まで" },
     { href: "/history-books", label: "中国の歴史書とは", note: "{{陳寿|ちんじゅ}}の『三国志』は{{西晋|せいしん}}で書かれた" },

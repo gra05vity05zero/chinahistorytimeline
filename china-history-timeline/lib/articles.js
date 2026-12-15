@@ -18,6 +18,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/qin-fall", label: "{{秦|しん}}はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/han-fall", label: "漢はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/sanguo-fall", label: "三国はなぜ{{滅亡|めつぼう}}した？" },
+      { href: "/jin-fall", label: "{{西晋|せいしん}}はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/sui-fall", label: "{{隋|ずい}}はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/tang-fall", label: "{{唐|とう}}はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/song-fall", label: "{{宋|そう}}はなぜ{{滅亡|めつぼう}}した？" },
@@ -103,6 +104,7 @@ export const ARTICLE_CATEGORIES = [
     desc: "クイズや語呂合わせで中国史を楽しく学習。",
     links: [
       { href: "/quiz", label: "中国史クイズ" },
+      { href: "/ichimon-itto", label: "中国史 一問一答" },
       { href: "/mnemonics", label: "王朝の覚え方" },
       { href: "/year-mnemonics", label: "年号ゴロ合わせ集" },
       { href: "/printable-timeline", label: "印刷できる一枚年表" },

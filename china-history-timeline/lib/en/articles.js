@@ -19,6 +19,7 @@ const CATEGORIES = [
       "qin-fall",
       "han-fall",
       "sanguo-fall",
+      "jin-fall",
       "sui-fall",
       "tang-fall",
       "song-fall",

@@ -56,6 +56,8 @@ export const ARTICLE_META = {
   "/song-fall": { publishedAt: "2026-12-14", updatedAt: "2026-12-14", eraIds: ["northernsong", "southernsong"] },
   "/song-yuan-battles": { publishedAt: "2026-11-09", updatedAt: "2026-11-09", eraIds: [] },
   "/suikoden": { publishedAt: "2026-09-30", updatedAt: "2026-09-30", eraIds: [] },
+  "/ichimon-itto": { publishedAt: "2026-12-15", updatedAt: "2026-12-15", eraIds: [] },
+  "/jin-fall": { publishedAt: "2026-12-15", updatedAt: "2026-12-15", eraIds: ["westernjin", "sixteenkingdoms"] },
   "/sui-fall": { publishedAt: "2026-12-14", updatedAt: "2026-12-14", eraIds: ["sui"] },
   "/suitang-battles": { publishedAt: "2026-10-14", updatedAt: "2026-10-14", eraIds: [] },
   "/tang-fall": { publishedAt: "2026-11-27", updatedAt: "2026-11-27", eraIds: ["tang"] },

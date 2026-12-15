@@ -13,6 +13,7 @@ const ERA_FEATURE_LINKS = {
   qin: [{ href: "/qin-fall", label: "{{秦|しん}}はなぜ15年で{{滅亡|めつぼう}}したのか？" }],
   easternhan: [{ href: "/han-fall", label: "漢はなぜ{{滅亡|めつぼう}}したのか？" }],
   sanguo: [{ href: "/sanguo-fall", label: "三国はなぜ{{滅|ほろ}}び、{{晋|しん}}が統一したのか？" }],
+  westernjin: [{ href: "/jin-fall", label: "{{西晋|せいしん}}はなぜ{{滅亡|めつぼう}}したのか？" }],
   sui: [{ href: "/sui-fall", label: "{{隋|ずい}}はなぜ{{滅亡|めつぼう}}したのか？" }],
   tang: [{ href: "/tang-fall", label: "{{唐|とう}}はなぜ{{滅亡|めつぼう}}したのか？" }],
   northernsong: [{ href: "/song-fall", label: "{{宋|そう}}はなぜ{{滅亡|めつぼう}}したのか？" }],

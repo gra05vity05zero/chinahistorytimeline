@@ -80,6 +80,7 @@ export default function QuizPage() {
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/mnemonics" variant="solid">王朝の覚え方</NavButton>
+            <NavButton href="/ichimon-itto" variant="outline">一問一答</NavButton>
             <NavButton href="/year-mnemonics" variant="outline">年号ゴロ合わせ集</NavButton>
             <NavButton href="/glossary" variant="outline">中国史の用語集</NavButton>
           </div>

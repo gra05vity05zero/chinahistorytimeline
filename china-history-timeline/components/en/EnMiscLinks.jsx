@@ -32,6 +32,7 @@ const CATEGORIES = [
       ["qin-fall", "Why the Qin fell"],
       ["han-fall", "Why the Han fell"],
       ["sanguo-fall", "Why the Three Kingdoms fell"],
+      ["jin-fall", "Why the Western Jin fell"],
       ["sui-fall", "Why the Sui fell"],
       ["tang-fall", "Why the Tang fell"],
       ["song-fall", "Why the Song fell"],

@@ -175,6 +175,7 @@ export default function YearMnemonicsPage() {
             <NavButton href="/mnemonics" variant="solid">王朝の覚え方を見る</NavButton>
             <NavButton href="/eras" variant="outline">時代一覧を見る</NavButton>
             <NavButton href="/quiz" variant="outline">年号クイズに挑戦</NavButton>
+            <NavButton href="/ichimon-itto" variant="outline">一問一答</NavButton>
           </div>
         </section>
 
