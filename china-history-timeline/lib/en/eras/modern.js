@@ -32,6 +32,12 @@ export default {
           ["Chiang Kai-shek", "Leader of the Chinese Nationalist Party. He unified the country through the Northern Expedition, led the Nationalist government and fought through the war with Japan, but lost the civil war and withdrew to Taiwan."],
         ],
       },
+      "roc--huanggutun": {
+        title: "The Huanggutun Incident (Assassination of Zhang Zuolin)",
+        summary:
+          "In 1928, as Chiang Kai-shek’s National Revolutionary Army closed in on Beijing in the Northern Expedition, Zhang Zuolin, the Fengtian clique warlord who controlled the Beijing government, decided to withdraw to his home base of Fengtian (Mukden, present-day Shenyang). Early on June 4 his special train was passing under the bridge that carried the South Manchuria Railway over the line at Huanggutun, just outside Fengtian, when planted explosives went off; Zhang was gravely wounded and died the same day. The plot was the work of Colonel Kōmoto Daisaku, a senior staff officer of Japan’s Kwantung Army, and his associates, who wanted Zhang out of the way so that Manchuria could be brought under Japanese control; the Kwantung Army tried to make it look like the work of Nationalist agents. In Japan the truth was hushed up and the affair was referred to only as “a certain grave incident in Manchuria.” Prime Minister Tanaka Giichi, who had promised to punish those responsible severely, could not do so in the face of army opposition, was rebuked by Emperor Shōwa, and his cabinet resigned in 1929. Meanwhile Zhang’s son Zhang Xueliang, whose father had been murdered, brought the northeast over to the Nationalist government in December 1928 (the “Northeast Flag Replacement”), formally completing the unification of China by the Northern Expedition. The Kwantung Army’s plan had backfired, and the failure led on to the Manchurian Incident three years later.",
+        heritage: [],
+      },
       "roc--3": {
         title: "The Manchurian Incident",
         summary:
