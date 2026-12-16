@@ -156,6 +156,44 @@ export function displayPeriod(period) {
     .join(" – ");
 }
 
+// 時代の期間を検索タイトル向けに「618〜907年」「前1600〜前1046年」「前206年〜後8年」「1949年〜」の形にする
+export function periodForTitle(period) {
+  if (!period) return "";
+  const parts = String(period)
+    .split(/\s+–\s+/)
+    .map((part) => {
+      const str = part.trim();
+      if (str === "現在") return null;
+      return {
+        n: str.replace(/^c\.\s*/, "").replace(/\s*(BC|AD)$/, "").replace(/^AD\s*/, ""),
+        bc: /\s*BC$/.test(str),
+        approx: /^c\.\s*/.test(str),
+      };
+    });
+  const [start, end] = parts;
+  if (!start) return "";
+  if (!end) return `${start.bc ? "前" : ""}${start.n}年${start.approx ? "頃" : ""}〜`;
+  const mixed = start.bc && !end.bc;
+  const fmt = (p, withYear) => `${p.bc ? "前" : mixed ? "後" : ""}${p.n}${withYear ? "年" : ""}${p.approx ? "頃" : ""}`;
+  // 両端とも同じ紀元で概数でなければ「618〜907年」と前の「年」を省く
+  const compact = !mixed && !start.approx && !end.approx;
+  return `${fmt(start, !compact)}〜${fmt(end, true)}`;
+}
+
+// 時代解説ページの検索タイトルに年号を差し込む（「唐とはどんな時代？」→「唐（618〜907年）とはどんな時代？」）。
+// 「三国時代（三国志）とは」のように括弧が直前にあるときは「三国時代（三国志・220〜280年）とは」とまとめる。
+// すでに年号を含むタイトル（中華民国など）はそのまま返す。
+export function addPeriodToEraTitle(title, period) {
+  const years = periodForTitle(period);
+  if (!years || /\d{3,4}/.test(title)) return title;
+  const m = title.match(/とは|の歴史/);
+  if (!m) return title;
+  const head = title.slice(0, m.index);
+  const tail = title.slice(m.index);
+  if (head.endsWith("）")) return `${head.slice(0, -1)}・${years}）${tail}`;
+  return `${head}（${years}）${tail}`;
+}
+
 // 人物名から個別ページのURLスラッグを作る。
 // 「武帝（劉徹）」のような別名付き表記は括弧より前の主要な呼び名だけを使う。
 export function personSlug(name) {

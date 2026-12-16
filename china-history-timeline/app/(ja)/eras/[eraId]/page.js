@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { bilingualAlternates } from "@/lib/en";
 import { notFound } from "next/navigation";
-import { ERAS, ERA_ALIASES, COLORS, SITE_URL, SITE_NAME, stripRuby, buildOpenGraph, buildTwitter, buildOgImageUrl, getEraFigures, displayPeriod } from "@/lib/data";
+import { ERAS, ERA_ALIASES, COLORS, SITE_URL, SITE_NAME, stripRuby, buildOpenGraph, buildTwitter, buildOgImageUrl, getEraFigures, displayPeriod, addPeriodToEraTitle } from "@/lib/data";
 import { authorship } from "@/lib/site";
 import { SourceLabel } from "@/components/SourceLabel";
 import { PublishedDates, ContentEndMatter } from "@/components/TrustBlocks";
@@ -39,7 +39,7 @@ export function generateMetadata({ params }) {
   const japaneseEras = japaneseErasDuring(era.id).map(stripRuby);
   const japanNote = japaneseEras.length > 0 ? `同じ頃の日本は${japaneseEras.join("・")}。` : "";
   if (overview) {
-    const title = stripRuby(overview.title);
+    const title = addPeriodToEraTitle(stripRuby(overview.title), era.period);
     const description = overview.metaDescription + japanNote;
     const image = eraOgImage(era);
     return {

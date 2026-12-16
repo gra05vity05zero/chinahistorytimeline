@@ -250,6 +250,45 @@ export function displayPeriodEn(period) {
     .join(" – ");
 }
 
+// Era period for search titles: "618–907", "1600–1046 BC", "206 BC – AD 8", "AD 8–23", "1949–present".
+export function periodForTitleEn(period) {
+  if (!period) return "";
+  const parts = String(period)
+    .split(/\s+–\s+/)
+    .map((part) => {
+      const str = part.trim();
+      if (str === "現在") return null;
+      return {
+        n: str.replace(/^c\.\s*/, "").replace(/\s*(BC|AD)$/, "").replace(/^AD\s*/, ""),
+        bc: /\s*BC$/.test(str),
+        approx: /^c\.\s*/.test(str),
+      };
+    });
+  const [start, end] = parts;
+  if (!start) return "";
+  const c = (p) => (p.approx ? "c. " : "");
+  if (!end) return `${c(start)}${start.n}–present`;
+  if (start.bc && end.bc) return `${c(start)}${start.n}–${c(end)}${end.n} BC`;
+  if (start.bc) return `${c(start)}${start.n} BC – AD ${end.n}`;
+  // Early AD years read better with an explicit "AD" ("AD 8–23", "AD 25–220")
+  const ad = Number(start.n) < 300 && Number(end.n) < 300 ? "AD " : "";
+  return `${ad}${c(start)}${start.n}–${c(end)}${end.n}`;
+}
+
+// Put the era's years into its search title, just before the first colon:
+// "The Tang Dynasty: From Founding to Fall" → "The Tang Dynasty (618–907): From Founding to Fall";
+// "The Xin Dynasty (Wang Mang): …" → "The Xin Dynasty (Wang Mang, AD 8–23): …". Titles that already carry a year are left alone.
+export function addPeriodToEraTitleEn(title, period) {
+  const years = periodForTitleEn(period);
+  if (!years || /\d{3,4}/.test(title)) return title;
+  const i = title.indexOf(":");
+  if (i < 0) return `${title} (${years})`;
+  const head = title.slice(0, i);
+  const tail = title.slice(i);
+  if (head.endsWith(")")) return `${head.slice(0, -1)}, ${years})${tail}`;
+  return `${head} (${years})${tail}`;
+}
+
 // Japanese path ⇄ English path for pages that exist in both languages.
 const PAIRED = [
   /^\/$/,

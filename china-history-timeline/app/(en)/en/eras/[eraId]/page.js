@@ -3,7 +3,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
 import { SealMark, HeritageGrid, ArticleEndAd, BackToTimelineLink } from "@/components/Shared";
-import { ERAS_EN, SITE_URL, SITE_NAME_EN, CATEGORY_LABEL_EN, findEraEn, getEraFiguresEn, displayYearEn, displayPeriodEn, bilingualAlternates, getPersonLinkCandidatesEn } from "@/lib/en";
+import { ERAS_EN, SITE_URL, SITE_NAME_EN, CATEGORY_LABEL_EN, findEraEn, getEraFiguresEn, displayYearEn, displayPeriodEn, addPeriodToEraTitleEn, bilingualAlternates, getPersonLinkCandidatesEn } from "@/lib/en";
 import { createPersonLinkerEn, linkEraOverview } from "@/lib/autoLinkPeople";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
 import { getEraOverviewEn } from "@/lib/en/overviews";
@@ -20,7 +20,7 @@ export function generateMetadata({ params }) {
   if (!era) return {};
   const period = displayPeriodEn(era.period);
   const overview = getEraOverviewEn(era.id);
-  const title = overview ? overview.title : `${era.name} (${period}): Key Events and People`;
+  const title = overview ? addPeriodToEraTitleEn(overview.title, era.period) : `${era.name} (${period}): Key Events and People`;
   const description = overview
     ? overview.metaDescription
     : `${leadSentencesEn(era.description, 120)} Explore ${era.events.length} key events of the ${era.name} era in order.`;
