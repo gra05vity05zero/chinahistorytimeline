@@ -5,7 +5,7 @@ import { RubyText } from "@/components/Ruby";
 import { PrintButton } from "@/components/PrintButton";
 import { bilingualAlternates } from "@/lib/en";
 
-const title = "印刷できる中国史年表（A4一枚・無料）｜王朝の流れ・都・出来事・同じ頃の日本";
+const title = "印刷できる中国史年表（A4一枚・無料・PDF保存可）｜王朝の流れ・都・出来事・同じ頃の日本";
 const fullTitle = `${title} | ${SITE_NAME}`;
 const description =
   "中国の歴代王朝をA4用紙1枚にまとめた、無料で印刷できる中国史年表。新石器時代から中華人民共和国までの25の時代について、期間・都・主な出来事・同じ頃の日本の時代を一覧にし、統一王朝と分裂時代を色分けしました。世界史の勉強や授業の配布資料に。";

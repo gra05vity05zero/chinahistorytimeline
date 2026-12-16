@@ -221,6 +221,11 @@ function EraTiles() {
         <Link href="/timeline" className="hp-cta">
           全{ERAS.length}時代・{EVENT_COUNT}の出来事を年表で見る<span aria-hidden>&nbsp;→</span>
         </Link>
+        <div className="mt-3">
+          <Link href="/printable-timeline" style={{ color: COLORS.vermilion, fontSize: 13, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+            A4一枚の印刷できる中国史年表（PDF保存可）
+          </Link>
+        </div>
       </div>
     </section>
   );

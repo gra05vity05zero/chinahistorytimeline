@@ -151,6 +151,11 @@ export default function ScrollTimeline({ milestonesByEra = {} }) {
         </p>
         <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginTop: 10 }}>
           新石器時代から中華人民共和国まで、全{ERAS.length}時代の出来事を要約つきで年代順に並べた年表です。上の帯をタップすると、王朝一覧から好きな時代へ移動できます。
+          紙で手元に置きたいときは、王朝の流れをA4一枚にまとめた
+          <Link href="/printable-timeline" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+            印刷できる中国史年表（PDF保存もできます）
+          </Link>
+          をどうぞ。
         </p>
       </div>
 

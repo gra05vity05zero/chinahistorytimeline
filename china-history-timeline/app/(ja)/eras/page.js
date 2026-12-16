@@ -27,6 +27,15 @@ export default function ErasIndexPage() {
         </h1>
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 24 }}>
           王朝・時代ごとに、その時代の特徴・年表・主な出来事と人物を解説しています。気になる時代を選んでご覧ください。
+          全時代の流れを一枚で見たいときは
+          <Link href="/printable-timeline" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+            印刷できる中国史年表（A4一枚・PDF保存可）
+          </Link>
+          、順番を覚えたいときは
+          <Link href="/mnemonics" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+            王朝の覚え方
+          </Link>
+          も便利です。
         </p>
 
         <div className="flex flex-col gap-2">
