@@ -30,6 +30,24 @@ function leadSentences(text, maxLength = 100) {
   return lead || `${text.slice(0, maxLength - 1)}…`;
 }
 
+// 乱・変・戦い・事件などの名前が付いた出来事は「永嘉の乱とは」「太平天国の乱 いつ」で検索されるので、
+// 「〇〇とは？いつ・何が起きたか」の形のタイトルにする。
+// 「靖康の変・北宋滅亡」のような複合タイトルは、名前の部分を「とは」の前に出し、残りを後ろに回す。
+// 「文化大革命の開始」「日中戦争の勃発」は「の開始」「の勃発」を外した名前で検索されるので外す。
+// 「陳勝・呉広の乱」のように「・」が人名の並びのときは分けず、両側が「〇〇の〇〇」の句のときだけ分ける。
+const INCIDENT_SUFFIX = /(乱|変|役|戦い|事件|禁|の盟|戦争|革命|運動|暴動|変法|新法|北伐|政策|焚書坑儒|杯酒釈兵権)(（[^）]*）)?$/;
+function incidentSeoTitle(title, yearLabel) {
+  const parts = title.split("・");
+  if (parts.length === 2 && parts.every((p) => /の|滅亡/.test(p))) {
+    const i = parts.findIndex((p) => INCIDENT_SUFFIX.test(p));
+    if (i < 0) return null;
+    return `${parts[i]}とは？いつ・何が起きたか、${parts[1 - i]}までわかりやすく（${yearLabel}）`;
+  }
+  const name = title.replace(/の(開始|勃発)$/, "");
+  if (INCIDENT_SUFFIX.test(name)) return `${name}とは？いつ・何が起きたかをわかりやすく解説（${yearLabel}）`;
+  return null;
+}
+
 export function generateMetadata({ params }) {
   const found = findEventBySlug(params.slug);
   if (!found) return {};
@@ -46,7 +64,7 @@ export function generateMetadata({ params }) {
     .replace(/\d(?=頃|$)/, "$&年");
   // 「〇〇が起きた時の王朝は？」「〇〇 日本は何時代」といった検索に、タイトルと説明文の時点で答える
   // 「〇〇とは」で検索される出来事は、データ側のseoTitleで検索語に合わせたタイトルを使う
-  const pageTitle = event.seoTitle ?? `${title}（${yearLabel}）｜${eraName}の出来事をわかりやすく解説`;
+  const pageTitle = event.seoTitle ?? incidentSeoTitle(title, yearLabel) ?? `${title}（${yearLabel}）｜${eraName}の出来事をわかりやすく解説`;
   const japaneseEras = japaneseErasDuring(era.id).map(stripRuby);
   const description =
     `${yearLabel}、${eraName}の時代の出来事。${leadSentences(stripRuby(event.summary))}` +
