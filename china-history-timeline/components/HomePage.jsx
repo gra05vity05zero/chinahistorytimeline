@@ -4,7 +4,7 @@
 //
 // サーバーコンポーネントなので、年表データ（lib/data.js）はクライアントのJSバンドルに入らない。
 import Link from "next/link";
-import { ERAS, COLORS, ADSENSE_SLOT_TIMELINE, displayPeriod, getEraFigures, personSlug } from "@/lib/data";
+import { ERAS, COLORS, ADSENSE_SLOT_TIMELINE, ADSENSE_SLOT_HOME, displayPeriod, getEraFigures, personSlug } from "@/lib/data";
 import { ARTICLE_CATEGORIES } from "@/lib/articles";
 import { AdSenseSlot } from "@/components/Shared";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
@@ -259,6 +259,17 @@ function PeopleTiles() {
   );
 }
 
+// セクションの間に置くAdSense広告枠。配信されなかったとき（unfilled）は globals.css の .in-article-ad でラベルごと隠す
+function HomeAd() {
+  if (!ADSENSE_SLOT_HOME) return null;
+  return (
+    <div className="in-article-ad max-w-4xl mx-auto px-5 pt-10">
+      <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 6, textAlign: "center" }}>広告</div>
+      <AdSenseSlot slot={ADSENSE_SLOT_HOME} />
+    </div>
+  );
+}
+
 export default function HomePage({ latestNews = [] }) {
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
@@ -305,10 +316,12 @@ export default function HomePage({ latestNews = [] }) {
       {/* ② 目的から探す */}
       <PurposeCards />
 
-      {/* ③ 時代から探す（24時代のカード ＋ 年表ページへのボタン） */}
+      {/* ③ 時代から探す（24時代のカード ＋ 年表ページへのボタン）。直前に広告 */}
+      <HomeAd />
       <EraTiles />
 
-      {/* ④ 人物から探す */}
+      {/* ④ 人物から探す。直前に広告 */}
+      <HomeAd />
       <PeopleTiles />
 
       {/* ⑤ よく読まれている記事 */}

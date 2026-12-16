@@ -118,6 +118,10 @@ export const ADSENSE_SLOT_MID_ARTICLE = "8540268633";
 // 本文の最後、関連リンク欄の直前に置くレスポンシブ広告（広告ユニット「記事の下」）
 export const ADSENSE_SLOT_ARTICLE_END = "5883060568";
 
+// トップページの「時代から探す」「人物から探す」の上に置くレスポンシブ広告。
+// 専用の広告ユニットを作ったら、そのスロットIDに差し替える（今は「記事導入文の下」と同じユニットを使う）
+export const ADSENSE_SLOT_HOME = ADSENSE_SLOT_IN_ARTICLE;
+
 // ---- Google Analytics（GA4）設定 ---------------------------------------
 export const GA_MEASUREMENT_ID = "G-GRELCCWWNV";
 
