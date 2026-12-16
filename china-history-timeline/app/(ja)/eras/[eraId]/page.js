@@ -122,9 +122,14 @@ export default function EraEventsPage({ params }) {
           <Breadcrumbs items={crumbs} />
           <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
             <BackToTimelineLink eraId={era.id} />
-            <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
-              ← 時代一覧へ
-            </Link>
+            <div className="flex items-center gap-4 flex-wrap">
+              <Link href="/mnemonics" style={{ color: COLORS.vermilion, fontSize: 13 }}>
+                王朝の順番の覚え方
+              </Link>
+              <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
+                ← 時代一覧へ
+              </Link>
+            </div>
           </div>
 
           <div className="flex items-center gap-3 mt-5 mb-4">
@@ -166,9 +171,14 @@ export default function EraEventsPage({ params }) {
         <Breadcrumbs items={crumbs} />
         <div className="flex items-center justify-between flex-wrap gap-2 mt-3">
           <BackToTimelineLink eraId={era.id} />
-          <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
-            ← 時代一覧へ
-          </Link>
+          <div className="flex items-center gap-4 flex-wrap">
+            <Link href="/mnemonics" style={{ color: COLORS.vermilion, fontSize: 13 }}>
+              王朝の順番の覚え方
+            </Link>
+            <Link href="/eras" style={{ color: COLORS.vermilion, fontSize: 13 }}>
+              ← 時代一覧へ
+            </Link>
+          </div>
         </div>
 
         <div className="flex items-center gap-3 mt-5 mb-4">

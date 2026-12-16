@@ -12,7 +12,7 @@ import { ArticleJsonLd } from "@/components/JsonLd";
 const title = "中国王朝の覚え方｜順番の語呂合わせ（中学生向け・五代十国も）";
 const fullTitle = `${title} | ${SITE_NAME}`;
 const description =
-  "中学・高校の定期テストや大学入試の世界史対策に。殷・周・秦・漢から中華人民共和国まで、中国史の王朝を順番どおりに覚えられる語呂合わせと、時代ごとの暗記のコツをまとめました。";
+  "中国の王朝の順番は「殷・周・秦・漢・三国・晋・南北朝・隋・唐・五代・宋・元・明・清」。「もしもしかめよ」のリズムで唱える語呂合わせ、中学生向けの10王朝、五代十国と五胡の覚え方、時代ごとの暗記のコツをまとめました。定期テストや世界史の入試対策に。";
 
 export const metadata = {
   title,
@@ -40,6 +40,14 @@ const CHANT = [
   { text: "{{清|しん}}", note: "満州族" },
 ];
 
+// 「うさぎとかめ」（もしもしかめよ）の4つの区切りに当てはめた唱え方。「中国王朝 覚え方 もしもしかめよ」での検索がある
+const CHANT_LYRICS = [
+  "いん・しゅう・しん・かん・さんごく・しん",
+  "なんぼくちょう・ずい・とう・ごだい",
+  "そう・げん・みん・しん",
+  "ちゅうかみんこく・じんみんきょうわこく",
+];
+
 // 中学の歴史で出てくる王朝だけに絞った短い版
 const JUNIOR_CHANT = "{{殷|いん}}・{{周|しゅう}}・{{秦|しん}}・{{漢|かん}}・{{隋|ずい}}・{{唐|とう}}・{{宋|そう}}・{{元|げん}}・{{明|みん}}・{{清|しん}}";
 const JUNIOR_NOTE =
@@ -60,6 +68,21 @@ const WUDAI_NOTE =
   "五代は、{{唐|とう}}が{{滅|ほろ}}んだ907年から{{宋|そう}}が建つ960年までの約50年間に、{{華北|かほく}}で次々と交代した5つの王朝です。どれも頭に「後」が付くので、" +
   "「後」を外して「{{梁|りょう}}・{{唐|とう}}・{{晋|しん}}・{{漢|かん}}・{{周|しゅう}}（りょう・とう・しん・かん・しゅう）」と唱えるのが定番の覚え方です。" +
   "{{唐|とう}}・{{晋|しん}}・{{漢|かん}}・{{周|しゅう}}はどれも昔の王朝と同じ名前なので、過去の王朝名を借りたと考えると覚えやすくなります。";
+// 五胡（西晋末から華北に入って国を建てた5つの民族）。「五胡 覚え方」での検索が多い
+const WUHU = [
+  { name: "{{匈奴|きょうど}}", head: "きょう", state: "{{劉淵|りゅうえん}}の漢（{{前趙|ぜんちょう}}）", note: "{{西晋|せいしん}}を滅ぼした" },
+  { name: "{{羯|けつ}}", head: "けつ", state: "{{石勒|せきろく}}の{{後趙|こうちょう}}", note: "{{匈奴|きょうど}}の一派とされる" },
+  { name: "{{鮮卑|せんぴ}}", head: "せん", state: "{{前燕|ぜんえん}}・{{北魏|ほくぎ}}", note: "{{北魏|ほくぎ}}がのちに{{華北|かほく}}を統一" },
+  { name: "{{氐|てい}}", head: "てい", state: "{{苻堅|ふけん}}の{{前秦|ぜんしん}}", note: "{{淝水|ひすい}}の戦いで大敗" },
+  { name: "{{羌|きょう}}", head: "きょう", state: "{{姚萇|ようちょう}}の{{後秦|こうしん}}", note: "{{前秦|ぜんしん}}の崩壊後に自立" },
+];
+const WUHU_NOTE =
+  "五胡は、{{西晋|せいしん}}の末から{{華北|かほく}}に入って次々と国を建てた5つの民族、{{匈奴|きょうど}}・{{羯|けつ}}・{{鮮卑|せんぴ}}・{{氐|てい}}・{{羌|きょう}}のことです。" +
+  "頭の音だけを取って「きょう・けつ・せん・てい・きょう」と唱えると、「きょう」で始まって「きょう」で終わる形になるので覚えやすくなります。";
+const WUHU_AFTER =
+  "それぞれの民族を、建てた代表的な国や人物とセットにしておくと、「どの民族がどの国を建てたか」という問題にも答えられます。" +
+  "なお「十六国」は、この5民族と漢族が{{華北|かほく}}に建てた主な国々を数えたもので、実際にはさらに多くの国がありました。";
+
 const SHIKOKU_NOTE =
   "十国は同じ頃、主に南方に分立した地方政権で、{{呉|ご}}・{{南唐|なんとう}}・{{呉越|ごえつ}}・{{閩|びん}}・{{楚|そ}}・{{南漢|なんかん}}・{{前蜀|ぜんしょく}}・{{後蜀|こうしょく}}・{{荊南|けいなん}}・{{北漢|ほくかん}}の10国です。" +
   "こちらを全部順番に問われることはまれなので、「五代は{{華北|かほく}}の王朝の交代、十国は南の地方政権の並立」という区別を押さえておけば十分です。";
@@ -122,6 +145,9 @@ export default function MnemonicsPage() {
         </h1>
         <ArticleDates path="/mnemonics" />
         <ArticleJsonLd path="/mnemonics" title={title} description={description} />
+        <p style={{ fontSize: 14, lineHeight: 1.9, color: COLORS.ink, marginBottom: 10, fontWeight: 700 }}>
+          中国の王朝の順番は「<ruby>殷<rt>いん</rt></ruby>・<ruby>周<rt>しゅう</rt></ruby>・<ruby>秦<rt>しん</rt></ruby>・<ruby>漢<rt>かん</rt></ruby>・三国・<ruby>晋<rt>しん</rt></ruby>・南北朝・<ruby>隋<rt>ずい</rt></ruby>・<ruby>唐<rt>とう</rt></ruby>・五代・<ruby>宋<rt>そう</rt></ruby>・<ruby>元<rt>げん</rt></ruby>・<ruby>明<rt>みん</rt></ruby>・<ruby>清<rt>しん</rt></ruby>」です。
+        </p>
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 }}>
           中学・高校の定期テストや大学入試の世界史では、中国の王朝を正しい順番で答えさせる問題が繰り返し出題されます。
           <ruby>殷<rt>いん</rt></ruby>から<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>までの流れを語呂合わせで一気に暗記し、続く一覧と暗記のコツで理解を固めましょう。
@@ -155,6 +181,22 @@ export default function MnemonicsPage() {
                 )}
               </div>
             ))}
+          </div>
+          <div style={{ marginTop: 14, borderLeft: `3px solid ${COLORS.vermilion}`, paddingLeft: 12 }}>
+            <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13.5, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>
+              「もしもしかめよ」のメロディで唱える
+            </div>
+            <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, lineHeight: 2, color: COLORS.ink }}>
+              {CHANT_LYRICS.map((line) => (
+                <div key={line}>{line}</div>
+              ))}
+            </div>
+            <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>
+              「もしもし かめよ かめさんよ」「せかいのうちに おまえほど」「あゆみの のろい ものはない」「どうして そんなに のろいのか」の4行に、1行ずつ当てはめます。4行目は近代の国家なので、王朝だけを覚えたいときは3行目の「しん」で止めてかまいません。
+            </p>
+            <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>
+              後半だけを覚えたいときは「<strong style={{ color: COLORS.vermilion }}>ずい・とう・そう・げん・みん・しん</strong>」の6つを一息で。<ruby>遣隋使<rt>けんずいし</rt></ruby>・<ruby>遣唐使<rt>けんとうし</rt></ruby>から<ruby>日清<rt>にっしん</rt></ruby>戦争までの日本史と重なる範囲です。
+            </p>
           </div>
           <p style={{ fontSize: 11.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
             ※ 先史時代の新石器文化・夏、短命だった新（<ruby>王莽<rt>おうもう</rt></ruby>）、<ruby>五胡十六国<rt>ごこじゅうろっこく</rt></ruby>・<ruby>東晋<rt>とうしん</rt></ruby>、十国、<ruby>中華民国<rt>ちゅうかみんこく</rt></ruby>・<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>は、
@@ -206,6 +248,37 @@ export default function MnemonicsPage() {
           <div style={{ marginTop: 8 }}>
             <Link href="/eras/wudai" style={{ fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
               五代十国の時代解説を読む →
+            </Link>
+          </div>
+        </section>
+
+        <section style={{ marginBottom: 32 }}>
+          <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink, marginBottom: 8 }}>
+            五胡（ごこ）の覚え方
+          </h2>
+          <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 10 }}>
+            <RubyText text={WUHU_NOTE} />
+          </p>
+          <div className="flex flex-col gap-1.5">
+            {WUHU.map((w) => (
+              <div key={w.name} className="flex items-center gap-3 px-3 py-2 flex-wrap" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
+                <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.vermilion, minWidth: 64 }}>
+                  <RubyText text={w.name} />
+                </span>
+                <span style={{ fontSize: 11, color: COLORS.gold, minWidth: 44 }}>「{w.head}」</span>
+                <span style={{ fontSize: 12.5, color: COLORS.ink }}>
+                  <RubyText text={w.state} />
+                  <span style={{ color: COLORS.inkSoft }}>（<RubyText text={w.note} />）</span>
+                </span>
+              </div>
+            ))}
+          </div>
+          <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
+            <RubyText text={WUHU_AFTER} />
+          </p>
+          <div style={{ marginTop: 8 }}>
+            <Link href="/eras/sixteenkingdoms" style={{ fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+              五胡十六国時代の解説を読む →
             </Link>
           </div>
         </section>
