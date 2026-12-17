@@ -55,7 +55,7 @@ const CHARACTERS = [
   {
     name: "{{嬴政|えいせい}}（{{秦王|しんおう}}・政）",
     level: "real",
-    href: "/qinshihuang",
+    href: "/people/qin/始皇帝",
     manga: "13{{歳|さい}}で即位した{{秦|しん}}の若き王。{{趙|ちょう}}での{{過酷|かこく}}な人質生活を経て、{{武力|ぶりょく}}による中華統一で戦争のない世をつくろうと決意する。",
     history: "のちの{{始皇帝|しこうてい}}。前259年に{{趙|ちょう}}の都{{邯鄲|かんたん}}で生まれ、前247年に13{{歳|さい}}で{{秦王|しんおう}}となった。前221年に六国を{{滅|ほろ}}ぼして天下を統一する。作中の「中華を一つにして戦をなくす」という理想は創作で、史実の{{始皇帝|しこうてい}}は統一後に{{厳|きび}}しい法と大工事で民を{{苦|くる}}しめ、死後まもなく{{秦|しん}}は{{滅|ほろ}}んだ。",
   },
@@ -404,7 +404,7 @@ export default function KingdomPage() {
             })}
           </div>
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
-            政の生涯は<a href="/qinshihuang" style={linkStyle}><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</a>、戦国時代の人物は<a href="/people/zhanguo" style={linkStyle}>戦国時代の人物一覧</a>で詳しく紹介しています。
+            政の生涯は<a href="/people/qin/始皇帝" style={linkStyle}><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</a>、戦国時代の人物は<a href="/people/zhanguo" style={linkStyle}>戦国時代の人物一覧</a>で詳しく紹介しています。
           </p>
         </section>
 
@@ -575,7 +575,7 @@ export default function KingdomPage() {
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/eras/zhanguo" variant="solid">戦国時代の解説を見る</NavButton>
-            <NavButton href="/qinshihuang" variant="outline"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
+            <NavButton href="/people/qin/始皇帝" variant="outline"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
             <NavButton href="/chunqiu-zhanguo-battles" variant="outline">春秋・戦国 合戦マップ</NavButton>
             <NavButton href="/history-manga" variant="outline">中国史の歴史漫画おすすめ</NavButton>
             <NavButton href="/dramas/the-legend-of-mi-yue" variant="outline">ドラマ『ミーユエ』の史実</NavButton>

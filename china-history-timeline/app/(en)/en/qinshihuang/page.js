@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ERAS, stripRuby, COLORS } from "@/lib/data";
-import { SITE_URL, SITE_NAME_EN, bilingualAlternates, findEventEn, displayYearEn } from "@/lib/en";
+import { SITE_URL, SITE_NAME_EN, findEventEn, displayYearEn } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
 import { FeaturePage, Section, Paras, ItemCard, cardStyle, serif, eventLink } from "@/components/en/EnFeature";
 
@@ -11,7 +11,8 @@ const description =
 export const metadata = {
   title,
   description,
-  alternates: bilingualAlternates("/qinshihuang", "en"),
+  // The Japanese /qinshihuang article was merged into the Japanese person page; point the ja alternate there.
+  alternates: { canonical: "/en/qinshihuang", languages: { en: "/en/qinshihuang", ja: "/people/qin/%E5%A7%8B%E7%9A%87%E5%B8%9D" } },
   openGraph: buildOpenGraphEn({ title: `${title} | ${SITE_NAME_EN}`, description, path: "/en/qinshihuang", type: "article", image: { title: "Qin Shi Huang", subtitle: "The First Emperor", seal: "秦" } }),
   twitter: buildTwitterEn({ title: `${title} | ${SITE_NAME_EN}`, description }),
 };

@@ -82,7 +82,6 @@ const PAGE_KEYWORDS = {
   "printable-timeline": "中国史 年表",
   "qin-fall": "秦 滅亡",
   "qing-fall": "清 滅亡",
-  qinshihuang: "始皇帝",
   quiz: "中国史 クイズ",
   saiyuki: "西遊記",
   "sanguo-battles": "三国志 戦い",

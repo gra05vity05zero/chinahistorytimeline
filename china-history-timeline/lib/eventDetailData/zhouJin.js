@@ -332,7 +332,7 @@ export default {
               { href: "/events/qin--0", label: "{{始皇帝|しこうてい}}の天下統一", note: "郡県制を始めた皇帝" },
               { href: "/events/westernzhou--1", label: "{{封建制|ほうけんせい}}の確立", note: "周のしくみ" },
               { href: "/events/westernhan--2", label: "呉楚七国の乱", note: "漢の郡国制の問題点" },
-              { href: "/qinshihuang", label: "{{始皇帝|しこうてい}}まとめ", note: "生涯と政策" },
+              { href: "/people/qin/始皇帝", label: "{{始皇帝|しこうてい}}まとめ", note: "生涯と政策" },
             ],
           },
         ],

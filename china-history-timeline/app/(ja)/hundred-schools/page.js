@@ -579,7 +579,7 @@ export default function HundredSchoolsPage() {
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/idioms" variant="solid">故事成語を見る</NavButton>
-            <NavButton href="/qinshihuang" variant="outline">始皇帝とは</NavButton>
+            <NavButton href="/people/qin/始皇帝" variant="outline">始皇帝とは</NavButton>
             <NavButton href="/kingdom" variant="outline">キングダムと史実</NavButton>
             <NavButton href="/keju" variant="outline">科挙とは</NavButton>
           </div>

@@ -45,7 +45,6 @@ export const ARTICLE_META = {
   "/novelists": { publishedAt: "2026-09-07", updatedAt: "2026-09-07", eraIds: [] },
   "/qin-fall": { publishedAt: "2026-11-09", updatedAt: "2026-11-09", eraIds: ["qin"] },
   "/qing-fall": { publishedAt: "2026-11-27", updatedAt: "2026-11-27", eraIds: ["qing"] },
-  "/qinshihuang": { publishedAt: "2026-09-09", updatedAt: "2026-09-09", eraIds: ["qin"] },
   "/saiyuki": { publishedAt: "2026-10-19", updatedAt: "2026-10-19", eraIds: [] },
   "/sanguo-battles": { publishedAt: "2026-09-07", updatedAt: "2026-09-07", eraIds: ["sanguo"] },
   "/sanguo-comparison": { publishedAt: "2026-09-26", updatedAt: "2026-09-26", eraIds: ["sanguo"] },

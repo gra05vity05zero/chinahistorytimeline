@@ -187,7 +187,7 @@ export default {
             items: [
               { href: "/events/qin--1", label: "郡県制の{{施行|しこう}}", note: "統一後の地方の治め方を詳しく" },
               { href: "/events/qin--3", label: "{{焚書坑儒|ふんしょこうじゅ}}", note: "思想の統制はなぜ行われたのか" },
-              { href: "/qinshihuang", label: "{{始皇帝|しこうてい}}とはどんな人物？", note: "生まれから死、{{陵墓|りょうぼ}}と{{兵馬俑|へいばよう}}まで" },
+              { href: "/people/qin/始皇帝", label: "{{始皇帝|しこうてい}}とはどんな人物？", note: "生まれから死、{{陵墓|りょうぼ}}と{{兵馬俑|へいばよう}}まで" },
               { href: "/kingdom", label: "『キングダム』と史実", note: "漫画で描かれる統一戦争の史実" },
             ],
           },
@@ -279,7 +279,7 @@ export default {
             items: [
               { href: "/events/qin--1", label: "郡県制の{{施行|しこう}}", note: "{{焚書|ふんしょ}}のきっかけになった政策" },
               { href: "/events/westernhan--5", label: "儒教の国教化", note: "{{漢|かん}}の武帝の時代に儒教が国の学問になる" },
-              { href: "/qinshihuang", label: "{{始皇帝|しこうてい}}とはどんな人物？", note: "暴君という評価は正しいのか" },
+              { href: "/people/qin/始皇帝", label: "{{始皇帝|しこうてい}}とはどんな人物？", note: "暴君という評価は正しいのか" },
             ],
           },
         ],

@@ -128,7 +128,7 @@ const GAMES = [
       },
     ],
     history: [
-      { href: "/qinshihuang", label: "{{荊軻|けいか}}に命を{{狙|ねら}}われた{{始皇帝|しこうてい}}" },
+      { href: "/people/qin/始皇帝", label: "{{荊軻|けいか}}に命を{{狙|ねら}}われた{{始皇帝|しこうてい}}" },
       { href: "/history-books", label: "『史記』など中国の歴史書" },
       { href: "/suikoden", label: "{{水滸伝|すいこでん}}とは" },
     ],

@@ -46,7 +46,7 @@ export const PERSON_DATES = {
   "zhanguo/昌平君": { publishedAt: "2026-12-09", updatedAt: "2026-12-09" },
   "zhanguo/李信": { publishedAt: "2026-12-09", updatedAt: "2026-12-09" },
   "zhanguo/王賁": { publishedAt: "2026-12-09", updatedAt: "2026-12-09" },
-  "qin/始皇帝": { publishedAt: "2026-11-04", updatedAt: "2026-11-04" },
+  "qin/始皇帝": { publishedAt: "2026-09-09", updatedAt: "2026-12-17" }, // /qinshihuang（2026-09-09公開）を統合
   "qin/蒙恬": { publishedAt: "2026-11-13", updatedAt: "2026-11-13" },
   "qin/李斯": { publishedAt: "2026-11-13", updatedAt: "2026-11-13" },
   "qin/陳勝": { publishedAt: "2026-11-13", updatedAt: "2026-11-13" },

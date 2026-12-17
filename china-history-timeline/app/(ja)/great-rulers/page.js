@@ -196,7 +196,7 @@ const MIXED = [
     event: "qin--0",
     person: ["qin", "始皇帝"],
     personLabel: "{{始皇帝|しこうてい}}",
-    more: { href: "/qinshihuang", label: "{{始皇帝|しこうてい}}とは" },
+    more: { href: "/people/qin/始皇帝", label: "{{始皇帝|しこうてい}}とは" },
   },
   {
     id: "wudi",

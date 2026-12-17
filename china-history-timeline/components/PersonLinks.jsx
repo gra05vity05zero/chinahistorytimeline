@@ -78,28 +78,49 @@ export function EventPeopleSection({ heading, people }) {
   );
 }
 
-// people: [{ href, name, imageUrl?, note }]（note は「共通の出来事：赤壁の戦い ほか1件」）
+// people: [{ href?, name, role?, imageUrl?, note }]（note は「共通の出来事：赤壁の戦い ほか1件」など）。
+// href の無い人物（人物ページが無い人物）はリンクなしのカードにする
 export function ClosePeopleSection({ heading, people }) {
   if (!people || people.length === 0) return null;
+  const cardClass = "flex items-center gap-3 px-3 py-2.5 h-full";
+  const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
   return (
     <div className="mt-10 pt-6" style={{ borderTop: `1px solid ${COLORS.mist}` }}>
       <h2 style={smallHeading}>{heading}</h2>
       <ul className="grid gap-2 sm:grid-cols-2">
-        {people.map((p) => (
-          <li key={p.href}>
-            <Link href={p.href} className="flex items-center gap-3 px-3 py-2.5 h-full hover:opacity-90" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
+        {people.map((p) => {
+          const body = (
+            <>
               <Portrait imageUrl={p.imageUrl} name={p.name} size={48} />
               <span className="min-w-0">
                 <span className="block" style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={p.name} />
+                  {p.role && (
+                    <span style={{ fontSize: 11, fontWeight: 400, color: COLORS.gold, marginLeft: 6 }}>
+                      <RubyText text={p.role} />
+                    </span>
+                  )}
                 </span>
                 <span className="block" style={{ fontSize: 11.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 2 }}>
                   <RubyText text={p.note} />
                 </span>
               </span>
-            </Link>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={p.href || p.name}>
+              {p.href ? (
+                <Link href={p.href} className={`${cardClass} hover:opacity-90`} style={cardStyle}>
+                  {body}
+                </Link>
+              ) : (
+                <div className={cardClass} style={cardStyle}>
+                  {body}
+                </div>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

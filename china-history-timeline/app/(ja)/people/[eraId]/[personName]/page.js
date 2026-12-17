@@ -1,6 +1,6 @@
 import Breadcrumbs from "@/components/Breadcrumbs";
 import { notFound } from "next/navigation";
-import { ERAS, SITE_URL, getEraFigures, getConnectedPeople, personSlug, stripRuby, buildOpenGraph, buildTwitter } from "@/lib/data";
+import { ERAS, SITE_URL, getEraFigures, getConnectedPeople, getPersonById, personSlug, stripRuby, buildOpenGraph, buildTwitter } from "@/lib/data";
 import { ClosePeopleSection, NameLinksSection } from "@/components/PersonLinks";
 import { leadWithSubject, personSubject } from "@/lib/constants";
 import PersonDetail from "@/components/PersonDetail";
@@ -12,6 +12,8 @@ import { PERSON_DATES } from "@/lib/personDates";
 import { authorship } from "@/lib/site";
 import { PublishedDates, ContentEndMatter } from "@/components/TrustBlocks";
 import { PERSON_SEO_TITLES } from "@/lib/personSeoTitles";
+import { PERSON_DETAILS } from "@/lib/personDetails";
+import { createPersonLinker } from "@/lib/autoLinkPeople";
 
 function personDates(era, person) {
   const key = `${era.id}/${personSlug(person.name)}`;
@@ -36,11 +38,23 @@ const personHref = (p) => `/people/${p.eraId}/${encodeURIComponent(personSlug(p.
 
 // 「関わりの深い人物」（同じ出来事に関わった人物。最大12人）と「同じ時代のほかの人物」。
 // 関わりの深い人物がいなければ、従来どおり「同じ時代の人物」を1つだけ出す（relatedPeople）
-function buildPeopleSections(era, person) {
-  const close = getConnectedPeople(person.id).slice(0, 12);
+// 詳細データの relations（説明の上書き）に書いた人物は、書いた順に先頭へ並べる。
+// otherPeople（人物ページの無い関係人物）はリンクなしのカードとして後ろに足す
+function buildPeopleSections(era, person, details, link) {
+  const relations = details.relations || {};
+  const connected = getConnectedPeople(person.id);
+  const pinned = Object.keys(relations).map((id) => {
+    const found = connected.find((c) => c.person.id === id);
+    if (found) return found;
+    const p = getPersonById(id);
+    if (!p || !p.bio) throw new Error(`relations に人物ページの無い人物があります: ${person.id} → ${id}`);
+    return { person: p, shared: [] };
+  });
+  const close = [...pinned, ...connected.filter((c) => !(c.person.id in relations))].slice(0, 12);
   const closeIds = new Set(close.map((c) => c.person.id));
   const others = getEraFigures(era).filter((p) => p.bio && p.id !== person.id && !closeIds.has(p.id));
-  if (close.length === 0) {
+  const extra = (details.otherPeople || []).map((p) => ({ name: p.name, role: p.role, note: link(p.text) }));
+  if (close.length === 0 && extra.length === 0) {
     return { relatedPeople: others.map((p) => ({ href: personHref(p), label: p.name })), peopleSections: null };
   }
   return {
@@ -49,12 +63,15 @@ function buildPeopleSections(era, person) {
       <>
         <ClosePeopleSection
           heading="関わりの深い人物"
-          people={close.map(({ person: p, shared }) => ({
-            href: personHref(p),
-            name: p.name,
-            imageUrl: p.imageUrl,
-            note: `共通の出来事：${shared[0].title}${shared.length > 1 ? ` ほか${shared.length - 1}件` : ""}`,
-          }))}
+          people={[
+            ...close.map(({ person: p, shared }) => ({
+              href: personHref(p),
+              name: p.name,
+              imageUrl: p.imageUrl,
+              note: relations[p.id] ?? `共通の出来事：${shared[0].title}${shared.length > 1 ? ` ほか${shared.length - 1}件` : ""}`,
+            })),
+            ...extra,
+          ]}
         />
         <NameLinksSection
           heading="同じ時代のほかの人物"
@@ -63,6 +80,48 @@ function buildPeopleSections(era, person) {
         />
       </>
     ),
+  };
+}
+
+// 「1950年」形式の生没年（構造化データ用）。紀元前は天文学的年代（前259年 → -0258）で書く
+function isoYear(year) {
+  const y = year < 0 ? year + 1 : year;
+  return `${y < 0 ? "-" : ""}${String(Math.abs(y)).padStart(4, "0")}`;
+}
+
+// 解説の節に添える画像（同じ時代の出来事の heritage から名前の一部で探す）
+function findHeritage(era, key) {
+  const item = era.events.flatMap((ev) => ev.heritage || []).find((h) => stripRuby(h.name).includes(key));
+  if (!item) throw new Error(`解説の節の画像が見つかりません: ${era.id} ${key}`);
+  return item;
+}
+
+// lib/personDetails の任意項目（lead・profile・sections など）を表示用に整える。
+// 本文の人名は、表示する順に1か所だけ人物ページへのリンクにする（自分自身は除く）
+function buildArticle(era, person, details, link) {
+  const life = person.life || [];
+  const lifeSpan = life.length ? `${formatLifeYear(life[0][0], life[0][2] === "頃")} – ${formatLifeYear(life[life.length - 1][0], life[life.length - 1][2] === "頃")}` : null;
+  const reign = (details.reign || []).map(([label, from, to]) => `${label}：${formatLifeYear(from)} – ${formatLifeYear(to)}`);
+  const lead = link(details.lead ?? leadWithSubject(personSubject(person), person.description));
+  const bio = details.sections ? [] : (person.bio || "").split("\n\n").filter(Boolean).map(link);
+  const sections = (details.sections || []).map((s) => ({
+    id: s.id,
+    heading: s.heading,
+    paragraphs: s.body.split("\n\n").map(link),
+    links: s.links || [],
+    heritage: (s.heritage || []).map((key) => findHeritage(era, key)),
+  }));
+  const verdict = details.verdict ? { heading: details.verdict.heading, paragraphs: details.verdict.body.split("\n\n").map(link) } : null;
+  const faq = (details.faq || []).map(({ q, a }) => ({ q, a: link(a) }));
+  return {
+    headline: [lifeSpan, ...reign].filter(Boolean).join("　"),
+    lead,
+    profile: details.profile || [],
+    bio,
+    sections,
+    verdict,
+    faq,
+    related: details.related || [],
   };
 }
 
@@ -132,14 +191,18 @@ function withBioLead(description, bio, names) {
   return out;
 }
 
+// 検索される呼び名が見出しの表記と違う人物（例: 唐太宗→李世民）は、データ側のseoTitleを優先する
+function personTitle(era, person) {
+  return person.seoTitle ?? PERSON_SEO_TITLES[`${era.id}/${personSlug(person.name)}`] ?? `${stripRuby(person.name)}とは？生涯と業績`;
+}
+
 export function generateMetadata({ params }) {
   const found = findPerson(params.eraId, decodeURIComponent(params.personName));
   if (!found) return {};
   const { era, person } = found;
   const name = stripRuby(person.name);
-  // 検索される呼び名が見出しの表記と違う人物（例: 唐太宗→李世民）は、データ側のseoTitleを優先する
-  const title = person.seoTitle ?? PERSON_SEO_TITLES[`${era.id}/${personSlug(person.name)}`] ?? `${name}とは？生涯と業績`;
-  const description = withBioLead(
+  const title = personTitle(era, person);
+  const description = PERSON_DETAILS[person.id]?.metaDescription ?? withBioLead(
     stripRuby(leadWithSubject(personSubject(person), person.description)),
     person.bio,
     [stripRuby(personSubject(person)), name]
@@ -166,13 +229,30 @@ export default function PersonPage({ params }) {
   const path = `/people/${era.id}/${personSlug(person.name)}`;
 
   const dates = personDates(era, person);
-  const { relatedPeople, peopleSections } = buildPeopleSections(era, person);
+  const details = PERSON_DETAILS[person.id] || {};
+  const link = createPersonLinker({ eraId: era.id, excludeIds: [person.id] }).link;
+  const article = buildArticle(era, person, details, link);
+  const { relatedPeople, peopleSections } = buildPeopleSections(era, person, details, link);
+  const life = person.life || [];
+  const born = life[0];
+  const died = life[life.length - 1];
   const personEntity = {
     "@type": "Person",
     name,
+    ...(details.aliases ? { alternateName: details.aliases } : {}),
     description,
+    ...(born && born[0] !== null && !born[2] ? { birthDate: isoYear(born[0]) } : {}),
+    ...(died && life.length > 1 && !died[2] ? { deathDate: isoYear(died[0]) } : {}),
     ...(person.imageUrl ? { image: person.imageUrl } : {}),
   };
+  // 回答はリンクを付ける前の文章を使う
+  const faqJsonLd = details.faq?.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: details.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+      }
+    : null;
   const personJsonLd = {
     "@context": "https://schema.org",
     ...personEntity,
@@ -187,7 +267,7 @@ export default function PersonPage({ params }) {
     "@type": "WebPage",
     "@id": `${SITE_URL}${path}`,
     url: `${SITE_URL}${path}`,
-    name: person.seoTitle ?? `${name}とは？生涯と業績`,
+    name: personTitle(era, person),
     inLanguage: "ja",
     about: personEntity,
     ...authorship(dates),
@@ -200,10 +280,12 @@ export default function PersonPage({ params }) {
         dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(personJsonLd)) }}
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(webPageJsonLd)) }} />
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: stripRuby(JSON.stringify(faqJsonLd)) }} />}
       <PersonDetail
         person={person}
         era={era}
         lifeRows={buildLifeRows(person.life)}
+        article={article}
         dates={<PublishedDates publishedAt={dates.publishedAt} updatedAt={dates.updatedAt} className="mb-4" style={{ marginTop: -6 }} />}
         endMatter={<ContentEndMatter path={path} eras={[era]} />}
         breadcrumbs={

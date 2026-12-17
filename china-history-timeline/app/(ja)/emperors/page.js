@@ -646,7 +646,7 @@ export default function EmperorsPage() {
             最初の皇帝・<ruby>始皇帝<rt>しこうてい</rt></ruby>の生涯や、歴代王朝が都を置いた場所についても別ページでまとめています。
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <NavButton href="/qinshihuang" variant="solid"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
+            <NavButton href="/people/qin/始皇帝" variant="solid"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
             <NavButton href="/china-capitals" variant="outline">歴代王朝の都一覧</NavButton>
             <NavButton href="/mnemonics" variant="outline">王朝の覚え方</NavButton>
           </div>

@@ -29,7 +29,6 @@ export default function sitemap() {
     { url: `${SITE_URL}/europe-china-timeline`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/world-china-timeline`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/printable-timeline`, changeFrequency: "yearly", priority: 0.6 },
-    { url: `${SITE_URL}/qinshihuang`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/qin-fall`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/han-fall`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/sanguo-fall`, changeFrequency: "yearly", priority: 0.6 },

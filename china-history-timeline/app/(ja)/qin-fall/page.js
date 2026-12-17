@@ -602,7 +602,7 @@ export default function QinFallPage() {
         <section>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/eras/qin" variant="solid"><ruby>秦<rt>しん</rt></ruby>の時代解説を見る</NavButton>
-            <NavButton href="/qinshihuang" variant="outline"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
+            <NavButton href="/people/qin/始皇帝" variant="outline"><ruby>始皇帝<rt>しこうてい</rt></ruby>とは</NavButton>
             <NavButton href="/chuhan-battles" variant="outline"><ruby>楚漢<rt>そかん</rt></ruby>戦争の合戦マップ</NavButton>
             <NavButton href="/eunuchs" variant="outline"><ruby>宦官<rt>かんがん</rt></ruby>とは</NavButton>
           </div>

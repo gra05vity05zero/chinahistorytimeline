@@ -1,5 +1,12 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // 統合して無くなったページ → 統合先（恒久転送）
+  async redirects() {
+    return [
+      // 「始皇帝とは」の記事は始皇帝の人物ページに統合した（2026-12-17）
+      { source: "/qinshihuang", destination: "/people/qin/%E5%A7%8B%E7%9A%87%E5%B8%9D", permanent: true },
+    ];
+  },
   async headers() {
     // OGP画像（/og?t=… と /opengraph-image）はSNSのカード用で、検索結果に出すものではない。
     // robots.txtでブロックするとX（Twitter）などがカード画像を取得できなくなるため、

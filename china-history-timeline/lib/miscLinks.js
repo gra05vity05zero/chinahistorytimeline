@@ -25,7 +25,7 @@ export const MISC_SECTIONS = [
   {
     title: "人物・王朝",
     links: [
-      { href: "/qinshihuang", label: "{{始皇帝|しこうてい}}とは" },
+      { href: "/people/qin/始皇帝", label: "{{始皇帝|しこうてい}}とは" },
       { href: "/qin-fall", label: "{{秦|しん}}はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/han-fall", label: "漢はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/sanguo-fall", label: "三国はなぜ{{滅亡|めつぼう}}した？" },
