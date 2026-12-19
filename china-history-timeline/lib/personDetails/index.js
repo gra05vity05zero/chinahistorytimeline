@@ -11,6 +11,7 @@
 //
 // 以下はすべて任意。書いた人物にだけ表示する（構成は docs/person-page-design.md）
 //   aliases    … 別名の配列（ルビなし）。構造化データの alternateName に使う
+//   deathUnknown … 没年が分からない人物は true。life の最後の行を没年として扱わず「没年不詳」と出す
 //   metaDescription … 検索結果に出す説明文（ルビなし）。無ければ紹介文と伝記の冒頭から作る
 //   reign      … 在位・官職の期間 [[肩書, 開始年, 終了年], ...]。見出しの下の1行に出す
 //   lead       … 冒頭の「〇〇とは」の文。無ければ紹介文（description）を出す

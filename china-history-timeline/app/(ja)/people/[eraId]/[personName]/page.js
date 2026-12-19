@@ -100,7 +100,7 @@ function findHeritage(era, key) {
 // 本文の人名は、表示する順に1か所だけ人物ページへのリンクにする（自分自身は除く）
 function buildArticle(era, person, details, link) {
   const life = person.life || [];
-  const lifeSpan = life.length ? `${formatLifeYear(life[0][0], life[0][2] === "頃")} – ${formatLifeYear(life[life.length - 1][0], life[life.length - 1][2] === "頃")}` : null;
+  const lifeSpan = life.length ? `${formatLifeYear(life[0][0], life[0][2] === "頃")} – ${details.deathUnknown ? "没年不詳" : formatLifeYear(life[life.length - 1][0], life[life.length - 1][2] === "頃")}` : null;
   const reign = (details.reign || []).map(([label, from, to]) => `${label}：${formatLifeYear(from)} – ${formatLifeYear(to)}`);
   const lead = link(details.lead ?? leadWithSubject(personSubject(person), person.description));
   const bio = details.sections ? [] : (person.bio || "").split("\n\n").filter(Boolean).map(link);
@@ -242,7 +242,7 @@ export default function PersonPage({ params }) {
     ...(details.aliases ? { alternateName: details.aliases } : {}),
     description,
     ...(born && born[0] !== null && !born[2] ? { birthDate: isoYear(born[0]) } : {}),
-    ...(died && life.length > 1 && !died[2] ? { deathDate: isoYear(died[0]) } : {}),
+    ...(died && life.length > 1 && !died[2] && !details.deathUnknown ? { deathDate: isoYear(died[0]) } : {}),
     ...(person.imageUrl ? { image: person.imageUrl } : {}),
   };
   // 回答はリンクを付ける前の文章を使う
