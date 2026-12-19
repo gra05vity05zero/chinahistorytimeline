@@ -4,7 +4,7 @@
 //
 // サーバーコンポーネントなので、年表データ（lib/data.js）はクライアントのJSバンドルに入らない。
 import Link from "next/link";
-import { ERAS, COLORS, ADSENSE_SLOT_TIMELINE, ADSENSE_SLOT_HOME, displayPeriod, getEraFigures, personSlug } from "@/lib/data";
+import { ERAS, COLORS, SITE_NAME, ADSENSE_SLOT_TIMELINE, ADSENSE_SLOT_HOME, displayPeriod, getEraFigures, personSlug } from "@/lib/data";
 import { ARTICLE_CATEGORIES } from "@/lib/articles";
 import { AdSenseSlot } from "@/components/Shared";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
@@ -285,11 +285,12 @@ export default function HomePage({ latestNews = [] }) {
           <LanguageSwitch lang="ja" style={{ fontSize: 13 }} />
         </div>
         <div className="text-center">
-          <div style={{ fontFamily: serif, fontSize: 12, letterSpacing: "0.3em", color: COLORS.vermilion }}>CHINESE HISTORY TIMELINE</div>
+          <div style={{ fontFamily: serif, fontSize: 30, lineHeight: 1.35, fontWeight: 900, letterSpacing: "0.1em", color: COLORS.ink }}>{SITE_NAME}</div>
+          <div style={{ fontFamily: serif, fontSize: 15, letterSpacing: "0.2em", color: COLORS.vermilion }}>CHINESE HISTORY TIMELINE</div>
           <h1 style={{ fontFamily: serif, fontWeight: 900, color: COLORS.ink, marginTop: 6, lineHeight: 1.35 }}>
-            <span className="block" style={{ fontSize: 30 }}>中国史をわかりやすく</span>
+            <span className="block" style={{ fontSize: 17, fontWeight: 700 }}>中国史をわかりやすく</span>
             <span className="sr-only"> — </span>
-            <span className="block" style={{ fontSize: 17, fontWeight: 700, marginTop: 2 }}>王朝・人物・出来事で学ぶ五千年</span>
+            <span className="block" style={{ fontSize: 17, fontWeight: 700, marginTop: 2 }}>王朝・人物・出来事から学ぶ五千年</span>
           </h1>
           <p className="max-w-xl mx-auto" style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
             中国の歴史を、古代から現代まで時代・王朝・人物・出来事から分かりやすく紹介します。
