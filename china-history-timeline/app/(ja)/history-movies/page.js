@@ -5,6 +5,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { NextReads } from "@/components/NextReads";
 
 const title = "中国歴史映画おすすめ27選｜時代順に史実との違いを解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -851,6 +852,8 @@ export default function HistoryMoviesPage() {
             <NavButton href="/wuxia-games" variant="outline">武侠・神話ゲーム</NavButton>
           </div>
         </section>
+
+        <NextReads path="/history-movies" />
 
         <ArticleEndMatter path="/history-movies" />
 

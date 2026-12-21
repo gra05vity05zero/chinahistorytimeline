@@ -7,6 +7,7 @@ import { RubyText } from "@/components/Ruby";
 import { PageJsonLd } from "@/components/JsonLd";
 import { DramaRanking } from "@/components/DramaRanking";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { NextReads } from "@/components/NextReads";
 
 // ドラマ年表の作品に、豆瓣の評価数・評点をつなげる。豆瓣のデータがない作品はランキングに出さない
 function buildItems() {
@@ -171,6 +172,8 @@ export default function DramaRankingPage() {
           </Link>
           をどうぞ。
         </p>
+
+        <NextReads path="/drama-ranking" />
 
         <ArticleEndMatter path="/drama-ranking" />
 

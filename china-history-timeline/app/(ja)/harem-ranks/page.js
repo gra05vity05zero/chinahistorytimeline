@@ -6,6 +6,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { NextReads } from "@/components/NextReads";
 
 const title = "後宮の位（妃の階級）一覧｜皇后・皇貴妃・貴妃の違いを清・唐・漢で解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -342,6 +343,8 @@ export default function HaremRanksPage() {
             <NavButton href="/eunuchs" variant="outline">後宮に仕えた宦官とは</NavButton>
           </div>
         </section>
+
+        <NextReads path="/harem-ranks" />
 
         <ArticleEndMatter path="/harem-ranks" />
 

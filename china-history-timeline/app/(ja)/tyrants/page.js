@@ -6,6 +6,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { NextReads } from "@/components/NextReads";
 
 const title = "中国の暴君・暗君ランキング｜紂王・煬帝から徽宗・万暦帝まで国を傾けた皇帝を解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -424,6 +425,8 @@ export default function TyrantsPage() {
             <NavButton href="/women-rulers" variant="outline">権力を握った女性</NavButton>
           </div>
         </section>
+
+        <NextReads path="/tyrants" />
 
         <ArticleEndMatter path="/tyrants" />
 

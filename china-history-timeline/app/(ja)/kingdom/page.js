@@ -6,6 +6,7 @@ import { bilingualAlternates } from "@/lib/en";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 import { authorship } from "@/lib/site";
 import { getArticleMeta } from "@/lib/articleMeta";
+import { NextReads } from "@/components/NextReads";
 
 const title = "漫画『キングダム』の史実｜登場人物は実在した？史実との違い・アニメ・映画まとめ";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -584,6 +585,8 @@ export default function KingdomPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <NextReads path="/kingdom" />
 
         <ArticleEndMatter path="/kingdom" />
 

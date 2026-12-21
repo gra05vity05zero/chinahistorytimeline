@@ -7,6 +7,7 @@ import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 import { ArticleJsonLd } from "@/components/JsonLd";
+import { NextReads } from "@/components/NextReads";
 
 // 「五代十国 覚え方」「中学 歴史 中国 覚え方」での表示が多いため、その2つもタイトルに含める
 const title = "中国王朝の覚え方｜順番の語呂合わせ（中学生向け・五代十国も）";
@@ -343,6 +344,8 @@ export default function MnemonicsPage() {
             <NavButton href="/printable-timeline" variant="outline">印刷できる一枚年表</NavButton>
           </div>
         </section>
+
+        <NextReads path="/mnemonics" />
 
         <ArticleEndMatter path="/mnemonics" />
 

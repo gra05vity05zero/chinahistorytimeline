@@ -5,6 +5,7 @@ import { RubyText } from "@/components/Ruby";
 import { RelatedEraGuides } from "@/components/RelatedEraGuides";
 import { bilingualAlternates } from "@/lib/en";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { NextReads } from "@/components/NextReads";
 
 const title = "『薬屋のひとりごと』のモデルの時代は？｜後宮・宦官・毒見・花街・西都を中国史で解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -533,6 +534,8 @@ export default function KusuriyaPage() {
             <NavButton href="/women-rulers" variant="outline">女帝と権力を握った女性</NavButton>
           </div>
         </section>
+
+        <NextReads path="/kusuriya" />
 
         <ArticleEndMatter path="/kusuriya" />
 

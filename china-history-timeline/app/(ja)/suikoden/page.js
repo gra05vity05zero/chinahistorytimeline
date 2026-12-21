@@ -9,6 +9,7 @@ import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 import { authorship } from "@/lib/site";
 import { getArticleMeta } from "@/lib/articleMeta";
 import { SUIKODEN_CHARACTERS, suikodenCharacterPath } from "@/lib/suikodenCharacters";
+import { NextReads } from "@/components/NextReads";
 
 const title = "水滸伝とは？あらすじ・108人の好漢・史実の宋江をわかりやすく解説";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -769,6 +770,8 @@ export default function SuikodenPage() {
         </section>
 
         <A8AdBlock ad="audible" className="mt-10" />
+
+        <NextReads path="/suikoden" />
 
         <ArticleEndMatter path="/suikoden" />
 

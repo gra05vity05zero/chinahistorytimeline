@@ -22,6 +22,20 @@
         "dev"
       ],
       "port": 3000
+    },
+    {
+      "name": "china-history-timeline-3100",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "china-history-timeline",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3100"
+      ],
+      "port": 3100
     }
   ]
 }
