@@ -6,10 +6,10 @@ import { bilingualAlternates } from "@/lib/en";
 import { PageJsonLd } from "@/components/JsonLd";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
 
-const title = "中国 歴代王朝の都（古都）一覧";
-const fullTitle = `中国 歴代王朝の都（古都）一覧 | ${SITE_NAME}`;
+const title = "中国の歴代王朝の都（首都）一覧｜前漢・唐の長安から明清の北京まで地図で解説";
+const fullTitle = `${title} | ${SITE_NAME}`;
 const description =
-  "夏の二里頭から前漢・唐の長安、明清の北京まで、中国の歴代王朝がどこに都を置いたのかを地図とあわせてまとめました。遷都の理由や、それぞれの都で起きた出来事も紹介します。";
+  "中国の歴代王朝の都（首都）を一覧と地図でまとめました。前漢・唐は長安、後漢は洛陽、北宋は開封、南宋は臨安（杭州）、明は南京から北京へ、清は北京。夏の二里頭から始まる遷都の理由や、それぞれの都で起きた出来事も紹介します。";
 
 export const metadata = {
   title,

@@ -63,12 +63,14 @@ export function generateMetadata({ params }) {
     .replace(/^(\d+)s$/, "$1年代")
     .replace(/\d(?=頃|$)/, "$&年");
   // 「〇〇が起きた時の王朝は？」「〇〇 日本は何時代」といった検索に、タイトルと説明文の時点で答える
-  // 「〇〇とは」で検索される出来事は、データ側のseoTitleで検索語に合わせたタイトルを使う
+  // 「〇〇とは」「〇〇が建国したのは何」で検索される出来事は、データ側のseoTitle・seoDescriptionで検索語に答える
   const pageTitle = event.seoTitle ?? incidentSeoTitle(title, yearLabel) ?? `${title}（${yearLabel}）｜${eraName}の出来事をわかりやすく解説`;
   const japaneseEras = japaneseErasDuring(era.id).map(stripRuby);
+  // seoDescription は検索の問いに直接答える文なので、時代全体の「同じ頃の日本は…」は付けない
   const description =
+    event.seoDescription ??
     `${yearLabel}、${eraName}の時代の出来事。${leadSentences(stripRuby(event.summary))}` +
-    (japaneseEras.length > 0 ? `同じ頃の日本は${japaneseEras.join("・")}。` : "");
+      (japaneseEras.length > 0 ? `同じ頃の日本は${japaneseEras.join("・")}。` : "");
   const path = `/events/${event.slug}`;
   const image = { title, kicker: `${stripRuby(era.name)} ・ ${yearLabel}`, seal: era.seal };
   return {
