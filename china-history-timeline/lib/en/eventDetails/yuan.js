@@ -411,6 +411,8 @@ export default {
     "It began in 1351, and fighting continued in many places until 1368, when Zhu Yuanzhang founded the Ming and drove the Yuan north.",
     "Why “Red Turbans”?",
     "Because those who joined the revolt wore red cloths (hongjin) on their heads as a mark.",
+    "How is the Red Turban Rebellion different from the White Lotus Rebellion?",
+    "The Red Turban Rebellion broke out in 1351 at the end of the Yuan, and because its core was made up of White Lotus believers it is sometimes also called a White Lotus rebellion. But “the White Lotus Rebellion” usually means a separate uprising under the Qing Jiaqing Emperor in 1796–1804. Both were risings by White Lotus followers, but they came in different eras with different results: the Red Turban Rebellion led to the fall of the Yuan and the founding of the Ming.",
   ],
   "yuan--6": [
     "History of Ming, “Annals of Taizu” and “Biography of Xu Da”; History of Yuan, “Annals of Shundi”; Danjō Hiroshi, Zhu Yuanzhang, Founder of the Ming",

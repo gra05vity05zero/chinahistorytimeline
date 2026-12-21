@@ -194,6 +194,8 @@ export default {
     "A Western Jin civil war in which Empress Jia Nanfeng, wife of Emperor Hui, and eight imperial princes fought for control of the government. It lasted from 291 to 306.",
     "What were its effects?",
     "The Western Jin’s army and finances were wrecked, and the Xiongnu and other forces the princes had hired broke away — leading to the fall of the Western Jin and the start of the Sixteen Kingdoms period.",
+    "Which civil war broke out after the death of Emperor Wu of Jin and opened North China to invasion by northern peoples?",
+    "The War of the Eight Princes. After Emperor Wu (Sima Yan) died in 290, the imperial princes fought over power from 291 for about sixteen years. Because they brought in the Xiongnu and other northern peoples as troops, the war led on to the Yongjia Disaster and the Sixteen Kingdoms period.",
   ],
   "westernjin--3": [
     "Book of Jin, “Record of Liu Yuanhai” and “Biography of Jiang Tong”; Kawamoto Yoshiaki, The Collapse and Expansion of China",
