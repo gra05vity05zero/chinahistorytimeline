@@ -32,6 +32,7 @@ const PRESETS = [
   { label: "漢の武帝の時代", event: "漠北の戦い", year: -119, ids: ["westernhan/武帝", "westernhan/霍去病", "westernhan/司馬遷", "westernhan/董仲舒"] },
   { label: "玄宗・楊貴妃・李白・杜甫", event: "安史の乱", year: 755, ids: ["tang/唐玄宗", "tang/楊貴妃", "tang/安禄山", "tang/李白", "tang/杜甫"] },
   { label: "王安石と司馬光・蘇軾", event: "王安石の新法の開始", year: 1069, ids: ["northernsong/王安石", "northernsong/司馬光", "northernsong/蘇軾"] },
+  { label: "宋の時代", event: "靖康の変・北宋の滅亡", year: 1127, ids: ["northernsong/徽宗", "northernsong/欽宗", "southernsong/高宗", "northernsong/張叔夜", "southernsong/岳飛"] },
   { label: "クビライと北条時宗", event: "文永の役", year: 1274, ids: ["yuan/クビライ", "yuan/北条時宗", "yuan/マルコ・ポーロ"] },
   { label: "康熙帝・雍正帝・乾隆帝", event: "康熙帝の死", year: 1722, ids: ["qing/康熙帝", "qing/雍正帝", "qing/乾隆帝"] },
   { label: "孫文・袁世凱・蔣介石・毛沢東", event: "辛亥革命", year: 1911, ids: ["roc/孫文", "roc/袁世凱", "roc/魯迅", "roc/蔣介石", "prc/毛沢東"] },
