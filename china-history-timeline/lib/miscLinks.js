@@ -70,6 +70,7 @@ export const MISC_SECTIONS = [
       { href: "/china-castles", label: "中国の城" },
       { href: "/ancient-towns", label: "中国の古城めぐり" },
       { href: "/ancient-capitals", label: "古都の今と観光地" },
+      { href: "/place-names", label: "昔の地名と今の地名" },
     ],
   },
   {

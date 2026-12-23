@@ -5,6 +5,7 @@
 import { ERAS } from "./data";
 
 export const ARTICLE_META = {
+  "/place-names": { publishedAt: "2026-12-23", updatedAt: "2026-12-23", eraIds: [] },
   "/age-compare": { publishedAt: "2026-12-23", updatedAt: "2026-12-23", eraIds: [] },
   "/ancient-capitals": { publishedAt: "2026-10-26", updatedAt: "2026-10-26", eraIds: [] },
   "/ancient-towns": { publishedAt: "2026-11-15", updatedAt: "2026-11-15", eraIds: [] },

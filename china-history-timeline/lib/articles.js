@@ -70,6 +70,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/dynasty-territory-map", label: "王朝の領土の変遷マップ" },
       { href: "/china-capitals", label: "歴代王朝の都一覧" },
       { href: "/ancient-capitals", label: "古都の今と観光地" },
+      { href: "/place-names", label: "昔の地名と今の地名" },
       { href: "/world-heritage", label: "中国の世界遺産" },
       { href: "/great-wall", label: "万里の長城" },
       { href: "/silk-road", label: "シルクロード" },
