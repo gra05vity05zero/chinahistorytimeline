@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { COLORS } from "@/lib/constants";
-import LanguageSwitch from "@/components/en/LanguageSwitch";
+import SiteNav from "@/components/SiteNav";
 
 export function EnSiteTitle({ headingAs: Heading = "div" }) {
   return (
@@ -25,7 +25,7 @@ export function EnSiteTitle({ headingAs: Heading = "div" }) {
 
 function CompactHeader() {
   return (
-    <header className="px-5 py-2.5 flex items-center justify-between" style={{ backgroundColor: COLORS.paper, borderBottom: `1px solid ${COLORS.mist}` }}>
+    <header className="px-5 py-1 flex flex-wrap items-center justify-between gap-x-3" style={{ backgroundColor: COLORS.paper, borderBottom: `1px solid ${COLORS.mist}` }}>
       <Link
         href="/en"
         title="Home"
@@ -33,18 +33,13 @@ function CompactHeader() {
       >
         Chinese History Timeline
       </Link>
-      <nav aria-label="Site menu" className="flex items-center gap-4" style={{ fontSize: 13 }}>
-        <Link href="/en/timeline" style={{ color: COLORS.vermilion, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>
-          Timeline
-        </Link>
-        <LanguageSwitch lang="en" style={{ fontSize: 13 }} />
-      </nav>
+      <SiteNav lang="en" />
     </header>
   );
 }
 
 // Shown on every English page except the top page (the timeline renders its own title block).
-// A one-line bar (site name linking home, a link to the timeline, language switch) so each page's H1 and opening answer stay near the top.
+// A slim bar (site name linking home, links to the timeline, eras, people and search, language switch; two lines on phones) so each page's H1 and opening answer stay near the top.
 export default function EnSiteHeader() {
   const pathname = usePathname();
   if (pathname === "/en") return null;

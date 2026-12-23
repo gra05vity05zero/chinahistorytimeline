@@ -77,7 +77,7 @@ export default function EnglishRootLayout({ children }) {
       </head>
       <body>
         <EnSiteHeader />
-        {children}
+        <main>{children}</main>
         <EnFooter />
       </body>
     </html>

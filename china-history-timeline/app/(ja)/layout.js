@@ -88,7 +88,7 @@ export default function RootLayout({ children }) {
       <body>
         <EnglishVersionBanner />
         <SiteHeader />
-        {children}
+        <main>{children}</main>
         <Footer />
       </body>
     </html>
