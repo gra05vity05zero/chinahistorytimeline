@@ -20,8 +20,6 @@ export default function EnFooter() {
       {sep}
       <Link href="/en/search" style={linkStyle}>Search</Link>
       {sep}
-      <Link href="/en/news" style={linkStyle}>News</Link>
-      {sep}
       <Link href="/en/about" style={linkStyle}>About</Link>
       {sep}
       <Link href="/en/editorial-policy" style={linkStyle}>Editorial Policy</Link>

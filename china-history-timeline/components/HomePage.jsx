@@ -10,7 +10,6 @@ import { AdSenseSlot } from "@/components/Shared";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
 import HeroImage from "@/components/HeroImage";
 import { RubyText } from "@/components/Ruby";
-import { NewsList } from "@/components/NewsList";
 
 const serif = "var(--font-serif), serif";
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -99,7 +98,7 @@ function featuredPeople() {
 // 外部から旧アンカー（/#era-qin など）で来た人を、年表ページの同じ時代（/timeline#era-qin）へ移す
 const LEGACY_HASH_REDIRECT = `if(location.hash.indexOf("#era-")===0)location.replace("/timeline"+location.hash);`;
 
-// ⑧ 記事一覧：記事一覧ページと同じ7カテゴリで、全記事のタイトルだけを並べる（説明文なし）
+// ⑥ 記事一覧：記事一覧ページと同じ7カテゴリで、全記事のタイトルだけを並べる（説明文なし）
 function ArticleIndex() {
   return (
     <section aria-labelledby="all-articles" className="max-w-4xl mx-auto px-5 pt-12 pb-12">
@@ -275,7 +274,7 @@ function HomeAd() {
   );
 }
 
-export default function HomePage({ latestNews = [] }) {
+export default function HomePage() {
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <script dangerouslySetInnerHTML={{ __html: LEGACY_HASH_REDIRECT }} />
@@ -333,20 +332,7 @@ export default function HomePage({ latestNews = [] }) {
       {/* ⑤ よく読まれている記事 */}
       <PopularArticles />
 
-      {/* ⑦ 考古学・歴史の最新ニュース（最新記事が60日以内のときだけ） */}
-      {latestNews.length > 0 && (
-        <section aria-labelledby="news" className="max-w-4xl mx-auto px-5 pt-12">
-          <div className="flex items-baseline justify-between gap-3">
-            <SectionHeading id="news">考古学・歴史の最新ニュース</SectionHeading>
-            <Link href="/news" style={{ ...linkStyle, fontSize: 12.5, whiteSpace: "nowrap" }}>
-              ニュース一覧 →
-            </Link>
-          </div>
-          <NewsList items={latestNews} compact />
-        </section>
-      )}
-
-      {/* ⑧ 記事一覧（タイトルだけ）。全特集記事へトップから直接リンクする */}
+      {/* ⑥ 記事一覧（タイトルだけ）。全特集記事へトップから直接リンクする */}
       <ArticleIndex />
 
       {ADSENSE_SLOT_TIMELINE && (

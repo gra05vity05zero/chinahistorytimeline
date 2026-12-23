@@ -1,7 +1,6 @@
 import EnHomePage from "@/components/en/EnHomePage";
 import { bilingualAlternates } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
-import { getFreshNewsEn } from "@/lib/en/news";
 
 // The top page is the guide to the whole site; "Chinese History Timeline" as a search term belongs to /en/timeline.
 // The trailing brand is the site name, which happens to contain "Timeline".
@@ -22,9 +21,6 @@ export const metadata = {
   twitter: buildTwitterEn({ title, description }),
 };
 
-// Rebuilt daily so the news block disappears on its own once the newest item is 60 days old.
-export const revalidate = 86400;
-
 export default function EnglishHomePage() {
-  return <EnHomePage latestNews={getFreshNewsEn(3, 60)} />;
+  return <EnHomePage />;
 }

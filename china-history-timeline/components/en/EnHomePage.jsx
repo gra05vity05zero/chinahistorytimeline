@@ -7,7 +7,6 @@ import Link from "next/link";
 import { COLORS } from "@/lib/constants";
 import { ERAS_EN, displayPeriodEn, getEraFiguresEn } from "@/lib/en";
 import { FEATURES_READY } from "@/lib/en/features";
-import { formatNewsDateEn } from "@/lib/en/news";
 import { EN_ARTICLE_CATEGORIES } from "@/lib/en/articles";
 import LanguageSwitch from "@/components/en/LanguageSwitch";
 
@@ -219,7 +218,7 @@ function PeopleTiles() {
   );
 }
 
-export default function EnHomePage({ latestNews = [] }) {
+export default function EnHomePage() {
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
       <script dangerouslySetInnerHTML={{ __html: LEGACY_HASH_REDIRECT }} />
@@ -277,30 +276,6 @@ export default function EnHomePage({ latestNews = [] }) {
       <PeopleTiles />
 
       <PopularArticles />
-
-      {/* Latest archaeology and history news (only while the newest item is within 60 days) */}
-      {latestNews.length > 0 && (
-        <section aria-labelledby="news" className="max-w-4xl mx-auto px-5 pt-12">
-          <div className="flex items-baseline justify-between gap-3">
-            <SectionHeading id="news">Latest Archaeology and History News</SectionHeading>
-            <Link href="/en/news" style={{ ...linkStyle, fontSize: 12.5, whiteSpace: "nowrap" }}>
-              All news →
-            </Link>
-          </div>
-          <ul className="flex flex-col gap-2.5">
-            {latestNews.map((item) => (
-              <li key={item.id} style={{ ...cardStyle, padding: "12px 14px" }}>
-                <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: serif }}>
-                  <time dateTime={item.date}>{formatNewsDateEn(item.date)}</time>
-                </div>
-                <Link href={`/en/news#${item.id}`} className="block hover:underline" style={{ fontFamily: serif, fontSize: 14.5, fontWeight: 700, lineHeight: 1.5, color: COLORS.ink, marginTop: 2 }}>
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
 
       {/* Every feature article, titles only, linked straight from the top page */}
       <ArticleIndex />
