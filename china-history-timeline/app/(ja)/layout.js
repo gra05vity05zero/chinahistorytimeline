@@ -1,15 +1,21 @@
 import "../globals.css";
+import "../fonts/serif-ja.css";
 import { bilingualAlternates } from "@/lib/en";
-import { Noto_Serif_JP, Noto_Sans_JP } from "next/font/google";
+import { Noto_Serif_JP } from "next/font/google";
 import Footer from "@/components/Footer";
 import SiteHeader from "@/components/SiteHeader";
 import EnglishVersionBanner from "@/components/en/EnglishVersionBanner";
 import { ADSENSE_CLIENT_ID, GA_MEASUREMENT_ID, SITE_URL, SITE_NAME, SITE_DESCRIPTION, buildOpenGraph, buildTwitter } from "@/lib/data";
 
 // 日本語サイトなので日本の字形（JP）のフォントを使う（SCだと「直」「骨」などが中国式の字形になる）。
-// next/fontでセルフホストし、各コンポーネントのインラインstyleからはCSS変数で参照する。
-const serif = Noto_Serif_JP({ weight: ["500", "700", "900"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif" });
-const sans = Noto_Sans_JP({ weight: ["400", "500"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-sans" });
+// 見出しなどの明朝は、サイトで使う文字だけを抜き出した "Serif JA Subset"（app/fonts/serif-ja.css。
+// scripts/build-serif-font.mjs で作る）を使う。そこに無い文字だけが、予備の Google Fonts 版で表示される。
+// 本文のゴシックは端末のフォントを使い、Webフォントは読み込まない。各コンポーネントからはCSS変数で参照する。
+const serifFallback = Noto_Serif_JP({ weight: ["700"], subsets: ["latin"], display: "swap", preload: false, variable: "--font-serif-fallback" });
+const FONT_VARS = {
+  "--font-serif": '"Serif JA Subset", var(--font-serif-fallback)',
+  "--font-sans": "ui-sans-serif, system-ui, sans-serif",
+};
 
 // titleを指定していないページ（404など）とOGPの既定値。トップページ自身のtitleは app/(ja)/page.js で指定する。
 // 「中国史年表」の語は年表ページ（/timeline）に任せ、ここには入れない。
@@ -44,7 +50,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ja" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="ja" className={serifFallback.variable} style={FONT_VARS}>
       <head>
         <script
           type="application/ld+json"

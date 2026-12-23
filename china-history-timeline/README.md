@@ -18,6 +18,14 @@ http://localhost:3000 で確認できます。
 - `lib/data.js` — 全イベントデータ、Amazon/A8.net/AdSenseの設定
 - `components/` — 表示用コンポーネント
 
+## 見出しの明朝フォント
+
+`app/fonts/` の明朝は、サイトで使う文字だけを抜き出したもの。記事を大きく増やしたら作り直す（作り直すまでは、足りない文字だけ予備のフォントで表示される）。
+
+```bash
+npm run build && npm run build:font && npm run build
+```
+
 ## 公開前にやること
 
 1. `lib/data.js` 内の `AMAZON_ASSOCIATE_TAG` を実際の値に置き換える

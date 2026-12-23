@@ -1,0 +1,2 @@
+serif-ja/*.woff2 are subsets of Noto Serif JP (https://fonts.google.com/noto/specimen/Noto+Serif+JP),
+licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
