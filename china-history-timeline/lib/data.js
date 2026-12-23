@@ -1094,19 +1094,3 @@ export function getConnectedPeople(id) {
     .map(([other, events]) => ({ person: personRecord(other), shared: events }))
     .sort((a, b) => b.shared.length - a.shared.length || a.person.order - b.person.order);
 }
-
-// サイト内検索用に、全イベントをルビ除去済みのフラットなインデックスへ変換する
-export function buildSearchIndex() {
-  return ERAS.flatMap((era) =>
-    era.events.map((ev) => ({
-      slug: ev.slug,
-      eraId: era.id,
-      eraName: era.name,
-      year: ev.year,
-      title: stripRuby(ev.title),
-      summary: stripRuby(ev.summary),
-      category: ev.category,
-      figures: ev.people.map((id) => stripRuby(PERSONS.get(id).figure.name)),
-    }))
-  );
-}

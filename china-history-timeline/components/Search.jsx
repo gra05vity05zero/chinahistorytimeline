@@ -2,31 +2,34 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { COLORS, CATEGORY_STYLE } from "@/lib/constants";
-import { RubyText } from "@/components/Ruby";
+import { COLORS } from "@/lib/constants";
+import { prepareIndex, searchIndex } from "@/lib/searchMatch";
 
-// 全角/半角の揺れやひらがな・カタカナの違いを吸収するための簡易正規化
-function normalize(str) {
-  return String(str)
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "") // "Lü" → "lu"（英語版向け。仮名の濁点は下でNFCに戻す）
-    .normalize("NFC")
-    .toLowerCase()
-    .replace(/[ァ-ヶ]/g, (ch) => String.fromCharCode(ch.charCodeAt(0) - 0x60)); // カタカナ→ひらがな
-}
+const LIMIT = 50;
+
+// 種類ごとのラベルと色（索引の type。lib/searchIndex.js・lib/en/searchIndex.js）
+const TYPES = {
+  person: { ja: "人物", en: "Person", color: COLORS.vermilion },
+  era: { ja: "時代", en: "Era", color: "#7A5C17" },
+  article: { ja: "記事", en: "Article", color: COLORS.jade },
+  idiom: { ja: "故事成語", en: "Idiom", color: "#5B4A7A" },
+  drama: { ja: "ドラマ", en: "Drama", color: "#8A3F63" },
+  suikoden: { ja: "水滸伝", en: "Water Margin", color: "#2F5673" },
+  event: { ja: "出来事", en: "Event", color: COLORS.inkSoft },
+};
 
 const TEXT = {
   ja: {
-    placeholder: "人物名・出来事・王朝名で検索（例: 三国志、諸葛亮、赤壁）",
-    none: (q) => <>「<RubyText text={q} />」に<ruby>一致<rt>いっち</rt></ruby>する出来事は見つかりませんでした</>,
-    count: (n) => `${n}件の出来事が見つかりました`,
-    href: (slug) => `/events/${slug}`,
+    label: "サイト内検索",
+    placeholder: "人物・出来事・王朝・故事成語など（例: 諸葛亮、赤壁、矛盾）",
+    none: (q) => `「${q}」に一致するページは見つかりませんでした。別の言葉や、ひらがなでもお試しください。`,
+    count: (n) => (n > LIMIT ? `${n}件見つかりました（関連の強い${LIMIT}件を表示）` : `${n}件見つかりました`),
   },
   en: {
-    placeholder: "Search people, events or dynasties (e.g. Red Cliffs, Zhuge Liang, Tang)",
-    none: (q) => `No events match “${q}”.`,
-    count: (n) => `${n} event${n === 1 ? "" : "s"} found`,
-    href: (slug) => `/en/events/${slug}`,
+    label: "Search this site",
+    placeholder: "Search people, events, dynasties or topics (e.g. Red Cliffs, Zhuge Liang)",
+    none: (q) => `No pages match “${q}”.`,
+    count: (n) => (n > LIMIT ? `${n} results (showing the ${LIMIT} most relevant)` : `${n} result${n === 1 ? "" : "s"}`),
   },
 };
 
@@ -41,18 +44,9 @@ export default function SearchClient({ index, lang = "ja" }) {
     if (initial) setQuery(initial);
   }, []);
 
-  const q = normalize(query.trim());
-  const results = useMemo(() => {
-    if (!q) return [];
-    return index
-      .filter((item) => {
-        const haystack = normalize(
-          [item.title, item.summary, item.eraName, item.category, ...(item.figures || [])].join(" ")
-        );
-        return haystack.includes(q);
-      })
-      .slice(0, 50);
-  }, [index, q]);
+  const rows = useMemo(() => prepareIndex(index), [index]);
+  const results = useMemo(() => searchIndex(rows, query), [rows, query]);
+  const q = query.trim();
 
   return (
     <div>
@@ -61,49 +55,44 @@ export default function SearchClient({ index, lang = "ja" }) {
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder={T.placeholder}
-        className="w-full px-4 py-3 outline-none"
-        style={{ backgroundColor: "#fff", border: `1px solid ${COLORS.mist}`, fontSize: 14, color: COLORS.ink }}
+        aria-label={T.label}
+        className="w-full px-4 py-3"
+        style={{ backgroundColor: "#fff", border: `1px solid ${COLORS.mist}`, fontSize: 16, color: COLORS.ink }}
         autoFocus
       />
 
       <div className="mt-6">
-        {q && results.length === 0 && (
-          <div className="px-3 py-6 text-center" style={{ border: `1px dashed ${COLORS.mist}`, backgroundColor: "#FBF8F0" }}>
-            <div style={{ fontSize: 12, color: COLORS.mist }}>{T.none(query)}</div>
-          </div>
-        )}
+        <div role="status" style={{ fontSize: 12.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+          {q && (results.length > 0 ? T.count(results.length) : T.none(q))}
+        </div>
 
-        {results.length > 0 && (
-          <div style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>{T.count(results.length)}</div>
-        )}
-
-        <div className="flex flex-col gap-2">
-          {results.map((item) => {
-            const cat = CATEGORY_STYLE[item.category] || CATEGORY_STYLE["文化"];
+        <ul className="flex flex-col gap-2">
+          {results.slice(0, LIMIT).map((item) => {
+            const type = TYPES[item.type];
             return (
-              <Link
-                key={item.slug}
-                href={T.href(item.slug)}
-                className="block px-4 py-3 group"
-                style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", borderLeft: `3px solid ${cat.color}` }}
-              >
-                <div className="flex items-baseline gap-2">
-                  <span style={{ fontFamily: "var(--font-serif), serif", color: COLORS.inkSoft, fontSize: 12 }}><RubyText text={item.year} /></span>
-                  <span style={{ fontFamily: "var(--font-serif), serif", color: COLORS.ink, fontSize: 15, fontWeight: 600 }}>
-                    <RubyText text={item.title} />
-                  </span>
-                  <span style={{ fontSize: 10, color: COLORS.gold, marginLeft: "auto" }}><RubyText text={item.eraName} /></span>
-                </div>
-                <p
-                  className="mt-1"
-                  style={{ fontSize: 12, lineHeight: 1.6, color: COLORS.inkSoft, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  className="block px-4 py-3"
+                  style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", borderLeft: `3px solid ${type.color}` }}
                 >
-                  <RubyText text={item.summary} />
-                </p>
-              </Link>
+                  <div className="flex items-center gap-2" style={{ fontSize: 12, color: COLORS.inkSoft }}>
+                    <span className="shrink-0" style={{ fontSize: 11, color: "#fff", backgroundColor: type.color, padding: "1px 6px" }}>
+                      {type[lang]}
+                    </span>
+                    <span className="truncate">{item.note}</span>
+                  </div>
+                  <div style={{ fontFamily: "var(--font-serif), serif", color: COLORS.ink, fontSize: 16, fontWeight: 700, marginTop: 4 }}>{item.title}</div>
+                  {item.text && (
+                    <p className="truncate" style={{ fontSize: 12.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 2 }}>
+                      {item.text}
+                    </p>
+                  )}
+                </Link>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
     </div>
   );

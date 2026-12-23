@@ -1,5 +1,6 @@
-import { SITE_NAME_EN, bilingualAlternates, ERAS_EN, CATEGORY_LABEL_EN } from "@/lib/en";
+import { SITE_NAME_EN, bilingualAlternates } from "@/lib/en";
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
+import { buildSearchIndexEn } from "@/lib/en/searchIndex";
 import SearchClient from "@/components/Search";
 import { FeaturePage } from "@/components/en/EnFeature";
 
@@ -17,18 +18,7 @@ export const metadata = {
 };
 
 export default function EnglishSearchPage() {
-  const index = ERAS_EN.flatMap((era) =>
-    era.events.map((ev) => ({
-      slug: ev.slug,
-      eraId: era.id,
-      eraName: era.name,
-      year: ev.year,
-      title: ev.title,
-      summary: ev.summary,
-      category: ev.category,
-      figures: [CATEGORY_LABEL_EN[ev.category], ...(ev.heritage || []).filter((h) => h.type === "figure").map((h) => h.name)].filter(Boolean),
-    }))
-  );
+  const index = buildSearchIndexEn();
   return (
     <FeaturePage title="Search" jaPath="/search">
       <SearchClient index={index} lang="en" />

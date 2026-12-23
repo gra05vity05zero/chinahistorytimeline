@@ -1,11 +1,12 @@
-import { COLORS, SITE_NAME, buildOpenGraph, buildTwitter, buildSearchIndex } from "@/lib/data";
+import { COLORS, SITE_NAME, buildOpenGraph, buildTwitter } from "@/lib/data";
+import { buildSearchIndex } from "@/lib/searchIndex";
 import SearchClient from "@/components/Search";
 import { MiscLinksSection } from "@/components/Shared";
 import { bilingualAlternates } from "@/lib/en";
 
 const title = "サイト内検索";
 const fullTitle = `サイト内検索 | ${SITE_NAME}`;
-const description = "人物名・出来事・王朝名から中国史の年表を検索できます。三国志の英雄や歴代皇帝、合戦や建造物などキーワードでお探しください。";
+const description = "人物・出来事・王朝・故事成語・特集記事をまとめて検索できます。三国志の英雄や歴代皇帝、合戦などキーワードでお探しください。";
 
 export const metadata = {
   title,
