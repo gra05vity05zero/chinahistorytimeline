@@ -93,9 +93,9 @@ export default function EnglishFourGreatNovelsPage() {
               <span className="absolute flex items-center justify-center" style={{ top: 8, left: 8, width: 26, height: 26, borderRadius: 13, backgroundColor: COLORS.vermilion, color: "#FBF8F0", ...serif, fontSize: 12, fontWeight: 700 }}>{i + 1}</span>
             </div>
             <div style={{ padding: "14px 16px" }}>
-              <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>{n.caption} / {n.credit}</div>
+              <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>{n.caption} / {n.credit}</div>
               <h2 style={{ ...serif, fontSize: 19, fontWeight: 700, color: COLORS.ink }}>{n.name}</h2>
-              <div style={{ fontSize: 12, color: COLORS.gold, ...serif, marginTop: 2 }}>{n.period}</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText, ...serif, marginTop: 2 }}>{n.period}</div>
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>Author: {n.author}</p>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{n.body}</p>
               <div className="flex items-center gap-4 flex-wrap" style={{ marginTop: 10, fontSize: 13 }}>

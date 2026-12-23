@@ -79,7 +79,7 @@ function leadText(idiom) {
 function FactRow({ label, children }) {
   return (
     <div className="flex gap-3 py-2" style={{ borderBottom: "1px solid #E6DEC6", fontSize: 13 }}>
-      <dt style={{ ...serif, minWidth: 76, color: COLORS.gold, fontWeight: 700 }}>{label}</dt>
+      <dt style={{ ...serif, minWidth: 76, color: COLORS.goldText, fontWeight: 700 }}>{label}</dt>
       <dd style={{ color: COLORS.ink, lineHeight: 1.8 }}>{children}</dd>
     </div>
   );
@@ -178,7 +178,7 @@ export default function IdiomPage({ params }) {
 
         <div className="flex items-center gap-3 mt-5 mb-3">
           <SealMark char={era ? era.seal : "語"} active />
-          <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12, color: COLORS.gold, ...serif }}>
+          <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>
             <span>{KIND_LABELS[idiom.kind]}</span>
             <DifficultyBadge level={idiom.difficulty} />
           </div>
@@ -218,7 +218,7 @@ export default function IdiomPage({ params }) {
               </span>
             ))}
             {idiom.sourceDate && (
-              <span className="block" style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+              <span className="block" style={{ fontSize: 12, color: COLORS.inkSoft }}>
                 成立：<RubyText text={idiom.sourceDate.label} />
               </span>
             )}
@@ -400,7 +400,7 @@ export default function IdiomPage({ params }) {
           <Link href="/idioms" style={{ color: COLORS.vermilion }}>
             ← 故事成語の一覧へ
           </Link>
-          {idiom.checked?.date && <span style={{ fontSize: 11, color: COLORS.inkSoft }}>出典確認：{idiom.checked.date.replace("-", "/")}</span>}
+          {idiom.checked?.date && <span style={{ fontSize: 12, color: COLORS.inkSoft }}>出典確認：{idiom.checked.date.replace("-", "/")}</span>}
         </div>
 
         <ArticleEndAd />

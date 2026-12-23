@@ -66,9 +66,9 @@ export default function EnglishMnemonicsPage() {
         <div className="flex flex-wrap gap-2" style={{ marginTop: 12 }}>
           {CHANT.map(([n, note], i) => (
             <div key={n} className="px-3 py-2" style={{ ...cardStyle, minWidth: 120 }}>
-              <div style={{ fontSize: 11, color: COLORS.gold }}>{i + 1}</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText }}>{i + 1}</div>
               <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink }}>{n}</div>
-              <div style={{ fontSize: 11.5, color: COLORS.inkSoft }}>{note}</div>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft }}>{note}</div>
             </div>
           ))}
         </div>
@@ -100,9 +100,9 @@ export default function EnglishMnemonicsPage() {
         <div className="flex flex-col gap-1.5">
           {ERAS_EN.map((era, i) => (
             <Link key={era.id} href={`/en/eras/${era.id}`} className="flex items-baseline gap-3 px-4 py-2" style={cardStyle}>
-              <span style={{ fontSize: 11, color: COLORS.gold, minWidth: 18 }}>{i + 1}</span>
+              <span style={{ fontSize: 12, color: COLORS.goldText, minWidth: 18 }}>{i + 1}</span>
               <span style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, flex: 1 }}>{era.name}</span>
-              <span style={{ fontSize: 11.5, color: COLORS.gold }}>{displayPeriodEn(era.period)}</span>
+              <span style={{ fontSize: 12, color: COLORS.goldText }}>{displayPeriodEn(era.period)}</span>
             </Link>
           ))}
         </div>

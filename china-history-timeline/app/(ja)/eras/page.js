@@ -51,14 +51,14 @@ export default function ErasIndexPage() {
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={era.name} />
                   {ERA_ALIASES[era.id] && (
-                    <span style={{ fontSize: 11, color: COLORS.inkSoft, fontWeight: 400, marginLeft: 6 }}>
+                    <span style={{ fontSize: 12, color: COLORS.inkSoft, fontWeight: 400, marginLeft: 6 }}>
                       （<RubyText text={ERA_ALIASES[era.id]} />）
                     </span>
                   )}
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
               </div>
-              <div style={{ fontSize: 11, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{era.events.length}件</div>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{era.events.length}件</div>
             </Link>
           ))}
         </div>

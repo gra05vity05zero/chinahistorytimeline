@@ -28,8 +28,8 @@ export const metadata = {
   twitter: buildTwitter({ title: fullTitle, description }),
 };
 
-const SONG_COLOR = "#B5452F";
-const LIAO_COLOR = "#4F6FA0";
+const SONG_COLOR = "#AB3F2A";
+const LIAO_COLOR = "#46658F";
 
 const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 14 };
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -88,7 +88,7 @@ const BATTLES = [
     labelPos: "right",
     factions: [
       { side: "{{宋軍|そうぐん}}", color: SONG_COLOR, people: "{{太宗|たいそう}}・{{潘美|はんび}}" },
-      { side: "北漢軍", color: COLORS.gold, people: "{{劉継元|りゅうけいげん}}・{{劉継業|りゅうけいぎょう}}（{{楊業|ようぎょう}}）" },
+      { side: "北漢軍", color: COLORS.goldText, people: "{{劉継元|りゅうけいげん}}・{{劉継業|りゅうけいぎょう}}（{{楊業|ようぎょう}}）" },
     ],
     body: "五代十国で最後まで残った{{北漢|ほっかん}}は、{{遼|りょう}}の後ろ{{盾|だて}}を得て{{宋|そう}}に{{抵抗|ていこう}}を続けていた。{{宋|そう}}の{{太宗|たいそう}}は自ら大軍を率いて都{{太原|たいげん}}を包囲し、{{救援|きゅうえん}}に来た{{遼軍|りょうぐん}}を退けて北漢を{{降伏|こうふく}}させる。最後まで戦い続けた北漢の将・{{劉継業|りゅうけいぎょう}}は、主君の説得を受けてようやく投降した。その武勇を{{惜|お}}しんだ太宗は{{彼|かれ}}を{{厚遇|こうぐう}}し、{{劉継業|りゅうけいぎょう}}は{{楊姓|ようせい}}に{{戻|もど}}して{{楊業|ようぎょう}}と名乗り、{{宋|そう}}の将として{{遼|りょう}}と戦うことになる。",
     portrait: { name: "{{宋太宗|そうたいそう}}", ...TAIZONG },
@@ -351,7 +351,7 @@ const MAP_TEXT = {
 function YangMap() {
   return (
     <div style={{ ...card, padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         {"宋初（980〜1004年ごろ）の華北と遼を描いた位置関係図です。朱色の番号は下の各戦いで、クリックすると説明へ移動します。斜線は燕雲十六州のおおよその範囲で、そのうち南端の瀛州・莫州は959年に後周が取り戻しています。当時の黄河は澶州（今の濮陽）のそばを流れ、澶淵の盟はこの川をはさんで結ばれました。"}
       </p>
       <HistoryRegionMap spec={YANG_MAP_SPEC} places={BATTLES.map((b) => ({ ...b, label: stripRuby(b.label), href: `#${b.id}` }))} t={MAP_TEXT} />
@@ -410,7 +410,7 @@ export default function YangjiajiangPage() {
           <ruby>楊家将<rt>ようかしょう</rt></ruby>とは？
         </h1>
         <ArticleDates path="/yangjiajiang" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           <ruby>北方謙三<rt>きたかたけんぞう</rt></ruby>『<ruby>楊家将<rt>ようかしょう</rt></ruby>』で読む<ruby>宋<rt>そう</rt></ruby>と<ruby>遼<rt>りょう</rt></ruby>の戦い
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 28 }}>
@@ -445,7 +445,7 @@ export default function YangjiajiangPage() {
                     <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={f.title} />
                     </div>
-                    <div style={{ fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
                       <RubyText text={f.note} />
                     </div>
                   </div>
@@ -483,13 +483,13 @@ export default function YangjiajiangPage() {
                       <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16.5, fontWeight: 700, color: COLORS.ink }}>
                         <RubyText text={b.name} />
                       </span>
-                      <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.year} />年</span>
+                      <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.year} />年</span>
                     </div>
-                    <div style={{ fontSize: 11, color: COLORS.vermilionSoft, marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4 }}>
                       <span aria-hidden>📍</span> <RubyText text={b.location} />
                     </div>
 
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 11.5 }}>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 12 }}>
                       {b.factions.map((f, i) => (
                         <div key={i}>
                           <span style={{ color: f.color, fontWeight: 700 }}><RubyText text={f.side} />：</span>
@@ -503,13 +503,13 @@ export default function YangjiajiangPage() {
                     </p>
 
                     {b.portrait?.credit && (
-                      <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}>
+                      <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>
                         肖像: <RubyText text={b.portrait.name} />（<RubyText text={b.portrait.credit} />）
                       </div>
                     )}
 
                     {(b.relatedHref || b.personHref) && (
-                      <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 11.5 }}>
+                      <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 12 }}>
                         {b.relatedHref && <a href={b.relatedHref} style={linkStyle}><RubyText text={b.relatedLabel} /> →</a>}
                         {b.personHref && <a href={b.personHref} style={linkStyle}><RubyText text={b.personLabel} /> →</a>}
                       </div>
@@ -545,7 +545,7 @@ export default function YangjiajiangPage() {
                             <RubyText text={m.name} />
                           )}
                         </div>
-                        <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}><RubyText text={m.role} /></div>
+                        <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}><RubyText text={m.role} /></div>
                         <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
                           <RubyText text={m.note} />
                         </p>
@@ -578,7 +578,7 @@ export default function YangjiajiangPage() {
                   <tr key={row.label}>
                     <th
                       scope="row"
-                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 11.5, color: COLORS.gold, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
+                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 12, color: COLORS.goldText, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
                     >
                       <RubyText text={row.label} />
                     </th>
@@ -611,7 +611,7 @@ export default function YangjiajiangPage() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}><RubyText text={book.title} /></div>
-                  <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}><RubyText text={book.meta} /></div>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}><RubyText text={book.meta} /></div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}><RubyText text={book.body} /></p>
                   {book.kindle && (
                     <div className="flex gap-4 flex-wrap mt-3">
@@ -632,7 +632,7 @@ export default function YangjiajiangPage() {
                           />
                           <span
                             className="px-2 py-1 text-center"
-                            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+                            style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
                           >
                             {k.label}（Kindle版）→
                           </span>
@@ -644,7 +644,7 @@ export default function YangjiajiangPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 8 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 8 }}>
             ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます
           </p>
         </section>

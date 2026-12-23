@@ -36,7 +36,7 @@ function yearNum(y) {
 
 const TYPE = {
   real: { label: "Real", color: COLORS.jade },
-  composite: { label: "Composite", color: COLORS.gold },
+  composite: { label: "Composite", color: COLORS.goldText },
   fictional: { label: "Fictional", color: COLORS.vermilion },
 };
 
@@ -65,7 +65,7 @@ export default function EnglishDramaPage({ params }) {
     >
       {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />}
       <div className="p-4" style={{ ...cardStyle, borderTop: `3px solid ${COLORS.vermilion}`, marginBottom: 28 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold, letterSpacing: "0.05em" }}>IN SHORT</div>
+        <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText, letterSpacing: "0.05em" }}>IN SHORT</div>
         <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.ink, marginTop: 6 }}>{d.summary}</p>
         <div style={{ fontSize: 13, marginTop: 8 }}>Historical accuracy: <Stars score={d.score} /> ({d.score}/5)</div>
       </div>
@@ -92,10 +92,10 @@ export default function EnglishDramaPage({ params }) {
               <div key={c.role} className="p-4" style={cardStyle}>
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{c.role}</span>
-                  <span style={{ fontSize: 11, color: "#fff", backgroundColor: t.color, padding: "1px 6px", fontWeight: 700 }}>{t.label}</span>
+                  <span style={{ fontSize: 12, color: "#fff", backgroundColor: t.color, padding: "1px 6px", fontWeight: 700 }}>{t.label}</span>
                 </div>
                 {c.real && (
-                  <div style={{ fontSize: 12.5, color: COLORS.gold, marginTop: 2 }}>
+                  <div style={{ fontSize: 12.5, color: COLORS.goldText, marginTop: 2 }}>
                     Historical model: {href ? <Link href={href} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>{c.real}</Link> : c.real}
                   </div>
                 )}

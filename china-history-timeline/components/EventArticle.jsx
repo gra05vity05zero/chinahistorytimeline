@@ -69,7 +69,7 @@ function Table({ caption, head, rows }) {
     <div className="overflow-x-auto" style={{ border: "1px solid #DCD3B8" }}>
       <table className="w-full" style={{ borderCollapse: "collapse", fontSize: 13.5, lineHeight: 1.75, color: COLORS.ink, backgroundColor: "#fff" }}>
         {caption && (
-          <caption className="text-left" style={{ ...serif, fontSize: 12.5, color: COLORS.gold, padding: "8px 10px 0", captionSide: "top", backgroundColor: "#fff" }}>
+          <caption className="text-left" style={{ ...serif, fontSize: 12.5, color: COLORS.goldText, padding: "8px 10px 0", captionSide: "top", backgroundColor: "#fff" }}>
             <RubyText text={caption} />
           </caption>
         )}
@@ -116,7 +116,7 @@ function Flow({ steps }) {
             className="absolute"
             style={{ left: -22, top: 6, width: 14, height: 14, borderRadius: "50%", backgroundColor: s.highlight ? COLORS.vermilion : COLORS.paper, border: `2px solid ${COLORS.vermilion}` }}
           />
-          <div style={{ ...serif, fontSize: 13, fontWeight: 700, color: s.highlight ? COLORS.vermilion : COLORS.gold }}>
+          <div style={{ ...serif, fontSize: 13, fontWeight: 700, color: s.highlight ? COLORS.vermilion : COLORS.goldText }}>
             <RubyText text={s.label} />
           </div>
           <div style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 2 }}>
@@ -138,7 +138,7 @@ function Compare({ columns, lang = "ja" }) {
             <RubyText text={col.title} />
           </div>
           {col.sub && (
-            <div style={{ fontSize: 12, color: COLORS.gold, marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
               <RubyText text={col.sub} />
             </div>
           )}
@@ -165,7 +165,7 @@ function Note({ title, text }) {
   return (
     <div className="px-4 py-3" style={{ backgroundColor: "#F5EFDC", borderLeft: `3px solid ${COLORS.gold}` }}>
       {title && (
-        <div style={{ ...serif, fontSize: 13, fontWeight: 700, color: COLORS.gold, marginBottom: 2 }}>
+        <div style={{ ...serif, fontSize: 13, fontWeight: 700, color: COLORS.goldText, marginBottom: 2 }}>
           <RubyText text={title} />
         </div>
       )}
@@ -228,7 +228,7 @@ function Figure({ file, alt, caption, credit, maxHeight = 360 }) {
       <img src={src} alt={stripRuby(alt || caption)} loading="lazy" decoding="async" style={{ width: "100%", maxHeight, objectFit: "contain", display: "block", backgroundColor: "#fff" }} />
       <figcaption style={{ fontSize: 12.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 6 }}>
         <RubyText text={caption} />
-        <a href={href} target="_blank" rel="noopener noreferrer" className="block" style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 2 }}>
+        <a href={href} target="_blank" rel="noopener noreferrer" className="block" style={{ fontSize: 12, color: COLORS.note, marginTop: 2 }}>
           {credit}
         </a>
       </figcaption>
@@ -379,7 +379,7 @@ export default function EventArticle({ detail, lang = "ja", era = null, peopleSe
                   <RubyText text={f.q} />
                 </div>
                 <div className="flex gap-2 mt-1" style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft }}>
-                  <span aria-hidden style={{ ...serif, color: COLORS.gold, fontWeight: 700 }}>
+                  <span aria-hidden style={{ ...serif, color: COLORS.goldText, fontWeight: 700 }}>
                     A.
                   </span>
                   <span>
@@ -392,7 +392,7 @@ export default function EventArticle({ detail, lang = "ja", era = null, peopleSe
         </section>
       )}
 
-      <p className="mt-6" style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+      <p className="mt-6" style={{ fontSize: 12, color: COLORS.inkSoft }}>
         {t.updated}
         <time dateTime={detail.updatedAt}>{formatDate(detail.updatedAt, lang)}</time>
         {detail.sources && (

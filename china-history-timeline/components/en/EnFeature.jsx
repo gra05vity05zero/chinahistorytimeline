@@ -21,7 +21,7 @@ export function FeaturePage({ title, intro, jaPath, children, related: relatedAl
       <article className="max-w-2xl mx-auto px-6 py-10">
         <nav className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12.5 }} aria-label="Breadcrumb">
           <Link href="/en" style={{ color: COLORS.vermilion }}>Home</Link>
-          <span style={{ color: COLORS.mist }}>›</span>
+          <span style={{ color: COLORS.note }}>›</span>
           <Link href="/en/topics" style={{ color: COLORS.vermilion }}>Topics</Link>
         </nav>
         <h1 style={{ ...serif, fontSize: 28, fontWeight: 900, color: COLORS.ink, lineHeight: 1.3, marginTop: 14, marginBottom: 14 }}>{title}</h1>
@@ -89,7 +89,7 @@ export function HeroImage({ imageUrl, alt, caption, credit }) {
           </figcaption>
         )}
       </div>
-      {credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{credit}</div>}
+      {credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{credit}</div>}
     </figure>
   );
 }
@@ -130,7 +130,7 @@ export function ItemCard({ index, title, subtitle, meta, children, imageUrl, ima
           {subtitle && <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 2 }}>{subtitle}</p>}
           {meta && <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>{meta}</div>}
           <div style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}>{children}</div>
-          {credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{credit}</div>}
+          {credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{credit}</div>}
         </div>
       </div>
       {footer}
@@ -273,21 +273,21 @@ export function BattleCard({ b }) {
           <div className="flex items-baseline gap-2 flex-wrap">
             <NumberBadge n={b.no} />
             <span style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink }}>{b.name}</span>
-            <span style={{ fontSize: 12.5, color: COLORS.gold, ...serif }}>{b.year}</span>
+            <span style={{ fontSize: 12.5, color: COLORS.goldText, ...serif }}>{b.year}</span>
           </div>
           {b.location && <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4 }}>{b.location}</div>}
           {b.sides?.length > 0 && (
             <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 13 }}>
               {b.sides.map(([side, people]) => (
                 <div key={side}>
-                  <span style={{ color: COLORS.gold, fontWeight: 700 }}>{side}: </span>
+                  <span style={{ color: COLORS.goldText, fontWeight: 700 }}>{side}: </span>
                   <span style={{ color: COLORS.inkSoft }}>{people}</span>
                 </div>
               ))}
             </div>
           )}
           <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 10 }}>{b.body}</p>
-          {b.portrait?.credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{b.portrait.credit}</div>}
+          {b.portrait?.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{b.portrait.credit}</div>}
           {b.links?.filter((l) => l.href && isLive(l.href)).length > 0 && (
             <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 13 }}>
               {b.links.filter((l) => l.href && isLive(l.href)).map((l) => (

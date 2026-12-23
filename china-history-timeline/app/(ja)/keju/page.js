@@ -138,7 +138,7 @@ export default function KejuPage() {
         <InArticleAd />
 
         <div style={{ ...cardStyle, marginBottom: 8 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論：明・清の科挙の流れ</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>結論：明・清の科挙の流れ</div>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.9 }}>
             <RubyText text="{{童試|どうし}}（{{秀才|しゅうさい}}）→ {{郷試|きょうし}}（{{挙人|きょじん}}）→ {{会試|かいし}}（{{貢士|こうし}}）→ {{殿試|でんし}}（{{進士|しんし}}）" />
           </div>
@@ -192,7 +192,7 @@ export default function KejuPage() {
               {STAGES.map((s, i) => (
                 <tr key={i}>
                   <td style={{ ...tdStyle, fontFamily: "var(--font-serif), serif", fontWeight: 700, color: COLORS.ink, whiteSpace: "nowrap" }}>
-                    <span style={{ color: COLORS.gold, fontSize: 11, marginRight: 6 }}>{i + 1}</span>
+                    <span style={{ color: COLORS.goldText, fontSize: 12, marginRight: 6 }}>{i + 1}</span>
                     <RubyText text={s.stage} />
                   </td>
                   <td style={{ ...tdStyle, fontSize: 12 }}>

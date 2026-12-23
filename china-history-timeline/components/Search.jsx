@@ -77,7 +77,7 @@ export default function SearchClient({ index, lang = "ja" }) {
                   style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", borderLeft: `3px solid ${type.color}` }}
                 >
                   <div className="flex items-center gap-2" style={{ fontSize: 12, color: COLORS.inkSoft }}>
-                    <span className="shrink-0" style={{ fontSize: 11, color: "#fff", backgroundColor: type.color, padding: "1px 6px" }}>
+                    <span className="shrink-0" style={{ fontSize: 12, color: "#fff", backgroundColor: type.color, padding: "1px 6px" }}>
                       {type[lang]}
                     </span>
                     <span className="truncate">{item.note}</span>

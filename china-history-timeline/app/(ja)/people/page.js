@@ -55,7 +55,7 @@ export default function PeopleIndexPage() {
 
         {/* 時代ジャンプ（スマホでは横スクロール） */}
         <nav aria-label="時代を選ぶ" className="mb-6">
-          <div style={{ ...serif, fontSize: 12, color: COLORS.gold, marginBottom: 6 }}>時代から探す</div>
+          <div style={{ ...serif, fontSize: 12, color: COLORS.goldText, marginBottom: 6 }}>時代から探す</div>
           <ul className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible" style={{ WebkitOverflowScrolling: "touch" }}>
             {ROWS.map(({ era }) => (
               <li key={era.id} className="shrink-0">
@@ -95,16 +95,16 @@ export default function PeopleIndexPage() {
                   <h2 id={`era-${era.id}`} style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, scrollMarginTop: 16 }}>
                     <RubyText text={era.name} />
                     {ERA_ALIASES[era.id] && (
-                      <span style={{ fontSize: 11, color: COLORS.inkSoft, fontWeight: 400, marginLeft: 6 }}>
+                      <span style={{ fontSize: 12, color: COLORS.inkSoft, fontWeight: 400, marginLeft: 6 }}>
                         （<RubyText text={ERA_ALIASES[era.id]} />）
                       </span>
                     )}
                   </h2>
-                  <div style={{ ...serif, fontSize: 11, color: COLORS.gold }}>
+                  <div style={{ ...serif, fontSize: 12, color: COLORS.goldText }}>
                     <RubyText text={displayPeriod(era.period)} />
                   </div>
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{people.length}人</div>
+                <div style={{ fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{people.length}人</div>
               </div>
               {people.length > 0 && (
                 <ul style={{ borderLeft: "1px solid #DCD3B8", borderRight: "1px solid #DCD3B8", backgroundColor: "#fff" }}>

@@ -406,7 +406,7 @@ const LATE_REGION_LABELS = [
 function BattleMap({ battles, regionLabels, note }) {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}><RubyText text={note} /></p>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}><RubyText text={note} /></p>
       <svg viewBox="0 0 500 366" style={{ width: "100%", maxHeight: 400, display: "block", margin: "0 auto" }}>
         <path d={CHINA_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="1.2" strokeLinejoin="round" />
         <path d={TAIWAN_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="1.2" strokeLinejoin="round" />
@@ -455,7 +455,7 @@ function FlowList({ items }) {
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                 <RubyText text={f.title} />
               </div>
-              <div style={{ fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
                 <RubyText text={f.note} />
               </div>
             </div>
@@ -508,16 +508,16 @@ function BattleCards({ battles }) {
               <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16.5, fontWeight: 700, color: COLORS.ink }}>
                 <RubyText text={b.name} />
               </span>
-              <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.year} /></span>
+              <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.year} /></span>
             </div>
-            <div style={{ fontSize: 11, color: COLORS.vermilionSoft, marginTop: 4 }}>
+            <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4 }}>
               <span aria-hidden>📍</span> <RubyText text={b.location} />
             </div>
 
-            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 11.5 }}>
+            <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 12 }}>
               {b.factions.map((f, i) => (
-                <div key={i}>
-                  <span style={{ color: COLORS.gold, fontWeight: 700 }}><RubyText text={f.side} />：</span>
+                <div key={i} style={{ minWidth: 0, maxWidth: "100%", overflowWrap: "anywhere" }}>
+                  <span style={{ color: COLORS.goldText, fontWeight: 700 }}><RubyText text={f.side} />：</span>
                   <span style={{ color: COLORS.inkSoft }}><RubyText text={f.people} /></span>
                 </div>
               ))}
@@ -528,10 +528,10 @@ function BattleCards({ battles }) {
             </p>
 
             {b.portrait?.credit && (
-              <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={b.portrait.credit} /></div>
+              <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}><RubyText text={b.portrait.credit} /></div>
             )}
 
-            <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 11.5 }}>
+            <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 12 }}>
               {b.relatedHref && (
                 <a href={b.relatedHref} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                   <RubyText text={b.relatedLabel} /> →
@@ -575,11 +575,11 @@ export default function SongYuanBattlesPage() {
           <a href="#early" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             → <ruby>北宋<rt>ほくそう</rt></ruby>（960〜1127）へ
           </a>
-          <span style={{ color: COLORS.mist }}>|</span>
+          <span style={{ color: COLORS.note }}>|</span>
           <a href="#late" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             → <ruby>南宋<rt>なんそう</rt></ruby>・金・モンゴル（1127〜1281）へ
           </a>
-          <span style={{ color: COLORS.mist }}>|</span>
+          <span style={{ color: COLORS.note }}>|</span>
           <a href="#border-map" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             → 勢力図の変遷へ
           </a>

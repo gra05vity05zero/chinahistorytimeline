@@ -86,7 +86,7 @@ export default function EnglishShunsetsuPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "14px 18px", marginBottom: 24, borderLeft: `4px solid ${COLORS.gold}` }}>
-        <div style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.gold }}>Chinese New Year 2027</div>
+        <div style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.goldText }}>Chinese New Year 2027</div>
         <div style={{ ...serif, fontSize: 22, fontWeight: 900, color: COLORS.ink, marginTop: 4 }}>Saturday 6 February — Year of the Goat</div>
         <p style={{ ...bodyText, fontSize: 13.5, marginTop: 6 }}>
           New Year’s Eve (Chuxi) is Friday 5 February. Since 2025 China’s statutory holiday has been four days including New Year’s Eve; combined with weekends and swapped working days, the break usually runs to around eight or nine days. The official schedule is announced by China’s State Council, normally in the autumn or winter of the year before.

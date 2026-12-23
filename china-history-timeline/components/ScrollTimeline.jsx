@@ -130,7 +130,7 @@ export default function ScrollTimeline({ milestonesByEra = {} }) {
                 <RubyText text={era.seal} />
               </span>
               <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.ink }}><RubyText text={era.name} /></span>
-              <span style={{ fontSize: 11, color: COLORS.inkSoft, marginLeft: "auto" }}><RubyText text={displayPeriod(era.period)} /></span>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft, marginLeft: "auto" }}><RubyText text={displayPeriod(era.period)} /></span>
             </button>
           ))}
         </div>
@@ -187,7 +187,7 @@ export default function ScrollTimeline({ milestonesByEra = {} }) {
                     <SealMark char={era.seal} active={era.id === activeEra} />
                   </div>
                   <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 20, fontWeight: 700, color: COLORS.ink }}><RubyText text={era.name} /></h3>
-                  <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
                   {era.description && (
                     <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 8 }}><RubyText text={era.description} /></p>
                   )}
@@ -235,7 +235,7 @@ export default function ScrollTimeline({ milestonesByEra = {} }) {
 
       {ADSENSE_SLOT_TIMELINE && (
         <div className="max-w-2xl mx-auto px-5 pb-16">
-          <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 8 }}>広告</div>
+          <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 8 }}>広告</div>
           <AdSenseSlot slot={ADSENSE_SLOT_TIMELINE} />
         </div>
       )}

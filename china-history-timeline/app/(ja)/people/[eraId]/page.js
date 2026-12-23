@@ -51,7 +51,7 @@ export default function EraPeoplePage({ params }) {
 
         <div className="flex items-center gap-3 mt-5 mb-4">
           <SealMark char={era.seal} active />
-          <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
+          <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={displayPeriod(era.period)} /></div>
         </div>
 
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 24, fontWeight: 900, color: COLORS.ink }}>
@@ -74,7 +74,7 @@ export default function EraPeoplePage({ params }) {
             <PersonGrid people={people} eraId={era.id} />
           ) : (
             <div className="px-3 py-6 text-center" style={{ border: `1px dashed ${COLORS.mist}`, backgroundColor: "#FBF8F0" }}>
-              <div style={{ fontSize: 12, color: COLORS.mist }}>この時代の人物情報はまだ登録されていません</div>
+              <div style={{ fontSize: 12, color: COLORS.note }}>この時代の人物情報はまだ登録されていません</div>
             </div>
           )}
         </div>

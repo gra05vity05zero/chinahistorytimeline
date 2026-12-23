@@ -23,7 +23,7 @@ export const metadata = {
 const H2 = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 40, marginBottom: 12, paddingLeft: 10, borderLeft: `4px solid ${COLORS.vermilion}` };
 const P = { fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 14 };
 const CARD = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
-const TH = { padding: "7px 8px", fontSize: 11.5, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
+const TH = { padding: "7px 8px", fontSize: 12, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
 const TD = { padding: "7px 8px", fontSize: 12.5, color: COLORS.inkSoft, borderTop: "1px solid #DCD3B8", verticalAlign: "top" };
 const LINK = { fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 
@@ -124,7 +124,7 @@ export default function EtoPage() {
         <InArticleAd />
 
         <div style={{ ...CARD, padding: "14px 18px", marginBottom: 8, borderLeft: `4px solid ${COLORS.gold}` }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold }}>2027年の干支</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText }}>2027年の干支</div>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 22, fontWeight: 900, color: COLORS.ink, marginTop: 4 }}>
             <RubyText text="{{丁未|ひのとひつじ}}（ひつじ年）" />
           </div>
@@ -239,7 +239,7 @@ export default function EtoPage() {
                 <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={ev.name} />
                 </span>
-                <span style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                   {ev.year}・<RubyText text={ev.eto} />
                 </span>
               </div>

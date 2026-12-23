@@ -241,7 +241,7 @@ const BATTLES = [
 function BattleMap() {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした位置関係図です。朱色の番号は下の各合戦の位置を示しています。
       </p>
       <svg viewBox="0 0 500 366" style={{ width: "100%", maxHeight: 400, display: "block", margin: "0 auto" }}>
@@ -313,7 +313,7 @@ export default function ChuHanBattlesPage() {
                     <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={f.title} />
                     </div>
-                    <div style={{ fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
                       <RubyText text={f.note} />
                     </div>
                   </div>
@@ -384,16 +384,16 @@ export default function ChuHanBattlesPage() {
                       <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16.5, fontWeight: 700, color: COLORS.ink }}>
                         <RubyText text={b.name} />
                       </span>
-                      <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.year} /></span>
+                      <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.year} /></span>
                     </div>
-                    <div style={{ fontSize: 11, color: COLORS.vermilionSoft, marginTop: 4 }}>
+                    <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4 }}>
                       <span aria-hidden>📍</span> <RubyText text={b.location} />
                     </div>
 
-                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 11.5 }}>
+                    <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 12 }}>
                       {b.factions.map((f, i) => (
                         <div key={i}>
-                          <span style={{ color: COLORS.gold, fontWeight: 700 }}><RubyText text={f.side} />：</span>
+                          <span style={{ color: COLORS.goldText, fontWeight: 700 }}><RubyText text={f.side} />：</span>
                           <span style={{ color: COLORS.inkSoft }}><RubyText text={f.people} /></span>
                         </div>
                       ))}
@@ -404,10 +404,10 @@ export default function ChuHanBattlesPage() {
                     </p>
 
                     {b.portrait?.credit && (
-                      <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={b.portrait.credit} /></div>
+                      <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}><RubyText text={b.portrait.credit} /></div>
                     )}
 
-                    <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 11.5 }}>
+                    <div className="flex items-center gap-3 flex-wrap mt-3" style={{ fontSize: 12 }}>
                       {b.relatedHref && (
                         <a href={b.relatedHref} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                           <RubyText text={b.relatedLabel} /> →

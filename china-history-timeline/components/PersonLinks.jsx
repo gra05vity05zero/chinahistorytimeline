@@ -42,7 +42,7 @@ function Portrait({ imageUrl, name, size }) {
           style={{ width: size, height: size, objectFit: "cover", objectPosition: "center top" }}
         />
       ) : (
-        <span aria-hidden style={{ ...serif, fontSize: size / 2.6, fontWeight: 700, color: COLORS.mist }}>
+        <span aria-hidden style={{ ...serif, fontSize: size / 2.6, fontWeight: 700, color: COLORS.note }}>
           {stripRuby(name).slice(0, 1)}
         </span>
       )}
@@ -65,7 +65,7 @@ export function EventPeopleSection({ heading, people }) {
                 <span className="block" style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.4 }}>
                   {stripRuby(p.name)}
                 </span>
-                {p.reading && <span className="block" style={{ fontSize: 11, color: COLORS.gold, marginTop: 1 }}>{p.reading}</span>}
+                {p.reading && <span className="block" style={{ fontSize: 12, color: COLORS.goldText, marginTop: 1 }}>{p.reading}</span>}
                 <span className="block" style={{ fontSize: 12, lineHeight: 1.65, color: COLORS.inkSoft, marginTop: 4 }}>
                   <RubyText text={p.summary} />
                 </span>
@@ -96,12 +96,12 @@ export function ClosePeopleSection({ heading, people }) {
                 <span className="block" style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={p.name} />
                   {p.role && (
-                    <span style={{ fontSize: 11, fontWeight: 400, color: COLORS.gold, marginLeft: 6 }}>
+                    <span style={{ fontSize: 12, fontWeight: 400, color: COLORS.goldText, marginLeft: 6 }}>
                       <RubyText text={p.role} />
                     </span>
                   )}
                 </span>
-                <span className="block" style={{ fontSize: 11.5, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 2 }}>
+                <span className="block" style={{ fontSize: 12, lineHeight: 1.6, color: COLORS.inkSoft, marginTop: 2 }}>
                   <RubyText text={p.note} />
                 </span>
               </span>

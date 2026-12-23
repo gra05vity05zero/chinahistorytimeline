@@ -264,7 +264,7 @@ export default function SanguoComparisonPage() {
               <KingdomBadge kingdom={k} size={30} />
               <span className="min-w-0">
                 <span style={{ display: "block", fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink }}><RubyText text={k.name} /></span>
-                <span style={{ display: "block", fontSize: 10.5, color: COLORS.inkSoft, lineHeight: 1.4 }}><RubyText text={k.founder} />の国</span>
+                <span style={{ display: "block", fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.4 }}><RubyText text={k.founder} />の国</span>
               </span>
             </a>
           ))}
@@ -283,7 +283,7 @@ export default function SanguoComparisonPage() {
                         <KingdomBadge kingdom={k} size={22} />
                         <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink }}><RubyText text={k.name} /></span>
                       </span>
-                      <span style={{ display: "block", fontSize: 10, fontWeight: 400, color: COLORS.inkSoft, marginTop: 3 }}><RubyText text={k.aka} /></span>
+                      <span style={{ display: "block", fontSize: 12, fontWeight: 400, color: COLORS.inkSoft, marginTop: 3 }}><RubyText text={k.aka} /></span>
                     </th>
                   ))}
                 </tr>
@@ -293,7 +293,7 @@ export default function SanguoComparisonPage() {
                   <tr key={row.label}>
                     <th
                       scope="row"
-                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 11.5, color: COLORS.gold, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
+                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 12, color: COLORS.goldText, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
                     >
                       <RubyText text={row.label} />
                     </th>
@@ -307,7 +307,7 @@ export default function SanguoComparisonPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 11, color: COLORS.mist, marginTop: 6 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 6 }}>
             ※存続期間は建国（<ruby>呉<rt>ご</rt></ruby>は自立した222年）から滅亡までの<ruby>概数<rt>がいすう</rt></ruby>。人口は<ruby>戸籍<rt>こせき</rt></ruby>に登録された数で、下の「国力の比較」を参照。
           </p>
         </section>
@@ -315,7 +315,7 @@ export default function SanguoComparisonPage() {
         <section style={{ marginBottom: 36 }} id="kokuryoku">
           <h2 style={sectionHeading}>国力の比較：人口は<ruby>魏<rt>ぎ</rt></ruby>が<ruby>蜀<rt>しょく</rt></ruby>の約5倍</h2>
           <div style={{ ...card, padding: "16px 16px 12px" }}>
-            <div style={{ fontSize: 11, color: COLORS.gold, marginBottom: 10, letterSpacing: "0.05em" }}><ruby>戸籍上<rt>こせきじょう</rt></ruby>の人口（滅亡時点）</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 10, letterSpacing: "0.05em" }}><ruby>戸籍上<rt>こせきじょう</rt></ruby>の人口（滅亡時点）</div>
             <div className="flex flex-col gap-3">
               {POPULATION.map((p) => {
                 const k = KINGDOMS.find((x) => x.id === p.id);
@@ -324,13 +324,13 @@ export default function SanguoComparisonPage() {
                     <KingdomBadge kingdom={k} size={26} />
                     <div className="flex-1 min-w-0">
                       <div style={{ height: 18, width: `${(p.value / maxPopulation) * 100}%`, backgroundColor: k.color, minWidth: 4 }} />
-                      <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 3 }}>
+                      <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 3 }}>
                         <RubyText text={p.households} />（<RubyText text={p.note} />）
                       </div>
                     </div>
                     <div style={{ width: 72, textAlign: "right", fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={p.value} />
-                      <span style={{ fontSize: 11, fontWeight: 400 }}>万人</span>
+                      <span style={{ fontSize: 12, fontWeight: 400 }}>万人</span>
                     </div>
                   </div>
                 );
@@ -372,7 +372,7 @@ export default function SanguoComparisonPage() {
                         ["弱み", k.weaknesses, COLORS.vermilion],
                       ].map(([label, items, color]) => (
                         <div key={label} style={{ backgroundColor: "#fff", border: `1px solid #E8E0CA`, padding: "10px 12px" }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color, marginBottom: 6, letterSpacing: "0.1em" }}><RubyText text={label} /></div>
+                          <div style={{ fontSize: 12, fontWeight: 700, color, marginBottom: 6, letterSpacing: "0.1em" }}><RubyText text={label} /></div>
                           <ul className="flex flex-col gap-1" style={{ fontSize: 12, lineHeight: 1.6, color: COLORS.ink }}>
                             {items.map((item) => (
                               <li key={item} className="flex gap-1.5">
@@ -385,7 +385,7 @@ export default function SanguoComparisonPage() {
                       ))}
                     </div>
                     <div className="mt-4">
-                      <div style={{ fontSize: 11, color: COLORS.gold, marginBottom: 6, letterSpacing: "0.05em" }}>代表的な人物</div>
+                      <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 6, letterSpacing: "0.05em" }}>代表的な人物</div>
                       <PersonLinks names={k.people} />
                     </div>
                   </div>

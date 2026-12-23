@@ -86,7 +86,7 @@ export default function EnglishQinShiHuangPage() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <div style={{ ...serif, fontSize: 13, color: COLORS.gold, marginTop: -8, marginBottom: 24 }}>
+      <div style={{ ...serif, fontSize: 13, color: COLORS.goldText, marginTop: -8, marginBottom: 24 }}>
         259–210 BC · King of Qin 247–221 BC · Emperor 221–210 BC
       </div>
 

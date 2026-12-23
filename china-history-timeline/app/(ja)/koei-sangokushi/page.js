@@ -26,8 +26,8 @@ export const metadata = {
   twitter: buildTwitter({ title: fullTitle, description }),
 };
 
-const LORD_COLOR = "#B5452F";
-const OFFICER_COLOR = "#4F6FA0";
+const LORD_COLOR = "#AB3F2A";
+const OFFICER_COLOR = "#46658F";
 
 const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 14 };
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -253,7 +253,7 @@ function ProductLinks({ title, products }) {
           />
           <span
             className="px-2 py-1 text-center"
-            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+            style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
           >
             {p.label} →
           </span>
@@ -276,7 +276,7 @@ function Portrait({ imageUrl, name, size = 88 }) {
 
 function AffiliateNote() {
   return (
-    <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 10 }}>
+    <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
       ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください
     </p>
   );
@@ -324,7 +324,7 @@ export default function KoeiSangokushiPage() {
           コーエー『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズとは？
         </h1>
         <ArticleDates path="/koei-sangokushi" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           40年続く歴史シミュレーションの歩みと最新作
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 28 }}>
@@ -366,7 +366,7 @@ export default function KoeiSangokushiPage() {
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
               <ruby>三國志<rt>さんごくし</rt></ruby>15（制作発表）
             </div>
-            <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>2026年12月12日発表 ／ 発売日・対応機種は未発表</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>2026年12月12日発表 ／ 発売日・対応機種は未発表</div>
             <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
               <RubyText text="2026年12月12日、シリーズ40周年記念コンサートに合わせて制作告知ムービーが公開され、『{{三國志|さんごくし}}15』の制作が正式に発表された。ムービーはシリーズの歩みを振り返る映像で、「変化を制し、乱世を制す」という言葉が掲げられている。2020年の『14』以来、約7年ぶりのナンバリング新作となるが、発売時期・対応機種・ゲーム内容はまだ明らかにされていない（2026年12月時点）。" />
             </p>
@@ -377,7 +377,7 @@ export default function KoeiSangokushiPage() {
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={g.title} />
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                   {g.date} ／ {g.platforms}
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
@@ -406,7 +406,7 @@ export default function KoeiSangokushiPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={h.title} />
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold }}>{h.period}</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}>{h.period}</span>
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={h.body} />
@@ -431,7 +431,7 @@ export default function KoeiSangokushiPage() {
                   {["作品", "発売年", "形式", "主な特徴"].map((h) => (
                     <th
                       key={h}
-                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold, whiteSpace: "nowrap" }}
+                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText, whiteSpace: "nowrap" }}
                     >
                       {h}
                     </th>
@@ -448,7 +448,7 @@ export default function KoeiSangokushiPage() {
                       </td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, fontFamily: "var(--font-serif), serif" }}>{s.year}</td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", whiteSpace: "nowrap" }}>
-                        <span style={{ fontSize: 11, fontWeight: 700, color: style.color, border: `1px solid ${style.color}`, padding: "1px 6px" }}>{style.label}</span>
+                        <span style={{ fontSize: 12, fontWeight: 700, color: style.color, border: `1px solid ${style.color}`, padding: "1px 6px" }}>{style.label}</span>
                       </td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, lineHeight: 1.6 }}>{s.note}</td>
                     </tr>
@@ -457,7 +457,7 @@ export default function KoeiSangokushiPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
             形式：「君主」は君主として勢力を動かす作品、「全武将」は君主以外の武将としても遊べる作品。
           </p>
         </section>
@@ -473,7 +473,7 @@ export default function KoeiSangokushiPage() {
               return (
                 <div key={s.key} className="p-4" style={{ ...card, borderTop: `3px solid ${color}` }}>
                   <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color }}>{s.title}</div>
-                  <div style={{ fontSize: 11.5, color: COLORS.gold, marginTop: 2 }}>{s.sub}</div>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{s.sub}</div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                     <RubyText text={s.body} />
                   </p>
@@ -520,7 +520,7 @@ export default function KoeiSangokushiPage() {
                       <RubyText text={m.name} />
                     )}
                   </div>
-                  <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                     <RubyText text={m.role} />
                   </div>
                   <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
@@ -531,7 +531,7 @@ export default function KoeiSangokushiPage() {
             ))}
           </div>
           {figureCredits.length > 0 && (
-            <p style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10 }}>
+            <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
               {figureCredits.map((f, i) => (
                 <span key={f.name}>
                   {i > 0 && "、"}
@@ -553,7 +553,7 @@ export default function KoeiSangokushiPage() {
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={s.title} />
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>{s.meta}</div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{s.meta}</div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={s.body} />
                 </p>
@@ -585,7 +585,7 @@ export default function KoeiSangokushiPage() {
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={b.title} />
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                   <RubyText text={b.meta} />
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>

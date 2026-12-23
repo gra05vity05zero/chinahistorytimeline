@@ -85,7 +85,7 @@ const ARTICLE = {
     height: 412,
     bands: [
       { label: "皇帝", y: 12, h: 92, color: COLORS.vermilion },
-      { label: "外戚と宦官", y: 150, h: 92, color: COLORS.gold },
+      { label: "外戚と宦官", y: 150, h: 92, color: COLORS.goldText },
       { label: "群雄", y: 288, h: 92, color: COLORS.ink },
     ],
     nodes: [

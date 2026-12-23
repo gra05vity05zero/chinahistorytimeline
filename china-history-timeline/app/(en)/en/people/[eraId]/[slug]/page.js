@@ -95,7 +95,7 @@ export default function EnglishPersonPage({ params }) {
 
         <div className="flex items-center gap-3 mt-5">
           <SealMark char={era.seal} active />
-          <div style={{ ...serif, fontSize: 12.5, color: COLORS.gold }}>
+          <div style={{ ...serif, fontSize: 12.5, color: COLORS.goldText }}>
             {era.name} · {displayPeriodEn(era.period)}
           </div>
         </div>
@@ -110,7 +110,7 @@ export default function EnglishPersonPage({ params }) {
             <div style={{ aspectRatio: "4 / 3", backgroundColor: "#EFE7D0", border: `1px solid ${COLORS.mist}`, overflow: "hidden" }}>
               <HeritageThumb imageUrl={person.imageUrl} name={person.name} type="figure" />
             </div>
-            {person.credit && <figcaption style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{person.credit}</figcaption>}
+            {person.credit && <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{person.credit}</figcaption>}
           </figure>
         )}
 
@@ -150,8 +150,8 @@ export default function EnglishPersonPage({ params }) {
                         </td>
                       )}
                       <td className="align-top px-3 py-2" style={{ color: COLORS.inkSoft }}>
-                        {row.kind === "birth" && <span style={{ fontSize: 11, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>Born</span>}
-                        {row.kind === "death" && row.text !== "Dies." && <span style={{ fontSize: 11, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>Died</span>}
+                        {row.kind === "birth" && <span style={{ fontSize: 12, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>Born</span>}
+                        {row.kind === "death" && row.text !== "Dies." && <span style={{ fontSize: 12, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>Died</span>}
                         {row.text}
                       </td>
                     </tr>
@@ -160,7 +160,7 @@ export default function EnglishPersonPage({ params }) {
               </tbody>
             </table>
             {showAge && (
-              <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 8 }}>
+              <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
                 Ages are rough figures counted from the birth year (traditional East Asian reckoning can differ by about a year). Some dates are disputed.
               </p>
             )}

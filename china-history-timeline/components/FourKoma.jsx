@@ -1165,7 +1165,7 @@ export default function FourKoma({ id, panels, title }) {
           </div>
         ))}
       </div>
-      <figcaption className="flex justify-between" style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 4 }}>
+      <figcaption className="flex justify-between" style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>
         <span>4コマ漫画「<RubyText text={title} />」</span>
         <span className="sm:hidden">横にスワイプ →</span>
       </figcaption>

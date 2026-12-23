@@ -159,7 +159,7 @@ const FRAMES_JA = [
       { name: "{{呉越|ごえつ}}", color: "#5E9A9B", minor: true, regions: ["jiangdong"], label: { x: 370, y: 242 } },
       { name: "{{閩|びん}}", color: "#C08A45", minor: true, regions: ["fujian"], label: { x: 357, y: 276 } },
       { name: "{{楚|そ}}", color: "#A67C52", minor: true, regions: ["hunan"], label: { x: 310, y: 258 } },
-      { name: "{{荊南|けいなん}}", color: COLORS.gold, minor: true, regions: ["jingnan"], label: { x: 312, y: 234 } },
+      { name: "{{荊南|けいなん}}", color: COLORS.goldText, minor: true, regions: ["jingnan"], label: { x: 312, y: 234 } },
       { name: "{{南漢|なんかん}}（{{劉氏|りゅうし}}）", color: "#8C9B6E", minor: true, regions: ["lingnan"], label: { x: 302, y: 292 } },
       { name: "{{定難軍|ていなんぐん}}（{{党項|タングート}}）", color: "#6E6A86", minor: true, regions: ["hetao"], label: { x: 281, y: 160 } },
       { ...F.khitan, regions: ["mobei", "liaoxi"], label: { x: 300, y: 129 } },
@@ -177,7 +177,7 @@ const FRAMES_JA = [
       { name: "{{呉越|ごえつ}}", color: "#5E9A9B", minor: true, regions: ["jiangdong"], label: { x: 370, y: 242 } },
       { name: "{{閩|びん}}", color: "#C08A45", minor: true, regions: ["fujian"], label: { x: 357, y: 276 } },
       { name: "{{楚|そ}}", color: "#A67C52", minor: true, regions: ["hunan"], label: { x: 310, y: 258 } },
-      { name: "{{荊南|けいなん}}", color: COLORS.gold, minor: true, regions: ["jingnan"], label: { x: 312, y: 234 } },
+      { name: "{{荊南|けいなん}}", color: COLORS.goldText, minor: true, regions: ["jingnan"], label: { x: 312, y: 234 } },
       { name: "{{南漢|なんかん}}", color: "#8C9B6E", minor: true, regions: ["lingnan"], label: { x: 302, y: 292 } },
       { name: "{{定難軍|ていなんぐん}}（{{党項|タングート}}）", color: "#6E6A86", minor: true, regions: ["hetao"], label: { x: 281, y: 160 } },
       { ...F.liao, regions: ["mobei", "liaoxi", "youzhou"], label: { x: 330, y: 132 } },
@@ -196,7 +196,7 @@ const FRAMES_JA = [
       { name: "{{呉越|ごえつ}}", color: "#5E9A9B", minor: true, regions: ["jiangdong"], label: { x: 370, y: 242 } },
       { name: "{{清源軍|せいげんぐん}}", color: "#C08A45", minor: true, regions: ["fujian"], label: { x: 357, y: 276 } },
       { name: "{{湖南|こなん}}（{{武平軍|ぶへいぐん}}）", color: "#A67C52", minor: true, regions: ["hunan"], label: { x: 310, y: 258 } },
-      { name: "{{荊南|けいなん}}", color: COLORS.gold, minor: true, regions: ["jingnan"], label: { x: 312, y: 234 } },
+      { name: "{{荊南|けいなん}}", color: COLORS.goldText, minor: true, regions: ["jingnan"], label: { x: 312, y: 234 } },
       { name: "{{南漢|なんかん}}", color: "#8C9B6E", minor: true, regions: ["lingnan"], label: { x: 302, y: 292 } },
       { name: "{{定難軍|ていなんぐん}}（{{党項|タングート}}）", color: "#6E6A86", minor: true, regions: ["hetao"], label: { x: 281, y: 160 } },
       { ...F.liao, regions: ["mobei", "liaoxi", "youzhou"], label: { x: 330, y: 132 } },
@@ -250,7 +250,7 @@ export function SuitangBorderMap({ t } = {}) {
 
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         {t ? t.intro : <>589年の<ruby>隋<rt>ずい</rt></ruby>の統一から979年の<ruby>宋<rt>そう</rt></ruby>の統一まで、勢力図の移り変わりを簡略化した区画単位のアニメーションでたどります（国境は史実を厳密に示すものではありません）。</>}
       </p>
 
@@ -370,7 +370,7 @@ export function SuitangBorderMap({ t } = {}) {
               title={`${f.year} ${stripRuby(f.era)}`}
               style={{
                 fontFamily: "var(--font-serif), serif",
-                fontSize: 10.5,
+                fontSize: 12,
                 padding: "3px 7px",
                 border: `1px solid ${i === index ? COLORS.vermilion : COLORS.mist}`,
                 backgroundColor: i === index ? COLORS.vermilion : "transparent",
@@ -388,7 +388,7 @@ export function SuitangBorderMap({ t } = {}) {
           <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
             <RubyText text={frame.era} />
           </span>
-          <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={frame.year} /></span>
+          <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={frame.year} /></span>
         </div>
         <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
           <RubyText text={frame.desc} />
@@ -397,7 +397,7 @@ export function SuitangBorderMap({ t } = {}) {
           {frame.factions.map((f, i) => (
             <div key={i} className="flex items-center gap-1.5">
               <span style={{ width: 11, height: 11, backgroundColor: f.color, display: "inline-block", border: `1px solid ${COLORS.ink}` }} />
-              <span style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft }}>
                 <RubyText text={f.name} />
               </span>
             </div>

@@ -142,7 +142,7 @@ export default function EnglishChineseFoodPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "14px 18px", marginBottom: 24, borderLeft: `4px solid ${COLORS.gold}` }}>
-        <div style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.gold, marginBottom: 6 }}>Older — and newer — than you think</div>
+        <div style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.goldText, marginBottom: 6 }}>Older — and newer — than you think</div>
         <ul style={{ ...bodyText, fontSize: 13.5, paddingLeft: 18, listStyle: "disc" }}>
           <li>Noodles: about 4,000 years ago (the oldest known, found in Qinghai)</li>
           <li>Chopsticks: the Shang dynasty, over 3,000 years ago</li>

@@ -61,7 +61,7 @@ export default function EnglishIdiomsPage() {
         {IDIOMS.map((i) => (
           <div key={i.en} className="p-4" style={cardStyle}>
             <div style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink }}>{i.en}</div>
-            <div style={{ fontSize: 13, color: COLORS.gold, marginTop: 2 }}>{i.zh} · {i.era}</div>
+            <div style={{ fontSize: 13, color: COLORS.goldText, marginTop: 2 }}>{i.zh} · {i.era}</div>
             <p style={{ fontSize: 14, color: COLORS.ink, marginTop: 6 }}><span style={{ fontWeight: 700 }}>Meaning: </span>{i.meaning}</p>
             <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}><span style={{ fontWeight: 700, color: COLORS.ink }}>Origin: </span>{i.origin}</p>
             {i.href && <Link href={i.href} style={{ fontSize: 12.5, color: COLORS.vermilion, display: "inline-block", marginTop: 6 }}>{i.label} →</Link>}

@@ -223,7 +223,7 @@ function Badge({ text }) {
         display: "inline-block",
         marginLeft: 8,
         padding: "1px 7px",
-        fontSize: 10.5,
+        fontSize: 12,
         fontWeight: 700,
         color: "#FBF8F0",
         backgroundColor: COLORS.vermilion,
@@ -257,7 +257,7 @@ export default function WomenRulersPage() {
         <InArticleAd />
 
         <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 8 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>結論</div>
           <div style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.ink }}>
             <div>
               <span style={{ fontWeight: 700 }}>中国唯一の女帝：</span>
@@ -276,7 +276,7 @@ export default function WomenRulersPage() {
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13.5, fontWeight: 700, color: COLORS.ink }}>
                 <RubyText text={w.name.replace(/（.*$/, "")} />
               </div>
-              <div style={{ fontSize: 10.5, color: COLORS.gold, marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                 <RubyText text={w.period} />
               </div>
             </a>
@@ -293,11 +293,11 @@ export default function WomenRulersPage() {
             <div key={w.id} id={w.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
-                  <span style={{ color: COLORS.gold, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
+                  <span style={{ color: COLORS.goldText, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
                   <RubyText text={w.name} />
                   {w.badge && <Badge text={w.badge} />}
                 </h3>
-                <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                   <RubyText text={w.period} />
                 </span>
               </div>

@@ -117,7 +117,7 @@ const COMPARISON = [
   { cause: "⑤{{陳勝|ちんしょう}}・{{呉広|ごこう}}の乱", kind: "引き金", when: "前209年から", who: "{{陳勝|ちんしょう}}・{{項羽|こうう}}・{{劉邦|りゅうほう}}", effect: "旧六国の反発と結びつき、全土に広がった" },
 ];
 
-const KIND_COLOR = { 土台: COLORS.jade, 転機: COLORS.gold, 加速: COLORS.vermilionSoft, 引き金: COLORS.vermilion };
+const KIND_COLOR = { 土台: COLORS.jade, 転機: COLORS.goldText, 加速: COLORS.vermilionSoft, 引き金: COLORS.vermilion };
 
 const CHRONOLOGY = [
   [221, "{{秦王政|しんおうせい}}が{{斉|せい}}を降して六国を{{滅|ほろ}}ぼし、中国を統一。「{{皇帝|こうてい}}」を名乗り{{始皇帝|しこうてい}}となる。全土に郡県制を{{敷|し}}き、{{度量衡|どりょうこう}}・文字・貨幣を統一。"],
@@ -156,7 +156,7 @@ const NODE_W = 104;
 const NODE_H = 48;
 const BANDS = [
   { label: "皇帝と皇子", y: 12, h: 160, color: COLORS.vermilion },
-  { label: "宮廷", y: 196, h: 80, color: COLORS.gold },
+  { label: "宮廷", y: 196, h: 80, color: COLORS.goldText },
   { label: "反乱軍", y: 330, h: 104, color: COLORS.ink },
 ];
 const NODES = [
@@ -290,7 +290,7 @@ export default function QinFallPage() {
           <span style={{ display: "block", fontSize: 17, marginTop: 4 }}>わずか15年で滅びた5つの理由</span>
         </h1>
         <ArticleDates path="/qin-fall" />
-        <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
+        <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
           統一：前221年　<ruby>滅亡<rt>めつぼう</rt></ruby>：前206年　都：<ruby>咸陽<rt>かんよう</rt></ruby>
         </div>
 
@@ -305,7 +305,7 @@ export default function QinFallPage() {
         <KeyFacts heading="{{秦|しん}}の{{滅亡|めつぼう}}を一言でいうと" items={KEY_FACTS.map((f) => ({ ...f, a: L(f.a) }))} />
 
         <nav aria-label="目次" style={{ backgroundColor: "#FBF8F0", border: `1px solid #DCD3B8`, padding: "14px 18px", marginBottom: 32 }}>
-          <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 11, letterSpacing: "0.15em", color: COLORS.gold, marginBottom: 8 }}>目次</div>
+          <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 12, letterSpacing: "0.15em", color: COLORS.goldText, marginBottom: 8 }}>目次</div>
           <ol className="grid gap-x-4 gap-y-1.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", fontSize: 12.5 }}>
             {[
               ["kihon", "{{秦|しん}}王朝の基本情報と歴史"],
@@ -351,7 +351,7 @@ export default function QinFallPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={L(e.name)} />
                   </span>
-                  <span style={{ fontSize: 11.5, color: COLORS.gold }}>{e.reign}</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}>{e.reign}</span>
                 </div>
                 <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
                   <RubyText text={L(e.note)} />
@@ -437,7 +437,7 @@ export default function QinFallPage() {
                       <RubyText text={row.cause} />
                     </td>
                     <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>
-                      <span style={{ fontSize: 11, color: "#fff", backgroundColor: KIND_COLOR[row.kind], padding: "2px 7px" }}>{row.kind}</span>
+                      <span style={{ fontSize: 12, color: "#fff", backgroundColor: KIND_COLOR[row.kind], padding: "2px 7px" }}>{row.kind}</span>
                     </td>
                     <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>{row.when}</td>
                     <td style={tdStyle}>
@@ -467,7 +467,7 @@ export default function QinFallPage() {
                 <div key={year} className="flex gap-3">
                   <div className="shrink-0" style={{ width: 84, fontFamily: "var(--font-serif), serif", paddingTop: 1 }}>
                     <div style={{ fontSize: 12.5, color: COLORS.vermilion }}>前{year}年</div>
-                    <div style={{ fontSize: 10.5, color: COLORS.gold }}>{year === 221 ? "統一" : `統一から${221 - year}年`}</div>
+                    <div style={{ fontSize: 12, color: COLORS.goldText }}>{year === 221 ? "統一" : `統一から${221 - year}年`}</div>
                   </div>
                   <div
                     style={{
@@ -484,7 +484,7 @@ export default function QinFallPage() {
               );
             })}
           </div>
-          <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 10 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 10 }}>
             赤い線は<ruby>始皇帝<rt>しこうてい</rt></ruby>の死後の出来事です。
           </p>
         </section>

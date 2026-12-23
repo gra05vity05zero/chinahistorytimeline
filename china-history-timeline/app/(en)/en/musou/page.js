@@ -137,9 +137,9 @@ export default function EnglishMusouPage() {
                   <div style={{ ...serif, fontSize: 16, fontWeight: 700 }}>
                     {p?.href ? <Link href={p.href} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>{p.name}</Link> : <span style={{ color: COLORS.ink }}>{p?.name || f.en}</span>}
                   </div>
-                  <div style={{ fontSize: 12.5, color: COLORS.gold, marginTop: 2 }}>In the games: {f.game}</div>
+                  <div style={{ fontSize: 12.5, color: COLORS.goldText, marginTop: 2 }}>In the games: {f.game}</div>
                   <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}><span style={{ fontWeight: 700, color: COLORS.ink }}>In history: </span>{f.real}</p>
-                  {p?.credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{p.credit}</div>}
+                  {p?.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{p.credit}</div>}
                 </div>
               </div>
             );
@@ -154,7 +154,7 @@ export default function EnglishMusouPage() {
             <div key={w.name} className="px-4 py-3" style={cardStyle}>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink }}>{w.name}</span>
-                <span style={{ fontSize: 11, color: "#fff", backgroundColor: WOMEN_TYPE[w.type].color, padding: "1px 6px", fontWeight: 700 }}>{WOMEN_TYPE[w.type].label}</span>
+                <span style={{ fontSize: 12, color: "#fff", backgroundColor: WOMEN_TYPE[w.type].color, padding: "1px 6px", fontWeight: 700 }}>{WOMEN_TYPE[w.type].label}</span>
               </div>
               <p style={{ fontSize: 13.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>{w.note}</p>
             </div>

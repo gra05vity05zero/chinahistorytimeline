@@ -92,15 +92,15 @@ function RankCard({ e, rank }) {
     <div id={e.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <h3 style={{ ...serif, fontSize: 18, fontWeight: 700, color: COLORS.ink }}>
-          {rank && <span style={{ color: rank === 1 ? COLORS.vermilion : COLORS.gold, fontSize: 13, marginRight: 8 }}>No. {rank}</span>}
+          {rank && <span style={{ color: rank === 1 ? COLORS.vermilion : COLORS.goldText, fontSize: 13, marginRight: 8 }}>No. {rank}</span>}
           {e.name}
         </h3>
-        <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{e.dynasty} · {e.period}</span>
+        <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{e.dynasty} · {e.period}</span>
       </div>
       <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{e.key}</p>
       <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{e.body}</p>
       <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 13, lineHeight: 1.75, color: COLORS.inkSoft }}>
-        <span style={{ fontWeight: 700, color: COLORS.gold, marginRight: 6 }}>Reassessment</span>
+        <span style={{ fontWeight: 700, color: COLORS.goldText, marginRight: 6 }}>Reassessment</span>
         {e.fact}
       </div>
       <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10, fontSize: 13 }}>
@@ -114,13 +114,13 @@ function RankCard({ e, rank }) {
 function JumpGrid({ list, label }) {
   return (
     <div style={{ marginBottom: 12 }}>
-      <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold, marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText, marginBottom: 4 }}>{label}</div>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         {list.map((e, i) => (
           <a key={e.id} href={`#${e.id}`} className="text-center hover:opacity-90" style={{ ...cardStyle, padding: "8px 6px" }}>
-            <div style={{ fontSize: 11, color: COLORS.gold }}>No. {i + 1}</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText }}>No. {i + 1}</div>
             <div style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>{e.name.replace(/ \(.*$/, "")}</div>
-            <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 2 }}>{e.dynasty.replace(/ \(.*$/, "")}</div>
+            <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>{e.dynasty.replace(/ \(.*$/, "")}</div>
           </a>
         ))}
       </div>
@@ -143,8 +143,8 @@ export default function EnglishTyrantsPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 12, fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft }}>
-        <div><strong style={{ color: COLORS.gold }}>Tyrant (暴君):</strong> a ruler who made the people suffer through cruel punishments, forced labor and heavy taxes.</div>
-        <div><strong style={{ color: COLORS.gold }}>Incompetent ruler (暗君):</strong> a ruler who neglected government or left it to favorites, letting the state decline.</div>
+        <div><strong style={{ color: COLORS.goldText }}>Tyrant (暴君):</strong> a ruler who made the people suffer through cruel punishments, forced labor and heavy taxes.</div>
+        <div><strong style={{ color: COLORS.goldText }}>Incompetent ruler (暗君):</strong> a ruler who neglected government or left it to favorites, letting the state decline.</div>
         <div style={{ marginTop: 6, fontSize: 12.5 }}>The ranking is this site’s rough guide, based on the harm each ruler did and how notorious he is in the histories. Bear in mind that their misdeeds were usually recorded by those who overthrew them.</div>
       </div>
 

@@ -85,7 +85,7 @@ const ARTICLE = {
     height: 412,
     bands: [
       { label: "元の皇帝", y: 12, h: 92, color: COLORS.vermilion },
-      { label: "元の重臣", y: 150, h: 92, color: COLORS.gold },
+      { label: "元の重臣", y: 150, h: 92, color: COLORS.goldText },
       { label: "反乱軍", y: 288, h: 92, color: COLORS.ink },
     ],
     nodes: [

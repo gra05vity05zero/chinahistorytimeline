@@ -89,7 +89,7 @@ export default function EnglishEtoPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "14px 18px", marginBottom: 24, borderLeft: `4px solid ${COLORS.gold}` }}>
-        <div style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.gold }}>The year 2027</div>
+        <div style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.goldText }}>The year 2027</div>
         <div style={{ ...serif, fontSize: 22, fontWeight: 900, color: COLORS.ink, marginTop: 4 }}>丁未 dīngwèi — the Year of the Goat</div>
         <p style={{ ...bodyText, fontSize: 13.5, marginTop: 6 }}>
           The Year of the Goat begins with Chinese New Year on 6 February 2027. 2026 was 丙午 bingwu (Horse) and 2028 will be 戊申 wushen (Monkey). The previous dingwei year was 1967; the next will be 2087.

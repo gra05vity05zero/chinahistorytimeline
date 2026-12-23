@@ -114,7 +114,7 @@ export default function EnglishGlossaryPage() {
                 <div key={t.term} className="px-4 py-3" style={cardStyle}>
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{t.term}</span>
-                    <span style={{ fontSize: 12, color: COLORS.gold }}>{t.era}</span>
+                    <span style={{ fontSize: 12, color: COLORS.goldText }}>{t.era}</span>
                   </div>
                   <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}>{t.body}</p>
                   {live && <Link href={href} style={{ fontSize: 12.5, color: COLORS.vermilion }}>Related page →</Link>}

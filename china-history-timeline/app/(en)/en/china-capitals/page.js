@@ -109,7 +109,7 @@ function EraTable() {
                 {i === 0 && (
                   <td rowSpan={caps.length} style={{ ...cell, ...serif, fontWeight: 700 }}>
                     <Link href={`/en/eras/${eraId}`} style={{ color: COLORS.ink }}>{era.name}</Link>
-                    <div style={{ fontSize: 11.5, color: COLORS.gold, fontWeight: 400 }}>{displayPeriodEn(era.period)}</div>
+                    <div style={{ fontSize: 12, color: COLORS.goldText, fontWeight: 400 }}>{displayPeriodEn(era.period)}</div>
                   </td>
                 )}
                 <td style={{ ...cell, color: COLORS.ink }}>

@@ -198,7 +198,7 @@ export function HistoryQuiz({ eras, events, lang = "ja" }) {
     const comment = T.comment(score, QUESTION_COUNT);
     return (
       <div style={{ ...cardStyle, padding: "16px" }}>
-        <div style={{ fontSize: 12, color: COLORS.gold, fontWeight: 700 }}>{modeInfo.label}　{T.result}</div>
+        <div style={{ fontSize: 12, color: COLORS.goldText, fontWeight: 700 }}>{modeInfo.label}　{T.result}</div>
         <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 28, fontWeight: 900, color: COLORS.ink, marginTop: 4 }}>
           {T.scoreLine(score, QUESTION_COUNT)}
         </div>
@@ -231,7 +231,7 @@ export function HistoryQuiz({ eras, events, lang = "ja" }) {
   const q = questions[current];
   return (
     <div style={{ ...cardStyle, padding: "16px" }}>
-      <div className="flex justify-between" style={{ fontSize: 12, color: COLORS.gold, fontWeight: 700 }}>
+      <div className="flex justify-between" style={{ fontSize: 12, color: COLORS.goldText, fontWeight: 700 }}>
         <span>{modeInfo.label}</span>
         <span>
           {T.progress(current + 1, QUESTION_COUNT, score)}

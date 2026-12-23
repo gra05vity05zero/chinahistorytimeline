@@ -83,7 +83,7 @@ const ARTICLE = {
     height: 416,
     bands: [
       { label: "皇帝", y: 12, h: 92, color: COLORS.vermilion },
-      { label: "宮廷と明軍", y: 150, h: 92, color: COLORS.gold },
+      { label: "宮廷と明軍", y: 150, h: 92, color: COLORS.goldText },
       { label: "反乱軍と清", y: 288, h: 100, color: COLORS.ink },
     ],
     nodes: [

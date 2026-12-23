@@ -105,7 +105,7 @@ export default function DynastyTerritoryMapPage() {
                   <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={frame.title} />
                   </h3>
-                  <span style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>{frame.year}</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>{frame.year}</span>
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 4 }}>
                   <RubyText text={frame.desc} />

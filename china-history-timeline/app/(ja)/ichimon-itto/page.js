@@ -160,7 +160,7 @@ export default function IchimonIttoPage() {
                   return (
                     <div key={it.q} style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px" }}>
                       <h3 style={{ fontFamily: serif, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, lineHeight: 1.7 }}>
-                        <span style={{ color: COLORS.gold, marginRight: 6 }}>Q{n}.</span>
+                        <span style={{ color: COLORS.goldText, marginRight: 6 }}>Q{n}.</span>
                         <RubyText text={it.q} />
                       </h3>
                       <p style={{ fontFamily: serif, fontSize: 17, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>

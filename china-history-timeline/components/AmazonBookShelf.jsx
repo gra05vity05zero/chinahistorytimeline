@@ -16,7 +16,7 @@ export function AmazonBookShelf({ title = "もっと知りたい人へ：おす�
     <section style={{ marginTop: 32 }}>
       <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 900, color: COLORS.ink, marginBottom: 10 }}>
         <RubyText text={title} />
-        <span style={{ fontSize: 10.5, fontWeight: 400, color: COLORS.inkSoft, marginLeft: 8 }}>PR</span>
+        <span style={{ fontSize: 12, fontWeight: 400, color: COLORS.inkSoft, marginLeft: 8 }}>PR</span>
       </h2>
       <div className="flex flex-col gap-2">
         {books.map((b) => (
@@ -38,7 +38,7 @@ export function AmazonBookShelf({ title = "もっと知りたい人へ：おす�
             ) : (
               <span
                 className="flex items-center justify-center text-center"
-                style={{ width: 48, height: 70, border: `1px dashed ${COLORS.mist}`, backgroundColor: "#FFFDF7", fontSize: 9.5, lineHeight: 1.4, color: COLORS.inkSoft, flexShrink: 0 }}
+                style={{ width: 48, height: 70, border: `1px dashed ${COLORS.mist}`, backgroundColor: "#FFFDF7", fontSize: 12, lineHeight: 1.4, color: COLORS.inkSoft, flexShrink: 0 }}
               >
                 Amazonで
                 <br />

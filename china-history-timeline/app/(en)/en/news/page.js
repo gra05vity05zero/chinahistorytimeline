@@ -30,7 +30,7 @@ export default function EnglishNewsPage() {
       <ul className="flex flex-col gap-2.5">
         {news.map((item) => (
           <li key={item.id} id={item.id} style={{ ...cardStyle, padding: "12px 14px", scrollMarginTop: 16 }}>
-            <div style={{ fontSize: 12, color: COLORS.gold, ...serif }}><time dateTime={item.date}>{formatNewsDateEn(item.date)}</time></div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, ...serif }}><time dateTime={item.date}>{formatNewsDateEn(item.date)}</time></div>
             <h2 style={{ ...serif, fontSize: 16, fontWeight: 700, lineHeight: 1.6, color: COLORS.ink, marginTop: 2 }}>{item.title}</h2>
             <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>{item.summary}</p>
             {item.related.length > 0 && (

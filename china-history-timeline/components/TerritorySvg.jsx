@@ -135,7 +135,7 @@ export function TerritorySvg({ frame, ui, animate = false }) {
         </g>
       </svg>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2" style={{ fontSize: 10.5, color: COLORS.inkSoft }}>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2" style={{ fontSize: 12, color: COLORS.inkSoft }}>
         <span className="flex items-center gap-1.5">
           <svg width="22" height="6" aria-hidden>
             <line x1="0" y1="3" x2="22" y2="3" stroke={COLORS.inkSoft} strokeWidth="1.2" strokeDasharray="3 2.5" />

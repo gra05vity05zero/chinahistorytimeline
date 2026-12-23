@@ -101,7 +101,7 @@ function Picks({ heading, list, value }) {
             <a href={`#rank-${i.key}`} style={linkStyle}>
               <RubyText text={stripRuby(i.title)} />
             </a>
-            <span style={{ fontSize: 11.5, color: COLORS.inkSoft }}>（{value(i)}）</span>
+            <span style={{ fontSize: 12, color: COLORS.inkSoft }}>（{value(i)}）</span>
           </li>
         ))}
       </ol>
@@ -147,7 +147,7 @@ export default function DramaRankingPage() {
         <p style={{ fontSize: 12, lineHeight: 1.85, color: COLORS.inkSoft, marginBottom: 12 }}>
           評価数・評点は豆瓣の作品ページの値で、{formatDate(DOUBAN_CHECKED_AT)}時点の概数です。豆瓣では作品を見た人が5段階で評価し、それを10点満点に換算して評点を出しています。史実度（★1〜5）は当サイトの目安です。豆瓣の作品が特定できなかった『恕の人 -孔子伝-』は除いています。
           <br />
-          <span style={{ fontSize: 10.5 }}>※ 商品画像のリンクはAmazonアソシエイトによるアフィリエイト広告です。価格・在庫はリンク先でご確認ください。</span>
+          <span style={{ fontSize: 12 }}>※ 商品画像のリンクはAmazonアソシエイトによるアフィリエイト広告です。価格・在庫はリンク先でご確認ください。</span>
         </p>
         <DramaRanking items={ITEMS} />
 

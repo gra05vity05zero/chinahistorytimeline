@@ -269,7 +269,7 @@ function HomeAd() {
   if (!ADSENSE_SLOT_HOME) return null;
   return (
     <div className="in-article-ad max-w-4xl mx-auto px-5 pt-10">
-      <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 6, textAlign: "center" }}>広告</div>
+      <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 6, textAlign: "center" }}>広告</div>
       <AdSenseSlot slot={ADSENSE_SLOT_HOME} />
     </div>
   );
@@ -351,7 +351,7 @@ export default function HomePage({ latestNews = [] }) {
 
       {ADSENSE_SLOT_TIMELINE && (
         <div className="max-w-2xl mx-auto px-5 pb-16">
-          <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 8 }}>広告</div>
+          <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 8 }}>広告</div>
           <AdSenseSlot slot={ADSENSE_SLOT_TIMELINE} />
         </div>
       )}

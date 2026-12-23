@@ -105,7 +105,7 @@ function GamesTimeline() {
           </g>
         ))}
         {[600, 800, 1000, 1200, 1400, 1600].map((y) => (
-          <text key={y} x={bandX - 4} y={yOf(y) + 3.5} textAnchor="end" fontSize={9} fill={COLORS.gold} style={serif}>{y}</text>
+          <text key={y} x={bandX - 4} y={yOf(y) + 3.5} textAnchor="end" fontSize={9} fill={COLORS.goldText} style={serif}>{y}</text>
         ))}
         {MARKERS.map((m) => {
           const y1 = yOf(m.start);
@@ -124,7 +124,7 @@ function GamesTimeline() {
         <text x={12} y={height - 16} fontSize={10.5} fontWeight={700} fill={COLORS.ink} style={serif}>Phantom Blade Zero</text>
         <text x={130} y={height - 16} fontSize={9.5} fill={COLORS.inkSoft} style={serif}>… an imaginary wuxia world, no real period</text>
       </svg>
-      <figcaption style={{ fontSize: 11.5, color: COLORS.inkSoft, textAlign: "center", marginTop: 6 }}>The colored bands are historical periods. Black Myth: Wukong relates both to its story’s setting (Tang) and to when its source novel was written (Ming).</figcaption>
+      <figcaption style={{ fontSize: 12, color: COLORS.inkSoft, textAlign: "center", marginTop: 6 }}>The colored bands are historical periods. Black Myth: Wukong relates both to its story’s setting (Tang) and to when its source novel was written (Ming).</figcaption>
     </figure>
   );
 }
@@ -170,8 +170,8 @@ export default function EnglishWuxiaGamesPage() {
                 <img src={steamHeader(g.steam)} alt={`${g.name} key art`} loading="lazy" width={460} height={215}
                   style={{ width: "100%", height: "auto", aspectRatio: "460 / 215", objectFit: "cover", display: "block", border: `1px solid ${COLORS.mist}`, backgroundColor: "#EFE7D0" }} />
               </a>
-              <figcaption style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 4 }}>
-                Image: <a href={`https://store.steampowered.com/app/${g.steam}/`} target="_blank" rel="noreferrer" style={{ color: COLORS.mist }}>Steam store page</a> (© {g.developer.replace(/\s*\(.*$/, "")})
+              <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>
+                Image: <a href={`https://store.steampowered.com/app/${g.steam}/`} target="_blank" rel="noreferrer" style={{ color: COLORS.note }}>Steam store page</a> (© {g.developer.replace(/\s*\(.*$/, "")})
               </figcaption>
             </figure>
           )}
@@ -197,7 +197,7 @@ export default function EnglishWuxiaGamesPage() {
         <div className="flex flex-col gap-3">
           {FAQ.map((f) => <NoteCard key={f.q} title={f.q}>{f.a}</NoteCard>)}
         </div>
-        <p style={{ fontSize: 11.5, color: COLORS.mist, marginTop: 12 }}>Release dates and sales figures are based on official announcements and press reports as of November 2026. Game images are copyright of their developers and publishers.</p>
+        <p style={{ fontSize: 12, color: COLORS.note, marginTop: 12 }}>Release dates and sales figures are based on official announcements and press reports as of November 2026. Game images are copyright of their developers and publishers.</p>
       </Section>
     </FeaturePage>
   );

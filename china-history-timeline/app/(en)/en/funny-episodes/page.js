@@ -18,7 +18,7 @@ export const metadata = {
 
 const KIND = {
   history: { label: "History", color: COLORS.jade, note: "Recorded in an official history or chronicle" },
-  anecdote: { label: "Anecdote collection", color: COLORS.gold, note: "Handed down in collections of sayings and doings such as A New Account of Tales of the World, or in essays" },
+  anecdote: { label: "Anecdote collection", color: COLORS.goldText, note: "Handed down in collections of sayings and doings such as A New Account of Tales of the World, or in essays" },
   legend: { label: "Legend", color: COLORS.inkSoft, note: "Of doubtful historicity even if found in a history, or heavily embellished later" },
 };
 
@@ -162,14 +162,14 @@ export default function EnglishFunnyEpisodesPage() {
               return (
                 <div key={ep.id} id={ep.id} className="p-4" style={{ ...cardStyle, scrollMarginTop: 16 }}>
                   <div className="flex items-baseline gap-2 flex-wrap">
-                    <span style={{ fontSize: 11, color: "#fff", backgroundColor: k.color, padding: "1px 6px", fontWeight: 700 }}>{k.label}</span>
-                    <span style={{ fontSize: 12, color: COLORS.gold }}>{ep.when}</span>
+                    <span style={{ fontSize: 12, color: "#fff", backgroundColor: k.color, padding: "1px 6px", fontWeight: 700 }}>{k.label}</span>
+                    <span style={{ fontSize: 12, color: COLORS.goldText }}>{ep.when}</span>
                   </div>
                   <div style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink, marginTop: 4 }}>{ep.title}</div>
                   <div style={{ fontSize: 12.5, color: COLORS.vermilion, marginTop: 2 }}>{ep.who}</div>
                   <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 8 }}>{ep.body}</p>
                   {ep.note && <p style={{ fontSize: 13, lineHeight: 1.75, color: COLORS.ink, marginTop: 8, paddingLeft: 10, borderLeft: `2px solid ${COLORS.gold}` }}>{ep.note}</p>}
-                  <div style={{ fontSize: 11.5, color: COLORS.mist, marginTop: 8 }}>Source: {ep.source}</div>
+                  <div style={{ fontSize: 12, color: COLORS.note, marginTop: 8 }}>Source: {ep.source}</div>
                   <div className="flex flex-wrap gap-x-4 gap-y-1" style={{ fontSize: 12.5, marginTop: 6 }}>
                     {person && <Link href={person.href} style={{ color: COLORS.vermilion }}>Read about {person.name} →</Link>}
                     {era && <Link href={`/en/eras/${ep.eraId}`} style={{ color: COLORS.vermilion }}>{era.name} on the timeline →</Link>}

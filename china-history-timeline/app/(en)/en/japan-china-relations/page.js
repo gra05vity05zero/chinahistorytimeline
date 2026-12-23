@@ -196,7 +196,7 @@ export default function EnglishJapanChinaRelationsPage() {
 
       {PERIODS.map((p) => (
         <Section key={p.title} title={p.title}>
-          <div style={{ ...serif, fontSize: 12.5, color: COLORS.gold, marginBottom: 10 }}>
+          <div style={{ ...serif, fontSize: 12.5, color: COLORS.goldText, marginBottom: 10 }}>
             {p.year} · China: {p.china} · Japan: {p.japan}
           </div>
           <Paras items={p.paras} />

@@ -231,7 +231,7 @@ export default function EunuchsPage() {
               {EUNUCH_HERO.captionJa}
             </figcaption>
           </div>
-          <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{eunuchCredit("ja")}</div>
+          <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{eunuchCredit("ja")}</div>
         </figure>
 
         <InArticleAd />
@@ -243,7 +243,7 @@ export default function EunuchsPage() {
           <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 12, rowGap: 4, fontSize: 12.5, lineHeight: 1.75 }}>
             {KEY_POINTS.map((k) => (
               <div key={k.label} style={{ display: "contents" }}>
-                <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
+                <dt style={{ color: COLORS.goldText, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
                 <dd style={{ color: COLORS.inkSoft }}>
                   <RubyText text={L(k.text)} />
                 </dd>
@@ -258,7 +258,7 @@ export default function EunuchsPage() {
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
                 <RubyText text={e.name} />
               </div>
-              <div style={{ fontSize: 10.5, color: COLORS.gold, marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                 <RubyText text={e.period} />
               </div>
             </a>
@@ -275,10 +275,10 @@ export default function EunuchsPage() {
             <div key={e.id} id={e.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
-                  <span style={{ color: COLORS.gold, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
+                  <span style={{ color: COLORS.goldText, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
                   <RubyText text={e.name} />
                 </h3>
-                <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                   <RubyText text={e.period} />
                 </span>
               </div>
@@ -287,7 +287,7 @@ export default function EunuchsPage() {
                   <div className="flex items-center justify-center" style={{ width: 92, height: 120, backgroundColor: "#EFE7D0", border: "1px solid #DCD3B8", overflow: "hidden" }}>
                     <HeritageThumb imageUrl={EUNUCH_PORTRAITS[e.id].imageUrl} name={EUNUCH_PORTRAITS[e.id].ja} type="figure" />
                   </div>
-                  <figcaption style={{ fontSize: 9.5, lineHeight: 1.4, color: COLORS.mist, marginTop: 3 }}>{EUNUCH_PORTRAITS[e.id].ja}</figcaption>
+                  <figcaption style={{ fontSize: 12, lineHeight: 1.4, color: COLORS.note, marginTop: 3 }}>{EUNUCH_PORTRAITS[e.id].ja}</figcaption>
                 </figure>
               )}
               <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>

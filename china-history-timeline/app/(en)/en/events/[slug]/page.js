@@ -61,7 +61,7 @@ function AdjacentLink({ item, label, align }) {
       className="block px-4 py-3"
       style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", textAlign: align }}
     >
-      <span style={{ display: "block", fontSize: 11, color: COLORS.inkSoft }}>
+      <span style={{ display: "block", fontSize: 12, color: COLORS.inkSoft }}>
         {label} · {displayYearEn(item.event.year)}
       </span>
       <span style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink, lineHeight: 1.4 }}>{item.event.title}</span>
@@ -143,7 +143,7 @@ export default function EnglishEventPage({ params }) {
           <SealMark char={era.seal} active />
           <div>
             <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: cat.color }}>{year}</div>
-            <div style={{ fontSize: 10.5, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>{CATEGORY_LABEL_EN[event.category]}</div>
+            <div style={{ fontSize: 12, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>{CATEGORY_LABEL_EN[event.category]}</div>
           </div>
         </div>
 

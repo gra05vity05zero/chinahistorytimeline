@@ -16,7 +16,7 @@ export const metadata = {
   twitter: buildTwitterEn({ title: `${title} | ${SITE_NAME_EN}`, description }),
 };
 
-const COLOR = { Confucianism: COLORS.vermilion, Daoism: COLORS.jade, Legalism: COLORS.ink, Mohism: COLORS.gold, "Military": "#6B5B3E" };
+const COLOR = { Confucianism: COLORS.vermilion, Daoism: COLORS.jade, Legalism: COLORS.ink, Mohism: COLORS.goldText, "Military": "#6B5B3E" };
 
 const FACTS = [
   { q: "When", a: "The late Spring and Autumn period to the Warring States period (6th–3rd centuries BC)." },
@@ -83,11 +83,11 @@ function SchoolsMap() {
         {ROWS.map((r, i) => (
           <g key={r.label}>
             {i > 0 && <line x1={4} y1={r.y - 35} x2={MAP_W - 4} y2={r.y - 35} stroke="#E6DCC2" strokeDasharray="3 3" />}
-            <text x={4} y={r.y + 3.5} fontSize={8.5} fill={COLORS.gold} style={serif}>{r.short}</text>
+            <text x={4} y={r.y + 3.5} fontSize={8.5} fill={COLORS.goldText} style={serif}>{r.short}</text>
           </g>
         ))}
         <line x1={4} y1={fateY - 12} x2={MAP_W - 4} y2={fateY - 12} stroke={COLORS.mist} />
-        <text x={4} y={fateY + 29} fontSize={8.5} fill={COLORS.gold} style={serif}>Later</text>
+        <text x={4} y={fateY + 29} fontSize={8.5} fill={COLORS.goldText} style={serif}>Later</text>
         {Object.entries(COL_X).map(([s, x]) => (
           <g key={s}>
             <rect x={x - NW / 2} y={6} width={NW} height={22} fill={COLOR[s]} />
@@ -130,7 +130,7 @@ function SchoolsMap() {
           </g>
         ))}
       </svg>
-      <figcaption style={{ fontSize: 11.5, color: COLORS.mist, marginTop: 8, textAlign: "center" }}>
+      <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 8, textAlign: "center" }}>
         Solid arrows show teacher–pupil links or inherited ideas; the dotted line shows opposing views. Dates are approximate and disputed.
       </figcaption>
     </figure>
@@ -251,7 +251,7 @@ export default function EnglishHundredSchoolsPage() {
               <article key={x.s} style={{ ...cardStyle, padding: 14, borderTop: `3px solid ${COLOR[x.s]}` }}>
                 <div className="flex items-baseline justify-between gap-3 flex-wrap">
                   <h3 style={{ ...serif, fontSize: 19, fontWeight: 900, color: COLOR[x.s] }}>{x.s === "Military" ? "The Military school" : x.s}</h3>
-                  <span style={{ fontSize: 12.5, color: COLORS.gold, ...serif }}>{x.figures}</span>
+                  <span style={{ fontSize: 12.5, color: COLORS.goldText, ...serif }}>{x.figures}</span>
                 </div>
                 <p style={{ fontSize: 14, fontWeight: 700, color: COLORS.ink, margin: "6px 0 8px" }}>{x.key}</p>
                 <Paras items={x.body} />

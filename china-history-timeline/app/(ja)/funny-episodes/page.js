@@ -42,7 +42,7 @@ function eraHref(id) {
 // 出典の性格による区分。笑える話ほど後世の脚色が入りやすいので、各話に必ず付ける
 const KIND_STYLE = {
   史書: { color: COLORS.jade, note: "正史や編年体の史書に記録がある話" },
-  逸話集: { color: COLORS.gold, label: "{{逸話集|いつわしゅう}}", note: "『世説新語』など、人物の言行を集めた書物や{{随筆|ずいひつ}}に伝わる話" },
+  逸話集: { color: COLORS.goldText, label: "{{逸話集|いつわしゅう}}", note: "『世説新語』など、人物の言行を集めた書物や{{随筆|ずいひつ}}に伝わる話" },
   伝説: { color: COLORS.inkSoft, note: "史書に{{載|の}}っていても史実性が疑われている話、後世の{{脚色|きゃくしょく}}が{{濃|こ}}い話" },
 };
 
@@ -441,7 +441,7 @@ function KindBadge({ kind }) {
   return (
     <span
       className="shrink-0"
-      style={{ fontSize: 10.5, fontWeight: 700, color: style.color, border: `1px solid ${style.color}`, padding: "1px 7px", fontFamily: "var(--font-serif), serif" }}
+      style={{ fontSize: 12, fontWeight: 700, color: style.color, border: `1px solid ${style.color}`, padding: "1px 7px", fontFamily: "var(--font-serif), serif" }}
     >
       <RubyText text={style.label || kind} />
     </span>
@@ -513,7 +513,7 @@ export default function FunnyEpisodesPage() {
               {group.episodes.map((ep, i) => (
                 <article key={i} id={ep.id} style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px" }}>
                   <div className="flex items-baseline justify-between gap-3">
-                    <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                    <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                       <RubyText text={ep.when} />
                     </span>
                     <KindBadge kind={ep.kind} />
@@ -538,7 +538,7 @@ export default function FunnyEpisodesPage() {
                     </div>
                   )}
                   <div className="flex items-baseline justify-between gap-x-4 gap-y-1.5 flex-wrap" style={{ marginTop: 10 }}>
-                    <span style={{ fontSize: 11, color: COLORS.inkSoft }}>
+                    <span style={{ fontSize: 12, color: COLORS.inkSoft }}>
                       出典：<RubyText text={ep.source} />
                     </span>
                     <span className="flex gap-x-3 gap-y-1 flex-wrap">

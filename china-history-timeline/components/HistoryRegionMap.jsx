@@ -120,7 +120,7 @@ export default function HistoryRegionMap({ spec, places, t }) {
   return (
     <div>
       {t.scrollHint && (
-        <p className="sm:hidden" style={{ fontSize: 11, color: COLORS.inkSoft, marginBottom: 6 }}>
+        <p className="sm:hidden" style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 6 }}>
           {t.scrollHint}
         </p>
       )}
@@ -311,7 +311,7 @@ export default function HistoryRegionMap({ spec, places, t }) {
 
       <div className="flex flex-wrap" style={{ gap: "6px 16px", marginTop: 10 }}>
         {legendKeys.map((key) => (
-          <span key={key} className="inline-flex items-center" style={{ gap: 6, fontSize: 11.5, color: COLORS.inkSoft }}>
+          <span key={key} className="inline-flex items-center" style={{ gap: 6, fontSize: 12, color: COLORS.inkSoft }}>
             <svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true" style={{ flexShrink: 0 }}>
               {key === "area" && (
                 <defs>

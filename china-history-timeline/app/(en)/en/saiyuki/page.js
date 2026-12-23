@@ -18,8 +18,8 @@ export const metadata = {
   twitter: buildTwitterEn({ title: `${title} | ${SITE_NAME_EN}`, description }),
 };
 
-const PILGRIM_COLOR = "#B5452F";
-const HEAVEN_COLOR = "#4F6FA0";
+const PILGRIM_COLOR = "#AB3F2A";
+const HEAVEN_COLOR = "#46658F";
 const ev = (key) => {
   const s = jaEventSlug(ERAS, stripRuby, "tang", key);
   return s ? `/en/events/${s}` : null;
@@ -204,7 +204,7 @@ function Figure({ imageUrl, alt, caption, credit, height = 220 }) {
       <div className="flex items-center justify-center" style={{ width: "100%", height, backgroundColor: "#EFE7D0", overflow: "hidden" }}>
         <HeritageThumb imageUrl={imageUrl} name={alt} type="building" />
       </div>
-      <figcaption style={{ fontSize: 11, color: COLORS.inkSoft, padding: "8px 12px" }}>{caption}{credit && <span style={{ color: COLORS.mist }}> — {credit}</span>}</figcaption>
+      <figcaption style={{ fontSize: 12, color: COLORS.inkSoft, padding: "8px 12px" }}>{caption}{credit && <span style={{ color: COLORS.note }}> — {credit}</span>}</figcaption>
     </figure>
   );
 }
@@ -234,7 +234,7 @@ export default function EnglishSaiyukiPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{s.title}</span>
-                  <span style={{ fontSize: 12, color: COLORS.gold }}>{s.range}</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}>{s.range}</span>
                 </div>
                 <p style={{ ...bodyText, marginTop: 6 }}>{s.body}</p>
               </div>
@@ -265,7 +265,7 @@ export default function EnglishSaiyukiPage() {
             </div>
           </div>
         ))}
-        {XUANZANG?.credit && <p style={{ fontSize: 10.5, color: COLORS.mist }}>Portrait of Xuanzang: {XUANZANG.credit}</p>}
+        {XUANZANG?.credit && <p style={{ fontSize: 12, color: COLORS.note }}>Portrait of Xuanzang: {XUANZANG.credit}</p>}
       </Section>
 
       <Section title="Famous episodes">

@@ -33,7 +33,7 @@ const SCHOOL_COLOR = {
   儒家: COLORS.vermilion,
   道家: COLORS.jade,
   法家: COLORS.ink,
-  墨家: COLORS.gold,
+  墨家: COLORS.goldText,
   兵家: "#6B5B3E",
 };
 
@@ -111,13 +111,13 @@ function SchoolsMap() {
         {ROWS.map((r, i) => (
           <g key={r.label}>
             {i > 0 && <line x1={4} y1={r.y - 35} x2={MAP_W - 4} y2={r.y - 35} stroke="#E6DCC2" strokeDasharray="3 3" />}
-            <text x={4} y={r.y + 3.5} fontSize={9.5} fill={COLORS.gold} style={{ fontFamily: serif }}>
+            <text x={4} y={r.y + 3.5} fontSize={9.5} fill={COLORS.goldText} style={{ fontFamily: serif }}>
               {r.label}
             </text>
           </g>
         ))}
         <line x1={4} y1={fateY - 12} x2={MAP_W - 4} y2={fateY - 12} stroke={COLORS.mist} />
-        <text x={4} y={fateY + 29} fontSize={9.5} fill={COLORS.gold} style={{ fontFamily: serif }}>
+        <text x={4} y={fateY + 29} fontSize={9.5} fill={COLORS.goldText} style={{ fontFamily: serif }}>
           その後
         </text>
 
@@ -184,7 +184,7 @@ function SchoolsMap() {
           );
         })}
       </svg>
-      <figcaption style={{ fontSize: 11, color: COLORS.mist, marginTop: 8, textAlign: "center" }}>
+      <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 8, textAlign: "center" }}>
         実線の矢印は師弟・思想の継承、点線は対立する説を表す。生没年はおおよそで、諸説ある。
       </figcaption>
     </figure>
@@ -399,7 +399,7 @@ export default function HundredSchoolsPage() {
           <span style={{ display: "block", fontSize: 17, marginTop: 4 }}>思想の系譜をマップで読む</span>
         </h1>
         <ArticleDates path="/hundred-schools" />
-        <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
+        <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
           春秋時代末〜戦国時代（前6世紀〜前3世紀）
         </div>
 
@@ -437,7 +437,7 @@ export default function HundredSchoolsPage() {
                     <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 18, fontWeight: 900, color }}>
                       <ruby>{s.school}<rt>{s.ruby}</rt></ruby>
                     </h3>
-                    <span style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                    <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                       <RubyText text={s.figures} />
                     </span>
                   </div>
@@ -452,17 +452,17 @@ export default function HundredSchoolsPage() {
                   {s.quote && (
                     <blockquote style={{ borderLeft: `3px solid ${color}`, padding: "4px 12px", margin: "4px 0 10px", fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.ink }}>
                       <RubyText text={`「${s.quote.text}」`} />
-                      <span style={{ fontSize: 11, color: COLORS.inkSoft, marginLeft: 6 }}>{s.quote.source}</span>
+                      <span style={{ fontSize: 12, color: COLORS.inkSoft, marginLeft: 6 }}>{s.quote.source}</span>
                     </blockquote>
                   )}
                   <dl style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
                     <div className="flex gap-2">
                       <dt className="shrink-0" style={{ fontWeight: 700, color: COLORS.ink }}>主な書物</dt>
-                      <dd><RubyText text={s.books} /></dd>
+                      <dd className="min-w-0" style={{ overflowWrap: "anywhere" }}><RubyText text={s.books} /></dd>
                     </div>
                     <div className="flex gap-2">
                       <dt className="shrink-0" style={{ fontWeight: 700, color: COLORS.ink }}>生まれた言葉</dt>
-                      <dd><RubyText text={s.idioms} /></dd>
+                      <dd className="min-w-0" style={{ overflowWrap: "anywhere" }}><RubyText text={s.idioms} /></dd>
                     </div>
                   </dl>
                   {links.length > 0 && (
@@ -515,7 +515,7 @@ export default function HundredSchoolsPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={o.name} />
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                     <RubyText text={o.figures} />
                   </span>
                 </div>

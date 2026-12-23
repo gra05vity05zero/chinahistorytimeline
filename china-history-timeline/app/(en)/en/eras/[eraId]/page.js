@@ -45,7 +45,7 @@ function EventRow({ ev }) {
     <Link href={`/en/events/${ev.slug}`} className="block py-4" style={{ borderBottom: "1px solid #DCD3B8" }}>
       <div className="flex items-baseline gap-3 flex-wrap">
         <span style={{ ...serif, fontSize: 13, fontWeight: 700, color: cat.color }}>{displayYearEn(ev.year)}</span>
-        <span style={{ fontSize: 10, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>{CATEGORY_LABEL_EN[ev.category]}</span>
+        <span style={{ fontSize: 12, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>{CATEGORY_LABEL_EN[ev.category]}</span>
       </div>
       <h3 style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink, marginTop: 2, lineHeight: 1.4 }}>{ev.title}</h3>
       <p style={{ fontSize: 13, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>{leadSentencesEn(ev.summary, 220)}</p>
@@ -95,7 +95,7 @@ export default function EnglishEraPage({ params }) {
 
         <div className="flex items-center gap-3 mt-5 mb-4">
           <SealMark char={era.seal} active />
-          <div style={{ fontSize: 13, color: COLORS.gold, ...serif }}>{period}</div>
+          <div style={{ fontSize: 13, color: COLORS.goldText, ...serif }}>{period}</div>
         </div>
 
         {overview ? (
@@ -131,14 +131,14 @@ export default function EnglishEraPage({ params }) {
           <div>
             {prevEra && (
               <Link href={`/en/eras/${prevEra.id}`} className="block" style={{ color: COLORS.vermilion, fontSize: 13 }}>
-                <span style={{ display: "block", fontSize: 11, color: COLORS.inkSoft }}>Previous era</span>← {prevEra.name}
+                <span style={{ display: "block", fontSize: 12, color: COLORS.inkSoft }}>Previous era</span>← {prevEra.name}
               </Link>
             )}
           </div>
           <div className="text-right">
             {nextEra && (
               <Link href={`/en/eras/${nextEra.id}`} className="block" style={{ color: COLORS.vermilion, fontSize: 13 }}>
-                <span style={{ display: "block", fontSize: 11, color: COLORS.inkSoft }}>Next era</span>
+                <span style={{ display: "block", fontSize: 12, color: COLORS.inkSoft }}>Next era</span>
                 {nextEra.name} →
               </Link>
             )}

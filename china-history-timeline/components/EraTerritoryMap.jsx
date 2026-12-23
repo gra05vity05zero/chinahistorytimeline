@@ -47,7 +47,7 @@ export function EraTerritoryMap({ era, lang = "ja" }) {
           <span style={{ ...serif, fontSize: en ? 15.5 : 14.5, fontWeight: 700, color: COLORS.ink }}>
             <RubyText text={frame.title} />
           </span>
-          <span style={{ ...serif, fontSize: 12, color: COLORS.gold }}>{frame.year}</span>
+          <span style={{ ...serif, fontSize: 12, color: COLORS.goldText }}>{frame.year}</span>
         </div>
         {found.shared && (
           <p style={{ fontSize: bodySize - 0.5, lineHeight: 1.8, color: COLORS.vermilion, marginTop: 4 }}>
@@ -61,13 +61,13 @@ export function EraTerritoryMap({ era, lang = "ja" }) {
           {frame.factions.map((f, i) => (
             <div key={i} className="flex items-center gap-1.5">
               <span style={{ width: 11, height: 11, backgroundColor: f.color, display: "inline-block", border: `1px solid ${COLORS.ink}` }} />
-              <span style={{ fontSize: en ? 13 : 11.5, color: COLORS.inkSoft }}>
+              <span style={{ fontSize: en ? 13 : 12, color: COLORS.inkSoft }}>
                 <RubyText text={f.name} />
               </span>
             </div>
           ))}
         </div>
-        <p style={{ fontSize: en ? 12.5 : 11, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 10 }}>
+        <p style={{ fontSize: en ? 12.5 : 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 10 }}>
           <RubyText text={text.note} />
         </p>
         <Link href={text.href} className="inline-block mt-2" style={{ ...linkStyle, fontSize: en ? 14 : 13 }}>

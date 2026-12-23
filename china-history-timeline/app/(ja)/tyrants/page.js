@@ -264,11 +264,11 @@ function RankCard({ e, rank }) {
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
           {rank && (
-            <span style={{ color: rank === 1 ? COLORS.vermilion : COLORS.gold, fontSize: 13, marginRight: 8 }}>第{rank}位</span>
+            <span style={{ color: rank === 1 ? COLORS.vermilion : COLORS.goldText, fontSize: 13, marginRight: 8 }}>第{rank}位</span>
           )}
           <RubyText text={e.name} />
         </h3>
-        <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+        <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
           <RubyText text={`${e.dynasty}・${e.period}`} />
         </span>
       </div>
@@ -279,7 +279,7 @@ function RankCard({ e, rank }) {
         <RubyText text={e.body} />
       </p>
       <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
-        <span style={{ fontWeight: 700, color: COLORS.gold, marginRight: 6 }}>再評価・異説</span>
+        <span style={{ fontWeight: 700, color: COLORS.goldText, marginRight: 6 }}>再評価・異説</span>
         <RubyText text={e.fact} />
       </div>
       <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10 }}>
@@ -301,15 +301,15 @@ function RankCard({ e, rank }) {
 function JumpGrid({ list, label }) {
   return (
     <div style={{ marginBottom: 10 }}>
-      <div style={{ fontSize: 11.5, fontWeight: 700, color: COLORS.gold, marginBottom: 4 }}>{label}</div>
+      <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText, marginBottom: 4 }}>{label}</div>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
         {list.map((e, i) => (
           <a key={e.id} href={`#${e.id}`} className="text-center hover:opacity-90" style={{ ...cardStyle, padding: "8px 6px" }}>
-            <div style={{ fontSize: 10.5, color: COLORS.gold }}>第{i + 1}位</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText }}>第{i + 1}位</div>
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>
               <RubyText text={e.name.replace(/（.*$/, "")} />
             </div>
-            <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
               <RubyText text={e.dynasty.replace(/（.*$/, "")} />
             </div>
           </a>
@@ -347,7 +347,7 @@ export default function TyrantsPage() {
           <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 12, rowGap: 4, fontSize: 12.5, lineHeight: 1.75 }}>
             {KEY_POINTS.map((k) => (
               <div key={k.label} style={{ display: "contents" }}>
-                <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
+                <dt style={{ color: COLORS.goldText, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
                 <dd style={{ color: COLORS.inkSoft }}>
                   <RubyText text={L(k.text)} />
                 </dd>
@@ -356,7 +356,7 @@ export default function TyrantsPage() {
           </dl>
         </div>
 
-        <p style={{ fontSize: 11.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 14 }}>
+        <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 14 }}>
           ※順位は、民や国に与えた被害の大きさと、史書の中での悪名の高さをもとにした当サイトの目安です。どの人物も、悪行を記録したのは多くの場合その王朝を倒した側である点にご注意ください。
         </p>
 

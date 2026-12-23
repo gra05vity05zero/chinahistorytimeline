@@ -149,7 +149,7 @@ export default function YearMnemonicsPage() {
           {YEARS.map((item, i) => (
             <div key={i} style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px" }}>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
-                <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.gold }}>
+                <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.goldText }}>
                   <RubyText text={item.year} />
                 </span>
                 <span style={{ fontSize: 12, color: COLORS.inkSoft }}><RubyText text={item.event} /></span>
@@ -158,7 +158,7 @@ export default function YearMnemonicsPage() {
                 <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 700, color: COLORS.vermilion }}>
                   <RubyText text={item.goro} />
                 </span>
-                <span style={{ fontSize: 11, color: COLORS.mist }}><RubyText text={item.breakdown} /></span>
+                <span style={{ fontSize: 12, color: COLORS.note }}><RubyText text={item.breakdown} /></span>
               </div>
               <p style={{ fontSize: 12.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 6 }}><RubyText text={item.note} /></p>
               {item.href && (

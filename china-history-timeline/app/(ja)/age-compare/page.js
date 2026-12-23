@@ -69,7 +69,7 @@ const H2 = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 9
 const H3 = { fontFamily: "var(--font-serif), serif", fontSize: 15.5, fontWeight: 900, color: COLORS.ink, marginTop: 22, marginBottom: 6 };
 const TEXT = { fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 14 };
 const CARD = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
-const TH = { padding: "7px 8px", fontSize: 11.5, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
+const TH = { padding: "7px 8px", fontSize: 12, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
 const TD = { padding: "6px 8px", fontSize: 12.5, color: COLORS.inkSoft, borderTop: "1px solid #DCD3B8", verticalAlign: "top" };
 const LINK = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 
@@ -213,7 +213,7 @@ export default function AgeComparePage() {
                   <td style={{ ...TD, whiteSpace: "nowrap" }}>
                     {formatYear(p.died)}
                     {p.diedApprox ? "頃" : ""}
-                    {p.diedNote && <div style={{ fontSize: 10.5 }}>{p.diedNote}</div>}
+                    {p.diedNote && <div style={{ fontSize: 12 }}>{p.diedNote}</div>}
                   </td>
                   <td style={{ ...TD, whiteSpace: "nowrap", color: COLORS.ink }}>{p.diedUnknown ? "不明" : `${about(p)}${p.age}歳`}</td>
                 </tr>

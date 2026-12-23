@@ -96,15 +96,15 @@ export default function EnglishGreatRulersPage() {
             <div key={r.id} id={r.id} style={{ ...cardStyle, padding: "14px 16px" }}>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <div style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
-                  <span style={{ color: i === 0 ? COLORS.vermilion : COLORS.gold, fontSize: 13, marginRight: 8 }}>No. {i + 1}</span>
+                  <span style={{ color: i === 0 ? COLORS.vermilion : COLORS.goldText, fontSize: 13, marginRight: 8 }}>No. {i + 1}</span>
                   {r.name}
                 </div>
-                <span style={{ ...serif, fontSize: 12, color: COLORS.gold }}>{r.dynasty} · {r.period}</span>
+                <span style={{ ...serif, fontSize: 12, color: COLORS.goldText }}>{r.dynasty} · {r.period}</span>
               </div>
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{r.key}</p>
               <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>{r.body}</p>
               <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 13, lineHeight: 1.75, color: COLORS.inkSoft }}>
-                <b style={{ color: COLORS.gold, marginRight: 6 }}>The darker side</b>
+                <b style={{ color: COLORS.goldText, marginRight: 6 }}>The darker side</b>
                 {r.shadow}
               </div>
               {r.links.length > 0 && (

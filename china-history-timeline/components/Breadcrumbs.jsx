@@ -29,7 +29,7 @@ export default function Breadcrumbs({ items, lang = "ja", style }) {
             return (
               <li key={it.href} className="flex items-center gap-x-1.5">
                 {i > 0 && (
-                  <span aria-hidden style={{ color: COLORS.mist }}>
+                  <span aria-hidden style={{ color: COLORS.note }}>
                     ›
                   </span>
                 )}

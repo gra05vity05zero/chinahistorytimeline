@@ -86,7 +86,7 @@ const ARTICLE = {
     height: 412,
     bands: [
       { label: "皇帝と宮廷", y: 12, h: 92, color: COLORS.vermilion },
-      { label: "漢人官僚と改革派", y: 150, h: 92, color: COLORS.gold },
+      { label: "漢人官僚と改革派", y: 150, h: 92, color: COLORS.goldText },
       { label: "反乱と革命", y: 288, h: 92, color: COLORS.ink },
     ],
     nodes: [

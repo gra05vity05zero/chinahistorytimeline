@@ -232,7 +232,7 @@ export default function HoushinEngiPage() {
                   <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={p.name} />
                   </h3>
-                  <span style={{ fontSize: 11, fontWeight: 700, color: p.side.startsWith("殷") ? COLORS.vermilion : COLORS.gold, whiteSpace: "nowrap" }}>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: p.side.startsWith("殷") ? COLORS.vermilion : COLORS.goldText, whiteSpace: "nowrap" }}>
                     <RubyText text={p.side.replace("殷", "{{殷|いん}}").replace("周", "{{周|しゅう}}")} />
                   </span>
                 </div>

@@ -309,10 +309,10 @@ function RankCard({ e, rank }) {
     <div id={e.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
       <div className="flex items-baseline justify-between gap-3 flex-wrap">
         <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
-          {rank && <span style={{ color: rank === 1 ? COLORS.vermilion : COLORS.gold, fontSize: 13, marginRight: 8 }}>第{rank}位</span>}
+          {rank && <span style={{ color: rank === 1 ? COLORS.vermilion : COLORS.goldText, fontSize: 13, marginRight: 8 }}>第{rank}位</span>}
           <RubyText text={e.name} />
         </h3>
-        <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+        <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
           <RubyText text={`${e.dynasty}・${e.period}${e.era ? `・${e.era}` : ""}`} />
         </span>
       </div>
@@ -324,7 +324,7 @@ function RankCard({ e, rank }) {
       </p>
       {e.shadow && (
         <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
-          <span style={{ fontWeight: 700, color: COLORS.gold, marginRight: 6 }}>名君の影</span>
+          <span style={{ fontWeight: 700, color: COLORS.goldText, marginRight: 6 }}>名君の影</span>
           <RubyText text={e.shadow} />
         </div>
       )}
@@ -359,7 +359,7 @@ export default function GreatRulersPage() {
           <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 12, rowGap: 4, fontSize: 12.5, lineHeight: 1.75 }}>
             {KEY_POINTS.map((k) => (
               <div key={k.label} style={{ display: "contents" }}>
-                <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
+                <dt style={{ color: COLORS.goldText, fontWeight: 700, whiteSpace: "nowrap" }}>{k.label}</dt>
                 <dd style={{ color: COLORS.inkSoft }}>
                   <RubyText text={L(k.text)} />
                 </dd>
@@ -368,18 +368,18 @@ export default function GreatRulersPage() {
           </dl>
         </div>
 
-        <p style={{ fontSize: 11.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 14 }}>
+        <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 14 }}>
           ※順位は、民の暮らしの安定、後の時代に受け継がれた制度への貢献、史書や後世の評価をもとにした当サイトの目安です。
         </p>
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-2" style={{ marginBottom: 10 }}>
           {RULERS.map((e, i) => (
             <a key={e.id} href={`#${e.id}`} className="text-center hover:opacity-90" style={{ ...cardStyle, padding: "8px 6px" }}>
-              <div style={{ fontSize: 10.5, color: COLORS.gold }}>第{i + 1}位</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText }}>第{i + 1}位</div>
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>
                 <RubyText text={e.name.replace(/（.*$/, "")} />
               </div>
-              <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
                 <RubyText text={e.dynasty} />
               </div>
             </a>

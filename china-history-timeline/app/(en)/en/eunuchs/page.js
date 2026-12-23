@@ -79,7 +79,7 @@ export default function EnglishEunuchsPage() {
         {EUNUCHS.map((e) => (
           <a key={e.id} href={`#${e.id}`} className="text-center hover:opacity-90" style={{ ...cardStyle, padding: "8px 6px" }}>
             <div style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>{e.name}</div>
-            <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>{e.period}</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{e.period}</div>
           </a>
         ))}
       </div>
@@ -90,17 +90,17 @@ export default function EnglishEunuchsPage() {
             <div key={e.id} id={e.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h3 style={{ ...serif, fontSize: 18, fontWeight: 700, color: COLORS.ink }}>
-                  <span style={{ color: COLORS.gold, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
+                  <span style={{ color: COLORS.goldText, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
                   {e.name}
                 </h3>
-                <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{e.period}</span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{e.period}</span>
               </div>
               {EUNUCH_PORTRAITS[e.id] && (
                 <figure style={{ float: "right", width: 92, marginLeft: 12, marginTop: 8, marginBottom: 6 }}>
                   <div className="flex items-center justify-center" style={{ width: 92, height: 120, backgroundColor: "#EFE7D0", border: "1px solid #DCD3B8", overflow: "hidden" }}>
                     <HeritageThumb imageUrl={EUNUCH_PORTRAITS[e.id].imageUrl} name={EUNUCH_PORTRAITS[e.id].en} type="figure" />
                   </div>
-                  <figcaption style={{ fontSize: 10, lineHeight: 1.4, color: COLORS.mist, marginTop: 3 }}>{EUNUCH_PORTRAITS[e.id].en}</figcaption>
+                  <figcaption style={{ fontSize: 12, lineHeight: 1.4, color: COLORS.note, marginTop: 3 }}>{EUNUCH_PORTRAITS[e.id].en}</figcaption>
                 </figure>
               )}
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{e.key}</p>

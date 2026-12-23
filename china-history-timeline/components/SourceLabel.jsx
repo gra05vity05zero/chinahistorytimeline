@@ -14,7 +14,7 @@ export const SOURCE_LABELS = {
   disputed: {
     ja: "諸説あり",
     en: "Disputed",
-    color: "#A9822F",
+    color: "#785816",
     defJa: "年代・人数・評価などについて史料や研究の見解が分かれている",
     defEn: "Sources or scholars disagree on the dates, numbers or assessment",
   },
@@ -46,7 +46,7 @@ export function SourceLabel({ kind, lang = "ja", style }) {
       data-kind={kind}
       style={{
         display: "inline-block",
-        fontSize: 10.5,
+        fontSize: 12,
         fontWeight: 700,
         lineHeight: 1.5,
         padding: "0 6px",

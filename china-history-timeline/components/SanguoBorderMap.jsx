@@ -160,7 +160,7 @@ export function SanguoBorderMap({ t } = {}) {
 
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         {t ? t.intro : <>184年の<ruby>黄巾の乱<rt>こうきんのらん</rt></ruby>から280年の天下統一まで、勢力図の移り変わりを簡略化した州単位のアニメーションでたどります（州境は史実を厳密に示すものではありません）。</>}
       </p>
 
@@ -271,7 +271,7 @@ export function SanguoBorderMap({ t } = {}) {
               title={stripRuby(`${f.year} ${f.era}`)}
               style={{
                 fontFamily: "var(--font-serif), serif",
-                fontSize: 10.5,
+                fontSize: 12,
                 padding: "3px 7px",
                 border: `1px solid ${i === index ? COLORS.vermilion : COLORS.mist}`,
                 backgroundColor: i === index ? COLORS.vermilion : "transparent",
@@ -289,7 +289,7 @@ export function SanguoBorderMap({ t } = {}) {
           <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
             <RubyText text={frame.era} />
           </span>
-          <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={frame.year} /></span>
+          <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={frame.year} /></span>
         </div>
         <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
           <RubyText text={frame.desc} />
@@ -298,7 +298,7 @@ export function SanguoBorderMap({ t } = {}) {
           {frame.factions.map((f, i) => (
             <div key={i} className="flex items-center gap-1.5">
               <span style={{ width: 11, height: 11, backgroundColor: f.color, display: "inline-block", border: `1px solid ${COLORS.ink}` }} />
-              <span style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft }}>
                 <RubyText text={f.name} />
               </span>
             </div>

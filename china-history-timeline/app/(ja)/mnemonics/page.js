@@ -173,10 +173,10 @@ export default function MnemonicsPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 20, fontWeight: 700, color: COLORS.vermilion }}>
                     <RubyText text={item.text} />
                   </span>
-                  <span style={{ fontSize: 9.5, color: COLORS.inkSoft, marginTop: 2, whiteSpace: "nowrap" }}><RubyText text={item.note} /></span>
+                  <span style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2, whiteSpace: "nowrap" }}><RubyText text={item.note} /></span>
                 </div>
                 {i < CHANT.length - 1 && (
-                  <span style={{ color: COLORS.mist, fontSize: 13 }} aria-hidden>
+                  <span style={{ color: COLORS.note, fontSize: 13 }} aria-hidden>
                     →
                   </span>
                 )}
@@ -199,7 +199,7 @@ export default function MnemonicsPage() {
               後半だけを覚えたいときは「<strong style={{ color: COLORS.vermilion }}>ずい・とう・そう・げん・みん・しん</strong>」の6つを一息で。<ruby>遣隋使<rt>けんずいし</rt></ruby>・<ruby>遣唐使<rt>けんとうし</rt></ruby>から<ruby>日清<rt>にっしん</rt></ruby>戦争までの日本史と重なる範囲です。
             </p>
           </div>
-          <p style={{ fontSize: 11.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
+          <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
             ※ 先史時代の新石器文化・夏、短命だった新（<ruby>王莽<rt>おうもう</rt></ruby>）、<ruby>五胡十六国<rt>ごこじゅうろっこく</rt></ruby>・<ruby>東晋<rt>とうしん</rt></ruby>、十国、<ruby>中華民国<rt>ちゅうかみんこく</rt></ruby>・<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>は、
             語呂合わせでは前後の王朝にまとめて含めています。詳しい位置づけは下の一覧と暗記のコツで確認してください。
           </p>
@@ -237,9 +237,9 @@ export default function MnemonicsPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.vermilion }}>
                     <RubyText text={w.name} />
                   </span>
-                  <span style={{ fontSize: 9.5, color: COLORS.inkSoft, marginTop: 2, whiteSpace: "nowrap" }}>{w.period}</span>
+                  <span style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2, whiteSpace: "nowrap" }}>{w.period}</span>
                 </div>
-                {i < WUDAI.length - 1 && <span style={{ color: COLORS.mist, fontSize: 13 }} aria-hidden>→</span>}
+                {i < WUDAI.length - 1 && <span style={{ color: COLORS.note, fontSize: 13 }} aria-hidden>→</span>}
               </div>
             ))}
           </div>
@@ -266,7 +266,7 @@ export default function MnemonicsPage() {
                 <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.vermilion, minWidth: 64 }}>
                   <RubyText text={w.name} />
                 </span>
-                <span style={{ fontSize: 11, color: COLORS.gold, minWidth: 44 }}>「{w.head}」</span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, minWidth: 44 }}>「{w.head}」</span>
                 <span style={{ fontSize: 12.5, color: COLORS.ink }}>
                   <RubyText text={w.state} />
                   <span style={{ color: COLORS.inkSoft }}>（<RubyText text={w.note} />）</span>
@@ -297,7 +297,7 @@ export default function MnemonicsPage() {
               >
                 <span
                   className="shrink-0 text-center"
-                  style={{ fontSize: 11, color: COLORS.mist, width: 22, fontFamily: "var(--font-serif), serif" }}
+                  style={{ fontSize: 12, color: COLORS.note, width: 22, fontFamily: "var(--font-serif), serif" }}
                 >
                   {i + 1}
                 </span>
@@ -307,7 +307,7 @@ export default function MnemonicsPage() {
                 >
                   <RubyText text={era.name} />
                 </Link>
-                <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>{formatPeriodJa(era.period)}</span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>{formatPeriodJa(era.period)}</span>
               </div>
             ))}
           </div>

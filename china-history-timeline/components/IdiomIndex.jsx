@@ -33,7 +33,7 @@ function IdiomRow({ item }) {
           <span style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.vermilion }}>
             <RubyText text={item.phrase} />
           </span>
-          <span style={{ ...serif, fontSize: 10.5, color: COLORS.gold }}>
+          <span style={{ ...serif, fontSize: 12, color: COLORS.goldText }}>
             {item.eraName ? <RubyText text={item.eraName} /> : "寓話・思想"}
           </span>
         </div>
@@ -123,15 +123,15 @@ export default function IdiomIndex({ items, rows, eras, themes, difficulties }) 
           <section key={g.key}>
             <h3 style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginBottom: 6, borderLeft: `3px solid ${COLORS.vermilion}`, paddingLeft: 8 }}>
               <RubyText text={g.label} />
-              <span style={{ fontSize: 11, color: COLORS.inkSoft, fontWeight: 400, marginLeft: 6 }}>{g.items.length}語</span>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft, fontWeight: 400, marginLeft: 6 }}>{g.items.length}語</span>
             </h3>
-            {g.note && <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 6 }}>{g.note}</p>}
+            {g.note && <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 6 }}>{g.note}</p>}
             <ul className="flex flex-col gap-2">
               {g.items.map((item) => (
                 <li key={item.slug}>
                   <IdiomRow item={item} />
                   {g.showSource && (
-                    <div style={{ fontSize: 11, color: COLORS.inkSoft, padding: "2px 14px 0" }}>
+                    <div style={{ fontSize: 12, color: COLORS.inkSoft, padding: "2px 14px 0" }}>
                       出典：<RubyText text={item.sourceLabel} />
                       {item.sourceDateLabel && <>（<RubyText text={item.sourceDateLabel} />）</>}
                     </div>

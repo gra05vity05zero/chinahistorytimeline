@@ -24,11 +24,11 @@ function EmperorRow({ e, i }) {
     <li className="px-3 py-2.5" style={{ borderTop: i === 0 ? "none" : "1px solid #E6DDC4", borderLeft: `3px solid ${e.star ? COLORS.vermilion : "transparent"}` }}>
       <div className="flex items-baseline justify-between gap-2 flex-wrap">
         <div className="flex items-baseline gap-1.5 flex-wrap min-w-0">
-          <span style={{ fontSize: 11, color: COLORS.mist, ...serif, minWidth: 16 }}>{i + 1}</span>
+          <span style={{ fontSize: 12, color: COLORS.note, ...serif, minWidth: 16 }}>{i + 1}</span>
           <span style={{ ...serif, fontSize: 15.5, fontWeight: 700, color: COLORS.ink }}>{e.name}</span>
-          {e.alt && <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{e.alt}</span>}
+          {e.alt && <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{e.alt}</span>}
           {e.personal !== e.name && <span style={{ fontSize: 13, color: COLORS.inkSoft, ...serif }}>({e.personal})</span>}
-          {e.star && <span aria-label="Especially famous" style={{ fontSize: 11, color: COLORS.vermilion }}>★</span>}
+          {e.star && <span aria-label="Especially famous" style={{ fontSize: 12, color: COLORS.vermilion }}>★</span>}
         </div>
         <span style={{ fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{e.reign}</span>
       </div>
@@ -49,7 +49,7 @@ function Header({ d }) {
   return (
     <div className="flex items-baseline justify-between gap-2 flex-wrap">
       <h2 style={{ ...serif, fontSize: 19, fontWeight: 900, color: COLORS.ink }}>{d.name}</h2>
-      <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{d.period} · {d.emperors.length} {d.emperors.length === 1 ? "ruler" : "rulers"}</span>
+      <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{d.period} · {d.emperors.length} {d.emperors.length === 1 ? "ruler" : "rulers"}</span>
     </div>
   );
 }
@@ -60,7 +60,7 @@ function Body({ d }) {
       <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 6 }}>{d.summary}</p>
       <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4, marginBottom: 10 }}>
         Capital: {d.capital}
-        <span style={{ color: COLORS.mist }}> | </span>
+        <span style={{ color: COLORS.note }}> | </span>
         <Link href={`/en/eras/${d.eraId}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>About this era</Link>
       </div>
       <ol style={cardStyle}>
@@ -97,7 +97,7 @@ export default function EnglishEmperorsPage() {
       </section>
 
       <nav aria-label="Dynasties" className="mb-10">
-        <div style={{ ...serif, fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", color: COLORS.gold, marginBottom: 8 }}>JUMP TO A DYNASTY</div>
+        <div style={{ ...serif, fontSize: 12, fontWeight: 700, letterSpacing: "0.12em", color: COLORS.goldText, marginBottom: 8 }}>JUMP TO A DYNASTY</div>
         <div className="flex flex-wrap gap-1.5">
           {DYNASTIES_EN.map((d) => (
             <a key={d.id} href={`#${d.id}`} className="inline-flex items-center" style={{ ...serif, fontSize: 13, minHeight: 32, padding: "0 10px", color: d.split ? COLORS.inkSoft : COLORS.vermilion, border: `1px solid ${d.split ? COLORS.mist : COLORS.vermilion}`, backgroundColor: "#FBF8F0" }}>
@@ -130,7 +130,7 @@ export default function EnglishEmperorsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {RECORDS_EN.map((r) => (
             <div key={r.label} className="p-3" style={cardStyle}>
-              <div style={{ fontSize: 11.5, color: COLORS.gold, ...serif, fontWeight: 700 }}>{r.label}</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText, ...serif, fontWeight: 700 }}>{r.label}</div>
               <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>{r.value}</div>
               <p style={{ fontSize: 12.5, lineHeight: 1.65, color: COLORS.inkSoft, marginTop: 4 }}>{r.note}</p>
             </div>

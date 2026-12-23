@@ -50,7 +50,7 @@ const F = {
   han: { name: "{{韓|かん}}", color: "#8A6BA0" },
   yue: { name: "{{越|えつ}}", color: "#B06B8F" },
   bashu: { name: "{{巴|は}}・{{蜀|しょく}}", color: "#9A8F6A" },
-  zhou: { name: "{{周|しゅう}}", color: COLORS.gold, minor: true },
+  zhou: { name: "{{周|しゅう}}", color: COLORS.goldText, minor: true },
   song: { name: "{{宋|そう}}", color: "#A67C52", minor: true },
   lu: { name: "{{魯|ろ}}", color: "#8C9B6E", minor: true },
   zhongshan: { name: "{{中山|ちゅうざん}}", color: "#7B7FA8", minor: true },
@@ -233,7 +233,7 @@ export function ZhanguoBorderMap({ t } = {}) {
 
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         {t ? t.intro : <>前403年の<ruby>戦国七雄<rt>せんごくしちゆう</rt></ruby>の成立から前221年の<ruby>秦<rt>しん</rt></ruby>の統一まで、勢力図の移り変わりを簡略化した区画単位のアニメーションでたどります（国境は史実を厳密に示すものではありません）。</>}
       </p>
 
@@ -353,7 +353,7 @@ export function ZhanguoBorderMap({ t } = {}) {
               title={`${f.year} ${stripRuby(f.era)}`}
               style={{
                 fontFamily: "var(--font-serif), serif",
-                fontSize: 10.5,
+                fontSize: 12,
                 padding: "3px 7px",
                 border: `1px solid ${i === index ? COLORS.vermilion : COLORS.mist}`,
                 backgroundColor: i === index ? COLORS.vermilion : "transparent",
@@ -371,7 +371,7 @@ export function ZhanguoBorderMap({ t } = {}) {
           <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
             <RubyText text={frame.era} />
           </span>
-          <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={frame.year} /></span>
+          <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={frame.year} /></span>
         </div>
         <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
           <RubyText text={frame.desc} />
@@ -380,7 +380,7 @@ export function ZhanguoBorderMap({ t } = {}) {
           {frame.factions.map((f, i) => (
             <div key={i} className="flex items-center gap-1.5">
               <span style={{ width: 11, height: 11, backgroundColor: f.color, display: "inline-block", border: `1px solid ${COLORS.ink}` }} />
-              <span style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft }}>
                 <RubyText text={f.name} />
               </span>
             </div>

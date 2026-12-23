@@ -161,7 +161,7 @@ export default function FourBeautiesPage() {
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>
                 <RubyText text={b.name} />
               </div>
-              <div style={{ fontSize: 10.5, color: COLORS.gold, marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                 <RubyText text={b.period} />
               </div>
             </a>
@@ -194,7 +194,7 @@ export default function FourBeautiesPage() {
               </div>
               <div style={{ padding: "14px 16px" }}>
                 {b.imageCaption && (
-                  <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>
+                  <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>
                     <RubyText text={b.imageCaption} />
                     {b.credit && <span> ／ <RubyText text={b.credit} /></span>}
                   </div>
@@ -203,7 +203,7 @@ export default function FourBeautiesPage() {
                   <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={b.name} />
                   </h2>
-                  <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.period} /></span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.period} /></span>
                 </div>
                 <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
                   <RubyText text={L(b.key)} />

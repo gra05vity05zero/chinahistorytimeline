@@ -290,7 +290,7 @@ export default function EnHomePage({ latestNews = [] }) {
           <ul className="flex flex-col gap-2.5">
             {latestNews.map((item) => (
               <li key={item.id} style={{ ...cardStyle, padding: "12px 14px" }}>
-                <div style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: serif }}>
+                <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: serif }}>
                   <time dateTime={item.date}>{formatNewsDateEn(item.date)}</time>
                 </div>
                 <Link href={`/en/news#${item.id}`} className="block hover:underline" style={{ fontFamily: serif, fontSize: 14.5, fontWeight: 700, lineHeight: 1.5, color: COLORS.ink, marginTop: 2 }}>

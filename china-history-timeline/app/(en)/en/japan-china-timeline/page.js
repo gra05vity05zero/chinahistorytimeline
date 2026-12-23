@@ -33,22 +33,22 @@ function Entry({ entry, isFirst }) {
   return (
     <div>
       {entry.icon && <div style={{ marginBottom: 2 }}><TimelineIcon name={entry.icon} lang="en" /></div>}
-      <div style={{ ...serif, fontSize: 13.5, fontWeight: 700, color: COLORS.gold }}>{entry.yearLabel}</div>
+      <div style={{ ...serif, fontSize: 13.5, fontWeight: 700, color: COLORS.goldText }}>{entry.yearLabel}</div>
       {cn && entry.href ? (
         <Link href={entry.href} style={{ ...serif, fontSize: 13.5, fontWeight: 700, ...LINK }}>{entry.event}</Link>
       ) : (
         <div style={{ ...serif, fontSize: 13.5, fontWeight: 700, color: cn ? COLORS.vermilion : COLORS.ink }}>{entry.event}</div>
       )}
-      <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 2 }}>
+      <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
         {cn && !["paleolithic"].includes(entry.eraId) && entry.era !== "Age of legend" ? (
           <>
             <Link href={`/en/eras/${entry.eraId}`} style={LINK}>{entry.era}</Link>
-            {isFirst && <><span style={{ color: COLORS.mist }}> · </span><Link href={`/en/people#${entry.eraId}`} style={LINK}>People</Link></>}
+            {isFirst && <><span style={{ color: COLORS.note }}> · </span><Link href={`/en/people#${entry.eraId}`} style={LINK}>People</Link></>}
           </>
         ) : entry.era}
       </div>
       {entry.china && (
-        <Link href={entry.china.href} className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5" style={{ fontSize: 11, color: COLORS.vermilion, ...cardStyle }}>
+        <Link href={entry.china.href} className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5" style={{ fontSize: 12, color: COLORS.vermilion, ...cardStyle }}>
           <span aria-hidden>←</span><span>China: {entry.china.label}</span>
         </Link>
       )}
@@ -59,7 +59,7 @@ function Entry({ entry, isFirst }) {
 function Chips({ heading, jumps, side, color }) {
   return (
     <div className="flex items-baseline gap-2">
-      <div className="shrink-0" style={{ fontSize: 11, fontWeight: 700, color, width: 44 }}>{heading}</div>
+      <div className="shrink-0" style={{ fontSize: 12, fontWeight: 700, color, width: 44 }}>{heading}</div>
       <div className="flex flex-wrap gap-1.5">
         {jumps.filter((j) => hasAnchorEn(`${side}-${j.eraId}`)).map((j) => (
           <a key={j.eraId} href={`#${side}-${j.eraId}`} className="px-2 py-0.5" style={{ fontSize: 12, color, backgroundColor: "#fff", border: `1px solid ${COLORS.mist}` }}>{j.label}</a>
@@ -106,14 +106,14 @@ export default function EnglishJapanChinaTimelinePage() {
       </Section>
 
       <nav id="era-jump" aria-label="Jump to a period" className="px-3 py-3 mb-6 flex flex-col gap-2" style={{ ...cardStyle, scrollMarginTop: 16 }}>
-        <div style={{ ...serif, fontSize: 12, fontWeight: 700, color: COLORS.gold, letterSpacing: "0.1em" }}>JUMP TO A PERIOD</div>
+        <div style={{ ...serif, fontSize: 12, fontWeight: 700, color: COLORS.goldText, letterSpacing: "0.1em" }}>JUMP TO A PERIOD</div>
         <Chips heading="China" jumps={CN_JUMPS_EN} side="cn" color={COLORS.vermilion} />
         <Chips heading="Japan" jumps={JP_JUMPS_EN} side="jp" color={COLORS.ink} />
       </nav>
 
-      <div className="flex items-center justify-center gap-4 mb-3" style={{ fontSize: 11, color: COLORS.inkSoft }}>
+      <div className="flex items-center justify-center gap-4 mb-3" style={{ fontSize: 12, color: COLORS.inkSoft }}>
         <span style={{ color: COLORS.vermilion, fontWeight: 700 }}>← China</span>
-        <span style={{ color: COLORS.mist }}>|</span>
+        <span style={{ color: COLORS.note }}>|</span>
         <span style={{ color: COLORS.ink, fontWeight: 700 }}>Japan →</span>
       </div>
       <div className="relative">

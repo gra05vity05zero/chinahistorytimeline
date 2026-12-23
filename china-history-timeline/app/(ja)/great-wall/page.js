@@ -141,7 +141,7 @@ const REGION_LABELS = [
 function GreatWallMap({ stops }) {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした中国の位置関係図です。朱色の番号は下の一覧の区間・関所で、東の山海関から西の<ruby>嘉峪関<rt>かよくかん</rt></ruby>まで、
         実際にはおよそ2,000km以上離れた広い範囲に長城が延びています。
       </p>
@@ -228,7 +228,7 @@ export default function GreatWallPage() {
               right: 0,
               bottom: 0,
               padding: "18px 12px 8px",
-              fontSize: 11.5,
+              fontSize: 12,
               color: "#FBF8F0",
               background: "linear-gradient(to top, rgba(30,20,10,0.72), rgba(30,20,10,0))",
             }}
@@ -236,7 +236,7 @@ export default function GreatWallPage() {
             <RubyText text="{{山稜|さんりょう}}に沿って{{蛇行|だこう}}する{{金山嶺|きんざんれい}}長城。明代改修区間の中でも特に景観が美しいことで知られる" />
           </span>
         </div>
-        <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: -18, marginBottom: 24 }}>
+        <div style={{ fontSize: 12, color: COLORS.note, marginTop: -18, marginBottom: 24 }}>
           {"写真: Severin.stalder / Wikimedia Commons, CC BY-SA 3.0"}
         </div>
 
@@ -322,18 +322,18 @@ export default function GreatWallPage() {
                         <RubyText text={stop.name} />
                       </span>
                     </div>
-                    <p style={{ fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 2 }}>
+                    <p style={{ fontSize: 12, fontWeight: 700, color: COLORS.vermilion, marginTop: 2 }}>
                       <RubyText text={stop.subtitle} />
                     </p>
                     {stop.location && (
-                      <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
                         <span aria-hidden>📍</span> <RubyText text={stop.location} />
                       </div>
                     )}
                     <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
                       <RubyText text={stop.description} />
                     </p>
-                    {stop.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={stop.credit} /></div>}
+                    {stop.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}><RubyText text={stop.credit} /></div>}
                   </div>
                 </div>
                 {stop.eventSlug && (

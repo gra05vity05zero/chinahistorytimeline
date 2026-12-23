@@ -30,7 +30,7 @@ const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, f
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 const bodyText = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft };
-const thStyle = { padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold, whiteSpace: "nowrap" };
+const thStyle = { padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText, whiteSpace: "nowrap" };
 const tdStyle = { padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, lineHeight: 1.6, verticalAlign: "top" };
 
 const SANGUO = ERAS.find((e) => e.id === "sanguo");
@@ -217,7 +217,7 @@ function ProductLinks({ title, products }) {
           />
           <span
             className="px-2 py-1 text-center"
-            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+            style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
           >
             {p.label} →
           </span>
@@ -280,7 +280,7 @@ export default function MusouPage() {
           ゲーム『真・<RubyText text="{{三國無双|さんごくむそう}}" />』シリーズとは？
         </h1>
         <ArticleDates path="/musou" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           作品一覧と、武将・武器・名場面の史実
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 16 }}>
@@ -290,7 +290,7 @@ export default function MusouPage() {
 
         <InArticleAd />
         <div style={{ ...card, padding: "12px 14px", marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論：ベースは『三国志演義』、そこにゲーム独自の創作</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>結論：ベースは『三国志演義』、そこにゲーム独自の創作</div>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.ink }}>
             <RubyText text="武将の人物像や名場面の多くは明代の小説『{{三国志演義|さんごくしえんぎ}}』がもと。{{張遼|ちょうりょう}}の{{合肥|がっぴ}}の戦いのように正史どおりの活躍もあれば、{{青龍偃月刀|せいりゅうえんげつとう}}のように後の時代の武器や、{{星彩|せいさい}}のようなオリジナルの人物もいる。" />
           </div>
@@ -325,7 +325,7 @@ export default function MusouPage() {
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={g.title} />
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                   {g.date} ／ {g.platforms}
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
@@ -342,7 +342,7 @@ export default function MusouPage() {
             </a>
             で発表されています。
           </p>
-          <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 10 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
             ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください
           </p>
         </section>
@@ -368,7 +368,7 @@ export default function MusouPage() {
                       <RubyText text={s.name} />
                     </td>
                     <td style={{ ...tdStyle, fontFamily: "var(--font-serif), serif" }}>{s.year}</td>
-                    <td style={{ ...tdStyle, fontSize: 11.5 }}>{s.hw}</td>
+                    <td style={{ ...tdStyle, fontSize: 12 }}>{s.hw}</td>
                     <td style={tdStyle}>
                       <RubyText text={s.note} />
                     </td>
@@ -401,7 +401,7 @@ export default function MusouPage() {
                       <RubyText text={m.name} />
                     )}
                   </div>
-                  <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                     ゲーム：<RubyText text={m.game} />
                   </div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
@@ -413,7 +413,7 @@ export default function MusouPage() {
             ))}
           </div>
           {figureCredits.length > 0 && (
-            <p style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10 }}>
+            <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
               {figureCredits.map((f, i) => (
                 <span key={f.name}>
                   {i > 0 && "、"}
@@ -438,7 +438,7 @@ export default function MusouPage() {
                     <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={w.name} />
                     </span>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: t.color, border: `1px solid ${t.color}`, padding: "0 6px" }}>{t.label}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: t.color, border: `1px solid ${t.color}`, padding: "0 6px" }}>{t.label}</span>
                   </div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
                     <RubyText text={w.note} />

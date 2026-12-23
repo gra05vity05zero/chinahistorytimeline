@@ -66,14 +66,17 @@ export const COLORS = {
   ink: "#211D18",
   inkSoft: "#4A443B",
   vermilion: "#A6332A",
-  vermilionSoft: "#C25C4E",
+  vermilionSoft: "#A8453A",
   gold: "#A9822F",
   jade: "#3E5C4E",
   mist: "#B9AD90",
+  // 文字専用。gold・mist は淡いので罫線や図に使い、文字には背景との明暗比4.5以上のこちらを使う
+  goldText: "#785816",
+  note: "#665D48",
 };
 
 export const CATEGORY_STYLE = {
-  王朝: { color: COLORS.gold, label: "王朝" },
+  王朝: { color: COLORS.goldText, label: "王朝" },
   戦争: { color: COLORS.vermilion, label: "戦争・動乱" },
   文化: { color: COLORS.jade, label: "文化" },
   対外: { color: COLORS.inkSoft, label: "対外関係" },

@@ -41,9 +41,9 @@ export default function EnglishErasPage() {
               <SealMark char={era.seal} />
               <div className="flex-1 min-w-0">
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>{era.name}</div>
-                <div style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>{displayPeriodEn(era.period)}</div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>{displayPeriodEn(era.period)}</div>
               </div>
-              <div style={{ fontSize: 11, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>
                 {era.events.length} events
               </div>
             </Link>

@@ -18,7 +18,7 @@ export const metadata = {
 };
 
 const KIND = {
-  ancient: { label: "Ancient dynasties", color: "#8A7A5C", bg: "#F1EBDD" },
+  ancient: { label: "Ancient dynasties", color: "#7D6E51", bg: "#F1EBDD" },
   unified: { label: "Unified dynasties", color: "#A8322D", bg: "#F8E6E0" },
   divided: { label: "Ages of division", color: "#3D6B7A", bg: "#E2ECEE" },
 };

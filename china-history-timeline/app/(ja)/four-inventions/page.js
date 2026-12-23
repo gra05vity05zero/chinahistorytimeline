@@ -138,7 +138,7 @@ export default function FourInventionsPage() {
               </div>
               <div style={{ padding: "14px 16px" }}>
                 {inv.imageCaption && (
-                  <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>
+                  <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>
                     <RubyText text={inv.imageCaption} />
                     {inv.credit && <span> ／ <RubyText text={inv.credit} /></span>}
                   </div>
@@ -147,7 +147,7 @@ export default function FourInventionsPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={inv.name} />
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={inv.period} /></span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={inv.period} /></span>
                 </div>
                 <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
                   <RubyText text={inv.key} />

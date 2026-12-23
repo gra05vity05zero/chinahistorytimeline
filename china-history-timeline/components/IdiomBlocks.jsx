@@ -79,10 +79,10 @@ export function IdiomTimelineBand({ idiom }) {
             </li>
           ) : (
             <li key={i} className="flex gap-3 py-1.5" style={{ borderBottom: "1px solid #E6DEC6" }}>
-              <span style={{ ...serif, minWidth: 64, color: COLORS.gold }}>{displayEventYear(it.event.year)}</span>
+              <span style={{ ...serif, minWidth: 64, color: COLORS.goldText }}>{displayEventYear(it.event.year)}</span>
               <Link href={`/events/${it.event.slug}`} className="hover:underline" style={{ color: COLORS.ink, fontWeight: it.highlight ? 700 : 400 }}>
                 <RubyText text={it.event.title} />
-                {it.highlight && <span style={{ fontSize: 10.5, color: COLORS.vermilion, marginLeft: 6 }}>関連する出来事</span>}
+                {it.highlight && <span style={{ fontSize: 12, color: COLORS.vermilion, marginLeft: 6 }}>関連する出来事</span>}
               </Link>
             </li>
           )
@@ -134,7 +134,7 @@ export function IdiomCard({ idiom, note }) {
         <span style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.vermilion }}>
           <RubyText text={idiom.phrase} />
         </span>
-        <span style={{ fontSize: 10.5, color: COLORS.gold, ...serif }}>
+        <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>
           {note || (era ? <RubyText text={era.name} /> : "寓話・思想")}
         </span>
       </div>
@@ -166,7 +166,7 @@ export function IdiomBacklinks({ heading, lead, idioms, className = "mt-10 pt-6"
 
 export function DifficultyBadge({ level }) {
   return (
-    <span style={{ fontSize: 10.5, color: COLORS.inkSoft, border: `1px solid ${COLORS.mist}`, padding: "1px 6px", backgroundColor: "#fff" }}>
+    <span style={{ fontSize: 12, color: COLORS.inkSoft, border: `1px solid ${COLORS.mist}`, padding: "1px 6px", backgroundColor: "#fff" }}>
       難易度：{DIFFICULTY_LABELS[level]}
     </span>
   );

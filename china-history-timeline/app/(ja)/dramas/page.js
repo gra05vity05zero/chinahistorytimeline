@@ -147,7 +147,7 @@ export default function DramasPage() {
           <p style={{ marginTop: 6 }}>
             年代は作中で描かれるおおよその時期、年は本国で初めて公開された年です。「実在・モデルあり」は主役が実在の人物か、実在の人物をもとにした作品、「架空の主人公」は主役が創作の作品です。
           </p>
-          <p style={{ marginTop: 6, fontSize: 10.5 }}>※ 商品画像のリンクはAmazonアソシエイトによるアフィリエイト広告です。価格・在庫はリンク先でご確認ください。</p>
+          <p style={{ marginTop: 6, fontSize: 12 }}>※ 商品画像のリンクはAmazonアソシエイトによるアフィリエイト広告です。価格・在庫はリンク先でご確認ください。</p>
         </div>
 
         <h2 id="timeline" style={{ fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 28, marginBottom: 10, scrollMarginTop: 16 }}>

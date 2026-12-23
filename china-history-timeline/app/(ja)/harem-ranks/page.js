@@ -144,7 +144,7 @@ export default function HaremRanksPage() {
         <InArticleAd />
 
         <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "12px 14px", marginBottom: 8 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論：清の後宮の位（上から順に）</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>結論：清の後宮の位（上から順に）</div>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.9 }}>
             <RubyText text="{{皇后|こうごう}} ＞ {{皇貴妃|こうきひ}} ＞ {{貴妃|きひ}} ＞ {{妃|ひ}} ＞ {{嬪|ひん}} ＞ {{貴人|きじん}} ＞ {{常在|じょうざい}} ＞ {{答応|とうおう}}" />
           </div>
@@ -173,7 +173,7 @@ export default function HaremRanksPage() {
               {QING_RANKS.map((r, i) => (
                 <tr key={i}>
                   <td style={{ ...tdStyle, fontFamily: "var(--font-serif), serif", fontWeight: 700, color: COLORS.ink, whiteSpace: "nowrap" }}>
-                    <span style={{ color: COLORS.gold, fontSize: 11, marginRight: 6 }}>{i + 1}</span>
+                    <span style={{ color: COLORS.goldText, fontSize: 12, marginRight: 6 }}>{i + 1}</span>
                     <RubyText text={r.rank} />
                   </td>
                   <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>{r.quota}</td>

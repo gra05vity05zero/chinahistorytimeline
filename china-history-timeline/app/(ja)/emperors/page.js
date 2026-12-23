@@ -459,12 +459,12 @@ function EmperorRow({ emperor, index }) {
     >
       <div className="flex items-baseline justify-between gap-2 flex-wrap">
         <div className="flex items-baseline gap-1.5 flex-wrap min-w-0">
-          <span style={{ fontSize: 10.5, color: COLORS.mist, fontFamily: SERIF, minWidth: 16 }}>{index + 1}</span>
+          <span style={{ fontSize: 12, color: COLORS.note, fontFamily: SERIF, minWidth: 16 }}>{index + 1}</span>
           <span style={{ fontFamily: SERIF, fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
             <RubyText text={emperor.name} />
           </span>
           {emperor.alt && (
-            <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: SERIF }}>
+            <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: SERIF }}>
               <RubyText text={emperor.alt} />
             </span>
           )}
@@ -474,12 +474,12 @@ function EmperorRow({ emperor, index }) {
             </span>
           )}
           {emperor.star && (
-            <span aria-label="特に有名な皇帝" style={{ fontSize: 11, color: COLORS.vermilion }}>
+            <span aria-label="特に有名な皇帝" style={{ fontSize: 12, color: COLORS.vermilion }}>
               ★
             </span>
           )}
         </div>
-        <span style={{ fontSize: 11, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{emperor.reign}</span>
+        <span style={{ fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{emperor.reign}</span>
       </div>
       <p style={{ fontSize: 12, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 3, paddingLeft: 22 }}>
         <RubyText text={emperor.note} />
@@ -502,7 +502,7 @@ function DynastyHeader({ dynasty }) {
       <h2 style={{ fontFamily: SERIF, fontSize: 18, fontWeight: 900, color: COLORS.ink }}>
         <RubyText text={dynasty.name} />
       </h2>
-      <span style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: SERIF }}>
+      <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: SERIF }}>
         {dynasty.period}・{dynasty.emperors.length}人
       </span>
     </div>
@@ -515,9 +515,9 @@ function DynastyBody({ dynasty }) {
       <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>
         <RubyText text={dynasty.summary} />
       </p>
-      <div style={{ fontSize: 11, color: COLORS.vermilionSoft, marginTop: 4, marginBottom: 10 }}>
+      <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4, marginBottom: 10 }}>
         都：<RubyText text={dynasty.capital} />
-        <span style={{ color: COLORS.mist }}>　|　</span>
+        <span style={{ color: COLORS.note }}>　|　</span>
         <a href={`/eras/${dynasty.eraId}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
           この時代の解説・年表へ
         </a>
@@ -574,7 +574,7 @@ export default function EmperorsPage() {
         </section>
 
         <nav aria-label="王朝一覧" className="mb-10">
-          <div style={{ fontFamily: SERIF, fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", color: COLORS.gold, marginBottom: 8 }}>王朝から探す</div>
+          <div style={{ fontFamily: SERIF, fontSize: 12, fontWeight: 700, letterSpacing: "0.15em", color: COLORS.goldText, marginBottom: 8 }}>王朝から探す</div>
           <div className="flex flex-wrap gap-1.5">
             {DYNASTIES.map((d) => (
               <a
@@ -624,13 +624,13 @@ export default function EmperorsPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {RECORDS.map((r) => (
               <div key={r.label} className="p-3" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
-                <div style={{ fontSize: 11, color: COLORS.gold, fontFamily: SERIF, fontWeight: 700 }}>
+                <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: SERIF, fontWeight: 700 }}>
                   <RubyText text={r.label} />
                 </div>
                 <div style={{ fontFamily: SERIF, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>
                   <RubyText text={r.value} />
                 </div>
-                <p style={{ fontSize: 11.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
+                <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
                   <RubyText text={r.note} />
                 </p>
               </div>

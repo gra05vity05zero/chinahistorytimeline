@@ -65,10 +65,10 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
         <Link href={`/eras/${era.id}`} className="inline-flex items-center gap-3 mb-5 hover:opacity-80">
           <SealMark char={era.seal} active />
           <div>
-            <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+            <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
               <RubyText text={era.name} /> ／ <RubyText text={displayPeriod(era.period)} />
             </div>
-            <div style={{ fontSize: 11.5, color: COLORS.vermilion, marginTop: 1 }}>
+            <div style={{ fontSize: 12, color: COLORS.vermilion, marginTop: 1 }}>
               この時代について →
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
 
         <div className="flex items-center gap-2 mb-2">
           <span style={{ fontFamily: "var(--font-serif), serif", color: COLORS.inkSoft, fontSize: 14 }}><RubyText text={displayEventYear(event.year)} /></span>
-          <span className="uppercase tracking-wider px-2 py-0.5" style={{ fontSize: 10, color: "#fff", backgroundColor: cat.color, letterSpacing: "0.08em" }}>
+          <span className="uppercase tracking-wider px-2 py-0.5" style={{ fontSize: 12, color: "#fff", backgroundColor: cat.color, letterSpacing: "0.08em" }}>
             <RubyText text={cat.label} />
           </span>
         </div>
@@ -106,13 +106,13 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           <Link href={`/people/${era.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             <RubyText text={era.name} />の人物一覧
           </Link>
-          <span style={{ color: COLORS.mist }}>|</span>
+          <span style={{ color: COLORS.note }}>|</span>
           <Link href={`/eras/${era.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             <RubyText text={era.name} />の時代解説・年表
           </Link>
           {era.id === "sanguo" && (
             <>
-              <span style={{ color: COLORS.mist }}>|</span>
+              <span style={{ color: COLORS.note }}>|</span>
               <Link href="/sanguo-battles" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                 三国時代 合戦マップ
               </Link>
@@ -120,7 +120,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           )}
           {isChuHanEvent(era, event) && (
             <>
-              <span style={{ color: COLORS.mist }}>|</span>
+              <span style={{ color: COLORS.note }}>|</span>
               <Link href="/chuhan-battles" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                 <ruby>楚漢戦争<rt>そかんせんそう</rt></ruby> 合戦マップ
               </Link>
@@ -128,7 +128,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           )}
           {isChunqiuZhanguoEvent(era) && (
             <>
-              <span style={{ color: COLORS.mist }}>|</span>
+              <span style={{ color: COLORS.note }}>|</span>
               <Link href="/chunqiu-zhanguo-battles" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                 春秋・戦国 合戦マップ
               </Link>
@@ -136,7 +136,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           )}
           {isSuitangEvent(era) && (
             <>
-              <span style={{ color: COLORS.mist }}>|</span>
+              <span style={{ color: COLORS.note }}>|</span>
               <Link href="/suitang-battles" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                 <ruby>隋唐<rt>ずいとう</rt></ruby>・五代 合戦マップ
               </Link>
@@ -144,7 +144,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           )}
           {isSongYuanEvent(era, event) && (
             <>
-              <span style={{ color: COLORS.mist }}>|</span>
+              <span style={{ color: COLORS.note }}>|</span>
               <Link href="/song-yuan-battles" style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                 <ruby>宋<rt>そう</rt></ruby>・金・元 合戦マップ
               </Link>
@@ -178,7 +178,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13, color: COLORS.vermilion, letterSpacing: "0.15em", marginBottom: 4 }}>
               関連する建造物・国宝
             </div>
-            <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 12 }}>
+            <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 12 }}>
               ※ 画像はWikimedia Commonsのパブリックドメイン／CCライセンス素材を使用しています（各画像下にクレジット表記）
             </div>
             {Object.keys(HERITAGE_TYPES).map((typeKey) => {
@@ -186,7 +186,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
               if (!items.length) return null;
               return (
                 <div key={typeKey} className="mb-5 last:mb-0">
-                  <div style={{ fontSize: 11, color: COLORS.gold, marginBottom: 6, letterSpacing: "0.05em" }}>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 6, letterSpacing: "0.05em" }}>
                     <RubyText text={HERITAGE_TYPES[typeKey].label} />
                   </div>
                   <HeritageGrid items={items} eraId={era.id} />
@@ -201,7 +201,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13, color: COLORS.vermilion, letterSpacing: "0.15em", marginBottom: 4 }}>
               関連作品
             </div>
-            <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 12 }}>
+            <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 12 }}>
               ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます
             </div>
             <div className="grid gap-3" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))" }}>
@@ -210,7 +210,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
                 const typeLabel = MEDIA_TYPES.find((m) => m.key === med.type)?.label || med.type;
                 return (
                   <div key={idx} className="px-3 py-3" style={{ border: `1px solid ${COLORS.mist}`, backgroundColor: "#fff" }}>
-                    <div style={{ fontSize: 10, color: COLORS.vermilion, letterSpacing: "0.06em", marginBottom: 6 }}>
+                    <div style={{ fontSize: 12, color: COLORS.vermilion, letterSpacing: "0.06em", marginBottom: 6 }}>
                       <RubyText text={typeLabel} />
                     </div>
                     <div style={{ fontSize: 12.5, color: COLORS.ink, lineHeight: 1.5 }}>
@@ -221,15 +221,15 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
                       ) : (
                         <RubyText text={med.title} />
                       )}
-                      {med.year && <span style={{ color: COLORS.inkSoft, fontSize: 11 }}> （<RubyText text={med.year} />）</span>}
+                      {med.year && <span style={{ color: COLORS.inkSoft, fontSize: 12 }}> （<RubyText text={med.year} />）</span>}
                       {href && (
-                        <span className="ml-1 align-middle" style={{ fontSize: 9, color: "#fff", backgroundColor: COLORS.vermilionSoft, padding: "1px 4px", letterSpacing: "0.05em" }}>
+                        <span className="ml-1 align-middle" style={{ fontSize: 12, color: "#fff", backgroundColor: COLORS.vermilionSoft, padding: "1px 4px", letterSpacing: "0.05em" }}>
                           PR
                         </span>
                       )}
                     </div>
                     {med.description && (
-                      <div style={{ fontSize: 11, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 4 }}>
+                      <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 4 }}>
                         <RubyText text={med.description} />
                       </div>
                     )}
@@ -265,7 +265,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
               {siblingEvents.map((item) => (
                 <li key={item.href} style={{ borderBottom: "1px solid #E6DEC6" }}>
                   <Link href={item.href} className="flex items-baseline gap-3 py-2 hover:underline" style={{ fontSize: 13.5 }}>
-                    <span className="shrink-0" style={{ fontFamily: "var(--font-serif), serif", color: COLORS.gold, fontSize: 12, minWidth: 56 }}><RubyText text={item.year} /></span>
+                    <span className="shrink-0" style={{ fontFamily: "var(--font-serif), serif", color: COLORS.goldText, fontSize: 12, minWidth: 56 }}><RubyText text={item.year} /></span>
                     <span style={{ fontFamily: "var(--font-serif), serif", color: COLORS.ink, fontWeight: 600 }}>
                       <RubyText text={item.label} />
                     </span>
@@ -284,7 +284,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
           >
             <span aria-hidden style={{ fontSize: 20 }}>←</span>
             <div style={{ textAlign: "right" }}>
-              <div style={{ fontSize: 10.5, letterSpacing: "0.15em", opacity: 0.85 }}>前のイベントへ</div>
+              <div style={{ fontSize: 12, letterSpacing: "0.15em", opacity: 0.85 }}>前のイベントへ</div>
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, marginTop: 2 }}>
                 <RubyText text={displayEventYear(prev.event.year)} />　<RubyText text={prev.event.title} />
               </div>
@@ -299,7 +299,7 @@ export default function EventDetail({ event, era, prev, next, japanTimeline, dra
             style={{ backgroundColor: COLORS.vermilion, color: "#fff" }}
           >
             <div>
-              <div style={{ fontSize: 10.5, letterSpacing: "0.15em", opacity: 0.85 }}>次のイベントへ</div>
+              <div style={{ fontSize: 12, letterSpacing: "0.15em", opacity: 0.85 }}>次のイベントへ</div>
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, marginTop: 2 }}>
                 <RubyText text={displayEventYear(next.event.year)} />　<RubyText text={next.event.title} />
               </div>

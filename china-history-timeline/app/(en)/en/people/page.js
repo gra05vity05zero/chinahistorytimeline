@@ -46,7 +46,7 @@ export default function EnglishPeoplePage() {
 
         {/* Jump to an era (scrolls sideways on phones) */}
         <nav aria-label="Jump to an era" className="mb-6">
-          <div style={{ ...serif, fontSize: 12, color: COLORS.gold, marginBottom: 6 }}>Browse by era</div>
+          <div style={{ ...serif, fontSize: 12, color: COLORS.goldText, marginBottom: 6 }}>Browse by era</div>
           <ul className="flex gap-2 overflow-x-auto pb-2 sm:flex-wrap sm:overflow-visible" style={{ WebkitOverflowScrolling: "touch" }}>
             {ROWS.map(({ era }) => (
               <li key={era.id} className="shrink-0">
@@ -87,9 +87,9 @@ export default function EnglishPeoplePage() {
                   <h2 id={`era-${era.id}`} style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, scrollMarginTop: 16 }}>
                     {era.name}
                   </h2>
-                  <div style={{ fontSize: 11.5, color: COLORS.gold, ...serif }}>{displayPeriodEn(era.period)}</div>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{displayPeriodEn(era.period)}</div>
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>
+                <div style={{ fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap" }}>
                   {people.length} {people.length === 1 ? "person" : "people"}
                 </div>
               </div>

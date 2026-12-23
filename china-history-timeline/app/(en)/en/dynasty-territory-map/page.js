@@ -59,7 +59,7 @@ export default function EnglishTerritoryMapPage() {
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span style={{ ...serif, fontSize: 12, fontWeight: 700, color: COLORS.vermilion }}>{i + 1}</span>
                   <h3 style={{ ...serif, fontSize: 15.5, fontWeight: 700, color: COLORS.ink }}>{t.title}</h3>
-                  <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{t.year}</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{t.year}</span>
                 </div>
                 <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>{t.desc}</p>
                 <div className="flex flex-wrap gap-x-3 gap-y-1 mt-2" style={{ fontSize: 13 }}>

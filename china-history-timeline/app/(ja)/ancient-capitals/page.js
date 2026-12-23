@@ -31,7 +31,7 @@ const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, f
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 const bodyText = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft };
-const labelStyle = { fontFamily: "var(--font-serif), serif", fontSize: 12, fontWeight: 700, color: COLORS.gold, marginBottom: 4 };
+const labelStyle = { fontFamily: "var(--font-serif), serif", fontSize: 12, fontWeight: 700, color: COLORS.goldText, marginBottom: 4 };
 
 // 年表データ（全時代のheritage）から名称（部分一致）で画像と関連する出来事を引く
 function findHeritage(name) {
@@ -407,7 +407,7 @@ const REGION_LABELS = [
 function CapitalsMap() {
   return (
     <div style={{ ...card, backgroundColor: "#FBF8F0", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした中国の位置関係図です。朱色の番号は下で紹介する古都（現在の都市）、白丸は主要都市の目安です。
         番号を押すと各都市の紹介へ移動します。
       </p>
@@ -452,7 +452,7 @@ function CapitalsMap() {
           </a>
         ))}
       </svg>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3" style={{ fontSize: 11.5, color: COLORS.ink }}>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3" style={{ fontSize: 12, color: COLORS.ink }}>
         {CITIES.map((c, i) => (
           <a key={c.id} href={`#${c.id}`} className="flex items-center gap-1">
             <span
@@ -496,14 +496,14 @@ function CitySection({ city, index }) {
           <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 21, fontWeight: 900, color: COLORS.ink }}>
             <RubyText text={city.city} />
           </h2>
-          <span style={{ fontSize: 11.5, color: COLORS.inkSoft }}>{city.reading}</span>
+          <span style={{ fontSize: 12, color: COLORS.inkSoft }}>{city.reading}</span>
         </div>
-        <div style={{ fontSize: 11.5, color: COLORS.vermilionSoft, marginTop: 2 }}>
+        <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 2 }}>
           <span aria-hidden>📍</span> <RubyText text={city.province} />・人口 {city.population}
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5 mt-3">
-          <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>古都の名</span>
+          <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>古都の名</span>
           {city.oldNames.map((n) => (
             <span key={n} style={{ fontSize: 12, color: COLORS.ink, border: `1px solid ${COLORS.mist}`, backgroundColor: "#FFFDF7", padding: "1px 7px", fontFamily: "var(--font-serif), serif" }}>
               <RubyText text={n} />
@@ -511,7 +511,7 @@ function CitySection({ city, index }) {
           ))}
         </div>
         <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 6, lineHeight: 1.7 }}>
-          <span style={{ color: COLORS.gold, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>都とした王朝</span>　<RubyText text={city.dynasties} />
+          <span style={{ color: COLORS.goldText, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>都とした王朝</span>　<RubyText text={city.dynasties} />
         </p>
 
         <div className="mt-4">
@@ -532,10 +532,10 @@ function CitySection({ city, index }) {
                   <HeritageThumb imageUrl={m.imageUrl} name={m.caption} type="building" objectPosition="center" />
                 </div>
                 <figcaption className="px-2 py-1.5">
-                  <div style={{ fontSize: 11, lineHeight: 1.5, color: COLORS.ink }}>
+                  <div style={{ fontSize: 12, lineHeight: 1.5, color: COLORS.ink }}>
                     <RubyText text={m.caption} />
                   </div>
-                  <div style={{ fontSize: 9, lineHeight: 1.4, color: COLORS.mist, marginTop: 2 }}>{m.credit}</div>
+                  <div style={{ fontSize: 12, lineHeight: 1.4, color: COLORS.note, marginTop: 2 }}>{m.credit}</div>
                 </figcaption>
               </figure>
             ))}
@@ -554,11 +554,11 @@ function CitySection({ city, index }) {
                     <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13.5, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={s.name} />
                     </div>
-                    <p style={{ fontSize: 11.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
+                    <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
                       <RubyText text={s.note} />
                     </p>
                     {href && (
-                      <a href={href} style={{ ...linkStyle, fontSize: 11 }}>
+                      <a href={href} style={{ ...linkStyle, fontSize: 12 }}>
                         {s.href ? "特集ページを読む →" : "関連する出来事を年表で読む →"}
                       </a>
                     )}
@@ -570,7 +570,7 @@ function CitySection({ city, index }) {
         </div>
 
         {uniqueCredits.length > 0 && (
-          <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10, lineHeight: 1.6 }}>
+          <div style={{ fontSize: 12, color: COLORS.note, marginTop: 10, lineHeight: 1.6 }}>
             {uniqueCredits.map((c) => (
               <div key={c}>
                 <RubyText text={c} />
@@ -620,7 +620,7 @@ export default function AncientCapitalsPage() {
           古都からたどる現在の中国の都市
         </h1>
         <ArticleDates path="/ancient-capitals" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           <ruby>長安<rt>ちょうあん</rt></ruby>・<ruby>洛陽<rt>らくよう</rt></ruby>は今どんな街？ 歴史と観光地ガイド
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 24 }}>
@@ -660,7 +660,7 @@ export default function AncientCapitalsPage() {
                   {["古都の名", "現在の都市"].map((h) => (
                     <th
                       key={h}
-                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold }}
+                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText }}
                     >
                       {h}
                     </th>
@@ -683,7 +683,7 @@ export default function AncientCapitalsPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
             人口は2020年の中国の国勢調査（第7次全国人口調査）による市域全体の常住人口の概数です。中国の「市」は周辺の農村部も含む広い範囲を指します。
           </p>
         </section>

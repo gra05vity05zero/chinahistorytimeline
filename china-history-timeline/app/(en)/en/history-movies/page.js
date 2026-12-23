@@ -206,19 +206,19 @@ function FilmCard({ f }) {
     <div id={f.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
       <div className="flex items-baseline justify-between gap-x-3 flex-wrap">
         <h3 style={{ ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink }}>{f.title}</h3>
-        <span style={{ ...serif, fontSize: 12, color: COLORS.gold }}>{f.year}</span>
+        <span style={{ ...serif, fontSize: 12, color: COLORS.goldText }}>{f.year}</span>
       </div>
       <div style={{ fontSize: 12.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
         Original title: {f.original} · Director: {f.director}
       </div>
       <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ fontSize: 13, marginTop: 6 }}>
-        <span><strong style={{ color: COLORS.gold, marginRight: 4 }}>Period</strong>{f.period}</span>
-        <span><strong style={{ color: COLORS.gold, marginRight: 4 }}>Accuracy</strong><Stars score={f.score} /></span>
+        <span><strong style={{ color: COLORS.goldText, marginRight: 4 }}>Period</strong>{f.period}</span>
+        <span><strong style={{ color: COLORS.goldText, marginRight: 4 }}>Accuracy</strong><Stars score={f.score} /></span>
       </div>
       <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{f.setting}</p>
       <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{f.body}</p>
       <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 13, lineHeight: 1.75, color: COLORS.inkSoft }}>
-        <span style={{ fontWeight: 700, color: COLORS.gold, marginRight: 6 }}>Fact vs. fiction</span>
+        <span style={{ fontWeight: 700, color: COLORS.goldText, marginRight: 6 }}>Fact vs. fiction</span>
         {f.diff}
       </div>
       <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10, fontSize: 13 }}>
@@ -252,7 +252,7 @@ export default function EnglishHistoryMoviesPage() {
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 12, fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft }}>
         {PICKS.map((p) => (
           <div key={p.label}>
-            <strong style={{ color: COLORS.gold }}>{p.label}:</strong>{" "}
+            <strong style={{ color: COLORS.goldText }}>{p.label}:</strong>{" "}
             {p.ids.map((id, i) => (
               <span key={id}>
                 {i > 0 && ", "}
@@ -268,7 +268,7 @@ export default function EnglishHistoryMoviesPage() {
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13, lineHeight: 1.6 }}>
             <thead>
-              <tr style={{ color: COLORS.gold, textAlign: "left", borderBottom: `1px solid ${COLORS.mist}` }}>
+              <tr style={{ color: COLORS.goldText, textAlign: "left", borderBottom: `1px solid ${COLORS.mist}` }}>
                 <th style={{ padding: "6px 6px 6px 0" }}>Film</th>
                 <th style={{ padding: 6 }}>Setting</th>
                 <th style={{ padding: 6, whiteSpace: "nowrap" }}>Accuracy</th>
@@ -279,7 +279,7 @@ export default function EnglishHistoryMoviesPage() {
                 <tr key={f.id} style={{ borderBottom: `1px solid ${COLORS.mist}`, color: COLORS.inkSoft }}>
                   <td style={{ padding: "6px 6px 6px 0" }}>
                     <a href={`#${f.id}`} style={linkStyle}>{f.title}</a>
-                    <span style={{ fontSize: 11, color: COLORS.gold, marginLeft: 4 }}>{f.year}</span>
+                    <span style={{ fontSize: 12, color: COLORS.goldText, marginLeft: 4 }}>{f.year}</span>
                   </td>
                   <td style={{ padding: 6 }}>{f.setting}</td>
                   <td style={{ padding: 6, whiteSpace: "nowrap" }}><Stars score={f.score} /></td>

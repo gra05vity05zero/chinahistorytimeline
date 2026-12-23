@@ -207,14 +207,14 @@ export default function EnglishAncientCapitalsPage() {
               </div>
             )}
             <div style={{ padding: "14px 16px" }}>
-              {c.photo?.credit && <div style={{ fontSize: 10, color: COLORS.mist, marginBottom: 6 }}>{c.photo.credit}</div>}
+              {c.photo?.credit && <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 6 }}>{c.photo.credit}</div>}
               <h2 style={{ ...serif, fontSize: 22, fontWeight: 900, color: COLORS.ink }}>
                 <span style={{ color: COLORS.vermilion, fontSize: 15, marginRight: 8 }}>{i + 1}</span>
                 {c.city}
               </h2>
               <div style={{ fontSize: 12.5, color: COLORS.vermilionSoft, marginTop: 2 }}>{c.province} · population {c.population}</div>
-              <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 8 }}><b style={{ color: COLORS.gold }}>Old names</b> {c.old}</div>
-              <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 2 }}><b style={{ color: COLORS.gold }}>Capital of</b> {c.dynasties}</div>
+              <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 8 }}><b style={{ color: COLORS.goldText }}>Old names</b> {c.old}</div>
+              <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 2 }}><b style={{ color: COLORS.goldText }}>Capital of</b> {c.dynasties}</div>
               <h3 style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginTop: 12 }}>As a capital</h3>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 4 }}>{c.history}</p>
               <h3 style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginTop: 12 }}>The city today</h3>

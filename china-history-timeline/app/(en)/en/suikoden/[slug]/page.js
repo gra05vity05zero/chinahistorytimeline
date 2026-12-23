@@ -80,7 +80,7 @@ export default function EnglishSuikodenCharacterPage({ params }) {
           <div className="flex items-center justify-center" style={{ width: 150, height: 200, backgroundColor: "#EFE7D0", border: `1px solid ${COLORS.mist}`, overflow: "hidden" }}>
             <HeritageThumb imageUrl={suikodenImageUrl(c)} name={c.en.name} type="figure" objectPosition="top" />
           </div>
-          <figcaption style={{ fontSize: 10, color: COLORS.mist, marginTop: 4, maxWidth: 150, lineHeight: 1.5 }}>{SUIKODEN_IMAGE_CREDIT.en}</figcaption>
+          <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 4, maxWidth: 150, lineHeight: 1.5 }}>{SUIKODEN_IMAGE_CREDIT.en}</figcaption>
         </figure>
         <p style={{ fontSize: 15.5, lineHeight: 1.85, color: COLORS.ink }}>{c.en.lead}</p>
       </div>
@@ -91,7 +91,7 @@ export default function EnglishSuikodenCharacterPage({ params }) {
             <tbody>
               {c.en.profile.map(([label, value]) => (
                 <tr key={label}>
-                  <th scope="row" style={{ ...serif, padding: "8px 12px", textAlign: "left", whiteSpace: "nowrap", color: COLORS.gold, fontWeight: 700, borderTop: "1px solid #E8E0CA", verticalAlign: "top", width: 110 }}>
+                  <th scope="row" style={{ ...serif, padding: "8px 12px", textAlign: "left", whiteSpace: "nowrap", color: COLORS.goldText, fontWeight: 700, borderTop: "1px solid #E8E0CA", verticalAlign: "top", width: 110 }}>
                     {label}
                   </th>
                   <td style={{ padding: "8px 12px", color: COLORS.ink, lineHeight: 1.7, borderTop: "1px solid #E8E0CA" }}>{value}</td>
@@ -125,7 +125,7 @@ export default function EnglishSuikodenCharacterPage({ params }) {
               </div>
               <div className="flex-1 min-w-0">
                 <div style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{r.name}</div>
-                <div style={{ fontSize: 12, color: COLORS.gold, marginTop: 2 }}>{r.note}</div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{r.note}</div>
               </div>
             </Link>
           ))}

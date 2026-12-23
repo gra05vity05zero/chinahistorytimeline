@@ -13,8 +13,8 @@ export function HeritageGallery({ photos, name, lang = "ja" }) {
             <HeritageThumb imageUrl={p.imageUrl} name={p.caption?.[lang] || (lang === "ja" ? `${name}の写真${i + 1}` : `${name}, photo ${i + 1}`)} type="building" objectPosition="center" />
           </div>
           <figcaption style={{ marginTop: 3, lineHeight: 1.4 }}>
-            {p.caption?.[lang] && <div style={{ fontSize: 11, color: COLORS.inkSoft }}>{p.caption[lang]}</div>}
-            <div style={{ fontSize: 9.5, color: COLORS.mist }}>{galleryCredit(p, lang)}</div>
+            {p.caption?.[lang] && <div style={{ fontSize: 12, color: COLORS.inkSoft }}>{p.caption[lang]}</div>}
+            <div style={{ fontSize: 12, color: COLORS.note }}>{galleryCredit(p, lang)}</div>
           </figcaption>
         </figure>
       ))}

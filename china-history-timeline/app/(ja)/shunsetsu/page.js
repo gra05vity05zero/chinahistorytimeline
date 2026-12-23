@@ -22,7 +22,7 @@ export const metadata = {
 const H2 = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 40, marginBottom: 12, paddingLeft: 10, borderLeft: `4px solid ${COLORS.vermilion}` };
 const P = { fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 14 };
 const CARD = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
-const TH = { padding: "7px 10px", fontSize: 11.5, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
+const TH = { padding: "7px 10px", fontSize: 12, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
 const TD = { padding: "7px 10px", fontSize: 12.5, color: COLORS.inkSoft, borderTop: "1px solid #DCD3B8" };
 const LINK = { fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 
@@ -107,7 +107,7 @@ export default function ShunsetsuPage() {
         <InArticleAd />
 
         <div style={{ ...CARD, padding: "14px 18px", borderLeft: `4px solid ${COLORS.gold}` }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold }}>2027年の春節</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText }}>2027年の春節</div>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 22, fontWeight: 900, color: COLORS.ink, marginTop: 4 }}>
             2月6日（土）
           </div>
@@ -143,7 +143,7 @@ export default function ShunsetsuPage() {
           {HISTORY.map((h) => (
             <div key={h.title} style={{ position: "relative", paddingLeft: 20, paddingBottom: 22 }}>
               <span style={{ position: "absolute", left: -7, top: 4, width: 12, height: 12, borderRadius: 6, backgroundColor: COLORS.vermilion }} />
-              <div style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={h.era} /></div>
+              <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={h.era} /></div>
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>
                 <RubyText text={h.title} />
               </div>

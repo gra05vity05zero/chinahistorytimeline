@@ -107,7 +107,7 @@ const REGION_LABELS = [
 function ChinaMap({ sites }) {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした中国の位置関係図です。朱色の番号は下の一覧の城、白丸は主要都市の目安です。
       </p>
       <svg viewBox="0 0 500 366" style={{ width: "100%", maxHeight: 400, display: "block", margin: "0 auto" }}>
@@ -212,17 +212,17 @@ export default function ChinaCastlesPage() {
                       <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                         <RubyText text={site.name} />
                       </span>
-                      <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={site.era.name} /></span>
+                      <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={site.era.name} /></span>
                     </div>
                     {site.location && (
-                      <div style={{ fontSize: 11, color: COLORS.vermilionSoft, marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 2 }}>
                         <span aria-hidden>📍</span> <RubyText text={site.location} />
                       </div>
                     )}
                     <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
                       <RubyText text={site.description} />
                     </p>
-                    {site.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={site.credit} /></div>}
+                    {site.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}><RubyText text={site.credit} /></div>}
                   </div>
                 </div>
                 {site.detail && (

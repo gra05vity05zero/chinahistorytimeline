@@ -148,7 +148,7 @@ const SCENES = [
 
 const VERDICT = {
   fiction: { label: "創作", color: COLORS.vermilion },
-  embellished: { label: "脚色", color: COLORS.gold },
+  embellished: { label: "脚色", color: COLORS.goldText },
   history: { label: "ほぼ史実", color: "#4F7A5A" },
 };
 
@@ -210,7 +210,7 @@ const h2Style = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeig
 const pStyle = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "12px 14px" };
-const labelStyle = { fontSize: 11, fontWeight: 700, color: COLORS.gold, marginRight: 6, whiteSpace: "nowrap" };
+const labelStyle = { fontSize: 12, fontWeight: 700, color: COLORS.goldText, marginRight: 6, whiteSpace: "nowrap" };
 
 // text は親（ページ本体）で L を通して渡す（子コンポーネントは親より後に描画されるため）
 function Para({ text }) {
@@ -224,7 +224,7 @@ function Para({ text }) {
 function Badge({ verdict }) {
   const v = VERDICT[verdict];
   return (
-    <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#fff", backgroundColor: v.color, padding: "1px 8px", marginRight: 8, verticalAlign: "middle" }}>
+    <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, color: "#fff", backgroundColor: v.color, padding: "1px 8px", marginRight: 8, verticalAlign: "middle" }}>
       {v.label}
     </span>
   );
@@ -257,7 +257,7 @@ export default function SanguoYanyiPage() {
         <InArticleAd />
 
         <div style={{ ...cardStyle, marginBottom: 8 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>結論</div>
           <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.9 }}>
             <RubyText text={L("正史＝魏を正統とする歴史書、演義＝{{蜀|しょく}}の{{劉備|りゅうび}}を主人公にした小説")} />
           </div>

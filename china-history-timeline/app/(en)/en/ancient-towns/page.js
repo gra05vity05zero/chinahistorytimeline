@@ -182,17 +182,17 @@ export default function EnglishAncientTownsPage() {
               <HeritageThumb imageUrl={t.photo.imageUrl} name={t.name} type="building" />
             </div>
             <div style={{ padding: "14px 16px" }}>
-              <div style={{ fontSize: 10, color: COLORS.mist, marginBottom: 6 }}>{t.photo.credit}</div>
+              <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 6 }}>{t.photo.credit}</div>
               <h2 style={{ ...serif, fontSize: 21, fontWeight: 900, color: COLORS.ink }}>
                 <span style={{ color: COLORS.vermilion, fontSize: 15, marginRight: 8 }}>{i + 1}</span>
                 {t.name}
-                {t.big4 && <span style={{ display: "inline-block", marginLeft: 8, padding: "1px 7px", fontSize: 10.5, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.vermilion, verticalAlign: "middle" }}>Four Great</span>}
+                {t.big4 && <span style={{ display: "inline-block", marginLeft: 8, padding: "1px 7px", fontSize: 12, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.vermilion, verticalAlign: "middle" }}>Four Great</span>}
               </h2>
               <div style={{ fontSize: 12.5, color: COLORS.vermilionSoft, marginTop: 2 }}>{t.location}</div>
               <dl style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 8, lineHeight: 1.7 }}>
-                <div><b style={{ color: COLORS.gold }}>Built</b> {t.built}</div>
-                <div><b style={{ color: COLORS.gold }}>Walls</b> {t.wall}</div>
-                <div><b style={{ color: COLORS.gold }}>Status</b> {t.heritage}</div>
+                <div><b style={{ color: COLORS.goldText }}>Built</b> {t.built}</div>
+                <div><b style={{ color: COLORS.goldText }}>Walls</b> {t.wall}</div>
+                <div><b style={{ color: COLORS.goldText }}>Status</b> {t.heritage}</div>
               </dl>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 10 }}>{t.history}</p>
               <h3 style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginTop: 14, marginBottom: 8 }}>What to see</h3>

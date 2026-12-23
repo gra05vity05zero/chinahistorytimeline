@@ -34,7 +34,7 @@ function EventItem({ ev, onClick }) {
         <div className="px-4 py-3 transition-all duration-200 group-hover:shadow-sm" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
           <div className="flex items-baseline justify-between gap-3">
             <span style={{ ...serif, fontSize: 13, fontWeight: 700, color: cat.color }}>{ev.yearLabel}</span>
-            <span className="shrink-0" style={{ fontSize: 10, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            <span className="shrink-0" style={{ fontSize: 12, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               {ev.categoryLabel}
             </span>
           </div>
@@ -133,7 +133,7 @@ export default function EnTimeline({ eras }) {
             >
               <span style={{ ...serif, fontSize: 13, fontWeight: 700, color: COLORS.vermilion, width: 20 }}>{era.seal}</span>
               <span style={{ ...serif, fontSize: 14, color: COLORS.ink }}>{era.name}</span>
-              <span style={{ fontSize: 11, color: COLORS.inkSoft, marginLeft: "auto", whiteSpace: "nowrap" }}>{era.periodLabel}</span>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft, marginLeft: "auto", whiteSpace: "nowrap" }}>{era.periodLabel}</span>
             </button>
           ))}
         </div>
@@ -174,7 +174,7 @@ export default function EnTimeline({ eras }) {
                   <SealMark char={era.seal} active={era.id === activeEra} />
                 </div>
                 <h3 style={{ ...serif, fontSize: 20, fontWeight: 700, color: COLORS.ink }}>{era.name}</h3>
-                <div style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{era.periodLabel}</div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{era.periodLabel}</div>
                 <p style={{ fontSize: 13, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 8 }}>{era.description}</p>
                 <Link
                   href={`/en/eras/${era.id}`}

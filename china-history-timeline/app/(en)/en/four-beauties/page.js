@@ -92,10 +92,10 @@ export default function EnglishFourBeautiesPage() {
               <span className="absolute flex items-center justify-center" style={{ top: 8, left: 8, width: 26, height: 26, borderRadius: 13, backgroundColor: COLORS.vermilion, color: "#FBF8F0", ...serif, fontSize: 12, fontWeight: 700 }}>{i + 1}</span>
             </div>
             <div style={{ padding: "14px 16px" }}>
-              <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>{b.caption} / Wikimedia Commons (public domain)</div>
+              <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>{b.caption} / Wikimedia Commons (public domain)</div>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h2 style={{ ...serif, fontSize: 19, fontWeight: 700, color: COLORS.ink }}>{b.name}</h2>
-                <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{b.period}</span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{b.period}</span>
               </div>
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{b.key}</p>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{b.body}</p>

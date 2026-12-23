@@ -87,7 +87,7 @@ const ARTICLE = {
     height: 412,
     bands: [
       { label: "宋の皇帝", y: 12, h: 92, color: COLORS.vermilion },
-      { label: "宋の宰相", y: 150, h: 92, color: COLORS.gold },
+      { label: "宋の宰相", y: 150, h: 92, color: COLORS.goldText },
       { label: "北方の国", y: 288, h: 92, color: COLORS.ink },
     ],
     nodes: [

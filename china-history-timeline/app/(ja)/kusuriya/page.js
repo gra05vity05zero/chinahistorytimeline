@@ -173,7 +173,7 @@ export default function KusuriyaPage() {
         </Note>
 
         <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "12px 14px", marginBottom: 8 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>結論：モデルの中心は唐の時代</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>結論：モデルの中心は唐の時代</div>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.ink }}>
             <RubyText text="上級妃の位、国際色豊かな都、花街の文化は{{唐|とう}}（618〜907年）がもと。そこに、{{宦官|かんがん}}が大勢働く後宮や宮廷医の組織など、{{明|みん}}・{{清|しん}}の宮廷に近い要素が混ざっている。" />
           </div>
@@ -488,10 +488,10 @@ export default function KusuriyaPage() {
                 loading="lazy"
                 style={{ width: b.wide ? 190 : 96, height: 136, objectFit: "contain", border: `1px solid ${COLORS.mist}`, backgroundColor: "#FFFDF7" }}
               />
-              <span style={{ fontSize: 10, color: COLORS.gold, textAlign: "center", lineHeight: 1.4 }}>{b.note}</span>
+              <span style={{ fontSize: 12, color: COLORS.goldText, textAlign: "center", lineHeight: 1.4 }}>{b.note}</span>
               <span
                 className="px-2 py-1 text-center"
-                style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+                style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
               >
                 {b.label} →
               </span>
@@ -505,7 +505,7 @@ export default function KusuriyaPage() {
           </a>
           でも配信されています（見放題・レンタルなど視聴方法はリンク先でご確認ください）。
         </p>
-        <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 10 }}>
+        <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
           ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください
         </p>
 

@@ -109,7 +109,7 @@ export function DynastyTerritoryMap({ t } = {}) {
               title={`${f.year} ${stripRuby(f.title)}`}
               style={{
                 fontFamily: "var(--font-serif), serif",
-                fontSize: 11,
+                fontSize: 12,
                 padding: "3px 7px",
                 border: `1px solid ${i === index ? COLORS.vermilion : COLORS.mist}`,
                 backgroundColor: i === index ? COLORS.vermilion : "transparent",
@@ -127,7 +127,7 @@ export function DynastyTerritoryMap({ t } = {}) {
           <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
             <RubyText text={frame.title} />
           </span>
-          <span style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>{frame.year}</span>
+          <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>{frame.year}</span>
         </div>
         <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 4 }}>
           <RubyText text={frame.desc} />
@@ -136,7 +136,7 @@ export function DynastyTerritoryMap({ t } = {}) {
           {frame.factions.map((f, i) => (
             <div key={i} className="flex items-center gap-1.5">
               <span style={{ width: 11, height: 11, backgroundColor: f.color, display: "inline-block", border: `1px solid ${COLORS.ink}` }} />
-              <span style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+              <span style={{ fontSize: 12, color: COLORS.inkSoft }}>
                 <RubyText text={f.name} />
               </span>
             </div>

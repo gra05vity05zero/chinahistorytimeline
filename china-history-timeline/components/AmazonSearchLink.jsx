@@ -138,7 +138,7 @@ export default function AmazonSearchLink() {
           fontSize: 13,
         }}
       >
-        <span style={{ fontSize: 10.5, color: COLORS.inkSoft, marginRight: 8 }}>PR</span>
+        <span style={{ fontSize: 12, color: COLORS.inkSoft, marginRight: 8 }}>PR</span>
         「{keyword}」の本・作品をAmazonで探す →
       </a>
     </div>

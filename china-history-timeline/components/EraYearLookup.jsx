@@ -32,7 +32,7 @@ export function EraYearLookup({ defaultYear = 755 }) {
           <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 14, rowGap: 6, alignItems: "baseline" }}>
             {[["中国", CHINA_RANGES, COLORS.vermilion], ["日本", JAPAN_RANGES, COLORS.ink]].map(([label, ranges, color]) => (
               <div key={label} style={{ display: "contents" }}>
-                <dt style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold }}>{label}</dt>
+                <dt style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText }}>{label}</dt>
                 <dd style={{ fontFamily: "var(--font-serif), serif", fontSize: 18, fontWeight: 900, color }}>
                   <RubyText text={rangesAt(ranges, year).join("・")} />
                 </dd>
@@ -43,7 +43,7 @@ export function EraYearLookup({ defaultYear = 755 }) {
           <div style={{ fontSize: 12, color: COLORS.inkSoft }}>紀元前8000年から西暦2100年までの年を、数字で入力してください。</div>
         )}
       </div>
-      <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8, lineHeight: 1.7 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8, lineHeight: 1.7 }}>
         ※ 時代の変わり目の年は、前後の両方を表示します。縄文・弥生・古墳時代の境目には諸説あります。
       </p>
     </div>

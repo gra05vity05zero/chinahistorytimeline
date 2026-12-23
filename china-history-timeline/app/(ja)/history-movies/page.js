@@ -646,18 +646,18 @@ function FilmCard({ f }) {
             <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
               『<RubyText text={f.title} />』
             </h3>
-            <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>{f.year}年</span>
+            <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>{f.year}年</span>
           </div>
-          <div style={{ fontSize: 11.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
+          <div style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
             原題：<RubyText text={f.original} />　監督：<RubyText text={f.director} />
           </div>
           <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ fontSize: 12, marginTop: 6 }}>
             <span>
-              <span style={{ color: COLORS.gold, fontWeight: 700, marginRight: 4 }}>時代</span>
+              <span style={{ color: COLORS.goldText, fontWeight: 700, marginRight: 4 }}>時代</span>
               <RubyText text={f.era} />
             </span>
             <span>
-              <span style={{ color: COLORS.gold, fontWeight: 700, marginRight: 4 }}>史実度</span>
+              <span style={{ color: COLORS.goldText, fontWeight: 700, marginRight: 4 }}>史実度</span>
               <Stars score={f.score} />
             </span>
           </div>
@@ -670,7 +670,7 @@ function FilmCard({ f }) {
         <RubyText text={f.body} />
       </p>
       <div style={{ marginTop: 10, padding: "8px 10px", backgroundColor: "#F3ECD9", fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft }}>
-        <span style={{ fontWeight: 700, color: COLORS.gold, marginRight: 6 }}>史実との違い</span>
+        <span style={{ fontWeight: 700, color: COLORS.goldText, marginRight: 6 }}>史実との違い</span>
         <RubyText text={f.diff} />
       </div>
       <div className="flex gap-x-4 gap-y-1 flex-wrap" style={{ marginTop: 10 }}>
@@ -719,7 +719,7 @@ function ProductImages({ title, products }) {
           />
           <span
             className="px-2 py-1 text-center"
-            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, lineHeight: 1.4, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+            style={{ width: "100%", fontSize: 12, fontWeight: 700, lineHeight: 1.4, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
           >
             {p.label}をAmazonで見る →
           </span>
@@ -759,7 +759,7 @@ export default function HistoryMoviesPage() {
           <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", columnGap: 12, rowGap: 4, fontSize: 12.5, lineHeight: 1.75 }}>
             {PICKS.map((p) => (
               <div key={p.label} style={{ display: "contents" }}>
-                <dt style={{ color: COLORS.gold, fontWeight: 700, whiteSpace: "nowrap" }}>
+                <dt style={{ color: COLORS.goldText, fontWeight: 700, whiteSpace: "nowrap" }}>
                   <RubyText text={p.label} />
                 </dt>
                 <dd style={{ color: COLORS.inkSoft }}>
@@ -777,7 +777,7 @@ export default function HistoryMoviesPage() {
           </dl>
         </div>
 
-        <p style={{ fontSize: 11.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 14 }}>
+        <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 14 }}>
           ※史実度（★5段階）は、主要人物が実在するか、主要な事件が史実か、時代の流れが記録に沿っているかをもとにした当サイトの目安です。年は本国での公開年です。
           <br />※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください。
         </p>
@@ -786,7 +786,7 @@ export default function HistoryMoviesPage() {
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 12, lineHeight: 1.6 }}>
             <thead>
-              <tr style={{ color: COLORS.gold, textAlign: "left", borderBottom: `1px solid ${COLORS.mist}` }}>
+              <tr style={{ color: COLORS.goldText, textAlign: "left", borderBottom: `1px solid ${COLORS.mist}` }}>
                 <th style={{ padding: "6px 6px 6px 0", fontWeight: 700 }}>作品</th>
                 <th style={{ padding: 6, fontWeight: 700 }}>舞台</th>
                 <th style={{ padding: 6, fontWeight: 700, whiteSpace: "nowrap" }}>史実度</th>
@@ -799,7 +799,7 @@ export default function HistoryMoviesPage() {
                     <a href={`#${f.id}`} style={linkStyle}>
                       『<RubyText text={f.title} />』
                     </a>
-                    <span style={{ fontSize: 10.5, color: COLORS.gold, marginLeft: 4 }}>{f.year}</span>
+                    <span style={{ fontSize: 12, color: COLORS.goldText, marginLeft: 4 }}>{f.year}</span>
                   </td>
                   <td style={{ padding: 6 }}>
                     <RubyText text={f.setting} />

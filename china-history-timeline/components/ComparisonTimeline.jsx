@@ -50,7 +50,7 @@ function Entry({ entry, lang }) {
   const cn = entry.side === "cn";
   return (
     <div>
-      <div style={{ ...serif, fontSize: 13.5, fontWeight: 700, color: COLORS.gold }}>{entry.label}</div>
+      <div style={{ ...serif, fontSize: 13.5, fontWeight: 700, color: COLORS.goldText }}>{entry.label}</div>
       {cn ? (
         <Link href={entry.href} style={{ ...serif, fontSize: 13.5, fontWeight: 700, ...LINK }}>
           <RubyText text={entry.event} />
@@ -60,11 +60,11 @@ function Entry({ entry, lang }) {
           <RubyText text={entry.event} />
         </div>
       )}
-      <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 2 }}>
+      <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
         {cn ? <Link href={entry.eraHref} style={LINK}><RubyText text={entry.era} /></Link> : <RubyText text={entry.era} />}
       </div>
       {entry.china && (
-        <Link href={entry.china.href} className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5" style={{ fontSize: 11, color: COLORS.vermilion, ...card }}>
+        <Link href={entry.china.href} className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5" style={{ fontSize: 12, color: COLORS.vermilion, ...card }}>
           <span aria-hidden>←</span>
           <span>{pick(UI.chinaSide, lang)}<RubyText text={entry.china.label} /></span>
         </Link>
@@ -76,7 +76,7 @@ function Entry({ entry, lang }) {
 function Chips({ heading, jumps, color }) {
   return (
     <div className="flex items-baseline gap-2">
-      <div className="shrink-0" style={{ fontSize: 11, fontWeight: 700, color, width: 62 }}>{heading}</div>
+      <div className="shrink-0" style={{ fontSize: 12, fontWeight: 700, color, width: 62 }}>{heading}</div>
       <div className="flex flex-wrap gap-1.5">
         {jumps.map((j) => (
           <a key={j.href} href={j.href} className="px-2 py-0.5 hover:underline" style={{ fontSize: 12, color, backgroundColor: "#fff", border: `1px solid ${COLORS.mist}` }}>
@@ -121,7 +121,7 @@ export function ComparisonTimeline({ data, lang = "ja", from, banded = false, ot
   return (
     <>
       <H2 id="table">{p(UI.table)}</H2>
-      {wide && <p className="md:hidden" style={{ fontSize: 11, color: COLORS.inkSoft, marginBottom: 6 }}>{p(UI.scroll)}</p>}
+      {wide && <p className="md:hidden" style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 6 }}>{p(UI.scroll)}</p>}
       <div style={{ overflowX: "auto" }}>
         <table style={{ width: "100%", minWidth: wide ? 620 : undefined, borderCollapse: "collapse", fontSize: 12.5, lineHeight: 1.65, color: COLORS.inkSoft }}>
           <thead>
@@ -135,7 +135,7 @@ export function ComparisonTimeline({ data, lang = "ja", from, banded = false, ot
               <tr key={row.id} style={{ borderBottom: "1px solid #E6DEC6" }}>
                 <th scope="row" style={{ ...cell, ...sticky, textAlign: "left", width: wide ? 108 : 130 }}>
                   <Link href={row.href} style={LINK}><RubyText text={row.name} /></Link>
-                  <div style={{ fontSize: 10.5, fontWeight: 400, marginTop: 1 }}><RubyText text={row.period} /></div>
+                  <div style={{ fontSize: 12, fontWeight: 400, marginTop: 1 }}><RubyText text={row.period} /></div>
                 </th>
                 {row.cells.map((c, i) => (
                   <td key={i} style={cell}>
@@ -160,14 +160,14 @@ export function ComparisonTimeline({ data, lang = "ja", from, banded = false, ot
 
       <H2 id="timeline">{p(UI.timeline)}</H2>
       <nav id="era-jump" aria-label={p(UI.jump)} className="px-3 py-3 mb-6 flex flex-col gap-2" style={{ ...card, scrollMarginTop: 16 }}>
-        <div style={{ ...serif, fontSize: 12, fontWeight: 700, color: COLORS.gold, letterSpacing: "0.1em" }}>{p(UI.jump)}</div>
+        <div style={{ ...serif, fontSize: 12, fontWeight: 700, color: COLORS.goldText, letterSpacing: "0.1em" }}>{p(UI.jump)}</div>
         <Chips heading={p(UI.china)} jumps={buildJumps(timeline, "cn")} color={COLORS.vermilion} />
         {banded && <Chips heading={other} jumps={buildJumps(timeline, "ot")} color={COLORS.ink} />}
       </nav>
 
-      <div className="flex items-center justify-center gap-4 mb-3" style={{ fontSize: 11, color: COLORS.inkSoft }}>
+      <div className="flex items-center justify-center gap-4 mb-3" style={{ fontSize: 12, color: COLORS.inkSoft }}>
         <span style={{ color: COLORS.vermilion, fontWeight: 700 }}>← {p(UI.china)}</span>
-        <span style={{ color: COLORS.mist }}>|</span>
+        <span style={{ color: COLORS.note }}>|</span>
         <span style={{ color: COLORS.ink, fontWeight: 700 }}>{other} →</span>
       </div>
       <div className="relative">

@@ -142,7 +142,7 @@ export function EnThemeLinks({ variant = "compact", heading = "Read by Theme" })
                 {s.links.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className="flex items-center gap-1.5 hover:underline" style={{ minHeight: 34, fontSize: 13.5, ...linkColor }}>
-                      <span aria-hidden style={{ color: COLORS.mist }}>›</span>
+                      <span aria-hidden style={{ color: COLORS.note }}>›</span>
                       {l.label}
                     </Link>
                   </li>

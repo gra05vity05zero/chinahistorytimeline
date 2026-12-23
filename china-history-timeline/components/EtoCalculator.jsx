@@ -78,10 +78,10 @@ export function EtoCalculator({ defaultYear = 2027, lang = "ja" }) {
             {cycleYear && <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>{t.cycle(cycleYear)}</div>}
           </>
         ) : (
-          <div style={{ fontSize: 12, color: COLORS.mist }}>{t.invalid}</div>
+          <div style={{ fontSize: 12, color: COLORS.note }}>{t.invalid}</div>
         )}
       </div>
-      <p style={{ fontSize: 11, color: COLORS.mist, marginTop: 8, lineHeight: 1.7 }}>{t.note}</p>
+      <p style={{ fontSize: 12, color: COLORS.note, marginTop: 8, lineHeight: 1.7 }}>{t.note}</p>
     </div>
   );
 }

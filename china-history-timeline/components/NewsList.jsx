@@ -12,7 +12,7 @@ export function NewsList({ items, compact = false }) {
     <ul className="flex flex-col gap-2.5">
       {items.map((item) => (
         <li key={item.id} id={compact ? undefined : item.id} style={{ ...cardStyle, padding: "12px 14px", scrollMarginTop: 16 }}>
-          <div style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+          <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
             <time dateTime={item.date}>{formatNewsDate(item.date)}</time>
           </div>
           {compact ? (
@@ -42,7 +42,7 @@ export function NewsList({ items, compact = false }) {
               )}
             </>
           )}
-          <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 6 }}>
+          <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 6 }}>
             出典：
             <a href={item.url} target="_blank" rel="noopener noreferrer nofollow" style={linkStyle}>
               {item.source}

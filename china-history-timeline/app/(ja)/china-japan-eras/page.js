@@ -92,7 +92,7 @@ export default function ChinaJapanErasPage() {
               <tr key={a.id} style={{ borderBottom: "1px solid #E6DEC6" }}>
                 <th scope="row" style={{ ...cell, width: "46%" }}>
                   <a href={`#${a.id}`} style={linkStyle}><RubyText text={a.name} /></a>
-                  <div style={{ fontSize: 10.5, fontWeight: 400 }}>{a.period}</div>
+                  <div style={{ fontSize: 12, fontWeight: 400 }}>{a.period}</div>
                 </th>
                 <td style={{ ...cell, fontWeight: 700, color: COLORS.ink }}><RubyText text={a.japan} /></td>
               </tr>
@@ -111,7 +111,7 @@ export default function ChinaJapanErasPage() {
               <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 900, color: COLORS.vermilion, marginTop: 4 }}>
                 <RubyText text={a.japan} />
               </p>
-              <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>{a.period}</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{a.period}</div>
               <p style={{ fontSize: 13, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                 <RubyText text={a.body} />
               </p>

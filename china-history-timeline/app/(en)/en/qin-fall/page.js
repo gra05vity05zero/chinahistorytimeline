@@ -123,7 +123,7 @@ export default function EnglishQinFallPage() {
     >
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <div style={{ ...serif, fontSize: 13, color: COLORS.gold, marginTop: -8, marginBottom: 20 }}>Unification: 221 BC · Fall: 206 BC · Capital: Xianyang</div>
+      <div style={{ ...serif, fontSize: 13, color: COLORS.goldText, marginTop: -8, marginBottom: 20 }}>Unification: 221 BC · Fall: 206 BC · Capital: Xianyang</div>
 
       <Facts heading="The fall of Qin in brief" items={FACTS} />
 
@@ -167,7 +167,7 @@ export default function EnglishQinFallPage() {
             <div key={year} className="flex gap-3">
               <div className="shrink-0" style={{ width: 92, ...serif, paddingTop: 1 }}>
                 <div style={{ fontSize: 13, color: COLORS.vermilion }}>{year} BC</div>
-                <div style={{ fontSize: 11, color: COLORS.gold }}>{year === 221 ? "Unification" : `Year ${221 - year} after`}</div>
+                <div style={{ fontSize: 12, color: COLORS.goldText }}>{year === 221 ? "Unification" : `Year ${221 - year} after`}</div>
               </div>
               <div style={{ fontSize: 14, lineHeight: 1.75, color: COLORS.inkSoft, borderLeft: `2px solid ${year <= 210 ? COLORS.vermilion : COLORS.mist}`, paddingLeft: 12 }}>{text}</div>
             </div>

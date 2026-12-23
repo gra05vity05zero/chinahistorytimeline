@@ -191,10 +191,10 @@ const RESOLVED = BOOKS.map((b) => ({ ...b, eraLink: eraHref(b.eraId) }));
 const headingStyle = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 700, color: COLORS.ink, marginBottom: 12 };
 const tagStyle = {
   display: "inline-block",
-  fontSize: 10.5,
+  fontSize: 12,
   padding: "1px 8px",
   border: `1px solid ${COLORS.gold}`,
-  color: COLORS.gold,
+  color: COLORS.goldText,
   fontFamily: "var(--font-serif), serif",
 };
 
@@ -246,7 +246,7 @@ export default function HistoryBooksPage() {
               )}
               <div style={{ padding: "14px 16px" }}>
                 {b.imageCaption && (
-                  <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>
+                  <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>
                     <RubyText text={b.imageCaption} />
                     {b.credit && <span> ／ <RubyText text={b.credit} /></span>}
                   </div>
@@ -262,7 +262,7 @@ export default function HistoryBooksPage() {
                         backgroundColor: COLORS.vermilion,
                         color: "#FBF8F0",
                         fontFamily: "var(--font-serif), serif",
-                        fontSize: 11,
+                        fontSize: 12,
                         fontWeight: 700,
                         alignSelf: "center",
                       }}
@@ -273,11 +273,11 @@ export default function HistoryBooksPage() {
                       <RubyText text={b.name} />
                     </span>
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.period} /></span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={b.period} /></span>
                 </div>
                 <div className="flex items-center gap-2 flex-wrap" style={{ marginTop: 8 }}>
                   <span style={tagStyle}><RubyText text={b.style} /></span>
-                  <span style={{ fontSize: 11.5, color: COLORS.mist }}>
+                  <span style={{ fontSize: 12, color: COLORS.note }}>
                     著者：<RubyText text={b.author} />
                   </span>
                 </div>
@@ -324,7 +324,7 @@ export default function HistoryBooksPage() {
               <tbody>
                 {TWENTY_FOUR.map(([name, editor, era], i) => (
                   <tr key={name}>
-                    <td style={{ padding: "5px 10px", borderBottom: "1px solid #DCD3B8", color: COLORS.mist }}>{i + 1}</td>
+                    <td style={{ padding: "5px 10px", borderBottom: "1px solid #DCD3B8", color: COLORS.note }}>{i + 1}</td>
                     <td style={{ padding: "5px 10px", borderBottom: "1px solid #DCD3B8", fontFamily: "var(--font-serif), serif", fontWeight: 700, color: COLORS.ink, whiteSpace: "nowrap" }}>
                       <RubyText text={name} />
                     </td>

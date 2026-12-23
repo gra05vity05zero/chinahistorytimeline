@@ -84,12 +84,12 @@ export default function EnglishFourInventionsPage() {
               </span>
             </div>
             <div style={{ padding: "14px 16px" }}>
-              <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>
+              <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>
                 {inv.caption} / {inv.credit}
               </div>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h2 style={{ ...serif, fontSize: 19, fontWeight: 700, color: COLORS.ink }}>{inv.name}</h2>
-                <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{inv.period}</span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{inv.period}</span>
               </div>
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{inv.key}</p>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{inv.body}</p>

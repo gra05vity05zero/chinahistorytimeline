@@ -25,7 +25,7 @@ export function NextReads({ path }) {
             >
               <span
                 className="shrink-0 text-center"
-                style={{ fontFamily: "var(--font-serif), serif", fontSize: 13, fontWeight: 700, color: COLORS.gold, width: 18 }}
+                style={{ fontFamily: "var(--font-serif), serif", fontSize: 13, fontWeight: 700, color: COLORS.goldText, width: 18 }}
               >
                 {i + 1}
               </span>

@@ -18,7 +18,7 @@ export const metadata = {
 
 const LEVEL = {
   real: { label: "Real", color: COLORS.jade },
-  model: { label: "Based on a real figure", color: COLORS.gold },
+  model: { label: "Based on a real figure", color: COLORS.goldText },
   fiction: { label: "Fictional", color: COLORS.vermilion },
 };
 
@@ -153,11 +153,11 @@ export default function EnglishKingdomPage() {
             <div key={c.name} className="p-4" style={cardStyle}>
               <div className="flex items-baseline gap-2 flex-wrap">
                 <span style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{c.name}</span>
-                <span style={{ fontSize: 11, color: "#fff", backgroundColor: LEVEL[c.level].color, padding: "1px 6px", fontWeight: 700 }}>{LEVEL[c.level].label}</span>
+                <span style={{ fontSize: 12, color: "#fff", backgroundColor: LEVEL[c.level].color, padding: "1px 6px", fontWeight: 700 }}>{LEVEL[c.level].label}</span>
               </div>
               <div className="grid sm:grid-cols-2 gap-3 mt-2">
-                <div><div style={{ fontSize: 11.5, fontWeight: 700, color: COLORS.gold }}>In the manga</div><p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft }}>{c.manga}</p></div>
-                <div><div style={{ fontSize: 11.5, fontWeight: 700, color: COLORS.jade }}>In history</div><p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft }}>{c.history}</p></div>
+                <div><div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText }}>In the manga</div><p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft }}>{c.manga}</p></div>
+                <div><div style={{ fontSize: 12, fontWeight: 700, color: COLORS.jade }}>In history</div><p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft }}>{c.history}</p></div>
               </div>
             </div>
           ))}

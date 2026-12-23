@@ -79,7 +79,7 @@ function Streaming({ streaming, className }) {
           </li>
         ))}
       </ul>
-      <p style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 6 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 6 }}>
         ※ 配信状況は{checkedLabel(streaming[0].checkedAt)}のものです。最新の情報は各サービスでご確認ください。
       </p>
     </section>
@@ -88,7 +88,7 @@ function Streaming({ streaming, className }) {
 
 function CharacterModel({ c }) {
   const href = realPersonHref(c.realPersonId);
-  if (!c.realName) return <span style={{ color: COLORS.mist }}>—</span>;
+  if (!c.realName) return <span style={{ color: COLORS.note }}>—</span>;
   return href ? (
     <Link href={href} style={linkStyle}>
       <RubyText text={c.realName} />
@@ -127,7 +127,7 @@ function AmazonImage({ product, alt, width, height }) {
 
 function AffiliateNote() {
   return (
-    <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+    <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
       ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください。
     </div>
   );
@@ -192,11 +192,11 @@ export default function DramaPage({ params }) {
             <li>
               <Link href="/" style={linkStyle}>ホーム</Link>
             </li>
-            <li aria-hidden style={{ color: COLORS.mist }}>›</li>
+            <li aria-hidden style={{ color: COLORS.note }}>›</li>
             <li>
               <Link href="/dramas" style={linkStyle}>中国歴史ドラマ</Link>
             </li>
-            <li aria-hidden style={{ color: COLORS.mist }}>›</li>
+            <li aria-hidden style={{ color: COLORS.note }}>›</li>
             <li aria-current="page">
               『<RubyText text={drama.titleShort} />』
             </li>
@@ -239,7 +239,7 @@ export default function DramaPage({ params }) {
           <p style={{ ...bodyText, color: COLORS.ink, marginTop: 10 }}>
             <RubyText text={drama.summary} />
           </p>
-          <div style={{ fontSize: 11.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 8, paddingTop: 8, borderTop: `1px dashed ${COLORS.mist}` }}>
+          <div style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 8, paddingTop: 8, borderTop: `1px dashed ${COLORS.mist}` }}>
             <div style={{ fontWeight: 700 }}>史実度の内訳</div>
             {/* basis は「／」区切りで4基準を書く */}
             <ul>
@@ -274,7 +274,7 @@ export default function DramaPage({ params }) {
               {drama.products.map((p) => (
                 <a key={p.asin} href={buildAmazonUrl(p.asin)} target="_blank" rel="nofollow noopener noreferrer sponsored" className="flex flex-col gap-2 hover:opacity-90" style={{ width: 160 }}>
                   <AmazonImage product={p} alt={`『${stripRuby(drama.titleShort)}』${p.label}のパッケージ画像`} width={160} height={213} />
-                  <span className="px-2 py-1 text-center" style={{ fontSize: 11.5, fontWeight: 700, lineHeight: 1.4, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}>
+                  <span className="px-2 py-1 text-center" style={{ fontSize: 12, fontWeight: 700, lineHeight: 1.4, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}>
                     {p.label}をAmazonで見る →
                   </span>
                 </a>
@@ -296,7 +296,7 @@ export default function DramaPage({ params }) {
                   <div style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={era.name} />とはどんな時代？
                   </div>
-                  <div style={{ fontSize: 11, color: COLORS.gold, ...serif }}>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>
                     <RubyText text={displayPeriod(era.period)} />
                   </div>
                 </div>
@@ -353,7 +353,7 @@ export default function DramaPage({ params }) {
               </li>
             ))}
           </ul>
-          <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
             区分：実在＝史料に記録のある人物／合成＝複数の人物をもとにした人物／架空＝ドラマオリジナルの人物
           </p>
         </section>
@@ -401,7 +401,7 @@ export default function DramaPage({ params }) {
                     className="absolute"
                     style={{ left: -6, top: 6, width: 10, height: 10, borderRadius: 999, backgroundColor: t.href ? COLORS.vermilion : COLORS.paper, border: `2px solid ${COLORS.vermilion}` }}
                   />
-                  <span style={{ ...serif, fontWeight: 700, color: COLORS.gold, marginRight: 8 }}>{t.label}年</span>
+                  <span style={{ ...serif, fontWeight: 700, color: COLORS.goldText, marginRight: 8 }}>{t.label}年</span>
                   {t.href ? (
                     <Link href={t.href} style={{ ...linkStyle, fontWeight: 700 }}>
                       <RubyText text={t.text} />
@@ -414,7 +414,7 @@ export default function DramaPage({ params }) {
                 </li>
               ))}
             </ol>
-            <p style={{ fontSize: 11, color: COLORS.inkSoft }}>● 印の出来事は、年表の解説ページにリンクしています。</p>
+            <p style={{ fontSize: 12, color: COLORS.inkSoft }}>● 印の出来事は、年表の解説ページにリンクしています。</p>
           </section>
         )}
 
@@ -461,10 +461,10 @@ export default function DramaPage({ params }) {
                       <span style={{ ...linkStyle, color: COLORS.ink, lineHeight: 1.8 }}>
                         <RubyText text={b.note} />
                       </span>
-                      <span className="ml-1 align-middle" style={{ fontSize: 9, color: "#fff", backgroundColor: COLORS.vermilionSoft, padding: "1px 4px", letterSpacing: "0.05em" }}>
+                      <span className="ml-1 align-middle" style={{ fontSize: 12, color: "#fff", backgroundColor: COLORS.vermilionSoft, padding: "1px 4px", letterSpacing: "0.05em" }}>
                         PR
                       </span>
-                      <span className="block" style={{ fontSize: 11, color: COLORS.vermilion, marginTop: 3 }}>Amazonで見る →</span>
+                      <span className="block" style={{ fontSize: 12, color: COLORS.vermilion, marginTop: 3 }}>Amazonで見る →</span>
                     </span>
                   </a>
                 </li>
@@ -486,7 +486,7 @@ export default function DramaPage({ params }) {
           <Link href="/dramas" style={{ color: COLORS.vermilion }}>
             ← 中国歴史ドラマ一覧へ
           </Link>
-          <span style={{ fontSize: 11, color: COLORS.inkSoft }}>最終更新：{drama.updatedAt.replaceAll("-", "/")}</span>
+          <span style={{ fontSize: 12, color: COLORS.inkSoft }}>最終更新：{drama.updatedAt.replaceAll("-", "/")}</span>
         </div>
 
         <ArticleEndAd />

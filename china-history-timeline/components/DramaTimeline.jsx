@@ -19,7 +19,7 @@ function Badge({ color, filled, children }) {
   return (
     <span
       style={{
-        fontSize: 10.5,
+        fontSize: 12,
         fontWeight: 700,
         color: filled ? "#fff" : color,
         backgroundColor: filled ? color : "transparent",
@@ -78,7 +78,7 @@ function ProductImage({ product }) {
         decoding="async"
         style={{ width: 84, height: 112, objectFit: "contain", border: `1px solid ${COLORS.mist}`, backgroundColor: "#fff" }}
       />
-      <span style={{ fontSize: 10.5, color: COLORS.vermilion, textAlign: "center", lineHeight: 1.4 }}>{product.label}</span>
+      <span style={{ fontSize: 12, color: COLORS.vermilion, textAlign: "center", lineHeight: 1.4 }}>{product.label}</span>
     </a>
   );
 }
@@ -94,9 +94,9 @@ function WorkCard({ w, t }) {
         padding: "14px 16px",
       }}
     >
-      <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12, color: COLORS.gold, fontWeight: 700 }}>
+      <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12, color: COLORS.goldText, fontWeight: 700 }}>
         <RubyText text={w.when} />
-        <Badge color={w.lead === "real" ? COLORS.vermilion : COLORS.gold}>{t.badges[w.lead]}</Badge>
+        <Badge color={w.lead === "real" ? COLORS.vermilion : COLORS.goldText}>{t.badges[w.lead]}</Badge>
         {guide && (
           <Badge color={COLORS.vermilion} filled>
             {t.guideBadge}
@@ -123,7 +123,7 @@ function WorkCard({ w, t }) {
           <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12.5, color: COLORS.inkSoft, marginTop: 6 }}>
             <span>{t.score}</span>
             <Stars score={w.score} aria={t.starsAria} />
-            {w.estimated && <span style={{ fontSize: 11 }}>{t.estimated}</span>}
+            {w.estimated && <span style={{ fontSize: 12 }}>{t.estimated}</span>}
           </div>
           {w.summary && (
             <p style={{ fontSize: 13, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 8 }}>
@@ -164,7 +164,7 @@ export function DramaTimeline({ groups, t }) {
   return (
     <>
       <div className="px-4 py-3" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", marginBottom: 14 }}>
-        <div style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 6 }}>{t.filterScore}</div>
+        <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 6 }}>{t.filterScore}</div>
         <div className="flex flex-wrap gap-2">
           {SCORE_MINS.map((min) => (
             <Chip key={min} active={minScore === min} onClick={() => setMinScore(min)}>
@@ -172,7 +172,7 @@ export function DramaTimeline({ groups, t }) {
             </Chip>
           ))}
         </div>
-        <div style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 10, marginBottom: 6 }}>{t.filterLead}</div>
+        <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 10, marginBottom: 6 }}>{t.filterLead}</div>
         <div className="flex flex-wrap gap-2">
           <Chip active={!lead} onClick={() => setLead(null)}>
             {t.all}
@@ -211,7 +211,7 @@ export function DramaTimeline({ groups, t }) {
             <Link href={g.href} style={{ color: COLORS.ink }}>
               <RubyText text={g.name} />
             </Link>
-            <span style={{ fontSize: 11.5, fontWeight: 400, color: COLORS.inkSoft }}>
+            <span style={{ fontSize: 12, fontWeight: 400, color: COLORS.inkSoft }}>
               <RubyText text={g.period} />
             </span>
           </h3>

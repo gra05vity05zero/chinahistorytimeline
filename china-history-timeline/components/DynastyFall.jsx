@@ -19,7 +19,7 @@ const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDe
 const thStyle = { textAlign: "left", fontWeight: 700, color: COLORS.ink, padding: "8px 10px", borderBottom: `1.5px solid ${COLORS.mist}`, whiteSpace: "nowrap" };
 const tdStyle = { padding: "8px 10px", borderBottom: "1px solid #DCD3B8", verticalAlign: "top", color: COLORS.inkSoft };
 
-const KIND_COLOR = { 土台: COLORS.jade, 転機: COLORS.gold, 加速: COLORS.vermilionSoft, 引き金: COLORS.vermilion };
+const KIND_COLOR = { 土台: COLORS.jade, 転機: COLORS.goldText, 加速: COLORS.vermilionSoft, 引き金: COLORS.vermilion };
 const NUMS = "①②③④⑤⑥⑦";
 
 function Paras({ items, style = pStyle }) {
@@ -130,7 +130,7 @@ function Rulers({ items }) {
             <span style={{ fontFamily: serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
               <RubyText text={e.name} />
             </span>
-            <span style={{ fontSize: 11.5, color: COLORS.gold }}>{e.reign}</span>
+            <span style={{ fontSize: 12, color: COLORS.goldText }}>{e.reign}</span>
           </div>
           <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
             <RubyText text={e.note} />
@@ -248,7 +248,7 @@ export function DynastyFallArticle({ a: data }) {
           </span>
         </h1>
         <ArticleDates path={a.path} />
-        <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: serif, marginBottom: 14 }}>
+        <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: serif, marginBottom: 14 }}>
           <RubyText text={a.meta} />
         </div>
 
@@ -261,7 +261,7 @@ export function DynastyFallArticle({ a: data }) {
         <KeyFacts heading={a.keyFactsHeading} items={a.keyFacts} />
 
         <nav aria-label="目次" style={{ backgroundColor: "#FBF8F0", border: `1px solid #DCD3B8`, padding: "14px 18px", marginBottom: 32 }}>
-          <div style={{ fontFamily: serif, fontSize: 11, letterSpacing: "0.15em", color: COLORS.gold, marginBottom: 8 }}>目次</div>
+          <div style={{ fontFamily: serif, fontSize: 12, letterSpacing: "0.15em", color: COLORS.goldText, marginBottom: 8 }}>目次</div>
           <ol className="grid gap-x-4 gap-y-1.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", fontSize: 12.5 }}>
             {toc.map(([id, label]) => (
               <li key={id}>
@@ -336,7 +336,7 @@ export function DynastyFallArticle({ a: data }) {
                       <RubyText text={row.cause} />
                     </td>
                     <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>
-                      <span style={{ fontSize: 11, color: "#fff", backgroundColor: KIND_COLOR[row.kind], padding: "2px 7px" }}>{row.kind}</span>
+                      <span style={{ fontSize: 12, color: "#fff", backgroundColor: KIND_COLOR[row.kind], padding: "2px 7px" }}>{row.kind}</span>
                     </td>
                     <td style={{ ...tdStyle, whiteSpace: "nowrap" }}>
                       <RubyText text={row.when} />
@@ -365,7 +365,7 @@ export function DynastyFallArticle({ a: data }) {
                 <div className="shrink-0" style={{ width: 84, fontFamily: serif, paddingTop: 1 }}>
                   <div style={{ fontSize: 12.5, color: COLORS.vermilion }}>{c.y}</div>
                   {c.sub && (
-                    <div style={{ fontSize: 10.5, color: COLORS.gold }}>
+                    <div style={{ fontSize: 12, color: COLORS.goldText }}>
                       <RubyText text={c.sub} />
                     </div>
                   )}
@@ -384,7 +384,7 @@ export function DynastyFallArticle({ a: data }) {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 10 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 10 }}>
             <RubyText text={a.chronology.note} />
           </p>
         </section>

@@ -97,7 +97,7 @@ export function MiscLinksSection({ variant = "compact", omit = [] }) {
                 {section.links.map((item) => (
                   <li key={item.href}>
                     <Link href={item.href} className="flex items-center gap-1.5 hover:underline" style={{ minHeight: 34, fontSize: 13.5, color: COLORS.vermilion }}>
-                      <span aria-hidden style={{ color: COLORS.mist }}>›</span>
+                      <span aria-hidden style={{ color: COLORS.note }}>›</span>
                       <RubyText text={item.label} />
                     </Link>
                   </li>
@@ -194,12 +194,12 @@ export function EventCard({ event, onClick }) {
               <RubyText text={event.title} />
             </span>
           </div>
-          <span className="shrink-0 uppercase tracking-wider flex items-center gap-1.5" style={{ fontSize: 10, color: cat.color, letterSpacing: "0.08em" }}>
+          <span className="shrink-0 uppercase tracking-wider flex items-center gap-1.5" style={{ fontSize: 12, color: cat.color, letterSpacing: "0.08em" }}>
             {event.media && event.media.length > 0 && (
-              <span title="関連作品あり" style={{ color: COLORS.vermilion, fontSize: 11 }}>●</span>
+              <span title="関連作品あり" style={{ color: COLORS.vermilion, fontSize: 12 }}>●</span>
             )}
             {event.heritage && event.heritage.length > 0 && (
-              <span title="関連する建造物・人物あり" style={{ color: COLORS.gold, fontSize: 11 }}>●</span>
+              <span title="関連する建造物・人物あり" style={{ color: COLORS.goldText, fontSize: 12 }}>●</span>
             )}
             <RubyText text={cat.label} />
           </span>
@@ -243,7 +243,7 @@ export function HeritageThumb({ imageUrl, name, type, objectPosition }) {
     );
   }
   return (
-    <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 700, color: COLORS.mist }}>
+    <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 700, color: COLORS.note }}>
       {stripRuby(name).slice(0, 1)}
     </span>
   );
@@ -274,10 +274,10 @@ export function HeritageGrid({ items, eraId }) {
                   <RubyText text={it.name} />
                 )}
               </div>
-              <div style={{ fontSize: 11, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 2 }}>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.5, marginTop: 2 }}>
                 <RubyText text={it.description} />
               </div>
-              {it.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 3 }}><RubyText text={it.credit} /></div>}
+              {it.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 3 }}><RubyText text={it.credit} /></div>}
             </div>
           </div>
         );
@@ -309,25 +309,25 @@ export function PersonCard({ person, eraId }) {
             <RubyText text={person.name} />
           )}
         </div>
-        <div style={{ fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 3 }}>
+        <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 3 }}>
           <RubyText text={person.description} />
         </div>
-        {person.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 3 }}><RubyText text={person.credit} /></div>}
+        {person.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 3 }}><RubyText text={person.credit} /></div>}
         {person.events && person.events.length > 0 && (
           <div className="mt-2.5 pt-2" style={{ borderTop: `1px solid ${COLORS.mist}` }}>
-            <div style={{ fontSize: 10, color: COLORS.gold, marginBottom: 4, letterSpacing: "0.05em" }}>関連する出来事</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 4, letterSpacing: "0.05em" }}>関連する出来事</div>
             <div className="flex flex-col gap-1">
               {person.events.slice(0, PERSON_CARD_MAX_EVENTS).map((ev, i) => (
                 <Link
                   key={i}
                   href={`/events/${ev.slug}`}
-                  style={{ fontSize: 11.5, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}
+                  style={{ fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}
                 >
                   <RubyText text={displayEventYear(ev.year)} />　<RubyText text={ev.title} />
                 </Link>
               ))}
               {person.events.length > PERSON_CARD_MAX_EVENTS && (
-                <span style={{ fontSize: 11, color: COLORS.inkSoft }}>ほか{person.events.length - PERSON_CARD_MAX_EVENTS}件</span>
+                <span style={{ fontSize: 12, color: COLORS.inkSoft }}>ほか{person.events.length - PERSON_CARD_MAX_EVENTS}件</span>
               )}
             </div>
           </div>
@@ -363,7 +363,7 @@ export function EventListItem({ event, eraName }) {
               <RubyText text={event.title} />
             </span>
           </div>
-          <span className="shrink-0 uppercase tracking-wider" style={{ fontSize: 10, color: cat.color, letterSpacing: "0.08em" }}>
+          <span className="shrink-0 uppercase tracking-wider" style={{ fontSize: 12, color: cat.color, letterSpacing: "0.08em" }}>
             <RubyText text={cat.label} />
           </span>
         </div>
@@ -468,7 +468,7 @@ export function A8AdBlock({ ad, className = "mt-8" }) {
   if (banners.length === 0) return null;
   return (
     <div className={className}>
-      <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 8, textAlign: "center" }}>広告</div>
+      <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 8, textAlign: "center" }}>広告</div>
       <div className="flex flex-col items-center gap-3">
         {banners.map((banner) => (
           <A8Banner key={banner.href} {...banner} />
@@ -509,7 +509,7 @@ export function ArticleEndAd({ lang = "ja", className = "mt-10" }) {
 
 function AdLabel({ lang }) {
   return (
-    <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginBottom: 6, textAlign: "center" }}>
+    <div style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 6, textAlign: "center" }}>
       {lang === "en" ? "Advertisement" : "広告"}
     </div>
   );

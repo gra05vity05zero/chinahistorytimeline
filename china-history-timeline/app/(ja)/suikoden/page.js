@@ -30,8 +30,8 @@ export const metadata = {
   twitter: buildTwitter({ title: fullTitle, description }),
 };
 
-const HERO_COLOR = "#B5452F";
-const COURT_COLOR = "#4F6FA0";
+const HERO_COLOR = "#AB3F2A";
+const COURT_COLOR = "#46658F";
 
 const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 14 };
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -331,7 +331,7 @@ const FAQ = [
 function SuikodenMapCard() {
   return (
     <div style={{ ...card, padding: 16, marginBottom: 16 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         {"北宋末（1120年ごろ）の華北〜江南を描いた位置関係図です。朱色の番号は下の各地点で、クリックすると説明へ移動します。当時の黄河は大名府の近くを北東へ流れ、今の天津付近で海に注いでいました。"}
       </p>
       <HistoryRegionMap spec={SUIKODEN_MAP_SPEC} places={PLACES.map((p) => ({ ...p, label: stripRuby(p.label) }))} t={MAP_TEXT} />
@@ -411,7 +411,7 @@ export default function SuikodenPage() {
           <ruby>水滸伝<rt>すいこでん</rt></ruby>とは？
         </h1>
         <ArticleDates path="/suikoden" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           <ruby>梁山泊<rt>りょうざんぱく</rt></ruby>に集う108人の好漢と、史実の<ruby>宋江<rt>そうこう</rt></ruby>
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 28 }}>
@@ -430,7 +430,7 @@ export default function SuikodenPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}><RubyText text={s.title} /></span>
-                    <span style={{ fontSize: 11, color: COLORS.gold }}><RubyText text={s.range} /></span>
+                    <span style={{ fontSize: 12, color: COLORS.goldText }}><RubyText text={s.range} /></span>
                   </div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                     <RubyText text={s.body} />
@@ -467,7 +467,7 @@ export default function SuikodenPage() {
                     <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={f.title} />
                     </div>
-                    <div style={{ fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
                       <RubyText text={f.note} />
                     </div>
                   </div>
@@ -538,7 +538,7 @@ export default function SuikodenPage() {
                             <RubyText text={m.name} />
                           )}
                         </div>
-                        <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                        <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                           <RubyText text={m.role} />
                         </div>
                         <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
@@ -551,7 +551,7 @@ export default function SuikodenPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
             好漢の肖像: <RubyText text={JSS_CREDIT} />。<ruby>徽宗<rt>きそう</rt></ruby>: <RubyText text={HUIZONG.credit} />
           </p>
           <p style={{ fontSize: 12.5, color: COLORS.inkSoft, marginTop: 10 }}>
@@ -577,7 +577,7 @@ export default function SuikodenPage() {
               <thead>
                 <tr>
                   {["席次", "星", "名前", "あだ名"].map((h) => (
-                    <th key={h} style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold }}>
+                    <th key={h} style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText }}>
                       <RubyText text={h} />
                     </th>
                   ))}
@@ -629,7 +629,7 @@ export default function SuikodenPage() {
                   <tr key={row.label}>
                     <th
                       scope="row"
-                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 11.5, color: COLORS.gold, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
+                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 12, color: COLORS.goldText, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
                     >
                       <RubyText text={row.label} />
                     </th>
@@ -677,7 +677,7 @@ export default function SuikodenPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={j.title} />
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold }}><RubyText text={j.era} /></span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}><RubyText text={j.era} /></span>
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={j.body} />
@@ -698,7 +698,7 @@ export default function SuikodenPage() {
                 <NumberBadge size={28} outline>{book.no}</NumberBadge>
                 <div className="flex-1 min-w-0">
                   <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}><RubyText text={book.title} /></div>
-                  <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}><RubyText text={book.meta} /></div>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}><RubyText text={book.meta} /></div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                     <RubyText text={book.body} />
                   </p>
@@ -721,7 +721,7 @@ export default function SuikodenPage() {
                           />
                           <span
                             className="px-2 py-1 text-center"
-                            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+                            style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
                           >
                             {k.label}（Kindle版）→
                           </span>
@@ -736,7 +736,7 @@ export default function SuikodenPage() {
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
             <ruby>楊志<rt>ようし</rt></ruby>の祖先にあたる<ruby>楊業<rt>ようぎょう</rt></ruby>たちの物語は、<a href="/yangjiajiang" style={linkStyle}><ruby>楊家将<rt>ようかしょう</rt></ruby>とは</a>のページで紹介しています。
           </p>
-          <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 8 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 8 }}>
             ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます
           </p>
         </section>

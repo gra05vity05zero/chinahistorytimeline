@@ -173,7 +173,7 @@ export default function FourGreatNovelsPage() {
               </div>
               <div style={{ padding: "14px 16px" }}>
                 {n.imageCaption && (
-                  <div style={{ fontSize: 10.5, color: COLORS.mist, marginBottom: 8 }}>
+                  <div style={{ fontSize: 12, color: COLORS.note, marginBottom: 8 }}>
                     <RubyText text={n.imageCaption} />
                     {n.credit && <span> ／ <RubyText text={n.credit} /></span>}
                   </div>
@@ -182,7 +182,7 @@ export default function FourGreatNovelsPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={n.name} />
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif", textAlign: "right" }}>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", textAlign: "right" }}>
                     <RubyText text={n.period} />
                   </span>
                 </div>

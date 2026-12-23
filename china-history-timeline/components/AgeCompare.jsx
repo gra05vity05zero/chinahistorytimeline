@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { COLORS } from "@/lib/constants";
 
 const MAX_PEOPLE = 5;
-const BAR_COLORS = [COLORS.vermilion, COLORS.jade, COLORS.gold, "#4B5C8A", "#7A4E7A"];
+const BAR_COLORS = [COLORS.vermilion, COLORS.jade, COLORS.goldText, "#4B5C8A", "#7A4E7A"];
 
 function formatYear(y) {
   return y < 0 ? `前${-y}年` : `${y}年`;
@@ -223,7 +223,7 @@ export function AgeCompare({ people, events, presets, defaultIds, defaultYear })
 
       <div style={{ ...label, marginTop: 16 }}>
         <label htmlFor="age-year">比べる年</label>
-        <span style={{ fontWeight: 400, fontSize: 11, color: COLORS.inkSoft, marginLeft: 8 }}>紀元前はマイナスで入力（例：-210）</span>
+        <span style={{ fontWeight: 400, fontSize: 12, color: COLORS.inkSoft, marginLeft: 8 }}>紀元前はマイナスで入力（例：-210）</span>
       </div>
       <div className="flex flex-wrap items-center gap-2" style={{ marginTop: 8 }}>
         <input id="age-year" type="number" inputMode="numeric" value={yearInput} onChange={(e) => onYearInput(e.target.value)} style={{ ...control, width: 110 }} />
@@ -284,7 +284,7 @@ export function AgeCompare({ people, events, presets, defaultIds, defaultYear })
                     <td style={{ padding: "8px 6px", fontWeight: s.alive ? 900 : 400, fontSize: s.alive ? 17 : 12.5, color: s.alive ? COLORS.ink : COLORS.inkSoft, fontFamily: s.alive ? "var(--font-serif), serif" : undefined }}>
                       {s.text}
                     </td>
-                    <td style={{ padding: "8px 6px", fontSize: 11.5, color: COLORS.inkSoft, whiteSpace: "nowrap", textAlign: "right", verticalAlign: "top" }}>
+                    <td style={{ padding: "8px 6px", fontSize: 12, color: COLORS.inkSoft, whiteSpace: "nowrap", textAlign: "right", verticalAlign: "top" }}>
                       {formatYear(p.born)}
                       {p.bornApprox ? "頃" : ""}〜{formatYear(p.died)}
                       {p.diedApprox ? "頃" : ""}
@@ -314,7 +314,7 @@ export function AgeCompare({ people, events, presets, defaultIds, defaultYear })
                       left: `${Math.min(left, 80)}%`,
                       top: 2,
                       paddingLeft: 4,
-                      fontSize: 11,
+                      fontSize: 12,
                       fontWeight: 700,
                       color: "#fff",
                       whiteSpace: "nowrap",
@@ -330,7 +330,7 @@ export function AgeCompare({ people, events, presets, defaultIds, defaultYear })
               <div style={{ position: "absolute", left: `${yearPos}%`, top: 0, bottom: 0, width: 2, backgroundColor: COLORS.ink }} />
             )}
           </div>
-          <div className="flex justify-between" style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 2 }}>
+          <div className="flex justify-between" style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
             <span>{formatYear(minYear)}</span>
             <span>{formatYear(maxYear)}</span>
           </div>
@@ -364,7 +364,7 @@ export function AgeCompare({ people, events, presets, defaultIds, defaultYear })
         )}
       </div>
 
-      <p style={{ fontSize: 11, color: COLORS.mist, marginTop: 10, lineHeight: 1.7 }}>
+      <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10, lineHeight: 1.7 }}>
         ※ 年齢は「その年 − 生まれた年」で出した満年齢の目安です（誕生日は考えていません）。当時の数え年はこれより1歳多くなります。「約」は生年に諸説ある人物です。
       </p>
     </div>

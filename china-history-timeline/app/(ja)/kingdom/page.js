@@ -41,7 +41,7 @@ function productImage(p) {
 // 史実との距離。real=史書に記録のある実在人物、model=名前や事績にモデルがある、fiction=作者の創作
 const FACT_LEVEL = {
   real: { label: "実在", color: COLORS.jade },
-  model: { label: "モデルあり", color: COLORS.gold },
+  model: { label: "モデルあり", color: COLORS.goldText },
   fiction: { label: "創作", color: COLORS.vermilion },
 };
 
@@ -246,7 +246,7 @@ function ProductLinks({ title, products }) {
           />
           <span
             className="px-2 py-1 text-center"
-            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+            style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
           >
             {p.label} →
           </span>
@@ -258,7 +258,7 @@ function ProductLinks({ title, products }) {
 
 function AffiliateNote() {
   return (
-    <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 10 }}>
+    <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
       ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください
     </p>
   );
@@ -306,7 +306,7 @@ export default function KingdomPage() {
           漫画『キングダム』と<ruby>史実<rt>しじつ</rt></ruby>
         </h1>
         <ArticleDates path="/kingdom" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           登場人物は実在した？ 物語と『<ruby>史記<rt>しき</rt></ruby>』を<ruby>比<rt>くら</rt></ruby>べる
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 28 }}>
@@ -357,14 +357,14 @@ export default function KingdomPage() {
           <p style={{ ...bodyText, marginBottom: 10 }}>
             <RubyText text="史実の出典は主に『{{史記|しき}}』です。人物ごとに、史書との{{距離|きょり}}を三つに分けて示しました。" />
           </p>
-          <div className="flex gap-3 flex-wrap mb-4" style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+          <div className="flex gap-3 flex-wrap mb-4" style={{ fontSize: 12, color: COLORS.inkSoft }}>
             {[
               ["real", "史書に記録のある実在の人物"],
               ["model", "名前や事績にモデルがあるが、人物像は大きく創作"],
               ["fiction", "作者オリジナル"],
             ].map(([key, note]) => (
               <span key={key} className="flex items-center gap-1.5">
-                <span style={{ fontSize: 11, fontWeight: 700, color: FACT_LEVEL[key].color, border: `1px solid ${FACT_LEVEL[key].color}`, padding: "1px 6px" }}>{FACT_LEVEL[key].label}</span>
+                <span style={{ fontSize: 12, fontWeight: 700, color: FACT_LEVEL[key].color, border: `1px solid ${FACT_LEVEL[key].color}`, padding: "1px 6px" }}>{FACT_LEVEL[key].label}</span>
                 {note}
               </span>
             ))}
@@ -384,17 +384,17 @@ export default function KingdomPage() {
                         <RubyText text={c.name} />
                       )}
                     </span>
-                    <span style={{ fontSize: 11, fontWeight: 700, color: level.color, border: `1px solid ${level.color}`, padding: "1px 6px" }}>{level.label}</span>
+                    <span style={{ fontSize: 12, fontWeight: 700, color: level.color, border: `1px solid ${level.color}`, padding: "1px 6px" }}>{level.label}</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
                     <div>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: COLORS.gold }}>漫画では</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText }}>漫画では</div>
                       <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 2 }}>
                         <RubyText text={c.manga} />
                       </p>
                     </div>
                     <div>
-                      <div style={{ fontSize: 11, fontWeight: 700, color: COLORS.jade }}>史実では</div>
+                      <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.jade }}>史実では</div>
                       <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 2 }}>
                         <RubyText text={c.history} />
                       </p>
@@ -421,7 +421,7 @@ export default function KingdomPage() {
                   {["史実の年", "作中の戦い", "巻", "史書の記録"].map((h) => (
                     <th
                       key={h}
-                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold, whiteSpace: "nowrap" }}
+                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText, whiteSpace: "nowrap" }}
                     >
                       {h}
                     </th>
@@ -484,7 +484,7 @@ export default function KingdomPage() {
                   {["シリーズ", "放送", "話数", "主な内容"].map((h) => (
                     <th
                       key={h}
-                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold, whiteSpace: "nowrap" }}
+                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText, whiteSpace: "nowrap" }}
                     >
                       {h}
                     </th>
@@ -505,7 +505,7 @@ export default function KingdomPage() {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
             第1・第2シリーズはNHK BSプレミアム、第3シリーズ以降はNHK総合で放送。
           </p>
         </section>
@@ -519,11 +519,11 @@ export default function KingdomPage() {
             {MOVIES.map((m, i) => (
               <div key={m.title} className="p-4" style={{ ...card, borderLeft: `3px solid ${COLORS.vermilion}` }}>
                 <div className="flex items-baseline gap-2 flex-wrap">
-                  <span style={{ fontSize: 11, fontWeight: 700, color: COLORS.vermilion }}>第{i + 1}作</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: COLORS.vermilion }}>第{i + 1}作</span>
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                     『<RubyText text={m.title} />』
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold }}>{m.year}公開</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}>{m.year}公開</span>
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={m.body} />
@@ -541,7 +541,7 @@ export default function KingdomPage() {
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
               『<ruby>始皇帝<rt>しこうてい</rt></ruby> 中華統一の思想 『キングダム』で<ruby>解<rt>と</rt></ruby>く中国大陸の謎』
             </div>
-            <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
               <ruby>渡邉義浩<rt>わたなべよしひろ</rt></ruby> / 集英社新書（2019年）
             </div>
             <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>

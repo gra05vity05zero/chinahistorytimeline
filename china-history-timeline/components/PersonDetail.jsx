@@ -54,8 +54,8 @@ function LifeTable({ lifeRows, ageCompareHref }) {
                   </td>
                 )}
                 <td className="align-top px-3 py-2" style={{ color: COLORS.inkSoft }}>
-                  {row.kind === "birth" && <span style={{ fontSize: 11, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>誕生</span>}
-                  {row.kind === "death" && row.text !== "死去" && <span style={{ fontSize: 11, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>死去</span>}
+                  {row.kind === "birth" && <span style={{ fontSize: 12, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>誕生</span>}
+                  {row.kind === "death" && row.text !== "死去" && <span style={{ fontSize: 12, color: COLORS.vermilion, fontWeight: 700, marginRight: 6 }}>死去</span>}
                   <RubyText text={row.text} />
                 </td>
               </tr>
@@ -64,7 +64,7 @@ function LifeTable({ lifeRows, ageCompareHref }) {
         </tbody>
       </table>
       {showAge && (
-        <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>※年齢は生年との差から出した目安です（当時の数え年とは1歳ほどずれることがあります）。生没年には諸説ある人物もいます。</p>
+        <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>※年齢は生年との差から出した目安です（当時の数え年とは1歳ほどずれることがあります）。生没年には諸説ある人物もいます。</p>
       )}
       {ageCompareHref && (
         <p style={{ fontSize: 12.5, marginTop: 8 }}>
@@ -80,7 +80,7 @@ function LifeTable({ lifeRows, ageCompareHref }) {
 function Profile({ rows }) {
   return (
     <table className="w-full mt-6" style={{ borderCollapse: "collapse", fontSize: 13, lineHeight: 1.7, border: "1px solid #DCD3B8" }}>
-      <caption className="text-left" style={{ ...serif, fontSize: 12, color: COLORS.gold, letterSpacing: "0.15em", paddingBottom: 6 }}>基本情報</caption>
+      <caption className="text-left" style={{ ...serif, fontSize: 12, color: COLORS.goldText, letterSpacing: "0.15em", paddingBottom: 6 }}>基本情報</caption>
       <tbody>
         {rows.map(([label, value], i) => (
           <tr key={i} style={{ borderBottom: "1px solid #E6DEC6" }}>
@@ -100,7 +100,7 @@ function Profile({ rows }) {
 function Toc({ items }) {
   return (
     <nav aria-label="目次" className="mt-8" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 18px" }}>
-      <div style={{ ...serif, fontSize: 11, letterSpacing: "0.15em", color: COLORS.gold, marginBottom: 8 }}>目次</div>
+      <div style={{ ...serif, fontSize: 12, letterSpacing: "0.15em", color: COLORS.goldText, marginBottom: 8 }}>目次</div>
       <ol className="grid gap-x-4 gap-y-1.5" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(170px, 1fr))", fontSize: 12.5 }}>
         {items.map(([id, label]) => (
           <li key={id}>
@@ -138,7 +138,7 @@ export default function PersonDetail({ person, era, lifeRows = [], article, rela
         {breadcrumbs && <div className="mb-5">{breadcrumbs}</div>}
         <div className="flex items-center gap-3 mb-5">
           <SealMark char={era.seal} active />
-          <div style={{ fontSize: 12, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+          <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
             <RubyText text={era.name} /> ／ <RubyText text={displayPeriod(era.period)} />
           </div>
         </div>
@@ -147,7 +147,7 @@ export default function PersonDetail({ person, era, lifeRows = [], article, rela
           <RubyText text={person.name} />
         </h1>
         {headline && (
-          <div style={{ ...serif, fontSize: 12, color: COLORS.gold, marginTop: -6, marginBottom: 14 }}>
+          <div style={{ ...serif, fontSize: 12, color: COLORS.goldText, marginTop: -6, marginBottom: 14 }}>
             <RubyText text={headline} />
           </div>
         )}
@@ -164,7 +164,7 @@ export default function PersonDetail({ person, era, lifeRows = [], article, rela
             <div style={{ aspectRatio: "4 / 3", backgroundColor: "#EFE7D0", border: `1px solid ${COLORS.mist}`, overflow: "hidden" }}>
               <HeritageThumb imageUrl={person.imageUrl} name={person.name} type="figure" />
             </div>
-            {person.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}><RubyText text={person.credit} /></div>}
+            {person.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}><RubyText text={person.credit} /></div>}
           </div>
         )}
 
@@ -298,7 +298,7 @@ export default function PersonDetail({ person, era, lifeRows = [], article, rela
           <Link href={`/people/${era.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             <RubyText text={era.name} />の人物一覧
           </Link>
-          <span style={{ color: COLORS.mist }}>|</span>
+          <span style={{ color: COLORS.note }}>|</span>
           <Link href={`/eras/${era.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
             <RubyText text={era.name} />の時代解説・年表
           </Link>

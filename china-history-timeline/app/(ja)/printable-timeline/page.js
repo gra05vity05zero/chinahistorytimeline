@@ -25,7 +25,7 @@ export const metadata = {
 
 // 時代の種類：古代王朝・統一王朝・分裂（対立）時代
 const KIND = {
-  ancient: { label: "古代", color: "#8A7A5C", bg: "#F1EBDD" },
+  ancient: { label: "古代", color: "#7D6E51", bg: "#F1EBDD" },
   unified: { label: "統一", color: "#A8322D", bg: "#F8E6E0" },
   divided: { label: "分裂", color: "#3D6B7A", bg: "#E2ECEE" },
 };

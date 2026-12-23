@@ -29,7 +29,7 @@ const COMPARE = [
 
 const VERDICT = {
   fiction: { label: "Fiction", color: COLORS.vermilion },
-  embellished: { label: "Embellished", color: COLORS.gold },
+  embellished: { label: "Embellished", color: COLORS.goldText },
   history: { label: "Mostly true", color: "#4F7A5A" },
 };
 
@@ -82,7 +82,7 @@ export default function EnglishSanguoYanyiPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 24 }}>
-        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.gold, marginBottom: 6 }}>IN SHORT</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.goldText, marginBottom: 6 }}>IN SHORT</div>
         <div style={{ ...serif, fontSize: 15.5, fontWeight: 700, color: COLORS.ink, lineHeight: 1.8 }}>
           The history treats Wei as legitimate; the novel makes Liu Bei of Shu its hero.
         </div>
@@ -99,11 +99,11 @@ export default function EnglishSanguoYanyiPage() {
           {SCENES.map(([scene, novel, history, verdict]) => (
             <div key={scene} style={{ ...cardStyle, padding: "12px 14px" }}>
               <div style={{ ...serif, fontSize: 15.5, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>
-                <span style={{ display: "inline-block", fontSize: 11, fontWeight: 700, color: "#fff", backgroundColor: VERDICT[verdict].color, padding: "1px 8px", marginRight: 8, verticalAlign: "middle" }}>{VERDICT[verdict].label}</span>
+                <span style={{ display: "inline-block", fontSize: 12, fontWeight: 700, color: "#fff", backgroundColor: VERDICT[verdict].color, padding: "1px 8px", marginRight: 8, verticalAlign: "middle" }}>{VERDICT[verdict].label}</span>
                 {scene}
               </div>
-              <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 4 }}><b style={{ color: COLORS.gold, fontSize: 12 }}>Novel </b>{novel}</p>
-              <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft }}><b style={{ color: COLORS.gold, fontSize: 12 }}>History </b>{history}</p>
+              <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 4 }}><b style={{ color: COLORS.goldText, fontSize: 12 }}>Novel </b>{novel}</p>
+              <p style={{ fontSize: 13.5, lineHeight: 1.8, color: COLORS.inkSoft }}><b style={{ color: COLORS.goldText, fontSize: 12 }}>History </b>{history}</p>
             </div>
           ))}
         </div>

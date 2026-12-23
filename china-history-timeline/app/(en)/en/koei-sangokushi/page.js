@@ -17,8 +17,8 @@ export const metadata = {
   twitter: buildTwitterEn({ title: `${title} | ${SITE_NAME_EN}`, description }),
 };
 
-const LORD_COLOR = "#B5452F";
-const OFFICER_COLOR = "#4F6FA0";
+const LORD_COLOR = "#AB3F2A";
+const OFFICER_COLOR = "#46658F";
 const fig = (n) => figureEnByJa("sanguo", n);
 
 const LATEST = [
@@ -138,7 +138,7 @@ export default function EnglishKoeiSangokushiPage() {
           {STYLES.map((s) => (
             <div key={s.key} className="p-4" style={{ ...cardStyle, borderTop: `3px solid ${STYLE[s.key].color}` }}>
               <div style={{ ...serif, fontSize: 16, fontWeight: 700, color: STYLE[s.key].color }}>{s.title}</div>
-              <div style={{ fontSize: 12.5, color: COLORS.gold, marginTop: 2 }}>{s.sub}</div>
+              <div style={{ fontSize: 12.5, color: COLORS.goldText, marginTop: 2 }}>{s.sub}</div>
               <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 6 }}>{s.body}</p>
               <p style={{ fontSize: 12.5, color: COLORS.ink, marginTop: 6 }}>{s.picks}</p>
             </div>
@@ -170,9 +170,9 @@ export default function EnglishKoeiSangokushiPage() {
                   <div style={{ ...serif, fontSize: 16, fontWeight: 700 }}>
                     {p?.href ? <Link href={p.href} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>{p.name}</Link> : <span style={{ color: COLORS.ink }}>{p?.name || f.ja}</span>}
                   </div>
-                  <div style={{ fontSize: 12, color: COLORS.gold, marginTop: 2 }}>{f.role}</div>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{f.role}</div>
                   <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}>{f.note}</p>
-                  {p?.credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{p.credit}</div>}
+                  {p?.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{p.credit}</div>}
                 </div>
               </div>
             );

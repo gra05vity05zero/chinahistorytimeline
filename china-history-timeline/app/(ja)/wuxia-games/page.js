@@ -32,7 +32,7 @@ const sectionHeading = { fontFamily: serif, fontSize: 19, fontWeight: 900, color
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 const bodyText = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft };
-const thStyle = { padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: serif, fontSize: 12, color: COLORS.gold, whiteSpace: "nowrap" };
+const thStyle = { padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: serif, fontSize: 12, color: COLORS.goldText, whiteSpace: "nowrap" };
 const tdStyle = { padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, lineHeight: 1.6, verticalAlign: "top" };
 
 // 各作品の解説。history の href は年表の出来事・特集ページへのリンク
@@ -213,9 +213,9 @@ function GameVisual({ game }) {
           style={{ width: "100%", height: "auto", aspectRatio: "460 / 215", objectFit: "cover", display: "block", border: `1px solid ${COLORS.mist}`, backgroundColor: "#EFE7D0" }}
         />
       </a>
-      <figcaption style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>
+      <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>
         画像：
-        <a href={storeUrl} target="_blank" rel="noreferrer" style={{ color: COLORS.mist }}>
+        <a href={storeUrl} target="_blank" rel="noreferrer" style={{ color: COLORS.note }}>
           Steamストアページ
         </a>
         より引用（© {stripRuby(game.developer).replace(/（.*$/, "")}）
@@ -245,7 +245,7 @@ function ProductLinks({ game }) {
           />
           <span
             className="px-2 py-1 text-center"
-            style={{ width: "100%", fontSize: 11.5, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
+            style={{ width: "100%", fontSize: 12, fontWeight: 700, color: COLORS.vermilion, border: `1px solid ${COLORS.vermilion}`, backgroundColor: "#FFFDF7" }}
           >
             {p.label}をAmazonで →
           </span>
@@ -298,7 +298,7 @@ function EraMap() {
           </g>
         ))}
         {[600, 800, 1000, 1200, 1400, 1600].map((y) => (
-          <text key={y} x={bandX - 4} y={yOf(y) + 3.5} textAnchor="end" fontSize={9} fill={COLORS.gold} style={{ fontFamily: serif }}>
+          <text key={y} x={bandX - 4} y={yOf(y) + 3.5} textAnchor="end" fontSize={9} fill={COLORS.goldText} style={{ fontFamily: serif }}>
             {y}
           </text>
         ))}
@@ -327,7 +327,7 @@ function EraMap() {
           … 実在の時代ではない架空の武侠世界
         </text>
       </svg>
-      <figcaption style={{ fontSize: 11, color: COLORS.inkSoft, textAlign: "center", marginTop: 6 }}>
+      <figcaption style={{ fontSize: 12, color: COLORS.inkSoft, textAlign: "center", marginTop: 6 }}>
         色の帯が史実の年代。『黒神話：悟空』は物語の時代（唐）と原作の成立（明）の両方に関わる
       </figcaption>
     </figure>
@@ -397,7 +397,7 @@ export default function WuxiaGamesPage() {
           中国発の武侠・神話ゲームと元ネタの歴史
         </h1>
         <ArticleDates path="/wuxia-games" />
-        <p style={{ fontFamily: serif, fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: serif, fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           <RubyText text="黒神話：{{悟空|ごくう}}・{{風燕伝|ふうえんでん}}・Phantom Blade Zeroの時代背景" />
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 16 }}>
@@ -406,7 +406,7 @@ export default function WuxiaGamesPage() {
 
         <InArticleAd />
         <div style={{ ...card, padding: "12px 14px", marginBottom: 20 }}>
-          <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.gold, marginBottom: 6 }}>まとめ：元ネタは3タイプ</div>
+          <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.1em", color: COLORS.goldText, marginBottom: 6 }}>まとめ：元ネタは3タイプ</div>
           <div style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.ink }}>
             <RubyText text="①古典小説や伝説がもと（『黒神話：{{悟空|ごくう}}』『黒神話：{{鍾馗|しょうき}}』）、②実在の時代に架空の主人公を置く（『{{風燕伝|ふうえんでん}}』『明末』）、③時代を決めない架空の武侠世界（『Phantom Blade Zero』）。" />
           </div>
@@ -453,7 +453,7 @@ export default function WuxiaGamesPage() {
                         <RubyText text={g.name} />
                       </a>
                     </td>
-                    <td style={{ ...tdStyle, fontSize: 11.5, minWidth: 90 }}>
+                    <td style={{ ...tdStyle, fontSize: 12, minWidth: 90 }}>
                       <RubyText text={g.release.replace(/／.*$/, "")} />
                     </td>
                     <td style={{ ...tdStyle, minWidth: 100 }}>
@@ -479,7 +479,7 @@ export default function WuxiaGamesPage() {
             <h2 id={g.id} style={{ ...sectionHeading, marginBottom: 4 }}>
               『<RubyText text={g.name} />』
             </h2>
-            <div style={{ fontSize: 11.5, color: COLORS.gold, marginBottom: 12 }}>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 12 }}>
               <RubyText text={g.en} />
             </div>
             <GameVisual game={g} />
@@ -544,10 +544,10 @@ export default function WuxiaGamesPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 12 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 12 }}>
             ※ 発売日・販売本数は2026年11月時点の公式発表・報道にもとづきます。ゲーム画像の著作権は各開発・販売元に帰属します
           </p>
-          <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 4 }}>
+          <p style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>
             ※ 一部のリンクはAmazonアソシエイトによるアフィリエイト広告を含みます。価格・在庫はリンク先でご確認ください
           </p>
         </section>

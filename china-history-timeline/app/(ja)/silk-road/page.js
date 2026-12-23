@@ -405,7 +405,7 @@ const WORLD_SEA_LABELS = [
 function WorldRouteMap() {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした、ローマまでの位置関係図です。シルクロードは中国国内だけの道ではなく、中央アジアの
         オアシス都市やペルシア（中東）を経て、地中海世界のローマにまで達していました。
       </p>
@@ -446,7 +446,7 @@ function WorldRouteMap() {
           </g>
         ))}
       </svg>
-      <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 8 }}>
+      <p style={{ fontSize: 12, color: COLORS.note, marginTop: 8 }}>
         <ruby>敦煌<rt>とんこう</rt></ruby>からカシュガルまでの中国国内区間は、下の詳細地図で紹介しています。
       </p>
     </div>
@@ -456,7 +456,7 @@ function WorldRouteMap() {
 function SilkRoadMap({ stops }) {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした中国の位置関係図です。<ruby>敦煌<rt>とんこう</rt></ruby>で天山南路（北道）と<ruby>崑崙山<rt>こんろんさん</rt></ruby>北路（南道）に分かれ、
         いずれもパミール高原を越えて中央アジアへと続きます。朱色の番号は下の一覧のオアシス都市、
         砂色の部分はタクラマカン砂漠、金色の破線は漢代以降「西域」と呼ばれた領域のおおよその目安です。
@@ -478,7 +478,7 @@ function SilkRoadMap({ stops }) {
           x="93"
           y="100"
           textAnchor="middle"
-          style={{ fontFamily: "var(--font-serif), serif", fontSize: 11, fontWeight: 700, fill: COLORS.gold, letterSpacing: "0.15em" }}
+          style={{ fontFamily: "var(--font-serif), serif", fontSize: 11, fontWeight: 700, fill: COLORS.goldText, letterSpacing: "0.15em" }}
         >
           西域
         </text>
@@ -576,7 +576,7 @@ export default function SilkRoadPage() {
               right: 0,
               bottom: 0,
               padding: "18px 12px 8px",
-              fontSize: 11.5,
+              fontSize: 12,
               color: "#FBF8F0",
               background: "linear-gradient(to top, rgba(30,20,10,0.72), rgba(30,20,10,0))",
             }}
@@ -584,7 +584,7 @@ export default function SilkRoadPage() {
             <RubyText text="{{敦煌|とんこう}}・{{鳴沙山|めいさざん}}を行くラクダの隊列。シルクロードを代表する観光地の一つ" />
           </span>
         </div>
-        <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: -18, marginBottom: 24 }}>
+        <div style={{ fontSize: 12, color: COLORS.note, marginTop: -18, marginBottom: 24 }}>
           {"写真: N509FZ / Wikimedia Commons, CC BY-SA 4.0"}
         </div>
 
@@ -664,7 +664,7 @@ export default function SilkRoadPage() {
                         right: 0,
                         bottom: 0,
                         padding: "18px 12px 8px",
-                        fontSize: 11.5,
+                        fontSize: 12,
                         color: "#FBF8F0",
                         background: "linear-gradient(to top, rgba(30,20,10,0.72), rgba(30,20,10,0))",
                       }}
@@ -680,16 +680,16 @@ export default function SilkRoadPage() {
                       <RubyText text={stop.name} />
                     </span>
                   </div>
-                  {stop.subtitle && <div style={{ fontSize: 12, color: COLORS.gold, marginTop: 3 }}><RubyText text={stop.subtitle} /></div>}
+                  {stop.subtitle && <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 3 }}><RubyText text={stop.subtitle} /></div>}
                   {stop.location && (
-                    <div style={{ fontSize: 11.5, color: COLORS.vermilionSoft, marginTop: 3 }}>
+                    <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 3 }}>
                       <span aria-hidden>📍</span> <RubyText text={stop.location} />
                     </div>
                   )}
                   <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 8 }}>
                     <RubyText text={stop.description} />
                   </p>
-                  {stop.credit && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 6 }}><RubyText text={stop.credit} /></div>}
+                  {stop.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 6 }}><RubyText text={stop.credit} /></div>}
 
                   {stop.gallery && stop.gallery.length > 0 && (
                     <div className="grid gap-2 mt-3" style={{ gridTemplateColumns: `repeat(${stop.gallery.length}, 1fr)` }}>
@@ -701,8 +701,8 @@ export default function SilkRoadPage() {
                           >
                             <HeritageThumb imageUrl={g.imageUrl} name={g.caption} type="building" objectPosition={g.objectPosition} />
                           </div>
-                          <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 3 }}><RubyText text={g.caption} /></div>
-                          {g.credit && <div style={{ fontSize: 9, color: COLORS.mist, marginTop: 1 }}><RubyText text={g.credit} /></div>}
+                          <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 3 }}><RubyText text={g.caption} /></div>
+                          {g.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 1 }}><RubyText text={g.credit} /></div>}
                         </div>
                       ))}
                     </div>

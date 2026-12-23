@@ -9,7 +9,7 @@ import { RubyText } from "@/components/Ruby";
 
 // English counterpart of components/EraOverview.jsx (server component).
 
-const PHASE_COLORS = [COLORS.gold, COLORS.vermilion, COLORS.jade, COLORS.inkSoft];
+const PHASE_COLORS = [COLORS.goldText, COLORS.vermilion, COLORS.jade, COLORS.inkSoft];
 const serif = { fontFamily: "var(--font-serif), serif" };
 const panel = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const bodyText = { fontSize: 15, lineHeight: 1.85, color: COLORS.inkSoft };
@@ -20,7 +20,7 @@ const RAIL = 34;
 function SectionHeading({ id, kicker, children }) {
   return (
     <div id={id} style={{ scrollMarginTop: 16 }}>
-      {kicker && <div style={{ ...serif, fontSize: 11.5, color: COLORS.vermilion, letterSpacing: "0.15em", marginBottom: 4 }}>{kicker}</div>}
+      {kicker && <div style={{ ...serif, fontSize: 12, color: COLORS.vermilion, letterSpacing: "0.15em", marginBottom: 4 }}>{kicker}</div>}
       <h2 style={{ ...serif, fontSize: 22, fontWeight: 900, color: COLORS.ink, marginBottom: 12, lineHeight: 1.3 }}>{children}</h2>
     </div>
   );
@@ -55,7 +55,7 @@ function TimelineEvent({ ev }) {
         <div className="px-4 py-3 transition-all duration-200 group-hover:shadow-sm" style={panel}>
           <div className="flex items-baseline justify-between gap-3">
             <span style={{ ...serif, fontSize: 13, fontWeight: 700, color: cat.color }}>{displayYearEn(ev.year)}</span>
-            <span className="shrink-0" style={{ fontSize: 10, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+            <span className="shrink-0" style={{ fontSize: 12, color: cat.color, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               {CATEGORY_LABEL_EN[ev.category]}
             </span>
           </div>
@@ -89,7 +89,7 @@ function TimelineMilestone({ item }) {
         className="absolute"
         style={{ left: LINE_X - 4, top: 7, width: 8, height: 8, borderRadius: "50%", backgroundColor: COLORS.paper, border: `2px solid ${COLORS.mist}` }}
       />
-      <span className="shrink-0" style={{ ...serif, minWidth: 64, fontSize: 12.5, color: COLORS.gold, fontWeight: 700 }}>
+      <span className="shrink-0" style={{ ...serif, minWidth: 64, fontSize: 12.5, color: COLORS.goldText, fontWeight: 700 }}>
         {item.year}
       </span>
       <span style={{ fontSize: 14, lineHeight: 1.7, color: COLORS.inkSoft }}><RubyText text={item.text} /></span>
@@ -129,7 +129,7 @@ function EraTimeline({ era, overview }) {
                 </span>
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span style={{ ...serif, fontSize: 15, fontWeight: 900, color }}>{phase.name}</span>
-                  <span style={{ ...serif, fontSize: 12, color: COLORS.gold }}>
+                  <span style={{ ...serif, fontSize: 12, color: COLORS.goldText }}>
                     {formatYearEn(phase.start)} – {phase.endLabel || formatYearEn(phase.end)}
                   </span>
                 </div>
@@ -170,7 +170,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
       <InArticleAd lang="en" className="mt-6" />
 
       <nav aria-label="Contents" className="mt-6 px-4 py-3" style={panel}>
-        <div style={{ fontSize: 11, color: COLORS.gold, letterSpacing: "0.1em", marginBottom: 6 }}>CONTENTS</div>
+        <div style={{ fontSize: 12, color: COLORS.goldText, letterSpacing: "0.1em", marginBottom: 6 }}>CONTENTS</div>
         <div className="flex flex-wrap gap-x-4 gap-y-1.5" style={{ fontSize: 13 }}>
           {toc.map((t) => (
             <a key={t.href} href={t.href} style={linkStyle}>
@@ -187,7 +187,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
         <dl style={panel}>
           {overview.facts.map((f, i) => (
             <div key={i} className="flex gap-3 px-4 py-2.5" style={{ borderTop: i === 0 ? "none" : "1px solid #E6DDC4" }}>
-              <dt className="shrink-0" style={{ width: 96, fontSize: 12.5, color: COLORS.gold, ...serif, fontWeight: 700, paddingTop: 1 }}>
+              <dt className="shrink-0" style={{ width: 96, fontSize: 12.5, color: COLORS.goldText, ...serif, fontWeight: 700, paddingTop: 1 }}>
                 {f.label}
               </dt>
               <dd style={{ fontSize: 14, color: COLORS.ink, lineHeight: 1.6 }}><RubyText text={f.value} /></dd>
@@ -309,7 +309,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
         <nav aria-label="Previous and next eras" className="mt-10 grid grid-cols-2 gap-2">
           {prevEra ? (
             <Link href={`/en/eras/${prevEra.id}`} className="px-4 py-3" style={panel}>
-              <div style={{ fontSize: 11, color: COLORS.gold }}>← Previous era</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText }}>← Previous era</div>
               <div style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>{prevEra.name}</div>
             </Link>
           ) : (
@@ -317,7 +317,7 @@ export function EnEraOverview({ era, overview, figures, prevEra, nextEra }) {
           )}
           {nextEra && (
             <Link href={`/en/eras/${nextEra.id}`} className="px-4 py-3 text-right" style={panel}>
-              <div style={{ fontSize: 11, color: COLORS.gold }}>Next era →</div>
+              <div style={{ fontSize: 12, color: COLORS.goldText }}>Next era →</div>
               <div style={{ ...serif, fontSize: 14, fontWeight: 700, color: COLORS.ink }}>{nextEra.name}</div>
             </Link>
           )}

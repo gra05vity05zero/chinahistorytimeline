@@ -31,7 +31,7 @@ function heroHref(ja) {
   const c = SUIKODEN_CHARACTERS.find((x) => x.image === ja || x.ja.plain === ja);
   return c ? suikodenCharacterPath(c.slug, "en") : englishPersonPath("northernsong", ja);
 }
-const COURT_COLOR = "#4F6FA0";
+const COURT_COLOR = "#46658F";
 const JSS_CREDIT = "Illustrations from the 1883 Qing edition of The Fifth Book of Genius: Water Margin / Wikimedia Commons (public domain)";
 const jss = (name) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(`${name}（第五才子書水滸傳）.jpg`)}`;
 
@@ -236,7 +236,7 @@ export default function EnglishSuikodenPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-baseline gap-2 flex-wrap">
                   <span style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{s.title}</span>
-                  <span style={{ fontSize: 12, color: COLORS.gold }}>{s.range}</span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}>{s.range}</span>
                 </div>
                 <p style={{ ...bodyText, marginTop: 6 }}>{s.body}</p>
               </div>
@@ -276,7 +276,7 @@ export default function EnglishSuikodenPage() {
       </Section>
 
       <Section title="Main characters">
-        <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: "#B5452F", marginBottom: 8 }}>The heroes of Mount Liang</div>
+        <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: "#AB3F2A", marginBottom: 8 }}>The heroes of Mount Liang</div>
         <div className="flex flex-col gap-3">
           {HEROES.map((h) => <PersonCard key={h.name} {...h} imageUrl={jss(h.ja)} href={heroHref(h.ja)} />)}
         </div>
@@ -284,7 +284,7 @@ export default function EnglishSuikodenPage() {
         <div className="flex flex-col gap-3">
           {COURT.map((c) => <PersonCard key={c.name} {...c} imageUrl={c.img?.imageUrl} href={heroHref(c.ja)} />)}
         </div>
-        <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 8 }}>Hero portraits: {JSS_CREDIT}.{HUIZONG?.credit ? ` Huizong: ${HUIZONG.credit}` : ""}</p>
+        <p style={{ fontSize: 12, color: COLORS.note, marginTop: 8 }}>Hero portraits: {JSS_CREDIT}.{HUIZONG?.credit ? ` Huizong: ${HUIZONG.credit}` : ""}</p>
         <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 10 }}>Click a name for a page on that person: Song Jiang, Huizong, Gao Qiu, Zhang Shuye and Fang La as historical figures, the other heroes as characters of the novel.</p>
       </Section>
 
@@ -294,7 +294,7 @@ export default function EnglishSuikodenPage() {
           "In chapter 71, when Mount Liang holds a ceremony to worship heaven, a stone tablet falls from the sky inscribed with the names, stars and ranks of all 108, fixing Mount Liang’s order as the will of heaven. Each hero also has a nickname — “Timely Rain,” “Panther Head” — that sums up his character in a phrase.",
         ]} />
         <div style={{ marginTop: 12 }}>
-          <div style={{ fontSize: 12, color: COLORS.gold, marginBottom: 6 }}>The top ten in rank</div>
+          <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 6 }}>The top ten in rank</div>
           <DataTable head={["Rank", "Star", "Name", "Nickname"]} rows={TOP_TEN} />
         </div>
       </Section>

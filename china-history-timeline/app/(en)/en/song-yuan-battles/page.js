@@ -141,7 +141,7 @@ const LATE_BATTLES = [
 function PeriodHeader({ range, title, text }) {
   return (
     <div style={{ marginBottom: 20 }}>
-      <div style={{ ...serif, fontSize: 13, color: COLORS.gold }}>{range}</div>
+      <div style={{ ...serif, fontSize: 13, color: COLORS.goldText }}>{range}</div>
       <h2 style={{ ...serif, fontSize: 24, fontWeight: 900, color: COLORS.ink, marginTop: 2 }}>{title}</h2>
       <p style={{ fontSize: 14, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>{text}</p>
     </div>

@@ -382,7 +382,7 @@ function EraCapitalsTable() {
               {["時代", "都（当時の名）", "現在の都市"].map((h) => (
                 <th
                   key={h}
-                  style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold, whiteSpace: "nowrap" }}
+                  style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText, whiteSpace: "nowrap" }}
                 >
                   {h}
                 </th>
@@ -401,7 +401,7 @@ function EraCapitalsTable() {
                       >
                         <RubyText text={era.name} />
                       </a>
-                      <div style={{ fontSize: 10.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", marginTop: 2 }}>
                         <RubyText text={era.period} />
                       </div>
                     </td>
@@ -409,7 +409,7 @@ function EraCapitalsTable() {
                   <td style={{ ...cellStyle, fontFamily: "var(--font-serif), serif", fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={cap.old} />
                     {cap.note && (
-                      <div style={{ fontSize: 10.5, fontWeight: 400, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
+                      <div style={{ fontSize: 12, fontWeight: 400, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
                         <RubyText text={cap.note} />
                       </div>
                     )}
@@ -423,7 +423,7 @@ function EraCapitalsTable() {
           </tbody>
         </table>
       </div>
-      <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
         都の位置には諸説あるものも含みます。分裂期は主な王朝の都を挙げています。
       </p>
     </section>
@@ -462,7 +462,7 @@ const REGION_LABELS = [
 function ChinaMap({ capitals }) {
   return (
     <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした中国の位置関係図です。朱色の番号は下の一覧の都、白丸は主要都市の目安です。
         西安・北京・南京・<ruby>洛陽<rt>らくよう</rt></ruby>周辺は複数の王朝が同じ都市を都としたため、番号が近接しています。
       </p>
@@ -570,11 +570,11 @@ export default function ChinaCapitalsPage() {
                       <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                         <RubyText text={cap.name} />
                       </span>
-                      <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={cap.dynasty} /></span>
+                      <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={cap.dynasty} /></span>
                     </div>
-                    <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 2 }}><RubyText text={cap.years} /></div>
+                    <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}><RubyText text={cap.years} /></div>
                     {cap.location && (
-                      <div style={{ fontSize: 11, color: COLORS.vermilionSoft, marginTop: 2 }}>
+                      <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 2 }}>
                         <span aria-hidden>📍</span> <RubyText text={cap.location} />
                       </div>
                     )}
@@ -582,7 +582,7 @@ export default function ChinaCapitalsPage() {
                       <RubyText text={cap.description} />
                     </p>
                     {cap.photoName && (
-                      <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}>
+                      <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>
                         写真：<RubyText text={cap.photoName} />
                         {cap.credit && <span> ／ <RubyText text={cap.credit} /></span>}
                       </div>

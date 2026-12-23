@@ -23,7 +23,7 @@ export function PublishedDates({ publishedAt, updatedAt, lang = "ja", className 
   if (!publishedAt) return null;
   const en = lang === "en";
   return (
-    <p className={className} style={{ fontSize: 11.5, color: COLORS.inkSoft, ...style }}>
+    <p className={className} style={{ fontSize: 12, color: COLORS.inkSoft, ...style }}>
       {en ? "Published: " : "公開日："}
       <time dateTime={publishedAt}>{formatDate(publishedAt, lang)}</time>
       {updatedAt && updatedAt !== publishedAt && (
@@ -104,7 +104,7 @@ export function EventSourcesNote({ era, lang = "ja" }) {
   const en = lang === "en";
   const books = era?.sources?.secondary || [];
   return (
-    <p className="mt-1" style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+    <p className="mt-1" style={{ fontSize: 12, color: COLORS.inkSoft }}>
       {books.length > 0 && (
         <>
           {en ? "General histories: " : "概説書："}

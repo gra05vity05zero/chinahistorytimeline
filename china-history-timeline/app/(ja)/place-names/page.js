@@ -52,7 +52,7 @@ export default function PlaceNamesPage() {
         </p>
 
         <div style={{ ...CARD, padding: "12px 16px", marginBottom: 8, borderLeft: `4px solid ${COLORS.gold}` }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold }}>よく調べられる地名</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText }}>よく調べられる地名</div>
           <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.ink, marginTop: 4 }}>
             <RubyText text="{{長安|ちょうあん}}＝西安／{{建康|けんこう}}・{{建業|けんぎょう}}・{{金陵|きんりょう}}＝南京／{{汴京|べんけい}}＝開封／{{臨安|りんあん}}＝杭州／{{大都|だいと}}・{{燕京|えんけい}}＝北京／{{盛京|せいけい}}・{{奉天|ほうてん}}＝瀋陽" />
           </p>

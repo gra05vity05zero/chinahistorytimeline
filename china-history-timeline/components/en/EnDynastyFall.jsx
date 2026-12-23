@@ -16,7 +16,7 @@ export function EnDynastyFallArticle({ a }) {
     <FeaturePage title={a.h1} jaPath={a.jaPath} intro={a.intro} related={a.related}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
-      <div style={{ ...serif, fontSize: 13, color: COLORS.gold, marginTop: -8, marginBottom: 20 }}>{a.meta}</div>
+      <div style={{ ...serif, fontSize: 13, color: COLORS.goldText, marginTop: -8, marginBottom: 20 }}>{a.meta}</div>
 
       <Facts heading={a.factsHeading} items={a.facts} />
 
@@ -68,7 +68,7 @@ export function EnDynastyFallArticle({ a }) {
             <div key={c.y + c.text.slice(0, 12)} className="flex gap-3">
               <div className="shrink-0" style={{ width: 92, ...serif, paddingTop: 1 }}>
                 <div style={{ fontSize: 13, color: COLORS.vermilion }}>{c.y}</div>
-                {c.sub && <div style={{ fontSize: 11, color: COLORS.gold }}>{c.sub}</div>}
+                {c.sub && <div style={{ fontSize: 12, color: COLORS.goldText }}>{c.sub}</div>}
               </div>
               <div style={{ fontSize: 14, lineHeight: 1.75, color: COLORS.inkSoft, borderLeft: `2px solid ${c.late ? COLORS.vermilion : COLORS.mist}`, paddingLeft: 12 }}>{c.text}</div>
             </div>

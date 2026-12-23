@@ -23,7 +23,7 @@ export const metadata = {
 const H2 = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginTop: 40, marginBottom: 12, paddingLeft: 10, borderLeft: `4px solid ${COLORS.vermilion}` };
 const P = { fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 14 };
 const CARD = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
-const TH = { padding: "7px 10px", fontSize: 11.5, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
+const TH = { padding: "7px 10px", fontSize: 12, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.ink, textAlign: "left", whiteSpace: "nowrap" };
 const TD = { padding: "7px 10px", fontSize: 12.5, color: COLORS.inkSoft, borderTop: "1px solid #DCD3B8", verticalAlign: "top" };
 const LINK = { fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 
@@ -184,7 +184,7 @@ export default function ChineseFoodPage() {
         <InArticleAd />
 
         <div style={{ ...CARD, padding: "14px 18px", borderLeft: `4px solid ${COLORS.gold}` }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.gold, marginBottom: 6 }}>意外と新しい？ 中国料理の「はじまり」</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.goldText, marginBottom: 6 }}>意外と新しい？ 中国料理の「はじまり」</div>
           <ul style={{ fontSize: 12.5, lineHeight: 1.9, color: COLORS.inkSoft, paddingLeft: 18, listStyle: "disc" }}>
             <li>麺：約4000年前（世界最古の麺が青海省で出土）</li>
             <li>箸：殷の時代（3000年以上前）</li>
@@ -199,7 +199,7 @@ export default function ChineseFoodPage() {
           {HISTORY.map((h) => (
             <div key={h.title} style={{ position: "relative", paddingLeft: 20, paddingBottom: 22 }}>
               <span style={{ position: "absolute", left: -7, top: 4, width: 12, height: 12, borderRadius: 6, backgroundColor: COLORS.vermilion }} />
-              <div style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={h.era} /></div>
+              <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={h.era} /></div>
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink, marginTop: 2 }}>
                 <RubyText text={h.title} />
               </div>
@@ -228,14 +228,14 @@ export default function ChineseFoodPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={d.name} />
                   </span>
-                  <span style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                  <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                     <RubyText text={d.origin} />
                   </span>
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={d.body} />
                 </p>
-                {d.img && <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4 }}>{dishCredit(d.img)}</div>}
+                {d.img && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{dishCredit(d.img)}</div>}
                 {d.href && <a href={d.href} style={{ ...LINK, display: "inline-block", marginTop: 6 }}>関連する時代・出来事を読む →</a>}
               </div>
             </div>

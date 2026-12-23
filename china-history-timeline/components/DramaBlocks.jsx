@@ -12,7 +12,7 @@ const panel = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 
 export const CHARACTER_TYPES = {
   real: { label: "実在", color: COLORS.jade },
-  composite: { label: "合成", color: COLORS.gold },
+  composite: { label: "合成", color: COLORS.goldText },
   fictional: { label: "架空", color: COLORS.inkSoft },
 };
 
@@ -31,7 +31,7 @@ export function CharacterTypeBadge({ type }) {
   return (
     <span
       className="inline-block"
-      style={{ fontSize: 10.5, color: "#fff", backgroundColor: t.color, padding: "1px 6px", letterSpacing: "0.05em", whiteSpace: "nowrap" }}
+      style={{ fontSize: 12, color: "#fff", backgroundColor: t.color, padding: "1px 6px", letterSpacing: "0.05em", whiteSpace: "nowrap" }}
     >
       {t.label}
     </span>
@@ -46,7 +46,7 @@ export function DramaCard({ drama }) {
         <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.5 }}>
           『<RubyText text={drama.title} />』
         </div>
-        <div style={{ fontSize: 11.5, color: COLORS.gold, ...serif, marginTop: 2 }}>
+        <div style={{ fontSize: 12, color: COLORS.goldText, ...serif, marginTop: 2 }}>
           {drama.eraNames.map((n, i) => (
             <span key={i}>
               {i > 0 && "・"}
@@ -55,7 +55,7 @@ export function DramaCard({ drama }) {
           ))}
           ｜{drama.period}
         </div>
-        <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 4 }}>
+        <div className="flex items-center gap-2 flex-wrap" style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>
           <span>
             史実度 <StarRating score={drama.score} size={12} />
           </span>

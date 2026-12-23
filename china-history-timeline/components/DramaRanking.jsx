@@ -27,7 +27,7 @@ function formatVotes(n) {
 }
 
 function RankMark({ rank }) {
-  const medal = ["#B8860B", "#8C8C8C", "#A0522D"][rank - 1];
+  const medal = ["#946B08", "#6E6E6E", "#A0522D"][rank - 1];
   return (
     <div
       className="shrink-0 flex items-center justify-center"
@@ -52,7 +52,7 @@ function Product({ product, size }) {
         decoding="async"
         style={{ width: size, height: Math.round(size * 1.33), objectFit: "contain", border: `1px solid ${COLORS.mist}`, backgroundColor: "#fff" }}
       />
-      <span style={{ fontSize: 10.5, color: COLORS.vermilion, textAlign: "center", lineHeight: 1.4 }}>{product.label}</span>
+      <span style={{ fontSize: 12, color: COLORS.vermilion, textAlign: "center", lineHeight: 1.4 }}>{product.label}</span>
     </a>
   );
 }
@@ -66,13 +66,13 @@ function Item({ item, rank, sort }) {
         backgroundColor: top ? "#FFFDF7" : "#FBF8F0",
         border: "1px solid #DCD3B8",
         borderTop: top ? `3px solid ${COLORS.vermilion}` : "1px solid #DCD3B8",
-        padding: top ? "16px 18px" : "12px 14px",
+        padding: top ? "16px 18px" : "12px 14px", minWidth: 0, overflowWrap: "anywhere",
       }}
     >
       <div className="flex gap-3 sm:gap-4">
         <RankMark rank={rank} />
         <div className="min-w-0 flex-1">
-          <div style={{ fontSize: 11.5, color: COLORS.gold, fontWeight: 700 }}>
+          <div style={{ fontSize: 12, color: COLORS.goldText, fontWeight: 700 }}>
             <RubyText text={item.eraName} />｜<RubyText text={item.when} />
           </div>
           <h3 style={{ ...serif, fontSize: top ? 20 : 16.5, fontWeight: 900, lineHeight: 1.5, color: COLORS.ink, marginTop: 2 }}>
@@ -84,7 +84,7 @@ function Item({ item, rank, sort }) {
               <RubyText text={item.title} />
             )}
           </h3>
-          <div style={{ fontSize: 11.5, color: COLORS.inkSoft }}>
+          <div style={{ fontSize: 12, color: COLORS.inkSoft }}>
             {item.year}年・原題「{item.original}」
           </div>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1" style={{ fontSize: 12.5, marginTop: 6 }}>
@@ -96,7 +96,7 @@ function Item({ item, rank, sort }) {
           </div>
           <div style={{ fontSize: 13, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>
             <RubyText text={item.who} />
-            <span style={{ fontSize: 11, marginLeft: 6, color: item.lead === "real" ? COLORS.vermilion : COLORS.gold }}>
+            <span style={{ fontSize: 12, marginLeft: 6, color: item.lead === "real" ? COLORS.vermilion : COLORS.goldText }}>
               （{item.lead === "real" ? "実在・モデルあり" : "架空の主人公"}）
             </span>
           </div>

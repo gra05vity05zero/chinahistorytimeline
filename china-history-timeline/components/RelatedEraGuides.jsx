@@ -30,7 +30,7 @@ export function RelatedEraGuides({ path, eraIds = [], className = "mt-10 pt-6" }
               <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, fontWeight: 700, color: COLORS.ink }}>
                 <RubyText text={era.name} />とはどんな時代？
               </div>
-              <div style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+              <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                 <RubyText text={displayPeriod(era.period)} />
               </div>
             </div>

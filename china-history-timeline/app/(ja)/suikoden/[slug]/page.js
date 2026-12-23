@@ -87,7 +87,7 @@ export default function SuikodenCharacterPage({ params }) {
         <h1 style={{ ...serif, fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
           <RubyText text={c.ja.name} />とは？
         </h1>
-        <p style={{ ...serif, fontSize: 14, color: COLORS.gold, marginBottom: 4 }}>
+        <p style={{ ...serif, fontSize: 14, color: COLORS.goldText, marginBottom: 4 }}>
           『<ruby>水滸伝<rt>すいこでん</rt></ruby>』の好漢・百八星の第{c.rank}位「<RubyText text={c.ja.nickname} />」
         </p>
         <PublishedDates publishedAt={SUIKODEN_PUBLISHED.publishedAt} updatedAt={SUIKODEN_PUBLISHED.updatedAt} className="mb-5" />
@@ -97,7 +97,7 @@ export default function SuikodenCharacterPage({ params }) {
             <div className="flex items-center justify-center" style={{ width: 150, height: 200, backgroundColor: "#EFE7D0", border: `1px solid ${COLORS.mist}`, overflow: "hidden" }}>
               <HeritageThumb imageUrl={suikodenImageUrl(c)} name={c.ja.name} type="figure" objectPosition="top" />
             </div>
-            <figcaption style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 4, maxWidth: 150, lineHeight: 1.5 }}>
+            <figcaption style={{ fontSize: 12, color: COLORS.note, marginTop: 4, maxWidth: 150, lineHeight: 1.5 }}>
               <RubyText text={SUIKODEN_IMAGE_CREDIT.ja} />
             </figcaption>
           </figure>
@@ -113,7 +113,7 @@ export default function SuikodenCharacterPage({ params }) {
               <tbody>
                 {c.ja.profile.map(([label, value]) => (
                   <tr key={label}>
-                    <th scope="row" style={{ ...serif, padding: "8px 12px", textAlign: "left", whiteSpace: "nowrap", color: COLORS.gold, fontWeight: 700, borderTop: "1px solid #E8E0CA", verticalAlign: "top", width: 96 }}>
+                    <th scope="row" style={{ ...serif, padding: "8px 12px", textAlign: "left", whiteSpace: "nowrap", color: COLORS.goldText, fontWeight: 700, borderTop: "1px solid #E8E0CA", verticalAlign: "top", width: 96 }}>
                       {label}
                     </th>
                     <td style={{ padding: "8px 12px", color: COLORS.ink, lineHeight: 1.7, borderTop: "1px solid #E8E0CA" }}>
@@ -124,7 +124,7 @@ export default function SuikodenCharacterPage({ params }) {
               </tbody>
             </table>
           </div>
-          <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 6 }}>
+          <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 6 }}>
             ※ 席次と星は、第71回で天から降った石碑に刻まれていたもの。最期は100回本・120回本による。
           </p>
         </section>
@@ -161,7 +161,7 @@ export default function SuikodenCharacterPage({ params }) {
                   <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={r.name} />
                   </div>
-                  <div style={{ fontSize: 11.5, color: COLORS.gold, marginTop: 2 }}>
+                  <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                     <RubyText text={r.note} />
                   </div>
                 </div>

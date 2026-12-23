@@ -97,7 +97,7 @@ function SilkRoadMap() {
         <path d={CHINA_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="1.2" strokeLinejoin="round" />
         <path d={TAIWAN_OUTLINE} fill="#DCD3B8" stroke={COLORS.mist} strokeWidth="1.2" strokeLinejoin="round" />
         <path d="M165,110 L130,103 L95,108 L50,120 L22,152 L35,180 L75,192 L120,178 L155,155 Z" fill={COLORS.gold} fillOpacity="0.07" stroke={COLORS.gold} strokeWidth="1.2" strokeDasharray="6 4" />
-        <text x="93" y="100" textAnchor="middle" style={{ ...serif, fontSize: 10, fontWeight: 700, fill: COLORS.gold }}>Western Regions</text>
+        <text x="93" y="100" textAnchor="middle" style={{ ...serif, fontSize: 10, fontWeight: 700, fill: COLORS.goldText }}>Western Regions</text>
         <path d="M55,152 L72,136 L100,138 L128,140 L136,153 L118,169 L88,177 L65,166 Z" fill="#D8B978" fillOpacity="0.6" stroke="#B99A4E" strokeWidth="1" strokeDasharray="1 2" />
         <text x="95" y="156" textAnchor="middle" style={{ ...serif, fontSize: 8.5, fill: "#7A5C22" }}>Taklamakan</text>
         {[TRUNK, NORTH, SOUTH].map((r, i) => (

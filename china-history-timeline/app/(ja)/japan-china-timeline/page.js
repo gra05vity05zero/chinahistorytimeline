@@ -45,7 +45,7 @@ const LINK_STYLE = { color: COLORS.vermilion, textDecoration: "underline", textD
 function EraLabel({ entry, isFirst }) {
   const linkable = entry.side === "cn" && ERA_IDS.has(entry.eraId);
   return (
-    <div style={{ fontSize: 10.5, color: COLORS.inkSoft, marginTop: 2 }}>
+    <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 2 }}>
       {linkable ? (
         <>
           <Link href={`/eras/${entry.eraId}`} style={LINK_STYLE}>
@@ -53,7 +53,7 @@ function EraLabel({ entry, isFirst }) {
           </Link>
           {isFirst && (
             <>
-              <span style={{ color: COLORS.mist }}> ・ </span>
+              <span style={{ color: COLORS.note }}> ・ </span>
               <Link href={`/people/${entry.eraId}`} style={LINK_STYLE}>人物</Link>
             </>
           )}
@@ -74,7 +74,7 @@ function EntryContent({ entry, isFirst }) {
           <TimelineIcon name={entry.icon} />
         </div>
       )}
-      <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13.5, fontWeight: 700, color: COLORS.gold }}><RubyText text={entry.yearLabel} /></div>
+      <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13.5, fontWeight: 700, color: COLORS.goldText }}><RubyText text={entry.yearLabel} /></div>
       {isCn && entry.href ? (
         <Link
           href={entry.href}
@@ -92,7 +92,7 @@ function EntryContent({ entry, isFirst }) {
         <Link
           href={entry.china.href}
           className="inline-flex items-center gap-1 mt-1.5 px-2 py-0.5"
-          style={{ fontSize: 11, color: COLORS.vermilion, backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}
+          style={{ fontSize: 12, color: COLORS.vermilion, backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}
         >
           <span aria-hidden>←</span>
           <span>中国側：<RubyText text={entry.china.label} /></span>
@@ -106,7 +106,7 @@ function EntryContent({ entry, isFirst }) {
 function JumpChips({ heading, jumps, side, color }) {
   return (
     <div className="flex items-baseline gap-2">
-      <div className="shrink-0" style={{ fontSize: 11, fontWeight: 700, color, width: 32 }}>{heading}</div>
+      <div className="shrink-0" style={{ fontSize: 12, fontWeight: 700, color, width: 32 }}>{heading}</div>
       <div className="flex flex-wrap gap-1.5">
         {jumps
           .filter((jump) => hasAnchor(`${side}-${jump.eraId}`))
@@ -128,7 +128,7 @@ function JumpChips({ heading, jumps, side, color }) {
 function EraJumpNav() {
   return (
     <nav id="era-jump" aria-label="時代ジャンプ" className="px-3 py-3 mb-6 flex flex-col gap-2" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
-      <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 12, fontWeight: 700, color: COLORS.gold, letterSpacing: "0.1em" }}>
+      <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 12, fontWeight: 700, color: COLORS.goldText, letterSpacing: "0.1em" }}>
         時代を選んでジャンプ
       </div>
       <JumpChips heading="中国" jumps={CN_JUMPS} side="cn" color={COLORS.vermilion} />
@@ -197,9 +197,9 @@ export default function JapanChinaTimelinePage() {
 
         <EraJumpNav />
 
-        <div className="flex items-center justify-center gap-4 mb-3" style={{ fontSize: 11, color: COLORS.inkSoft }}>
+        <div className="flex items-center justify-center gap-4 mb-3" style={{ fontSize: 12, color: COLORS.inkSoft }}>
           <span style={{ color: COLORS.vermilion, fontWeight: 700 }}>← 中国</span>
-          <span style={{ color: COLORS.mist }}>|</span>
+          <span style={{ color: COLORS.note }}>|</span>
           <span style={{ color: COLORS.ink, fontWeight: 700 }}>日本 →</span>
         </div>
 

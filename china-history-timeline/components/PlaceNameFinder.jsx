@@ -14,7 +14,7 @@ function project(lon, lat) {
   return [340 + 7.495 * (lon - 116.4), 145 - 9.343 * (lat - 39.9)];
 }
 
-const KIND_COLOR = { city: COLORS.vermilion, battle: COLORS.jade, region: COLORS.gold };
+const KIND_COLOR = { city: COLORS.vermilion, battle: COLORS.jade, region: COLORS.goldText };
 
 const plain = (t) => String(t).replace(/\{\{(.+?)\|(.+?)\}\}/g, "$1");
 const readings = (t) => [...String(t).matchAll(/\{\{.+?\|(.+?)\}\}/g)].map((m) => m[1]);
@@ -94,7 +94,7 @@ export function PlaceNameFinder({ places }) {
             </button>
           ))}
         </div>
-        <div aria-live="polite" style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 8 }}>
+        <div aria-live="polite" style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>
           {shown.length}件の地名
         </div>
       </div>
@@ -121,7 +121,7 @@ export function PlaceNameFinder({ places }) {
             );
           })}
         </svg>
-        <div className="flex flex-wrap gap-3" style={{ fontSize: 11, color: COLORS.inkSoft, padding: "0 12px 8px" }}>
+        <div className="flex flex-wrap gap-3" style={{ fontSize: 12, color: COLORS.inkSoft, padding: "0 12px 8px" }}>
           {PLACE_KINDS.filter((k) => k.id !== "region").map((k) => (
             <span key={k.id} className="inline-flex items-center gap-1">
               <span style={{ width: 9, height: 9, borderRadius: "50%", backgroundColor: KIND_COLOR[k.id], display: "inline-block" }} aria-hidden="true" />
@@ -161,7 +161,7 @@ export function PlaceNameFinder({ places }) {
                 <span style={{ fontSize: 15, fontWeight: 700, color: COLORS.vermilion }}>{p.modern}</span>
                 {p.province !== p.modern && <span style={{ fontSize: 12, color: COLORS.inkSoft, marginLeft: 6 }}>（{p.province}）</span>}
               </button>
-              <div style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 4 }}>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>
                 {PLACE_KINDS.find((k) => k.id === p.kind).label}・{p.era}
                 {p.aliases.length > 0 && <>　別名：{p.aliases.join("、")}</>}
               </div>

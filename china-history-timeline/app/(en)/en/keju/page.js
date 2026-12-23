@@ -56,7 +56,7 @@ export default function EnglishKejuPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 24 }}>
-        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.gold, marginBottom: 6 }}>IN SHORT: THE MING–QING SEQUENCE</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.goldText, marginBottom: 6 }}>IN SHORT: THE MING–QING SEQUENCE</div>
         <div style={{ ...serif, fontSize: 15.5, fontWeight: 700, color: COLORS.ink, lineHeight: 1.8 }}>
           County exam (shengyuan) → provincial exam (juren) → metropolitan exam (gongshi) → palace exam (jinshi)
         </div>

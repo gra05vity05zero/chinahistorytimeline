@@ -133,7 +133,7 @@ export default function EnglishSanguoComparisonPage() {
 
       <Section title="National strength: Wei had about five times Shu’s population">
         <div style={{ ...cardStyle, padding: 16 }}>
-          <div style={{ fontSize: 12, color: COLORS.gold, marginBottom: 10 }}>Registered population (at each kingdom’s fall)</div>
+          <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 10 }}>Registered population (at each kingdom’s fall)</div>
           <div className="flex flex-col gap-3">
             {POPULATION.map((p) => (
               <div key={p.id}>
@@ -174,8 +174,8 @@ export default function EnglishSanguoComparisonPage() {
                       <span style={{ ...serif, fontSize: 18, fontWeight: 900, color: COLORS.ink }}>{k.name}</span>
                       <span style={{ fontSize: 12, color: COLORS.inkSoft }}>also {k.aka}</span>
                     </div>
-                    <div style={{ ...serif, fontSize: 14, color: COLORS.gold, marginTop: 2 }}>{k.catch}</div>
-                    {f?.credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 2 }}>Portrait: {k.founderEn} — {f.credit}</div>}
+                    <div style={{ ...serif, fontSize: 14, color: COLORS.goldText, marginTop: 2 }}>{k.catch}</div>
+                    {f?.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 2 }}>Portrait: {k.founderEn} — {f.credit}</div>}
                   </div>
                 </div>
                 <p style={{ ...bodyText, marginTop: 12 }}>{k.body}</p>
@@ -189,7 +189,7 @@ export default function EnglishSanguoComparisonPage() {
                     </div>
                   ))}
                 </div>
-                <div style={{ fontSize: 12, color: COLORS.gold, marginTop: 12, marginBottom: 4 }}>Key people</div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 12, marginBottom: 4 }}>Key people</div>
                 <PersonLinks names={k.people} />
               </div>
             );

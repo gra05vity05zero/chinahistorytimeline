@@ -19,8 +19,8 @@ export const metadata = {
   twitter: buildTwitterEn({ title: `${title} | ${SITE_NAME_EN}`, description }),
 };
 
-const SONG_COLOR = "#B5452F";
-const LIAO_COLOR = "#4F6FA0";
+const SONG_COLOR = "#AB3F2A";
+const LIAO_COLOR = "#46658F";
 const ev = (eraId, key) => {
   const s = jaEventSlug(ERAS, stripRuby, eraId, key);
   return s ? `/en/events/${s}` : null;
@@ -215,7 +215,7 @@ export default function EnglishYangjiajiangPage() {
                     <div style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{p.name}</div>
                     <div style={{ fontSize: 12, color: g.color, marginTop: 2 }}>{p.role}</div>
                     <p style={{ fontSize: 13.5, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 4 }}>{p.note}</p>
-                    {p.img?.credit && <div style={{ fontSize: 10, color: COLORS.mist, marginTop: 4 }}>{p.img.credit}</div>}
+                    {p.img?.credit && <div style={{ fontSize: 12, color: COLORS.note, marginTop: 4 }}>{p.img.credit}</div>}
                   </div>
                 </div>
               ))}

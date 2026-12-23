@@ -54,7 +54,7 @@ export default function EnglishYearMnemonicsPage() {
             <div style={{ ...serif, fontSize: 20, fontWeight: 900, color: COLORS.vermilion, minWidth: 84 }}>{y.year}</div>
             <div className="flex-1 min-w-0">
               <div style={{ ...serif, fontSize: 16, fontWeight: 700, color: COLORS.ink }}>{y.event}</div>
-              <div style={{ fontSize: 13.5, color: COLORS.gold, marginTop: 4 }}>{y.hook}</div>
+              <div style={{ fontSize: 13.5, color: COLORS.goldText, marginTop: 4 }}>{y.hook}</div>
               <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 4 }}>{y.note}</div>
               {y.href && <Link href={y.href} style={{ fontSize: 12.5, color: COLORS.vermilion, display: "inline-block", marginTop: 6 }}>Read this event on the timeline →</Link>}
             </div>

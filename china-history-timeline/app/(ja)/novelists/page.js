@@ -175,7 +175,7 @@ export default function NovelistsPage() {
                 <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={n.name} />
                 </span>
-                <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}><RubyText text={n.era} /></span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}><RubyText text={n.era} /></span>
               </div>
               <p style={{ fontSize: 12.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
                 <RubyText text={n.works} />
@@ -204,12 +204,12 @@ export default function NovelistsPage() {
                       ) : (
                         <span
                           className="flex items-center justify-center text-center"
-                          style={{ width: 64, height: 92, border: `1px dashed ${COLORS.mist}`, backgroundColor: "#FFFDF7", fontSize: 10, lineHeight: 1.5, color: COLORS.inkSoft }}
+                          style={{ width: 64, height: 92, border: `1px dashed ${COLORS.mist}`, backgroundColor: "#FFFDF7", fontSize: 12, lineHeight: 1.5, color: COLORS.inkSoft }}
                         >
                           Amazonで<br />探す
                         </span>
                       )}
-                      <span className="text-center" style={{ fontSize: 10.5, lineHeight: 1.4, fontWeight: 700, color: COLORS.vermilion }}>
+                      <span className="text-center" style={{ fontSize: 12, lineHeight: 1.4, fontWeight: 700, color: COLORS.vermilion }}>
                         {b.label}
                       </span>
                     </a>
@@ -231,7 +231,7 @@ export default function NovelistsPage() {
             </div>
           ))}
         </div>
-        <p style={{ fontSize: 10.5, color: COLORS.mist, marginTop: 10 }}>
+        <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
           ※ 作品のリンクはAmazonアソシエイトによるアフィリエイト広告です。価格・在庫はリンク先でご確認ください
         </p>
 

@@ -186,7 +186,7 @@ export default function GlossaryPage() {
                     <h3 style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={t.term} />
                     </h3>
-                    <span style={{ fontSize: 11, color: COLORS.gold, fontFamily: "var(--font-serif), serif" }}>
+                    <span style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif" }}>
                       <RubyText text={t.era} />
                     </span>
                   </div>

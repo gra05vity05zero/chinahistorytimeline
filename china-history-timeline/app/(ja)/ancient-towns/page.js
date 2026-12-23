@@ -31,7 +31,7 @@ const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, f
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist };
 const bodyText = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft };
-const labelStyle = { fontFamily: "var(--font-serif), serif", fontSize: 12, fontWeight: 700, color: COLORS.gold, marginBottom: 4 };
+const labelStyle = { fontFamily: "var(--font-serif), serif", fontSize: 12, fontWeight: 700, color: COLORS.goldText, marginBottom: 4 };
 
 // Wikimedia Commonsのファイル名から画像URLと出典表記を作る
 function commons(file, author, license) {
@@ -349,7 +349,7 @@ const REGION_LABELS = [
 function TownsMap() {
   return (
     <div style={{ ...card, padding: 16, marginBottom: 28 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         実際の海岸線をもとにした中国の位置関係図です。朱色の番号は下で紹介する古城、白丸は主要都市の目安です。番号を押すと各古城の紹介へ移動します。
       </p>
       <svg viewBox="0 0 500 366" style={{ width: "100%", maxHeight: 420, display: "block", margin: "0 auto" }} role="img" aria-label="古城の位置図">
@@ -393,7 +393,7 @@ function TownsMap() {
           </a>
         ))}
       </svg>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3" style={{ fontSize: 11.5, color: COLORS.ink }}>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3" style={{ fontSize: 12, color: COLORS.ink }}>
         {TOWNS.map((t, i) => (
           <a key={t.id} href={`#${t.id}`} className="flex items-center gap-1">
             <span
@@ -414,7 +414,7 @@ function Tag({ children, strong }) {
   return (
     <span
       style={{
-        fontSize: 11,
+        fontSize: 12,
         color: strong ? "#FBF8F0" : COLORS.ink,
         backgroundColor: strong ? COLORS.vermilion : "#FFFDF7",
         border: `1px solid ${strong ? COLORS.vermilion : COLORS.mist}`,
@@ -440,10 +440,10 @@ function TownSection({ town, index }) {
             <RubyText text={town.name} />
           </h2>
         </div>
-        <div style={{ fontSize: 11.5, color: COLORS.inkSoft, marginTop: 1 }}>
+        <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 1 }}>
           <RubyText text={town.reading} />
         </div>
-        <div style={{ fontSize: 11.5, color: COLORS.vermilionSoft, marginTop: 4 }}>
+        <div style={{ fontSize: 12, color: COLORS.vermilionSoft, marginTop: 4 }}>
           <span aria-hidden>📍</span> <RubyText text={town.location} />
         </div>
 
@@ -455,11 +455,11 @@ function TownSection({ town, index }) {
         </div>
 
         <dl className="grid mt-3" style={{ gridTemplateColumns: "auto 1fr", columnGap: 10, rowGap: 3, fontSize: 12, lineHeight: 1.7 }}>
-          <dt style={{ color: COLORS.gold, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>成り立ち</dt>
+          <dt style={{ color: COLORS.goldText, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>成り立ち</dt>
           <dd style={{ color: COLORS.inkSoft }}>
             <RubyText text={town.built} />
           </dd>
-          <dt style={{ color: COLORS.gold, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>城の姿</dt>
+          <dt style={{ color: COLORS.goldText, fontFamily: "var(--font-serif), serif", fontWeight: 700 }}>城の姿</dt>
           <dd style={{ color: COLORS.inkSoft }}>
             <RubyText text={town.wall} />
           </dd>
@@ -486,11 +486,11 @@ function TownSection({ town, index }) {
                   <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 13.5, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={s.name} />
                   </div>
-                  <p style={{ fontSize: 11.5, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
+                  <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 2 }}>
                     <RubyText text={s.note} />
                   </p>
                   {s.href && (
-                    <a href={s.href} style={{ ...linkStyle, fontSize: 11 }}>
+                    <a href={s.href} style={{ ...linkStyle, fontSize: 12 }}>
                       {s.hrefLabel} →
                     </a>
                   )}
@@ -510,7 +510,7 @@ function TownSection({ town, index }) {
           </div>
         )}
 
-        <div style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10, lineHeight: 1.6 }}>
+        <div style={{ fontSize: 12, color: COLORS.note, marginTop: 10, lineHeight: 1.6 }}>
           {[...new Set([town.photo, ...town.spots.map((s) => s.photo)].filter(Boolean).map((p) => p.credit))].map((c) => (
             <div key={c}>{c}</div>
           ))}
@@ -557,7 +557,7 @@ export default function AncientTownsPage() {
           中国の古城めぐり
         </h1>
         <ArticleDates path="/ancient-towns" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           城壁に囲まれた古い町並みと、そこで起きた歴史
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 24 }}>
@@ -597,7 +597,7 @@ export default function AncientTownsPage() {
                   {["古城", "所在地", "ゆかりの歴史"].map((h) => (
                     <th
                       key={h}
-                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.gold }}
+                      style={{ padding: "8px 10px", borderBottom: `2px solid ${COLORS.vermilion}`, textAlign: "left", fontFamily: "var(--font-serif), serif", fontSize: 12, color: COLORS.goldText }}
                     >
                       {h}
                     </th>
@@ -613,7 +613,7 @@ export default function AncientTownsPage() {
                         <a href={`#${q.id}`} style={linkStyle}>
                           <RubyText text={town.name.replace(/（.*）$/, "")} />
                         </a>
-                        {town.big4 && <span style={{ fontSize: 10, color: COLORS.vermilion, marginLeft: 4 }}>四大</span>}
+                        {town.big4 && <span style={{ fontSize: 12, color: COLORS.vermilion, marginLeft: 4 }}>四大</span>}
                       </td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, whiteSpace: "nowrap" }}>{q.province}</td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.ink }}>

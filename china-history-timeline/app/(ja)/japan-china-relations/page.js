@@ -391,10 +391,10 @@ export default function JapanChinaRelationsPage() {
               <h2 id={p.id} style={h2Style}>
                 <RubyText text={p.heading} />
               </h2>
-              <div style={{ fontSize: 11.5, color: COLORS.gold, fontFamily: "var(--font-serif), serif", marginBottom: 10 }}>
+              <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", marginBottom: 10 }}>
                 {p.year} ／ 中国：
                 {eraLink ? (
-                  <a href={eraLink} style={{ color: COLORS.gold, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+                  <a href={eraLink} style={{ color: COLORS.goldText, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
                     {p.china}
                   </a>
                 ) : (

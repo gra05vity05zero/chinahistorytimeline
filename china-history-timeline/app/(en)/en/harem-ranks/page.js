@@ -56,7 +56,7 @@ export default function EnglishHaremRanksPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 24 }}>
-        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.gold, marginBottom: 6 }}>IN SHORT: QING HAREM RANKS, HIGHEST FIRST</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.goldText, marginBottom: 6 }}>IN SHORT: QING HAREM RANKS, HIGHEST FIRST</div>
         <div style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, lineHeight: 1.8 }}>
           Huanghou › Huang guifei › Guifei › Fei › Pin › Guiren › Changzai › Daying
         </div>

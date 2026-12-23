@@ -66,7 +66,7 @@ export default function ArticlesPage() {
               {c.links.map((l) => (
                 <li key={l.href} style={{ borderBottom: "1px dashed #DCD3B8" }}>
                   <Link href={l.href} className="flex items-center gap-1.5 hover:underline" style={{ minHeight: 44, fontSize: 14.5, color: COLORS.vermilion }}>
-                    <span aria-hidden style={{ color: COLORS.mist }}>›</span>
+                    <span aria-hidden style={{ color: COLORS.note }}>›</span>
                     <RubyText text={l.label} />
                   </Link>
                 </li>

@@ -85,7 +85,7 @@ export default function EnglishWomenRulersPage() {
       ]}
     >
       <div style={{ ...cardStyle, padding: "12px 14px", marginBottom: 20 }}>
-        <div style={{ fontSize: 11.5, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.gold, marginBottom: 6 }}>IN SHORT</div>
+        <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.08em", color: COLORS.goldText, marginBottom: 6 }}>IN SHORT</div>
         <div style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.ink }}>
           <div><b>China’s only woman emperor:</b> Wu Zetian (Tang, reigned 690–705)</div>
           <div><b>The three most notorious:</b> Empress Lü, Wu Zetian and Empress Dowager Cixi</div>
@@ -95,7 +95,7 @@ export default function EnglishWomenRulersPage() {
         {WOMEN.map((w) => (
           <a key={w.id} href={`#${w.id}`} className="hover:opacity-90" style={{ ...cardStyle, padding: "8px 10px" }}>
             <div style={{ ...serif, fontSize: 13.5, fontWeight: 700, color: COLORS.ink }}>{w.name.replace(/\s*\(.*$/, "")}</div>
-            <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>{w.period}</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>{w.period}</div>
           </a>
         ))}
       </div>
@@ -106,11 +106,11 @@ export default function EnglishWomenRulersPage() {
             <div key={w.id} id={w.id} style={{ ...cardStyle, padding: "14px 16px", scrollMarginTop: 16 }}>
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h3 style={{ ...serif, fontSize: 18, fontWeight: 700, color: COLORS.ink }}>
-                  <span style={{ color: COLORS.gold, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
+                  <span style={{ color: COLORS.goldText, fontSize: 12, marginRight: 8 }}>{i + 1}</span>
                   {w.name}
-                  {w.badge && <span style={{ display: "inline-block", marginLeft: 8, padding: "1px 7px", fontSize: 10.5, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.vermilion, verticalAlign: "middle" }}>{w.badge}</span>}
+                  {w.badge && <span style={{ display: "inline-block", marginLeft: 8, padding: "1px 7px", fontSize: 12, fontWeight: 700, color: "#FBF8F0", backgroundColor: COLORS.vermilion, verticalAlign: "middle" }}>{w.badge}</span>}
                 </h3>
-                <span style={{ fontSize: 12, color: COLORS.gold, ...serif }}>{w.period}</span>
+                <span style={{ fontSize: 12, color: COLORS.goldText, ...serif }}>{w.period}</span>
               </div>
               <p style={{ fontSize: 13.5, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>{w.key}</p>
               <p style={{ fontSize: 14, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>{w.body}</p>

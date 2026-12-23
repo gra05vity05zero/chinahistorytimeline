@@ -27,8 +27,8 @@ export const metadata = {
   twitter: buildTwitter({ title: fullTitle, description }),
 };
 
-const PILGRIM_COLOR = "#B5452F";
-const HEAVEN_COLOR = "#4F6FA0";
+const PILGRIM_COLOR = "#AB3F2A";
+const HEAVEN_COLOR = "#46658F";
 
 const sectionHeading = { fontFamily: "var(--font-serif), serif", fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 14 };
 const card = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
@@ -293,7 +293,7 @@ const LABEL_POS = { top: "above", bottom: "below", left: "left", right: "right" 
 function RouteMap() {
   return (
     <div style={{ ...card, padding: 16, marginBottom: 16 }}>
-      <p style={{ fontSize: 11.5, color: COLORS.inkSoft, marginBottom: 10 }}>
+      <p style={{ fontSize: 12, color: COLORS.inkSoft, marginBottom: 10 }}>
         カスピ海から長安、中央アジアからインドまでを描いた位置関係図です。朱色の実線は往路、緑の破線は帰路のおおよその経路で、朱色の番号は下の各地点です（クリックで説明へ移動）。国名はおおよそ7世紀前半のもの、アラル海は縮小する前の広さです。
       </p>
       <XuanzangRouteMap places={PLACES.map((p) => ({ ...p, label: stripRuby(p.label), labelPos: LABEL_POS[p.labelSide] }))} t={MAP_TEXT} />
@@ -339,7 +339,7 @@ function Figure({ imageUrl, alt, caption, credit, height = 220, objectPosition =
       <div className="flex items-center justify-center" style={{ width: "100%", height, backgroundColor: "#EFE7D0", overflow: "hidden" }}>
         <HeritageThumb imageUrl={imageUrl} name={alt} type="building" objectPosition={objectPosition} />
       </div>
-      <figcaption style={{ fontSize: 10.5, color: COLORS.mist, padding: "8px 12px" }}>
+      <figcaption style={{ fontSize: 12, color: COLORS.note, padding: "8px 12px" }}>
         <RubyText text={caption} />
         {credit && <span> ／ <RubyText text={credit} /></span>}
       </figcaption>
@@ -387,7 +387,7 @@ export default function SaiyukiPage() {
           西遊記とは？
         </h1>
         <ArticleDates path="/saiyuki" />
-        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.gold, marginBottom: 14 }}>
+        <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
           <ruby>孫悟空<rt>そんごくう</rt></ruby>たちの<ruby>天竺<rt>てんじく</rt></ruby>への旅と、史実の<ruby>玄奘三蔵<rt>げんじょうさんぞう</rt></ruby>
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 20 }}>
@@ -414,7 +414,7 @@ export default function SaiyukiPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}><RubyText text={s.title} /></span>
-                    <span style={{ fontSize: 11, color: COLORS.gold }}><RubyText text={s.range} /></span>
+                    <span style={{ fontSize: 12, color: COLORS.goldText }}><RubyText text={s.range} /></span>
                   </div>
                   <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                     <RubyText text={s.body} />
@@ -443,7 +443,7 @@ export default function SaiyukiPage() {
                         <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                           <RubyText text={m.name} />
                         </div>
-                        <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}>
+                        <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
                           <RubyText text={m.role} />
                         </div>
                         <p style={{ fontSize: 12, lineHeight: 1.7, color: COLORS.inkSoft, marginTop: 4 }}>
@@ -457,7 +457,7 @@ export default function SaiyukiPage() {
             ))}
           </div>
           {XUANZANG.credit && (
-            <p style={{ fontSize: 9.5, color: COLORS.mist, marginTop: 10 }}>
+            <p style={{ fontSize: 12, color: COLORS.note, marginTop: 10 }}>
               三蔵法師の肖像: <ruby>玄奘三蔵像<rt>げんじょうさんぞうぞう</rt></ruby> <RubyText text={XUANZANG.credit} />
             </p>
           )}
@@ -471,7 +471,7 @@ export default function SaiyukiPage() {
                 <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                   <RubyText text={e.title} />
                 </div>
-                <div style={{ fontSize: 11, color: COLORS.gold, marginTop: 2 }}><RubyText text={e.range} /></div>
+                <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}><RubyText text={e.range} /></div>
                 <p style={{ fontSize: 12, lineHeight: 1.75, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={e.body} />
                 </p>
@@ -491,7 +491,7 @@ export default function SaiyukiPage() {
                     <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 14.5, fontWeight: 700, color: COLORS.ink }}>
                       <RubyText text={f.title} />
                     </div>
-                    <div style={{ fontSize: 11.5, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
+                    <div style={{ fontSize: 12, color: COLORS.inkSoft, lineHeight: 1.6, marginTop: 2 }}>
                       <RubyText text={f.note} />
                     </div>
                   </div>
@@ -562,7 +562,7 @@ export default function SaiyukiPage() {
                   <tr key={row.label}>
                     <th
                       scope="row"
-                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 11.5, color: COLORS.gold, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
+                      style={{ padding: "9px 8px", textAlign: "left", fontWeight: 700, fontSize: 12, color: COLORS.goldText, borderTop: "1px solid #E8E0CA", verticalAlign: "top", whiteSpace: "nowrap" }}
                     >
                       <RubyText text={row.label} />
                     </th>
@@ -628,7 +628,7 @@ export default function SaiyukiPage() {
                   <span style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
                     <RubyText text={j.title} />
                   </span>
-                  <span style={{ fontSize: 11, color: COLORS.gold }}><RubyText text={j.era} /></span>
+                  <span style={{ fontSize: 12, color: COLORS.goldText }}><RubyText text={j.era} /></span>
                 </div>
                 <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
                   <RubyText text={j.body} />

@@ -67,7 +67,7 @@ rt {
   font-family: var(--font-serif), serif; font-size: 13.5px; font-weight: 700; color: #211D18;
 }
 .hp-chip:hover { border-color: #A6332A; }
-.hp-chip > span { min-width: 14px; font-family: var(--font-sans), sans-serif; font-size: 10px; font-weight: 400; color: #A9822F; }
+.hp-chip > span { min-width: 14px; font-family: var(--font-sans), sans-serif; font-size: 12px; font-weight: 400; color: #785816; }
 @media (min-width: 640px) {
   .era-chips {
     grid-auto-flow: row;
@@ -134,14 +134,14 @@ rt {
 .hp-era { padding: 14px 16px; scroll-margin-top: 16px; }
 .hp-era-name { font-family: var(--font-serif), serif; font-size: 18px; font-weight: 700; line-height: 1.4; color: #211D18; }
 .hp-era-name a:hover { text-decoration: underline; }
-.hp-era-period { font-family: var(--font-serif), serif; font-size: 12px; color: #A9822F; }
+.hp-era-period { font-family: var(--font-serif), serif; font-size: 12px; color: #785816; }
 .hp-era-lead { margin-top: 8px; font-size: 12.5px; line-height: 1.75; color: #4A443B; }
 .hp-era-people { margin-top: 6px; font-size: 12.5px; line-height: 1.8; color: #211D18; }
 .hp-era-people b { margin-right: 6px; }
 .hp-link { color: #A6332A; text-decoration: underline; text-decoration-color: #B9AD90; text-underline-offset: 3px; }
 .hp-events { margin-top: 8px; border-top: 1px solid #E4DBC4; }
 .hp-events li { display: flex; gap: 8px; padding: 5px 0; border-bottom: 1px dotted #DCD3B8; font-size: 13px; line-height: 1.6; }
-.hp-events li > span { flex-shrink: 0; width: 92px; padding-top: 1px; font-family: var(--font-serif), serif; font-size: 11.5px; color: #A9822F; }
+.hp-events li > span { flex-shrink: 0; width: 92px; padding-top: 1px; font-family: var(--font-serif), serif; font-size: 12px; color: #785816; }
 .hp-events a { color: #211D18; }
 .hp-events a:hover { text-decoration: underline; }
 .hp-era-more { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 12.5px; }
@@ -153,7 +153,7 @@ rt {
 }
 .hp-tile:hover { box-shadow: 0 2px 8px rgba(33, 29, 24, 0.1); border-left-color: #A6332A; }
 .hp-tile-name { font-family: var(--font-serif), serif; font-size: 15px; font-weight: 700; line-height: 1.4; color: #211D18; overflow-wrap: anywhere; }
-.hp-tile-period { font-family: var(--font-serif), serif; font-size: 11.5px; line-height: 1.5; color: #A9822F; }
+.hp-tile-period { font-family: var(--font-serif), serif; font-size: 12px; line-height: 1.5; color: #785816; }
 .hp-tile-desc { margin-top: 4px; font-size: 12px; line-height: 1.65; color: #4A443B; overflow-wrap: anywhere; }
 .hp-cta {
   display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px;
