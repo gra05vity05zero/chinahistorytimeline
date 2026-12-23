@@ -285,6 +285,7 @@ export default function PersonPage({ params }) {
         person={person}
         era={era}
         lifeRows={buildLifeRows(person.life)}
+        ageCompareHref={person.life?.[0]?.[0] != null ? `/age-compare?p=${encodeURIComponent(person.id)}` : null}
         article={article}
         dates={<PublishedDates publishedAt={dates.publishedAt} updatedAt={dates.updatedAt} className="mb-4" style={{ marginTop: -6 }} />}
         endMatter={<ContentEndMatter path={path} eras={[era]} />}

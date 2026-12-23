@@ -18,6 +18,7 @@ export const MISC_SECTIONS = [
       { href: "/europe-china-timeline", label: "中国史・ヨーロッパ史 対照年表" },
       { href: "/world-china-timeline", label: "中国史・世界史 対照年表" },
       { href: "/printable-timeline", label: "印刷できる一枚年表" },
+      { href: "/age-compare", label: "人物の年齢比べツール" },
       { href: "/eras", label: "王朝・時代一覧" },
       { href: "/history-books", label: "中国の歴史書" },
     ],

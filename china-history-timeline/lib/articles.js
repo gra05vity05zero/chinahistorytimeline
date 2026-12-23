@@ -108,6 +108,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/mnemonics", label: "王朝の覚え方" },
       { href: "/year-mnemonics", label: "年号ゴロ合わせ集" },
       { href: "/printable-timeline", label: "印刷できる一枚年表" },
+      { href: "/age-compare", label: "人物の年齢比べツール" },
       { href: "/glossary", label: "中国史の用語集" },
       { href: "/funny-episodes", label: "笑えるエピソード集" },
     ],

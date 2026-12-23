@@ -25,7 +25,7 @@ function Paragraphs({ items }) {
   ));
 }
 
-function LifeTable({ lifeRows }) {
+function LifeTable({ lifeRows, ageCompareHref }) {
   const showAge = lifeRows.some((r) => r.age !== null);
   return (
     <div className="mt-10" id="nenpyo">
@@ -65,6 +65,13 @@ function LifeTable({ lifeRows }) {
       </table>
       {showAge && (
         <p style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 8 }}>※年齢は生年との差から出した目安です（当時の数え年とは1歳ほどずれることがあります）。生没年には諸説ある人物もいます。</p>
+      )}
+      {ageCompareHref && (
+        <p style={{ fontSize: 12.5, marginTop: 8 }}>
+          <Link href={ageCompareHref} style={linkStyle}>
+            同じ時代の人物と年齢を比べる（年齢比べツール） →
+          </Link>
+        </p>
       )}
     </div>
   );
@@ -107,7 +114,7 @@ function Toc({ items }) {
   );
 }
 
-export default function PersonDetail({ person, era, lifeRows = [], article, relatedPeople = [], peopleSections = null, idiomsSection = null, breadcrumbs = null, dates = null, endMatter = null }) {
+export default function PersonDetail({ person, era, lifeRows = [], article, relatedPeople = [], peopleSections = null, idiomsSection = null, breadcrumbs = null, dates = null, endMatter = null, ageCompareHref = null }) {
   const { headline, lead, profile, bio, sections, verdict, faq, related } = article;
   const hasSections = sections.length > 0;
   const toc = hasSections
@@ -172,7 +179,7 @@ export default function PersonDetail({ person, era, lifeRows = [], article, rela
           </div>
         )}
 
-        {lifeRows.length > 0 && <LifeTable lifeRows={lifeRows} />}
+        {lifeRows.length > 0 && <LifeTable lifeRows={lifeRows} ageCompareHref={ageCompareHref} />}
 
         {sections.map((sec) => (
           <section key={sec.id} id={sec.id} className="mt-10">
