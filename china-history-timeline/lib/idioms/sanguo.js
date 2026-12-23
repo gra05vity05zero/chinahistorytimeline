@@ -26,9 +26,10 @@ const SANGUO = [
     sourceDate: { year: null, label: "「出師表」は227年。陳寿の『三国志』は3世紀末" },
     originNote:
       "小説の『三国志演義』では、一度目・二度目の訪問で会えなかった場面が詳しく描かれ、この話は広く知られるようになった。ただし、演義の細かな場面の多くは小説としての創作である。",
-    personIds: ["sanguo/劉備", "sanguo/諸葛亮"],
-    otherPeople: ["{{徐庶|じょしょ}}"],
+    personIds: ["sanguo/劉備", "sanguo/諸葛亮", "sanguo/徐庶"],
+    otherPeople: [],
     eventIds: [],
+    relatedEventIds: ["sanguo--0", "sanguo--2"],
     examples: [
       "社長は三顧の礼をもって、その技術者を迎え入れた。",
       "彼は三顧の礼で頼まれ、監督を引き受けた。",
@@ -83,6 +84,7 @@ const SANGUO = [
     personIds: ["sanguo/諸葛亮"],
     otherPeople: ["{{馬謖|ばしょく}}", "{{王平|おうへい}}", "{{張郃|ちょうこう}}"],
     eventIds: [],
+    relatedEventIds: ["sanguo--4"],
     examples: [
       "エースでも規則違反は許さないと、監督は泣いて馬謖を斬る思いで出場停止を決めた。",
       "長年支えてくれた部下を処分したのは、まさに泣いて馬謖を斬る決断だった。",
@@ -135,8 +137,8 @@ const SANGUO = [
     sourceDate: { year: null, label: "陳寿の『三国志』は3世紀末。裴松之の注は429年" },
     originNote:
       "劉備が劉表のもとにいたのは、201年ごろから208年までのことで、この話が何年の出来事かははっきりしない。話そのものは『三国志』の本文ではなく、注に引かれた『九州春秋』に見える。",
-    personIds: ["sanguo/劉備"],
-    otherPeople: ["{{劉表|りゅうひょう}}"],
+    personIds: ["sanguo/劉備", "sanguo/劉表"],
+    otherPeople: [],
     eventIds: [],
     examples: [
       "ベンチを温める日々が続き、彼は髀肉の嘆をかこっていた。",
@@ -234,6 +236,7 @@ const SANGUO = [
     personIds: ["sanguo/劉備", "sanguo/諸葛亮", "sanguo/関羽", "sanguo/張飛"],
     otherPeople: [],
     eventIds: [],
+    relatedEventIds: ["sanguo--2"],
     examples: [
       "監督とエースは水魚の交わりで、言葉を交わさなくても考えが通じる。",
       "二人は創業以来、水魚の交わりで会社を支えてきた。",

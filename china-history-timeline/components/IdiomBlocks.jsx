@@ -146,7 +146,8 @@ export function IdiomCard({ idiom, note }) {
 }
 
 // 人物・出来事・時代・ドラマのページに置く逆リンク。該当が無ければ何も出さない
-export function IdiomBacklinks({ heading, lead, idioms, className = "mt-10 pt-6" }) {
+// 二つ続けて置くときは、上の方を showIndexLink={false} にして一覧へのリンクを一つにする
+export function IdiomBacklinks({ heading, lead, idioms, className = "mt-10 pt-6", showIndexLink = true }) {
   if (!idioms || idioms.length === 0) return null;
   return (
     <section className={className} style={{ borderTop: `1px solid ${COLORS.mist}` }}>
@@ -157,9 +158,11 @@ export function IdiomBacklinks({ heading, lead, idioms, className = "mt-10 pt-6"
           <IdiomCard key={i.slug} idiom={i} />
         ))}
       </div>
-      <Link href="/idioms" className="inline-block mt-3 hover:underline" style={{ fontSize: 12.5, color: COLORS.vermilion }}>
-        中国史から生まれた故事成語の一覧へ →
-      </Link>
+      {showIndexLink && (
+        <Link href="/idioms" className="inline-block mt-3 hover:underline" style={{ fontSize: 12.5, color: COLORS.vermilion }}>
+          中国史から生まれた故事成語の一覧へ →
+        </Link>
+      )}
     </section>
   );
 }

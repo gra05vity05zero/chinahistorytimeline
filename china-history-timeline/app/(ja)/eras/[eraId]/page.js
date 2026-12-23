@@ -13,7 +13,7 @@ import { japanChinaTimelineHref, japaneseErasDuring } from "@/lib/japanChinaTime
 import { RubyText } from "@/components/Ruby";
 import { getDramaIndex, toDramaCard } from "@/lib/dramas";
 import { DramaBacklinks } from "@/components/DramaBlocks";
-import { getIdiomsByEra } from "@/lib/idioms";
+import { getIdiomsByEra, getRelatedIdiomsByEra } from "@/lib/idioms";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
 import { createPersonLinker, linkEraOverview } from "@/lib/autoLinkPeople";
 
@@ -81,6 +81,12 @@ export default function EraEventsPage({ params }) {
         heading="この時代を舞台にした故事成語"
         lead="この時代の出来事や人物から生まれた言葉です。意味と由来を解説しています。"
         idioms={getIdiomsByEra(era.id)}
+        showIndexLink={getRelatedIdiomsByEra(era.id).length === 0}
+      />
+      <IdiomBacklinks
+        heading="この時代ゆかりのたとえ話"
+        lead="この時代の思想家や人物が語ったとされる話から生まれた言葉です。"
+        idioms={getRelatedIdiomsByEra(era.id)}
       />
     </>
   );

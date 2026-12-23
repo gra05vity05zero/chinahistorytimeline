@@ -98,6 +98,14 @@ for (const idiom of ALL_IDIOMS) {
   // 人物・出来事
   (idiom.personIds || []).forEach((id) => resolvePerson(id) || err(s, `人物IDが既存の人物データにありません: ${id}`));
   (idiom.eventIds || []).forEach((id) => resolveEvent(id) || err(s, `出来事IDが存在しません: ${id}`));
+  (idiom.relatedEventIds || []).forEach((id) => {
+    if (!resolveEvent(id)) err(s, `relatedEventIds の出来事が存在しません: ${id}`);
+    if (idiom.eventIds.includes(id)) err(s, `eventIds と relatedEventIds の両方に入っています: ${id}`);
+  });
+  (idiom.relatedEraIds || []).forEach((id) => {
+    if (!getEra(id)) err(s, `relatedEraIds の時代が存在しません: ${id}`);
+    if (idiom.storyEraId === id) err(s, `storyEraId と relatedEraIds が同じです: ${id}`);
+  });
 
   // 関連語・作品
   const checkSlugRef = (ref, label) => {

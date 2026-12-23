@@ -70,7 +70,7 @@ function leadText(idiom) {
   const book = `『${idiom.source[0].title}』`;
   if (idiom.kind === "history") {
     const who = idiom.personIds.map(resolvePerson).filter(Boolean).map((p) => p.name);
-    const whoText = who.length ? `${who.join("と")}にまつわる` : "";
+    const whoText = who.length ? `${who.join(who.length > 2 ? "・" : "と")}にまつわる` : "";
     return `${name}とは、${meaning}です。${storyLabel(idiom)}の${whoText}故事に由来し、${book}に記されています。`;
   }
   return `${name}とは、${meaning}です。${book}に出てくる${idiom.kind === "fable" ? "たとえ話" : "言葉"}に由来します。`;

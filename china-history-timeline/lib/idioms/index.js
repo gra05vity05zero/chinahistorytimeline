@@ -120,6 +120,16 @@ export function getIdiomsByEra(eraId) {
   return IDIOMS.filter((i) => i.storyEraId === eraId);
 }
 
+// 由来そのものではないが、その出来事の前後の話や、関わった人物の話から生まれた語（relatedEventIds）
+export function getRelatedIdiomsByEvent(eventSlug) {
+  return IDIOMS.filter((i) => i.relatedEventIds?.includes(eventSlug));
+}
+
+// 物語の舞台の時代は決められないが、その時代の人物が語ったとされるたとえ話から生まれた語（relatedEraIds）
+export function getRelatedIdiomsByEra(eraId) {
+  return IDIOMS.filter((i) => i.relatedEraIds?.includes(eraId));
+}
+
 export function getIdiomsByWork(type, slug) {
   return IDIOMS.filter((i) => i.works.some((w) => w.type === type && w.slug === slug));
 }

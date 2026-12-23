@@ -26,8 +26,8 @@ const CHUNQIU = [
     sourceDate: { year: -91, label: "『史記』は前91年頃。『十八史略』は元の時代（13〜14世紀）" },
     originNote:
       "胆をなめる話は『史記』にあるが、薪の上に寝る話は『史記』には無く、後の時代の書物に見える。二つの話を合わせた四字熟語の形になったのも、後の時代のことである。",
-    personIds: ["chunqiu/勾践"],
-    otherPeople: ["夫差", "{{闔閭|こうりょ}}", "{{范蠡|はんれい}}"],
+    personIds: ["chunqiu/勾践", "chunqiu/夫差"],
+    otherPeople: ["{{闔閭|こうりょ}}", "{{范蠡|はんれい}}"],
     eventIds: ["chunqiu--4"],
     examples: [
       "去年の決勝で大敗したチームは、臥薪嘗胆の一年を経て優勝を果たした。",
@@ -80,6 +80,7 @@ const CHUNQIU = [
     personIds: [],
     otherPeople: ["{{孫武|そんぶ}}"],
     eventIds: [],
+    relatedEventIds: ["chunqiu--4"],
     examples: [
       "ライバル会社の社長どうしが同じ審査員席に並び、まさに呉越同舟だ。",
       "選挙で争った二人が、災害対策では呉越同舟で協力した。",
@@ -176,6 +177,7 @@ const CHUNQIU = [
     personIds: ["shang/紂王", "shang/妲己"],
     otherPeople: [],
     eventIds: ["shang--4"],
+    relatedEventIds: ["shang--5"],
     examples: [
       "接待とはいえ、酒池肉林のような宴会は時代に合わない。",
       "王宮では夜ごと酒池肉林の宴が開かれたという。",
@@ -368,6 +370,7 @@ const CHUNQIU = [
     personIds: [],
     otherPeople: ["楚の{{荘王|そうおう}}", "{{王孫満|おうそんまん}}"],
     eventIds: [],
+    relatedEventIds: ["chunqiu--0"],
     examples: [
       "不祥事が続き、協会は鼎の軽重を問われている。",
       "新任の監督にとって、初戦は鼎の軽重を問われる試合だ。",

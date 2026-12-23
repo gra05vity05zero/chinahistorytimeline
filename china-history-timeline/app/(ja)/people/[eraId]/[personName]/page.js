@@ -304,7 +304,7 @@ export default function PersonPage({ params }) {
         idiomsSection={
           <IdiomBacklinks
             heading={`${name}にまつわる故事成語`}
-            lead="この人物が登場する故事から生まれた言葉です。意味と由来を解説しています。"
+            lead="この人物が登場する故事や、この人物の言葉・著書から生まれた言葉です。意味と由来を解説しています。"
             idioms={getIdiomsByPerson(`${era.id}/${personSlug(person.name)}`)}
           />
         }

@@ -74,9 +74,10 @@ const QIN_HAN = [
     source: [{ title: "{{史記|しき}}", chapter: "{{淮陰侯列伝|わいいんこうれつでん}}" }],
     sourceDate: { year: -91, label: "前91年頃（『史記』）" },
     originNote: "この戦いは「井陘の戦い」と呼ばれる。韓信は「{{淮陰侯|わいいんこう}}」の位にあったので、『史記』の伝は淮陰侯列伝という。",
-    personIds: [],
-    otherPeople: ["{{韓信|かんしん}}", "{{陳余|ちんよ}}"],
+    personIds: ["westernhan/韓信"],
+    otherPeople: ["{{陳余|ちんよ}}"],
     eventIds: [],
+    relatedEventIds: ["westernhan--0"],
     examples: [
       "この試合に負ければ降格なので、背水の陣で臨む。",
       "貯金をすべてつぎ込み、背水の陣を敷いて店を開いた。",
@@ -171,6 +172,7 @@ const QIN_HAN = [
     personIds: [],
     otherPeople: [],
     eventIds: [],
+    relatedEraIds: ["westernhan"],
     examples: [
       "第一志望には落ちたが、入った学校で一生の友に出会えた。塞翁が馬だ。",
       "人間万事塞翁が馬というから、今回の失敗をあまり気にすることはない。",
@@ -215,9 +217,10 @@ const QIN_HAN = [
     source: [{ title: "{{史記|しき}}", chapter: "{{淮陰侯列伝|わいいんこうれつでん}}" }],
     sourceDate: { year: -91, label: "前91年頃（『史記』）" },
     originNote: "「国士」は国の中ですぐれた人物、「無双」は並ぶ者がいないこと。日本では、蕭何が夜に韓信を追った場面が「月下に韓信を追う」として絵画や芝居の題材にもなった。",
-    personIds: ["westernhan/劉邦"],
-    otherPeople: ["{{韓信|かんしん}}", "{{蕭何|しょうか}}"],
+    personIds: ["westernhan/韓信", "westernhan/蕭何", "westernhan/劉邦"],
+    otherPeople: [],
     eventIds: [],
+    relatedEventIds: ["westernhan--0"],
     examples: [
       "国士無双の剣士と呼ばれた男だった。",
       "あの棋士の終盤力は国士無双だ。",
@@ -406,8 +409,8 @@ const QIN_HAN = [
     source: [{ title: "{{史記|しき}}", chapter: "項羽本紀" }],
     sourceDate: { year: -91, label: "前91年頃（『史記』）" },
     originNote: "日本の高校の漢文の教科書で最もよく取り上げられる場面の一つ。范増が「豎子（小僧）」と呼んだのは、劉邦を逃がした項羽のことだとする読み方が一般的である。",
-    personIds: ["qin/項羽", "westernhan/劉邦"],
-    otherPeople: ["{{范増|はんぞう}}", "{{張良|ちょうりょう}}", "{{樊噲|はんかい}}", "{{項伯|こうはく}}", "{{項荘|こうそう}}"],
+    personIds: ["qin/項羽", "westernhan/劉邦", "westernhan/張良"],
+    otherPeople: ["{{范増|はんぞう}}", "{{樊噲|はんかい}}", "{{項伯|こうはく}}", "{{項荘|こうそう}}"],
     eventIds: ["qin--5"],
     examples: [
       "対立する両社のトップ会談は、まるで鴻門の会のような緊張感だった。",
@@ -512,6 +515,7 @@ const QIN_HAN = [
     personIds: ["westernhan/武帝", "westernhan/張騫"],
     otherPeople: [],
     eventIds: [],
+    relatedEventIds: ["westernhan--4"],
     examples: [
       "地元の大会で勝っただけで天狗になるのは、夜郎自大というものだ。",
       "社内の評価に満足していては夜郎自大になる。",

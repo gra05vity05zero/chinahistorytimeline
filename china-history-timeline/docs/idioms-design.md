@@ -202,8 +202,12 @@ lib/idioms/
 | 人物の個別ページ | `getIdiomsByPerson(personId)` | 「この人物に由来する故事成語」 |
 | 出来事の個別ページ | `getIdiomsByEvent(eventSlug)` | 「この出来事から生まれた故事成語」 |
 | 時代ページ | `getIdiomsByEra(eraId)`（`storyEraId` で引く） | 「この時代を舞台にした故事成語」 |
+| 出来事の個別ページ（2つ目） | `getRelatedIdiomsByEvent(eventSlug)`（`relatedEventIds` で引く） | 「あわせて知りたい故事成語」 |
+| 時代ページ（2つ目） | `getRelatedIdiomsByEra(eraId)`（`relatedEraIds` で引く） | 「この時代ゆかりのたとえ話」 |
 
 - 検索の対象は `status: "published"` の語だけ。
+- `relatedEventIds` は、由来そのものではないが同じころの話・関わった人物の話から生まれた語に、`relatedEraIds` は、舞台の時代を決められない寓話（`storyEraId: null`）に使う。どちらも省略できる。
+- 新しい人物を人物データに足したら、`otherPeople` に文字だけで入っている同じ人物を `personIds` に移す。
 - 該当が無ければ、**見出しごとセクションを出さない**。
 - 部品は `components/IdiomBacklinks.jsx` として共通化する。
 

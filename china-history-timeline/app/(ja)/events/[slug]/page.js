@@ -9,7 +9,7 @@ import EventArticle from "@/components/EventArticle";
 import { getEventDetail } from "@/lib/eventDetails";
 import { getDramaIndex, toDramaCard } from "@/lib/dramas";
 import { japanChinaTimelineHref, japaneseErasDuring } from "@/lib/japanChinaTimeline";
-import { getIdiomsByEvent } from "@/lib/idioms";
+import { getIdiomsByEvent, getRelatedIdiomsByEvent } from "@/lib/idioms";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
 import { authorship } from "@/lib/site";
 import { ReportErrorLink } from "@/components/TrustBlocks";
@@ -172,11 +172,19 @@ export default function EventPage({ params }) {
           />
         }
         idiomsSection={
-          <IdiomBacklinks
-            heading="この出来事から生まれた故事成語"
-            lead="この出来事にまつわる故事から生まれた言葉です。意味と由来を解説しています。"
-            idioms={getIdiomsByEvent(event.slug)}
-          />
+          <>
+            <IdiomBacklinks
+              heading="この出来事から生まれた故事成語"
+              lead="この出来事にまつわる故事から生まれた言葉です。意味と由来を解説しています。"
+              idioms={getIdiomsByEvent(event.slug)}
+              showIndexLink={getRelatedIdiomsByEvent(event.slug).length === 0}
+            />
+            <IdiomBacklinks
+              heading="あわせて知りたい故事成語"
+              lead="この出来事と同じころの話や、関わった人物の話から生まれた言葉です。"
+              idioms={getRelatedIdiomsByEvent(event.slug)}
+            />
+          </>
         }
       />
     </>
