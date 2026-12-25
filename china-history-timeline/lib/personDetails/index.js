@@ -12,6 +12,7 @@
 // 以下はすべて任意。書いた人物にだけ表示する（構成は docs/person-page-design.md）
 //   aliases    … 別名の配列（ルビなし）。構造化データの alternateName に使う
 //   deathUnknown … 没年が分からない人物は true。life の最後の行を没年として扱わず「没年不詳」と出す
+//   deathYear  … life の最後の行が没後の出来事（名誉回復など）の人物に書く没年。life にその年の行が必要
 //   metaDescription … 検索結果に出す説明文（ルビなし）。無ければ紹介文と伝記の冒頭から作る
 //   reign      … 在位・官職の期間 [[肩書, 開始年, 終了年], ...]。見出しの下の1行に出す
 //   lead       … 冒頭の「〇〇とは」の文。無ければ紹介文（description）を出す
@@ -65,7 +66,15 @@ Object.entries(PERSON_DETAILS).forEach(([key, d]) => {
     if (year < prev) throw new Error(`生涯年表の年が逆順です: ${key} ${year}`);
     prev = year;
   });
+  if (d.deathYear !== undefined && !d.life.some(([year]) => year === d.deathYear)) throw new Error(`deathYear の行が生涯年表にありません: ${key}`);
 });
+
+// 生涯年表のうち没年の行の番号。没年が分からない人物は -1
+export function deathRowIndex(key) {
+  const d = PERSON_DETAILS[key];
+  if (!d?.life || d.deathUnknown) return -1;
+  return d.deathYear === undefined ? d.life.length - 1 : d.life.findIndex(([year]) => year === d.deathYear);
+}
 
 // 年を表示用の文字列にする（-221 → "前221年"、"頃" 付きなら "前551年頃"）
 export function formatLifeYear(year, approx) {

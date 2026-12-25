@@ -4,7 +4,7 @@ import { ERAS, SITE_URL, getEraFigures, getConnectedPeople, getPersonById, perso
 import { ClosePeopleSection, NameLinksSection } from "@/components/PersonLinks";
 import { leadWithSubject, personSubject } from "@/lib/constants";
 import PersonDetail from "@/components/PersonDetail";
-import { formatLifeYear, lifeAge } from "@/lib/personDetails";
+import { deathRowIndex, formatLifeYear, lifeAge } from "@/lib/personDetails";
 import { englishPersonPath } from "@/lib/en";
 import { getIdiomsByPerson } from "@/lib/idioms";
 import { IdiomBacklinks } from "@/components/IdiomBlocks";
@@ -22,15 +22,16 @@ function personDates(era, person) {
   return dates;
 }
 
-// 生涯年表の行を表示用に整える（先頭行=誕生、最後の行=死去）
-function buildLifeRows(life) {
+// 生涯年表の行を表示用に整える（先頭行=誕生、deathRowIndex の行=死去）
+function buildLifeRows({ id, life }) {
   if (!life) return [];
   const born = life[0][0];
+  const deathIndex = deathRowIndex(id);
   return life.map(([year, text, approx], i) => ({
     year: formatLifeYear(year, approx === "頃"),
     age: i === 0 ? (born === null ? null : 0) : lifeAge(born, year),
     text,
-    kind: i === 0 ? (born === null ? null : "birth") : i === life.length - 1 ? "death" : null,
+    kind: i === 0 ? (born === null ? null : "birth") : i === deathIndex ? "death" : null,
   }));
 }
 
@@ -100,7 +101,8 @@ function findHeritage(era, key) {
 // 本文の人名は、表示する順に1か所だけ人物ページへのリンクにする（自分自身は除く）
 function buildArticle(era, person, details, link) {
   const life = person.life || [];
-  const lifeSpan = life.length ? `${formatLifeYear(life[0][0], life[0][2] === "頃")} – ${details.deathUnknown ? "没年不詳" : formatLifeYear(life[life.length - 1][0], life[life.length - 1][2] === "頃")}` : null;
+  const deathRow = life[deathRowIndex(person.id)];
+  const lifeSpan = life.length ? `${formatLifeYear(life[0][0], life[0][2] === "頃")} – ${deathRow ? formatLifeYear(deathRow[0], deathRow[2] === "頃") : "没年不詳"}` : null;
   const reign = (details.reign || []).map(([label, from, to]) => `${label}：${formatLifeYear(from)} – ${formatLifeYear(to)}`);
   const lead = link(details.lead ?? leadWithSubject(personSubject(person), person.description));
   const bio = details.sections ? [] : (person.bio || "").split("\n\n").filter(Boolean).map(link);
@@ -235,14 +237,14 @@ export default function PersonPage({ params }) {
   const { relatedPeople, peopleSections } = buildPeopleSections(era, person, details, link);
   const life = person.life || [];
   const born = life[0];
-  const died = life[life.length - 1];
+  const died = life[deathRowIndex(person.id)];
   const personEntity = {
     "@type": "Person",
     name,
     ...(details.aliases ? { alternateName: details.aliases } : {}),
     description,
     ...(born && born[0] !== null && !born[2] ? { birthDate: isoYear(born[0]) } : {}),
-    ...(died && life.length > 1 && !died[2] && !details.deathUnknown ? { deathDate: isoYear(died[0]) } : {}),
+    ...(died && !died[2] ? { deathDate: isoYear(died[0]) } : {}),
     ...(person.imageUrl ? { image: person.imageUrl } : {}),
   };
   // 回答はリンクを付ける前の文章を使う
@@ -284,7 +286,7 @@ export default function PersonPage({ params }) {
       <PersonDetail
         person={person}
         era={era}
-        lifeRows={buildLifeRows(person.life)}
+        lifeRows={buildLifeRows(person)}
         ageCompareHref={person.life?.[0]?.[0] != null ? `/age-compare?p=${encodeURIComponent(person.id)}` : null}
         article={article}
         dates={<PublishedDates publishedAt={dates.publishedAt} updatedAt={dates.updatedAt} className="mb-4" style={{ marginTop: -6 }} />}
