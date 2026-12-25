@@ -287,7 +287,7 @@ export default function HomePage() {
           <div style={{ fontFamily: serif, fontSize: 30, lineHeight: 1.35, fontWeight: 900, letterSpacing: "0.1em", color: COLORS.ink }}>{SITE_NAME}</div>
           <div style={{ fontFamily: serif, fontSize: 15, letterSpacing: "0.2em", color: COLORS.vermilion }}>CHINESE HISTORY TIMELINE</div>
           <h1 style={{ fontFamily: serif, fontWeight: 900, color: COLORS.ink, marginTop: 6, lineHeight: 1.35 }}>
-            <span className="block" style={{ fontSize: 17, fontWeight: 700 }}>中国史をわかりやすく</span>
+            <span className="block" style={{ fontSize: 17, fontWeight: 700 }}>中国史年表をわかりやすく</span>
             <span className="sr-only"> — </span>
             <span className="block" style={{ fontSize: 17, fontWeight: 700, marginTop: 2 }}>王朝・人物・出来事から学ぶ五千年</span>
           </h1>
