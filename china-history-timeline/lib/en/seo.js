@@ -33,7 +33,8 @@ export function buildTwitterEn({ title, description }) {
 // sentence such as "Late Ming eunuch." followed by a long one), the next sentence is
 // cut at a word boundary and ended with "…", so search results still get a real summary.
 export function leadSentencesEn(text, maxLength = 155, minLength = 70) {
-  const sentences = text.match(/[^.!?]+[.!?]+(\s|$)/g) || [text];
+  // A sentence may end with a closing quote (“…come again.”); every piece keeps its trailing space
+  const sentences = text.split(/(?<=[.!?][”’")]*\s+)(?=[A-Z“‘"(])/);
   let lead = "";
   let i = 0;
   for (; i < sentences.length; i++) {

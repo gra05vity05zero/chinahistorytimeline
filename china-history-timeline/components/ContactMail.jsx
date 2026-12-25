@@ -1,7 +1,8 @@
 "use client";
 
-// お問い合わせのメール作成ボタン。/contact?page=/events/... から来たときは、件名と本文に該当ページを入れる
-import { useSearchParams } from "next/navigation";
+// お問い合わせのメール作成ボタン。/contact#page=/events/... から来たときは、件名と本文に該当ページを入れる
+// （以前のリンクの ?page= も受け付ける）
+import { useEffect, useState } from "react";
 import { COLORS, SITE_URL } from "@/lib/constants";
 
 const TEXT = {
@@ -38,7 +39,16 @@ function readable(value) {
 
 export default function ContactMail({ email, lang = "ja" }) {
   const t = TEXT[lang];
-  const page = safePath(useSearchParams().get("page"));
+  const [page, setPage] = useState("");
+  useEffect(() => {
+    const read = () => {
+      const fromHash = new URLSearchParams(window.location.hash.slice(1)).get("page");
+      setPage(safePath(fromHash ?? new URLSearchParams(window.location.search).get("page")));
+    };
+    read();
+    window.addEventListener("hashchange", read);
+    return () => window.removeEventListener("hashchange", read);
+  }, []);
   const url = page ? `${SITE_URL}${page}` : "";
   const subject = page ? `${t.subjectReport}${readable(page)}` : t.subject;
   const href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(t.body(url && readable(url)))}`;

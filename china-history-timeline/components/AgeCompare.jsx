@@ -62,7 +62,9 @@ function companionsFor(person, all) {
 }
 
 function readUrl(byId, all) {
-  const params = new URLSearchParams(window.location.search);
+  // 人物ページからのリンクは #p=（?p= だと人物の数だけ別URLができるため）、共有用のURLは ?p=
+  const fromHash = new URLSearchParams(window.location.hash.slice(1));
+  const params = fromHash.has("p") ? fromHash : new URLSearchParams(window.location.search);
   const ids = (params.get("p") || "")
     .split(",")
     .map((s) => s.trim())
@@ -104,7 +106,7 @@ export function AgeCompare({ people, events, presets, defaultIds, defaultYear })
       touched.current = true;
       return;
     }
-    const url = `${window.location.pathname}?p=${ids.map(encodeURIComponent).join(",")}&y=${year}${window.location.hash}`;
+    const url = `${window.location.pathname}?p=${ids.map(encodeURIComponent).join(",")}&y=${year}`;
     window.history.replaceState(null, "", url);
   }, [ids, year, ready]);
 

@@ -54,7 +54,7 @@ export function generateMetadata({ params }) {
   if (!found) return {};
   const { era, person } = found;
   const title = personTitleEn(era, person);
-  const description = leadSentencesEn(PERSON_DETAILS_EN[person.id]?.lead ?? `${person.description} ${person.bio.split("\n\n")[0]}`);
+  const description = leadSentencesEn(PERSON_DETAILS_EN[person.id]?.lead ?? `${person.description} ${person.bio.split("\n\n")[0]}`, 155, 110);
   const jaPath = `/people/${era.id}/${person.jaSlug}`;
   return {
     title,

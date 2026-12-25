@@ -50,7 +50,8 @@ export function authorship(dates, lang = "ja") {
   };
 }
 
-// 「誤りを報告する」リンクの行き先（/contact?page=現在のパス）
+// 「誤りを報告する」リンクの行き先（/contact#page=現在のパス）。
+// ?page= にするとページの数だけ別URLができ、検索エンジンが全部を巡回してしまうので # で渡す
 export function reportErrorHref(path, lang = "ja") {
-  return `${lang === "en" ? "/en/contact" : "/contact"}?page=${encodeURIComponent(path)}`;
+  return `${lang === "en" ? "/en/contact" : "/contact"}#page=${encodeURIComponent(path)}`;
 }

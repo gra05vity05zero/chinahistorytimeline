@@ -21,6 +21,7 @@ import { RubyText } from "@/components/Ruby";
 import { EventPeopleSection, firstSentence } from "@/components/PersonLinks";
 import { createPersonLinkerEn, linkEventDetail } from "@/lib/autoLinkPeople";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
+import { EVENT_SEO_EN } from "@/lib/en/eventSeo";
 import { getEventDetailEn } from "@/lib/en/eventDetails";
 import EventArticle from "@/components/EventArticle";
 
@@ -35,11 +36,18 @@ export function generateMetadata({ params }) {
   if (!found) return {};
   const { event, era } = found;
   const year = displayYearEn(event.year);
-  const title = `${event.title} (${year}) – ${era.name}`;
-  const description = `${year}, ${era.name}. ${leadSentencesEn(event.summary)}`;
+  // Search results cut titles at about 60 characters, so the era and the site name are
+  // added only when the whole title still fits
+  const [seoTitle, seoDescription] = EVENT_SEO_EN[event.slug] ?? [];
+  const base = `${event.title} (${year})`;
+  const withEra = `${base} – ${era.name}`;
+  const title = seoTitle ?? (withEra.length <= 60 ? withEra : base);
+  const withSite = `${title} | ${SITE_NAME_EN}`;
+  const prefix = `${year}, ${era.name}. `;
+  const description = seoDescription ?? `${prefix}${leadSentencesEn(event.summary, 158 - prefix.length)}`;
   const path = `/en/events/${event.slug}`;
   return {
-    title,
+    title: { absolute: withSite.length <= 65 ? withSite : title },
     description,
     alternates: bilingualAlternates(`/events/${event.slug}`, "en"),
     openGraph: buildOpenGraphEn({
