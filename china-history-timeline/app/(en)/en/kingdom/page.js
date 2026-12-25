@@ -129,7 +129,7 @@ export default function EnglishKingdomPage() {
       intro="Kingdom is a historical manga by Hara Yasuhisa, serialized in Weekly Young Jump since 2006. It is set in the 3rd century BC, at the end of China’s Warring States period: a slave boy, Xin, aims to become “the greatest general under heaven,” while the young king of Qin, Ying Zheng — the future First Emperor — aims to unify China, and the two rise together through an age of war. Most of the characters are real people named in Sima Qian’s Records of the Grand Historian, though often in no more than a few lines. This page introduces the series and compares its main characters and battles with history, along with the anime and live-action films."
       related={[
         { href: "/en/eras/zhanguo", label: "The Warring States period" },
-        { href: "/en/qinshihuang", label: "Qin Shi Huang, the First Emperor" },
+        { href: "/en/people/qin/qin-shi-huang", label: "Qin Shi Huang, the First Emperor" },
         { href: "/en/chunqiu-zhanguo-battles", label: "Spring and Autumn and Warring States battles" },
         { href: "/en/terracotta-army", label: "The Terracotta Army" },
       ]}
@@ -163,7 +163,7 @@ export default function EnglishKingdomPage() {
           ))}
         </div>
         <p style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 12 }}>
-          Zheng’s life is covered in <Link href="/en/qinshihuang" style={{ color: COLORS.vermilion }}>Qin Shi Huang, the First Emperor</Link>, and the people of the age in <Link href="/en/people#zhanguo" style={{ color: COLORS.vermilion }}>People of the Warring States</Link>.
+          Zheng’s life is covered in <Link href="/en/people/qin/qin-shi-huang" style={{ color: COLORS.vermilion }}>Qin Shi Huang, the First Emperor</Link>, and the people of the age in <Link href="/en/people#zhanguo" style={{ color: COLORS.vermilion }}>People of the Warring States</Link>.
         </p>
       </Section>
 

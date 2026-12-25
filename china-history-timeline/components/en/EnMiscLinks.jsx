@@ -28,7 +28,7 @@ const CATEGORIES = [
   {
     title: "People & Dynasties",
     links: [
-      ["qinshihuang", "Qin Shi Huang"],
+      { href: "/en/people/qin/qin-shi-huang", label: "Qin Shi Huang", title: "Qin Shi Huang, the First Emperor", seal: "秦", blurb: "The man who unified China in 221 BC, his reforms and his legend." },
       ["qin-fall", "Why the Qin fell"],
       ["han-fall", "Why the Han fell"],
       ["sanguo-fall", "Why the Three Kingdoms fell"],

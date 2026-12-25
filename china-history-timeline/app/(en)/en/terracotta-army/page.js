@@ -31,7 +31,7 @@ export default function EnglishTerracottaArmyPage() {
       jaPath="/terracotta-army"
       intro="The vast mausoleum where Qin Shi Huang, the first ruler to unify China, is said to lie, and the Terracotta Army made to accompany him in death, still hold many unsolved mysteries. Here is how the army was found, and why the tomb itself has still not been excavated."
       related={[
-        { href: "/en/qinshihuang", label: "Qin Shi Huang" },
+        { href: "/en/people/qin/qin-shi-huang", label: "Qin Shi Huang" },
         { href: "/en/eras/qin", label: "The Qin dynasty" },
         { href: "/en/world-heritage", label: "World Heritage in China" },
       ]}

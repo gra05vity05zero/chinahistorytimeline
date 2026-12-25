@@ -3,30 +3,58 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import { EnThemeLinks } from "@/components/en/EnMiscLinks";
 import { notFound } from "next/navigation";
 import { COLORS } from "@/lib/constants";
-import { SealMark, HeritageThumb, InArticleAd, ArticleEndAd } from "@/components/Shared";
-import { SITE_URL, SITE_NAME_EN, getPeopleByEraEn, findPersonEn, displayYearEn, displayPeriodEn, getConnectedPeopleEn } from "@/lib/en";
+import { SealMark, HeritageThumb, HeritageGrid, InArticleAd, ArticleEndAd } from "@/components/Shared";
+import { SITE_URL, SITE_NAME_EN, getPeopleByEraEn, findPersonEn, displayYearEn, displayPeriodEn, getPersonLinkCandidatesEn } from "@/lib/en";
 import { ClosePeopleSection, NameLinksSection } from "@/components/PersonLinks";
 import { formatLifeYearEn } from "@/lib/en/people";
-import { lifeAge } from "@/lib/personDetails";
+import { deathRowIndex, lifeAge } from "@/lib/personDetails";
 import { buildOpenGraphEn, buildTwitterEn, leadSentencesEn } from "@/lib/en/seo";
 import { PERSON_SEO_TITLES_EN } from "@/lib/en/personSeoTitles";
+import { PERSON_DETAILS_EN } from "@/lib/en/personDetails";
+import { buildClosePeopleEn, buildPersonArticleEn, personDatesEn, shortName } from "@/lib/en/personArticle";
+import { createPersonLinkerEn } from "@/lib/autoLinkPeople";
+import { ERAS } from "@/lib/data";
+import { authorship } from "@/lib/site";
+import { PublishedDates, ContentEndMatter } from "@/components/TrustBlocks";
+import { RubyText } from "@/components/Ruby";
 
 const serif = { fontFamily: "var(--font-serif), serif" };
 const h2 = { ...serif, fontSize: 17, fontWeight: 700, color: COLORS.ink, marginBottom: 12, paddingBottom: 5, borderBottom: `1.5px solid ${COLORS.gold}` };
+const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist, textUnderlineOffset: 3 };
+const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
+
+// RubyText also draws the links that the person linker puts into the text
+function Paragraphs({ items }) {
+  return items.map((para, i) => (
+    <p key={i} style={{ fontSize: 15, lineHeight: 1.85, color: COLORS.ink, marginTop: i > 0 ? 14 : 0 }}>
+      <RubyText text={para} />
+    </p>
+  ));
+}
+
+// Year for structured data; BC years are astronomical (259 BC → -0258)
+function isoYear(year) {
+  const y = year < 0 ? year + 1 : year;
+  return `${y < 0 ? "-" : ""}${String(Math.abs(y)).padStart(4, "0")}`;
+}
 
 export function generateStaticParams() {
   return getPeopleByEraEn().flatMap(({ era, people }) => people.map((p) => ({ eraId: era.id, slug: p.slug })));
+}
+
+function personTitleEn(era, person) {
+  // Two people romanize to the same name (Lu Xun the Wu general, Lu Xun the writer): add the era so their titles differ.
+  const sameName = getPeopleByEraEn().flatMap(({ people }) => people).filter((p) => p.name === person.name).length;
+  const label = sameName > 1 ? `${person.name} (${era.name})` : person.name;
+  return PERSON_SEO_TITLES_EN[`${era.id}/${person.slug}`] ?? `${label}: Life and Achievements`;
 }
 
 export function generateMetadata({ params }) {
   const found = findPersonEn(params.eraId, params.slug);
   if (!found) return {};
   const { era, person } = found;
-  // Two people romanize to the same name (Lu Xun the Wu general, Lu Xun the writer): add the era so their titles differ.
-  const sameName = getPeopleByEraEn().flatMap(({ people }) => people).filter((p) => p.name === person.name).length;
-  const label = sameName > 1 ? `${person.name} (${era.name})` : person.name;
-  const title = PERSON_SEO_TITLES_EN[`${era.id}/${person.slug}`] ?? `${label}: Life and Achievements`;
-  const description = leadSentencesEn(`${person.description} ${person.bio.split("\n\n")[0]}`);
+  const title = personTitleEn(era, person);
+  const description = leadSentencesEn(PERSON_DETAILS_EN[person.id]?.lead ?? `${person.description} ${person.bio.split("\n\n")[0]}`);
   const jaPath = `/people/${era.id}/${person.jaSlug}`;
   return {
     title,
@@ -43,14 +71,15 @@ export function generateMetadata({ params }) {
   };
 }
 
-function buildLifeRows(life) {
+function buildLifeRows({ id, life }) {
   if (!life) return [];
   const born = life[0][0];
+  const deathIndex = deathRowIndex(id);
   return life.map(([year, text, approx], i) => ({
     year: formatLifeYearEn(year, approx === "頃"),
     age: i === 0 ? (born === null ? null : 0) : lifeAge(born, year),
     text,
-    kind: i === 0 ? (born === null ? null : "birth") : i === life.length - 1 ? "death" : null,
+    kind: i === 0 ? (born === null ? null : "birth") : i === deathIndex ? "death" : null,
   }));
 }
 
@@ -58,30 +87,52 @@ export default function EnglishPersonPage({ params }) {
   const found = findPersonEn(params.eraId, params.slug);
   if (!found) notFound();
   const { era, person } = found;
-  const paragraphs = person.bio.split("\n\n").filter(Boolean);
-  const lifeRows = buildLifeRows(person.life);
+  const lifeRows = buildLifeRows(person);
   const showAge = lifeRows.some((r) => r.age !== null);
-  // "Closely Connected Figures": people who share events with this person (up to 12), most shared events first.
-  // The rest of the era goes in "Other Figures of This Era". With no connected figures, keep the single era list.
-  const close = getConnectedPeopleEn(person.id).slice(0, 12);
-  const closeIds = new Set(close.map((c) => c.person.id));
+  const details = PERSON_DETAILS_EN[person.id];
+  const dates = personDatesEn(person.id);
+  const link = createPersonLinkerEn({ candidates: getPersonLinkCandidatesEn(), eraId: era.id, excludeIds: [person.id] }).link;
+  const article = buildPersonArticleEn(person, link);
+  const close = buildClosePeopleEn(person, link);
   const others = getPeopleByEraEn()
     .find((r) => r.era.id === era.id)
-    .people.filter((p) => p.slug !== person.slug && !closeIds.has(`${era.id}/${p.jaSlug}`));
+    .people.filter((p) => p.slug !== person.slug && !close.ids.has(`${era.id}/${p.jaSlug}`));
   const jaPath = `/people/${era.id}/${encodeURIComponent(person.jaSlug)}`;
+  const toc = article.sections.length
+    ? [
+        ...(lifeRows.length ? [["timeline", "Timeline"]] : []),
+        ...article.sections.map((s) => [s.id, s.heading]),
+        ...(article.verdict ? [["assessment", article.verdict.heading]] : []),
+        ...(article.faq.length ? [["faq", "Frequently asked questions"]] : []),
+      ]
+    : [];
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
+  const life = person.life || [];
+  const born = life[0];
+  const died = life[deathRowIndex(person.id)];
+  const personEntity = {
     "@type": "Person",
     name: person.name,
+    ...(details?.aliases ? { alternateName: details.aliases } : {}),
     description: person.description,
+    ...(born && born[0] !== null && !born[2] ? { birthDate: isoYear(born[0]) } : {}),
+    ...(died && !died[2] ? { deathDate: isoYear(died[0]) } : {}),
     ...(person.imageUrl ? { image: person.imageUrl } : {}),
-    mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE_URL}${person.href}` },
   };
+  const pageUrl = `${SITE_URL}${person.href}`;
+  const jsonLd = [
+    { "@context": "https://schema.org", ...personEntity, mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl } },
+    { "@context": "https://schema.org", "@type": "WebPage", "@id": pageUrl, url: pageUrl, name: personTitleEn(era, person), inLanguage: "en", about: personEntity, ...authorship(dates, "en") },
+    ...(details
+      ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: details.faq.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }]
+      : []),
+  ];
 
   return (
     <div style={{ backgroundColor: COLORS.paper, minHeight: "100%" }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+      {jsonLd.map((data) => (
+        <script key={data["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />
+      ))}
       <article className="max-w-2xl mx-auto px-6 py-8">
         <Breadcrumbs
           lang="en"
@@ -101,7 +152,11 @@ export default function EnglishPersonPage({ params }) {
         </div>
 
         <h1 style={{ ...serif, fontSize: 28, fontWeight: 900, color: COLORS.ink, lineHeight: 1.3, marginTop: 14 }}>{person.name}</h1>
-        <p style={{ fontSize: 16, lineHeight: 1.8, color: COLORS.inkSoft, fontWeight: 600, marginTop: 12 }}>{person.description}</p>
+        {article.headline && <div style={{ ...serif, fontSize: 13, color: COLORS.goldText, marginTop: 6 }}>{article.headline}</div>}
+        <PublishedDates publishedAt={dates.publishedAt} updatedAt={dates.updatedAt} lang="en" />
+        <p style={{ fontSize: 16, lineHeight: 1.8, color: COLORS.inkSoft, fontWeight: 600, marginTop: 14 }}>
+          <RubyText text={article.lead} />
+        </p>
 
         <InArticleAd lang="en" />
 
@@ -114,18 +169,43 @@ export default function EnglishPersonPage({ params }) {
           </figure>
         )}
 
-        <section className="mt-10">
-          <h2 style={h2}>Life and achievements</h2>
-          {paragraphs.map((para, i) => (
-            <p key={i} style={{ fontSize: 15, lineHeight: 1.85, color: COLORS.ink, marginTop: i > 0 ? 14 : 0 }}>
-              {para}
-            </p>
-          ))}
-        </section>
+        {article.profile.length > 0 && (
+          <table className="w-full mt-6" style={{ borderCollapse: "collapse", fontSize: 14, lineHeight: 1.65, border: "1px solid #DCD3B8" }}>
+            <caption className="text-left" style={{ ...serif, fontSize: 13, color: COLORS.goldText, paddingBottom: 6 }}>At a glance</caption>
+            <tbody>
+              {article.profile.map(([label, value]) => (
+                <tr key={label} style={{ borderBottom: "1px solid #E6DEC6" }}>
+                  <th scope="row" className="text-left align-top px-3 py-2" style={{ ...serif, width: "8.5em", fontWeight: 700, color: COLORS.ink, backgroundColor: "#FBF8F0" }}>{label}</th>
+                  <td className="align-top px-3 py-2" style={{ color: COLORS.inkSoft }}>{value}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
+
+        {toc.length >= 3 && (
+          <nav aria-label="Contents" className="mt-8" style={{ ...cardStyle, padding: "14px 18px" }}>
+            <div style={{ ...serif, fontSize: 13, color: COLORS.goldText, marginBottom: 8 }}>Contents</div>
+            <ol className="grid gap-x-5 gap-y-1.5 sm:grid-cols-2" style={{ fontSize: 13.5, lineHeight: 1.5 }}>
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={`#${id}`} style={linkStyle}>{label}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
+        )}
+
+        {article.bio.length > 0 && (
+          <section className="mt-10">
+            <h2 style={h2}>Life and achievements</h2>
+            <Paragraphs items={article.bio} />
+          </section>
+        )}
 
         {lifeRows.length > 0 && (
-          <section className="mt-10">
-            <h2 style={h2}>Timeline of {person.name.replace(/\s*\(.*\)$/, "")}’s life</h2>
+          <section id="timeline" className="mt-10">
+            <h2 style={h2}>Timeline of {shortName(person.name)}’s life</h2>
             <table className="w-full" style={{ borderCollapse: "collapse", fontSize: 14, lineHeight: 1.7 }}>
               <thead>
                 <tr style={{ backgroundColor: COLORS.paperDeep, color: COLORS.ink, ...serif }}>
@@ -167,6 +247,50 @@ export default function EnglishPersonPage({ params }) {
           </section>
         )}
 
+        {article.sections.map((sec) => (
+          <section key={sec.id} id={sec.id} className="mt-10">
+            <h2 style={h2}>{sec.heading}</h2>
+            <Paragraphs items={sec.paragraphs} />
+            {sec.heritage.length > 0 && (
+              <div className="mt-4">
+                <HeritageGrid items={sec.heritage} />
+              </div>
+            )}
+            {sec.links.length > 0 && (
+              <div className="flex flex-wrap gap-x-4 gap-y-1 mt-3" style={{ fontSize: 13.5 }}>
+                {sec.links.map((l) => (
+                  <Link key={l.href} href={l.href} style={linkStyle}>{l.label} →</Link>
+                ))}
+              </div>
+            )}
+          </section>
+        ))}
+
+        {article.verdict && (
+          <section id="assessment" className="mt-10">
+            <h2 style={h2}>{article.verdict.heading}</h2>
+            <Paragraphs items={article.verdict.paragraphs} />
+          </section>
+        )}
+
+        {article.faq.length > 0 && (
+          <section id="faq" className="mt-10">
+            <h2 style={h2}>Frequently asked questions</h2>
+            <div className="flex flex-col gap-3">
+              {article.faq.map(({ q, a }) => (
+                <div key={q} style={{ ...cardStyle, padding: 14 }}>
+                  <h3 style={{ ...serif, fontSize: 15, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>{q}</h3>
+                  <p style={{ fontSize: 14, lineHeight: 1.75, color: COLORS.inkSoft }}>
+                    <RubyText text={a} />
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <ContentEndMatter path={person.href} eras={[ERAS.find((e) => e.id === era.id)]} lang="en" />
+
         {person.events.length > 0 && (
           <section className="mt-10">
             <h2 style={h2}>Related events</h2>
@@ -186,17 +310,9 @@ export default function EnglishPersonPage({ params }) {
           </section>
         )}
 
-        {close.length > 0 && (
+        {close.cards.length > 0 && (
           <>
-            <ClosePeopleSection
-              heading="Closely Connected Figures"
-              people={close.map(({ person: p, shared }) => ({
-                href: p.href,
-                name: p.name,
-                imageUrl: p.imageUrl,
-                note: `Shared events: ${shared[0].title}${shared.length > 1 ? ` and ${shared.length - 1} more` : ""}`,
-              }))}
-            />
+            <ClosePeopleSection heading="Closely Connected Figures" people={close.cards} />
             <NameLinksSection
               heading="Other Figures of This Era"
               people={others.map((p) => ({ href: p.href, label: p.name }))}
@@ -205,7 +321,7 @@ export default function EnglishPersonPage({ params }) {
           </>
         )}
 
-        {close.length === 0 && others.length > 0 && (
+        {close.cards.length === 0 && others.length > 0 && (
           <section className="mt-10">
             <h2 style={h2}>Other people of the {era.name} era</h2>
             <ul className="flex flex-col">
@@ -213,6 +329,21 @@ export default function EnglishPersonPage({ params }) {
                 <li key={p.slug} style={{ borderBottom: "1px solid #E6DEC6" }}>
                   <Link href={p.href} className="block py-2 hover:underline" style={{ ...serif, fontSize: 14, color: COLORS.ink, fontWeight: 600 }}>
                     {p.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {article.related.length > 0 && (
+          <section className="mt-10">
+            <h2 style={h2}>Related articles</h2>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {article.related.map((r) => (
+                <li key={r.href}>
+                  <Link href={r.href} className="block px-4 py-3 h-full hover:opacity-90" style={{ ...cardStyle, ...serif, fontSize: 14, fontWeight: 600, color: COLORS.ink }}>
+                    {r.label} <span style={{ color: COLORS.vermilion }}>→</span>
                   </Link>
                 </li>
               ))}

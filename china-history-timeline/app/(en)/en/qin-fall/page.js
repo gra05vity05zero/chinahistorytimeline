@@ -116,7 +116,7 @@ export default function EnglishQinFallPage() {
       jaPath="/qin-fall"
       intro="In 221 BC the First Emperor ended more than five hundred years of war and united China as one state for the first time. He hoped his descendants would rule for ten thousand generations, yet Qin fell just four years after his death and fifteen years after unification. Why did an empire with the strongest army and the most precise laws collapse so quickly? Here are the five reasons, with a timeline and a comparison table."
       related={[
-        { href: "/en/qinshihuang", label: "Qin Shi Huang" },
+        { href: "/en/people/qin/qin-shi-huang", label: "Qin Shi Huang" },
         { href: "/en/eras/qin", label: "The Qin dynasty" },
         { href: "/en/eunuchs", label: "Eunuchs in Chinese history" },
       ]}

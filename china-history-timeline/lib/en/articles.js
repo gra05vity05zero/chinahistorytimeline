@@ -42,7 +42,7 @@ const CATEGORIES = [
     links: [
       { href: "/en/people", title: "People of Chinese History by Era", blurb: "The key figures of each era, with their life and achievements.", seal: "人" },
       "emperors",
-      "qinshihuang",
+      { href: "/en/people/qin/qin-shi-huang", title: "Qin Shi Huang, the First Emperor", blurb: "The man who unified China in 221 BC, his reforms and his legend.", seal: "秦" },
       "women-rulers",
       "tyrants",
       "great-rulers",

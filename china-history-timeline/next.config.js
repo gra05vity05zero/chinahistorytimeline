@@ -5,6 +5,7 @@ const nextConfig = {
     return [
       // 「始皇帝とは」の記事は始皇帝の人物ページに統合した（2026-12-17）
       { source: "/qinshihuang", destination: "/people/qin/%E5%A7%8B%E7%9A%87%E5%B8%9D", permanent: true },
+      { source: "/en/qinshihuang", destination: "/en/people/qin/qin-shi-huang", permanent: true }, // 英語版も同じ形で統合（2026-12-24）
       // ニュースは更新をやめて廃止した（2026-12-23）
       { source: "/news", destination: "/", permanent: true },
       { source: "/en/news", destination: "/en", permanent: true },

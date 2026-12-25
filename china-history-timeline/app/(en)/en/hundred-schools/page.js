@@ -227,7 +227,7 @@ export default function EnglishHundredSchoolsPage() {
       jaPath="/hundred-schools"
       intro="In the Spring and Autumn and Warring States periods, the Zhou kings had lost their authority and the rulers of the states competed for supremacy. As each state sought able men regardless of birth to grow rich and strong, thinker after thinker appeared, asking how a state should be governed and how people should live. Together they and their schools are called the “Hundred Schools of Thought.” Confucianism, Daoism, Legalism and the other ideas born here became the foundation of Chinese politics and culture for more than two thousand years, and deeply influenced all of East Asia."
       related={[
-        { href: "/en/qinshihuang", label: "Qin Shi Huang" },
+        { href: "/en/people/qin/qin-shi-huang", label: "Qin Shi Huang" },
         { href: "/en/keju", label: "The imperial examinations" },
         { href: "/en/eras/zhanguo", label: "The Warring States" },
       ]}

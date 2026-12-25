@@ -79,7 +79,7 @@ export default function EnglishEmperorsPage() {
       jaPath="/emperors"
       intro={`The title “emperor” was first taken by Qin Shi Huang in 221 BC and was handed down for about 2,100 years, until the Xuantong Emperor, Puyi, abdicated in 1912. Counting the rival states of the periods of division, there were around four hundred. This page introduces ${TOTAL} emperors of the unified dynasties, the Three Kingdoms, the Southern Dynasties and the Five Dynasties in order of reign, each with a short note. ★ marks especially famous emperors.`}
       related={[
-        { href: "/en/qinshihuang", label: "Qin Shi Huang" },
+        { href: "/en/people/qin/qin-shi-huang", label: "Qin Shi Huang" },
         { href: "/en/women-rulers", label: "Women who ruled China" },
         { href: "/en/china-capitals", label: "Capitals of China" },
       ]}

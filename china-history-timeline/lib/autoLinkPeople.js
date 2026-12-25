@@ -42,12 +42,15 @@ function makeLinker({ candidates, eraId, excludeIds = [], lang, max = MAX_AUTO_L
   const ambiguous = new Set(AMBIGUOUS_PERSON_NAMES);
   const exclude = new Set(excludeIds);
   const linked = new Set();
+  // 英語版で綴りが同じ別人（Lu Xun：陸遜と魯迅）は、ページと同じ時代の人物だけにリンクする
+  const nameCount = new Map();
+  if (lang === "en") candidates.forEach((c) => nameCount.set(c.name, (nameCount.get(c.name) || 0) + 1));
   const list = candidates
     .filter((c) => !exclude.has(c.id) && c.name)
     .map((c) => {
       const isAmbiguous = ambiguous.has(c.id.slice(c.id.indexOf("/") + 1));
       const short = lang === "en" ? !c.name.includes(" ") : [...c.name].length < 2;
-      return { ...c, sameEraOnly: isAmbiguous || (lang !== "en" && short), strict: isAmbiguous || short };
+      return { ...c, sameEraOnly: isAmbiguous || nameCount.get(c.name) > 1 || (lang !== "en" && short), strict: isAmbiguous || short };
     })
     .filter((c) => !c.sameEraOnly || c.eraId === eraId)
     .sort((a, b) => b.name.length - a.name.length);
