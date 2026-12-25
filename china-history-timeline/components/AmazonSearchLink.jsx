@@ -15,12 +15,15 @@ const MIN_GAP_FROM_EDGE = 500; // 本文の先頭・末尾からこれより近�
 const MIN_GAP_FROM_AD = 150; // ほかの広告からは必ずこれだけ離す
 const GOOD_GAP_FROM_AD = 350; // できればこれだけ離す（真ん中から大きく外れるなら、離すことより真ん中を優先する）
 
+// 記事の本文（max-w-2xl px-6）と同じ幅。本文がこれより広いページでも、中段と最下段の帯の長さをそろえる
+const CARD_MAX_WIDTH = "min(624px, calc(100vw - 48px))"; // 後半はスマホ用（左右24pxずつ空ける）
+
 function AmazonSearchCard({ keyword }) {
   const url = `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
   return (
     <aside
       aria-label="Amazonの検索リンク（広告）"
-      style={{ backgroundColor: "#FFF8E1", border: "2px solid #E8A317", borderRadius: 8, padding: "16px 16px 18px", textAlign: "center" }}
+      style={{ maxWidth: CARD_MAX_WIDTH, margin: "0 auto", backgroundColor: "#FFF8E1", border: "2px solid #E8A317", borderRadius: 8, padding: "16px 16px 18px", textAlign: "center" }}
     >
       <div style={{ fontSize: 14, lineHeight: 1.6, color: COLORS.ink, marginBottom: 10 }}>
         <span style={{ fontSize: 12, color: COLORS.inkSoft, border: `1px solid ${COLORS.inkSoft}`, borderRadius: 3, padding: "0 5px", marginRight: 8 }}>PR</span>
@@ -157,7 +160,7 @@ export default function AmazonSearchLink() {
   const keyword = amazonKeywordFor(pathname);
   return (
     <>
-      <div className="no-print max-w-2xl mx-auto px-5 py-8" data-amazon-link="bottom">
+      <div className="no-print max-w-2xl mx-auto px-6 py-8" data-amazon-link="bottom">
         <AmazonSearchCard keyword={keyword} />
       </div>
       {!NO_MIDDLE.has(pathname.split("/")[1]) && <MiddleLink key={pathname} keyword={keyword} />}

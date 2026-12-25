@@ -87,7 +87,7 @@ function Profile({ rows }) {
             <th scope="row" className="text-left align-top px-3 py-2" style={{ ...serif, width: "6.5em", fontWeight: 700, color: COLORS.ink, backgroundColor: "#FBF8F0", whiteSpace: "nowrap" }}>
               <RubyText text={label} />
             </th>
-            <td className="align-top px-3 py-2" style={{ color: COLORS.inkSoft }}>
+            <td className="align-top px-3 py-2" style={{ color: COLORS.inkSoft, overflowWrap: "anywhere" }}>
               <RubyText text={value} />
             </td>
           </tr>
