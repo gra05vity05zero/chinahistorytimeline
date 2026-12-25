@@ -6,7 +6,7 @@ export default {
     lead:
       "Liu Xin (d. 23) was the Han scholar who made China’s first great library catalog and championed the ancient-script classics. He also calculated a calendar and used a value for pi of about 3.15. A friend of Wang Mang from youth, he became State Preceptor of the usurper’s Xin dynasty and gave its reforms their learned basis. In the end he plotted against Wang Mang, was found out and killed himself.",
     profile: [
-      ["Chinese name", "劉歆 (Liú Xīn)"], ["Courtesy name", "Zijun (子駿)"], ["Lived", "Birth unknown – 23"], ["Father", "Liu Xiang, scholar of the Han imperial clan"], ["Later name", "Liu Xiu (from 6 BC)"], ["Office", "State Preceptor (Xin)"], ["Works", "Seven Epitomes, Triple Concordance calendar"], ["Death", "Suicide after a plot against Wang Mang"],
+      ["Chinese name", "劉歆 (Liú Xīn)"], ["Courtesy name", "Zijun (子駿)"], ["Lived", "Birth unknown (c. 50 BC by one account) – 23"], ["Father", "Liu Xiang, scholar of the Han imperial clan"], ["Later name", "Liu Xiu (from 6 BC)"], ["Office", "State Preceptor (Xin)"], ["Works", "Seven Epitomes, Triple Concordance calendar"], ["Death", "Suicide after a plot against Wang Mang"],
     ],
     sections: [
       { id: "shichiryaku", heading: "The Seven Epitomes and the imperial library", body: "His father Liu Xiang, a member of the Han imperial clan, was an outstanding scholar. Around 26 BC, on the emperor’s orders, he began to collect the books of the palace, compare their texts and summarize them. Liu Xin helped him.\n\nAfter his father’s death he carried on the work and completed the Seven Epitomes, a catalog in seven parts. It is lost, but its contents live on in the bibliographic treatise of Ban Gu’s Book of Han, which tells us what books existed in the Han." },
