@@ -233,7 +233,7 @@ export function EraOverview({ era, overview, figures, prevEra, nextEra, japanCal
               <dt className="shrink-0" style={{ width: 64, fontSize: 12, color: COLORS.goldText, ...serif, fontWeight: 700, paddingTop: 1 }}>
                 <RubyText text={f.label} />
               </dt>
-              <dd style={{ fontSize: 13.5, color: COLORS.ink, lineHeight: 1.7 }}>
+              <dd className="min-w-0" style={{ fontSize: 13.5, color: COLORS.ink, lineHeight: 1.7 }}>
                 <LabeledText text={f.value} />
                 {f.sourceLabel && <SourceLabel kind={f.sourceLabel} />}
               </dd>

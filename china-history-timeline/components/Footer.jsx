@@ -11,11 +11,12 @@ export default function Footer() {
     <>
     {/* ページの種類ごとのA8バナーは、フッターの中ではなく直前に置く */}
     <FooterAds articlePaths={Object.keys(ARTICLE_META)} />
+    {/* ページの内容に合わせたAmazon検索リンク。ここ（最下段）と本文の中段に出る */}
+    <AmazonSearchLink />
     <footer
       className="flex flex-wrap items-center justify-center gap-4 px-6 py-8"
       style={{ backgroundColor: COLORS.paperDeep, borderTop: `1px solid ${COLORS.mist}`, fontSize: 12 }}
     >
-      <AmazonSearchLink />
       <Link href="/timeline" style={linkStyle}>年表</Link>
       <span style={{ color: COLORS.note }}>|</span>
       <Link href="/eras" style={linkStyle}>時代一覧</Link>

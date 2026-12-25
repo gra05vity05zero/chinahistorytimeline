@@ -1,146 +1,166 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { COLORS, AMAZON_ASSOCIATE_TAG } from "@/lib/constants";
+import { amazonKeywordFor } from "@/lib/amazonKeywords";
 
 // 全ページ共通のAmazonアソシエイトリンク（特定商品ではなく、ページの内容に合わせたキーワード検索）。
-// 大きなデータ（ERAS）をクライアントに読み込まないよう、キーワードはパスから小さな表で決める。
+// Footer に1回置くだけで、最下段（フッターの直前）と本文の中段の両方に出る。
 
-const DEFAULT_KEYWORD = "中国史";
+// 本文の無い案内ページなど、中段には出さないページ
+const NO_MIDDLE = new Set(["about", "contact", "editorial-policy", "privacy", "search", "sources"]);
+const MIN_GAP_FROM_EDGE = 500; // 本文の先頭・末尾からこれより近い見出しの前には入れない
+const MIN_GAP_FROM_AD = 150; // ほかの広告からは必ずこれだけ離す
+const GOOD_GAP_FROM_AD = 350; // できればこれだけ離す（真ん中から大きく外れるなら、離すことより真ん中を優先する）
 
-const ERA_KEYWORDS = {
-  neolithic: "中国 古代文明",
-  xia: "夏王朝",
-  shang: "殷 商 王朝",
-  westernzhou: "西周",
-  chunqiu: "春秋時代",
-  zhanguo: "戦国時代 中国",
-  qin: "秦 始皇帝",
-  westernhan: "前漢",
-  xin: "王莽",
-  easternhan: "後漢",
-  sanguo: "三国志",
-  westernjin: "西晋",
-  sixteenkingdoms: "五胡十六国",
-  nanbei: "南北朝 中国",
-  sui: "隋",
-  tang: "唐 中国史",
-  wudai: "五代十国",
-  northernsong: "北宋",
-  southernsong: "南宋",
-  yuan: "元朝 モンゴル帝国",
-  ming: "明朝",
-  qing: "清朝",
-  roc: "中華民国 歴史",
-  prc: "中華人民共和国 歴史",
-};
-
-const PAGE_KEYWORDS = {
-  "ancient-capitals": "中国 古都",
-  "ancient-towns": "中国 古鎮",
-  "china-capitals": "中国 都 歴史",
-  "china-castles": "中国 城郭",
-  "china-japan-eras": "日中 歴史",
-  "chinese-food": "中華料理 歴史",
-  "chuhan-battles": "項羽と劉邦",
-  "chunqiu-zhanguo-battles": "春秋戦国",
-  "drama-ranking": "中国時代劇 DVD",
-  dramas: "中国時代劇 DVD",
-  "dynasty-territory-map": "中国史 地図",
-  emperors: "中国 皇帝",
-  eto: "干支",
-  eunuchs: "宦官",
-  "europe-china-timeline": "世界史 年表",
-  "four-beauties": "中国 四大美女",
-  "four-great-novels": "中国 四大奇書",
-  "four-inventions": "中国 四大発明",
-  "funny-episodes": "中国史 エピソード",
-  "japan-china-relations": "遣唐使",
-  "sanguo-yanyi": "正史 三国志",
-  "great-rulers": "貞観政要",
-  "houshin-engi": "封神演義",
-  glossary: "中国史 用語",
-  "great-wall": "万里の長城",
-  "harem-ranks": "後宮 中国",
-  "history-books": "史記",
-  "history-movies": "中国 歴史映画",
-  "history-manga": "中国史 漫画",
-  "hundred-schools": "諸子百家",
-  "ichimon-itto": "世界史 一問一答",
-  idioms: "故事成語",
-  "japan-china-timeline": "日中関係史",
-  "jin-fall": "五胡十六国",
-  keju: "科挙",
-  kingdom: "キングダム",
-  "koei-sangokushi": "三國志 コーエー",
-  kusuriya: "薬屋のひとりごと",
-  "han-fall": "後漢 滅亡",
-  "ming-fall": "明 滅亡",
-  mnemonics: "世界史 語呂合わせ",
-  musou: "真・三國無双",
-  novelists: "中国歴史小説",
-  "printable-timeline": "中国史 年表",
-  "qin-fall": "秦 滅亡",
-  "qing-fall": "清 滅亡",
-  quiz: "中国史 クイズ",
-  saiyuki: "西遊記",
-  "sanguo-battles": "三国志 戦い",
-  "sanguo-comparison": "三国志 正史 演義",
-  "sanguo-fall": "三国志",
-  shunsetsu: "春節 中国",
-  "silk-road": "シルクロード",
-  "song-fall": "南宋 滅亡",
-  "song-yuan-battles": "宋 元 歴史",
-  suikoden: "水滸伝",
-  "sui-fall": "隋 煬帝",
-  "suitang-battles": "隋唐演義",
-  "tang-fall": "唐 滅亡",
-  "terracotta-army": "兵馬俑",
-  timeline: "中国史 年表",
-  tyrants: "中国 暴君",
-  "women-rulers": "則天武后 西太后",
-  "world-china-timeline": "世界史 年表",
-  "world-heritage": "中国 世界遺産",
-  "wuxia-games": "武侠",
-  yangjiajiang: "楊家将",
-  "year-mnemonics": "世界史 語呂合わせ",
-  "yuan-fall": "元朝 モンゴル帝国",
-};
-
-function keywordFor(pathname) {
-  const parts = (pathname || "/").split("/").filter(Boolean).map((p) => {
-    try { return decodeURIComponent(p); } catch { return p; }
-  });
-  const [first, second, third] = parts;
-  if (first === "people" && third) return third;
-  if ((first === "people" || first === "eras") && second && ERA_KEYWORDS[second]) return ERA_KEYWORDS[second];
-  return PAGE_KEYWORDS[first] || DEFAULT_KEYWORD;
-}
-
-export default function AmazonSearchLink() {
-  const pathname = usePathname();
-  const keyword = keywordFor(pathname);
+function AmazonSearchCard({ keyword }) {
   const url = `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
   return (
-    <div style={{ width: "100%", textAlign: "center", marginBottom: 4 }}>
+    <aside
+      aria-label="Amazonの検索リンク（広告）"
+      style={{ backgroundColor: "#FFF8E1", border: "2px solid #E8A317", borderRadius: 8, padding: "16px 16px 18px", textAlign: "center" }}
+    >
+      <div style={{ fontSize: 14, lineHeight: 1.6, color: COLORS.ink, marginBottom: 10 }}>
+        <span style={{ fontSize: 12, color: COLORS.inkSoft, border: `1px solid ${COLORS.inkSoft}`, borderRadius: 3, padding: "0 5px", marginRight: 8 }}>PR</span>
+        もっと知りたい・楽しみたい人へ
+      </div>
       <a
         href={url}
         target="_blank"
         rel="sponsored noopener"
+        className="hover:opacity-90"
         style={{
-          display: "inline-block",
-          padding: "8px 16px",
-          border: `1px solid ${COLORS.mist}`,
-          borderRadius: 4,
-          backgroundColor: COLORS.paper,
-          color: COLORS.ink,
+          display: "block",
+          maxWidth: 480,
+          margin: "0 auto",
+          padding: "14px 16px",
+          borderRadius: 8,
+          backgroundColor: "#FFB52E",
+          boxShadow: "0 2px 0 #C47F00",
+          color: "#1F1A14",
           textDecoration: "none",
-          fontSize: 13,
+          fontSize: 16,
+          fontWeight: 700,
+          lineHeight: 1.5,
         }}
       >
-        <span style={{ fontSize: 12, color: COLORS.inkSoft, marginRight: 8 }}>PR</span>
-        「{keyword}」の本・作品をAmazonで探す →
+        「{keyword}」の本・作品を
+        <span style={{ display: "inline-block" }}>Amazonで探す →</span>
       </a>
-    </div>
+    </aside>
+  );
+}
+
+const isStacked = (el) => {
+  const { display, flexDirection, gridTemplateColumns } = getComputedStyle(el);
+  if (display === "grid") return !gridTemplateColumns.trim().includes(" "); // 1列のグリッド
+  return display === "block" || (display === "flex" && flexDirection === "column");
+};
+
+// 枠線で囲まれたカードや、横並びの1マスの中かどうか（中に入れると、そのカードの一部に見えてしまう）
+const isInsideCard = (el, main) => {
+  for (let e = el; e && e !== main; e = e.parentElement) {
+    const { borderLeftWidth, borderRightWidth } = getComputedStyle(e);
+    if (parseFloat(borderLeftWidth) > 0 && parseFloat(borderRightWidth) > 0) return true;
+    if (!isStacked(e.parentElement)) return true;
+  }
+  return false;
+};
+
+// 本文の真ん中に最も近い見出しの、手前に入れる位置を探す。ページごとに構成が違うので、表示後のDOMから決める
+// （components/Shared.jsx の MidArticleAd と同じ考え方）
+function findMiddleAnchor() {
+  const main = document.querySelector("main");
+  if (!main) return null;
+  const y = (el) => el.getBoundingClientRect().top + window.scrollY;
+  const end = main.querySelector('[data-ad-anchor="end"]');
+  const top = y(main);
+  const bottom = end ? y(end) : top + main.offsetHeight;
+  const middle = (top + bottom) / 2;
+  // 記事中央の広告は、この時点では中身がまだ無く高さ0のことがある
+  const ads = [...main.querySelectorAll(".in-article-ad")]
+    .filter((ad) => getComputedStyle(ad).display !== "none")
+    .map((ad) => [y(ad), y(ad) + ad.offsetHeight]);
+
+  let best = null;
+  const consider = (anchor, penalty) => {
+    if (anchor.parentElement === main) return;
+    const at = y(anchor);
+    if (at - top < MIN_GAP_FROM_EDGE || bottom - at < MIN_GAP_FROM_EDGE) return;
+    if (anchor.previousElementSibling?.matches(".in-article-ad")) return;
+    const isNearAd = (gap) => ads.some(([from, to]) => at > from - gap && at < to + gap);
+    if (isNearAd(MIN_GAP_FROM_AD)) return;
+    const distance = Math.abs(at - middle);
+    const score = distance + (isNearAd(GOOD_GAP_FROM_AD) ? (bottom - top) * 0.15 : 0) + penalty;
+    if (!best || score < best.score) best = { anchor, distance, score };
+  };
+
+  for (const heading of main.querySelectorAll("h2, h3")) {
+    if (heading.offsetHeight === 0 || heading.closest("a, button, table, details, ul, ol, nav, aside")) continue;
+    // 見出しから始まる入れ物（section など）は入れ物ごと押し下げる。横並びの中には入れない
+    let anchor = heading;
+    while (anchor.parentElement !== main) {
+      const parent = anchor.parentElement;
+      if (isStacked(parent) && y(anchor) - y(parent) > 60 && !isInsideCard(parent, main)) break;
+      anchor = parent;
+    }
+    // h2 の区切りを優先し、h3 は近くに h2 が無いときだけ使う
+    consider(anchor, heading.tagName === "H3" ? 800 : 0);
+  }
+  if (best && best.distance < (bottom - top) * 0.2) return best.anchor;
+
+  // 真ん中の近くに使える見出しが無いページ（一覧など）では、縦に並んだ大きなまとまりや一覧の項目の間に入れる
+  for (const block of main.querySelectorAll("div, section, article, a, ul, li")) {
+    const prev = block.previousElementSibling;
+    if (!prev || block.offsetHeight < 80 || prev.offsetHeight < 80) continue;
+    const outer = block.tagName === "LI" ? block.parentElement.parentElement : block.parentElement;
+    if (outer.closest("a, button, table, details, ul, ol, nav, aside, figure, svg")) continue;
+    // 複数列のグリッドでは行の先頭の手前だけ（前の項目が同じ行にあれば、下の位置の比較で外れる）
+    const parent = block.parentElement;
+    if (!isStacked(parent) && getComputedStyle(parent).display !== "grid") continue;
+    if (y(prev) + prev.offsetHeight > y(block) + 1 || isInsideCard(parent, main)) continue;
+    consider(block, 400);
+  }
+  return best?.anchor ?? null;
+}
+
+function MiddleLink({ keyword }) {
+  const [host, setHost] = useState(null);
+
+  useEffect(() => {
+    let slot = null;
+    // 記事中央の広告（MidArticleAd）の位置が決まってから探す
+    const timer = setTimeout(() => {
+      const anchor = findMiddleAnchor();
+      if (!anchor) return;
+      slot = document.createElement(anchor.tagName === "LI" ? "li" : "div");
+      slot.style.listStyle = "none";
+      slot.style.gridColumn = "1 / -1";
+      slot.className = "no-print my-10";
+      slot.dataset.amazonLink = "middle";
+      anchor.parentElement.insertBefore(slot, anchor);
+      setHost(slot);
+    }, 0);
+    return () => {
+      clearTimeout(timer);
+      slot?.remove();
+    };
+  }, []);
+
+  return host && createPortal(<AmazonSearchCard keyword={keyword} />, host);
+}
+
+export default function AmazonSearchLink() {
+  const pathname = usePathname() || "/";
+  const keyword = amazonKeywordFor(pathname);
+  return (
+    <>
+      <div className="no-print max-w-2xl mx-auto px-5 py-8" data-amazon-link="bottom">
+        <AmazonSearchCard keyword={keyword} />
+      </div>
+      {!NO_MIDDLE.has(pathname.split("/")[1]) && <MiddleLink key={pathname} keyword={keyword} />}
+    </>
   );
 }
