@@ -13,7 +13,7 @@ const { QUESTION_COUNT, buildQuizEras, buildQuizEvents, buildNextQuestions, buil
 const { ICHIMON_SECTIONS, ICHIMON_QUESTIONS } = await import("../lib/ichimonQuestions.js");
 
 const ROUNDS = 1000; // クイズの種類・言語ごとに、10問セットを何回作るか
-const EXPECTED = { era: 80, year: 103, ichimon: 42 }; // 年表の出来事・除外設定・一問一答の問題を増減したときは、ここも合わせて変える
+const EXPECTED = { era: 80, year: 103, ichimon: 60 }; // 年表の出来事・除外設定・一問一答の問題を増減したときは、ここも合わせて変える
 
 const errors = new Set();
 const check = (ok, msg) => ok || errors.add(msg);
@@ -103,6 +103,7 @@ for (const q of ICHIMON_QUESTIONS) {
   check(/^[a-z][a-z0-9-]*$/.test(q.id ?? ""), `${at}: id が空、または英小文字・数字・ハイフン以外を含む`);
   check(!ids.has(q.id), `${at}: id が重複している`);
   ids.add(q.id);
+  check(!ICHIMON_SECTIONS.some((s) => s.id === q.id), `${at}: id が区分の id と同じ（ページ内リンクが重なる）`);
   for (const key of ["question", "answer", "explanation", "href"]) check(typeof q[key] === "string" && q[key].trim(), `${at}: ${key} が空`);
   for (const key of ["question", "answer", "explanation"]) check(cleanRuby(q[key]), `${at}: ${key} のルビ記法が崩れている`);
   check(ICHIMON_SECTIONS.some((s) => s.id === q.section), `${at}: section が ICHIMON_SECTIONS に無い: ${q.section}`);

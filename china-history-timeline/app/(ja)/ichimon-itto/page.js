@@ -3,6 +3,7 @@ import { BackToTopButton, NavButton, MiscLinksSection, InArticleAd, ArticleEndAd
 import { RubyText } from "@/components/Ruby";
 import { bilingualAlternates } from "@/lib/en";
 import { ArticleDates, ArticleEndMatter } from "@/components/TrustBlocks";
+import { AnswerVisibility, Answer } from "@/components/IchimonAnswers";
 import { PageJsonLd } from "@/components/JsonLd";
 import { ICHIMON_SECTIONS, ICHIMON_QUESTIONS } from "@/lib/ichimonQuestions";
 
@@ -43,60 +44,64 @@ export default function IchimonIttoPage() {
         <PageJsonLd path={PATH} title={title} description={description} breadcrumbName="中国史 一問一答" faq={FAQ} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 14 }}>
           中学・高校の歴史や世界史のテストでは、「〇〇を建てたのは誰？」「〇〇が起きたときの王朝は？」という形で中国史が出題されます。
-          よく出る{COUNT}問を時代の順に並べ、答えと短い解説をつけました。答えを手でかくして、自分で言えるか試してみてください。
+          よく出る{COUNT}問を時代の順に並べ、答えと短い解説をつけました。「答えをすべてかくす」を押すと、問題だけを見て自分で言えるか試せます。
         </p>
 
-        <nav aria-label="目次" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "12px 16px", marginBottom: 20 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>目次</div>
-          <ol style={{ fontSize: 12.5, lineHeight: 1.9, paddingLeft: 18, listStyle: "decimal" }}>
-            {SECTIONS.map((s) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+        <AnswerVisibility>
+          <nav aria-label="目次" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "12px 16px", marginTop: 20, marginBottom: 20 }}>
+            <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.ink, marginBottom: 6 }}>目次</div>
+            <ol style={{ fontSize: 12.5, lineHeight: 1.9, paddingLeft: 18, listStyle: "decimal" }}>
+              {SECTIONS.map((s) => (
+                <li key={s.id}>
+                  <a href={`#${s.id}`} style={{ color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+                    <RubyText text={s.heading} />
+                  </a>
+                  <span style={{ color: COLORS.inkSoft }}>（{s.items.length}問）</span>
+                </li>
+              ))}
+            </ol>
+          </nav>
+
+          <InArticleAd />
+
+          {(() => {
+            let n = 0;
+            return SECTIONS.map((s) => (
+              <section key={s.id} id={s.id} style={{ marginTop: 28, scrollMarginTop: 16 }}>
+                <h2 style={{ fontFamily: serif, fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 12 }}>
                   <RubyText text={s.heading} />
-                </a>
-                <span style={{ color: COLORS.inkSoft }}>（{s.items.length}問）</span>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <InArticleAd />
-
-        {(() => {
-          let n = 0;
-          return SECTIONS.map((s) => (
-            <section key={s.id} id={s.id} style={{ marginTop: 28, scrollMarginTop: 16 }}>
-              <h2 style={{ fontFamily: serif, fontSize: 19, fontWeight: 900, color: COLORS.ink, marginBottom: 12 }}>
-                <RubyText text={s.heading} />
-              </h2>
-              <div className="flex flex-col gap-3">
-                {s.items.map((it) => {
-                  n += 1;
-                  return (
-                    <div key={it.id} style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px" }}>
-                      <h3 style={{ fontFamily: serif, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, lineHeight: 1.7 }}>
-                        <span style={{ color: COLORS.goldText, marginRight: 6 }}>Q{n}.</span>
-                        <RubyText text={it.question} />
-                      </h3>
-                      <p style={{ fontFamily: serif, fontSize: 17, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
-                        <span style={{ fontSize: 12, color: COLORS.inkSoft, marginRight: 6 }}>答え</span>
-                        <RubyText text={it.answer} />
-                      </p>
-                      <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>
-                        <RubyText text={it.explanation} />
-                      </p>
-                      {it.href && (
-                        <a href={it.href} style={{ display: "inline-block", marginTop: 6, fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
-                          くわしく読む →
-                        </a>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
-          ));
-        })()}
+                </h2>
+                <div className="flex flex-col gap-3">
+                  {s.items.map((it) => {
+                    n += 1;
+                    return (
+                      <div key={it.id} id={it.id} className="target:outline target:outline-2 target:outline-[#B8863B]" style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px", scrollMarginTop: 16 }}>
+                        <h3 style={{ fontFamily: serif, fontSize: 14.5, fontWeight: 700, color: COLORS.ink, lineHeight: 1.7 }}>
+                          <a href={`#${it.id}`} title="この問題へのリンク" className="hover:underline" style={{ color: COLORS.goldText, marginRight: 6 }}>Q{n}.</a>
+                          <RubyText text={it.question} />
+                        </h3>
+                        <Answer>
+                          <p style={{ fontFamily: serif, fontSize: 17, fontWeight: 700, color: COLORS.vermilion, marginTop: 6 }}>
+                            <span style={{ fontSize: 12, color: COLORS.inkSoft, marginRight: 6 }}>答え</span>
+                            <RubyText text={it.answer} />
+                          </p>
+                          <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 6 }}>
+                            <RubyText text={it.explanation} />
+                          </p>
+                          {it.href && (
+                            <a href={it.href} style={{ display: "inline-block", marginTop: 6, fontSize: 12, color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist }}>
+                              くわしく読む →
+                            </a>
+                          )}
+                        </Answer>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            ));
+          })()}
+        </AnswerVisibility>
 
         <section style={{ marginTop: 32 }}>
           <div className="flex items-center gap-2.5 flex-wrap">
