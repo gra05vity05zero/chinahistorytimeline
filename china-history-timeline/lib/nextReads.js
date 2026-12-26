@@ -31,7 +31,7 @@ export const NEXT_READS = {
     { href: "/history-manga", title: "中国史の歴史漫画おすすめ21選", note: "キングダムほか、時代順に史実との違いを解説" },
   ],
   "/mnemonics": [
-    { href: "/ichimon-itto", title: "中国史 一問一答", note: "覚えた王朝の順番を、テストによく出る41問で確認" },
+    { href: "/ichimon-itto", title: "中国史 一問一答", note: "覚えた王朝の順番を、テストによく出る42問で確認" },
     { href: "/year-mnemonics", title: "中国史 年号ゴロ合わせ集", note: "王朝の順番の次は、大事な年号を語呂で覚える" },
     { href: "/china-japan-eras", title: "唐の時代、日本は何時代？", note: "中国の王朝と日本の時代の対応を早見表で" },
     { href: "/printable-timeline", title: "印刷できる中国史年表", note: "A4一枚に王朝の流れをまとめた無料の年表" },

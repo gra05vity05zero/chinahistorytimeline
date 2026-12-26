@@ -3,10 +3,11 @@
 import { useState } from "react";
 import { COLORS } from "@/lib/constants";
 import { RubyText } from "@/components/Ruby";
+import { QUESTION_COUNT, buildNextQuestions, buildYearQuestions, buildEraQuestions } from "@/lib/quiz";
 
 // 中国史クイズ（/quiz）。問題はボタンを押してからクライアント側で作るので、
-// サーバーで描画した初期表示とランダムな出題がずれることはない
-const QUESTION_COUNT = 10;
+// サーバーで描画した初期表示とランダムな出題がずれることはない。
+// 問題と選択肢の作り方は lib/quiz.js、出題しない出来事は lib/quizConfig.js
 
 // UI text per language (lang="en" is used by /en/quiz; data passed in is already English there)
 const TEXT = {
@@ -24,6 +25,7 @@ const TEXT = {
     eraExplain: (ev, ans) => `${ev.title}（${ev.yearLabel}）は${ans.name}の出来事`,
     eraHref: (id) => `/eras/${id}`,
     eventHref: (slug) => `/events/${slug}`,
+    startNote: "このサイトの年表の区分で出題します。",
     start: (n) => `全${n}問 スタート →`,
     comment: (score, n) => (score === n ? "満点！完璧です。" : score >= 7 ? "よくできました。あと少しで満点です。" : score >= 4 ? "まずまず。間違えた問題を年表で確認しましょう。" : "年表や覚え方のページで復習してから、もう一度挑戦してみましょう。"),
     result: "結果",
@@ -52,6 +54,7 @@ const TEXT = {
     eraExplain: (ev, ans) => `${ev.title} (${ev.yearLabel}) happened in ${ans.name}`,
     eraHref: (id) => `/en/eras/${id}`,
     eventHref: (slug) => `/en/events/${slug}`,
+    startNote: "Questions follow the periods used in this site’s timeline.",
     start: (n) => `Start · ${n} questions →`,
     comment: (score, n) => (score === n ? "A perfect score!" : score >= 7 ? "Well done — nearly perfect." : score >= 4 ? "Not bad. Check the ones you missed on the timeline." : "Review the timeline and the memory tips, then try again."),
     result: "Result",
@@ -67,79 +70,6 @@ const TEXT = {
     nextQ: "Next question →",
   },
 };
-
-function shuffle(list) {
-  const a = [...list];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
-
-function sample(list, n) {
-  return shuffle(list).slice(0, n);
-}
-
-// 王朝の順番：ある王朝の「次の王朝」を4択で選ぶ
-function buildNextQuestions(eras, T) {
-  const indexes = sample(
-    eras.slice(0, -1).map((_, i) => i),
-    QUESTION_COUNT
-  );
-  return indexes.map((i) => {
-    const answer = eras[i + 1];
-    // 遠い時代の王朝だとすぐ見分けがつくので、ほかの選択肢は前後5つ以内の王朝から取る
-    const others = sample(
-      eras.filter((e, j) => e.id !== answer.id && j !== i && Math.abs(j - i) <= 5),
-      3
-    );
-    return {
-      promptText: eras[i].name,
-      promptSub: T.nextSub(eras[i]),
-      choices: shuffle([answer, ...others]).map((e) => ({ key: e.id, text: e.name })),
-      answerKey: answer.id,
-      explain: T.nextExplain(eras[i], answer),
-      href: T.eraHref(answer.id),
-    };
-  });
-}
-
-// 年号：出来事の年を4択で選ぶ。ほかの選択肢は年の近い別の出来事から取り、勘で当てにくくする
-function buildYearQuestions(events, T) {
-  return sample(events, QUESTION_COUNT).map((ev) => {
-    const values = [...new Set(events.map((e) => e.value))].filter((v) => v !== ev.value);
-    const near = values.sort((a, b) => Math.abs(a - ev.value) - Math.abs(b - ev.value)).slice(0, 6);
-    const others = sample(near, 3);
-    const label = (v) => events.find((e) => e.value === v).yearLabel;
-    return {
-      promptText: ev.title,
-      promptSub: T.yearSub(ev),
-      choices: shuffle([ev.value, ...others]).map((v) => ({ key: String(v), text: label(v) })),
-      answerKey: String(ev.value),
-      explain: T.yearExplain(ev),
-      href: T.eventHref(ev.slug),
-    };
-  });
-}
-
-// 出来事と王朝：出来事が起きた王朝を4択で選ぶ。ほかの選択肢は前後の王朝から取る
-function buildEraQuestions(events, eras, T) {
-  return sample(events, QUESTION_COUNT).map((ev) => {
-    const idx = eras.findIndex((e) => e.id === ev.eraId);
-    const nearby = eras.filter((e, i) => e.id !== ev.eraId && Math.abs(i - idx) <= 4);
-    const others = sample(nearby, 3);
-    const answer = eras[idx];
-    return {
-      promptText: ev.title,
-      promptSub: T.eraSub(ev),
-      choices: shuffle([answer, ...others]).map((e) => ({ key: e.id, text: e.name })),
-      answerKey: answer.id,
-      explain: T.eraExplain(ev, answer),
-      href: T.eventHref(ev.slug),
-    };
-  });
-}
 
 const cardStyle = { backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" };
 const linkStyle = { color: COLORS.vermilion, textDecoration: "underline", textDecorationColor: COLORS.mist, fontSize: 12 };
@@ -180,15 +110,18 @@ export function HistoryQuiz({ eras, events, lang = "ja" }) {
 
   if (!mode) {
     return (
-      <div className="grid gap-2 sm:grid-cols-3">
-        {MODES.map((m) => (
-          <button key={m.id} type="button" onClick={() => start(m.id)} className="text-left hover:opacity-90" style={{ ...cardStyle, padding: "14px 14px", cursor: "pointer" }}>
-            <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>{m.label}</div>
-            <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>{m.note}</div>
-            <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.vermilion, marginTop: 8 }}>{T.start(QUESTION_COUNT)}</div>
-          </button>
-        ))}
-      </div>
+      <>
+        <div className="grid gap-2 sm:grid-cols-3">
+          {MODES.map((m) => (
+            <button key={m.id} type="button" onClick={() => start(m.id)} className="text-left hover:opacity-90" style={{ ...cardStyle, padding: "14px 14px", cursor: "pointer" }}>
+              <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>{m.label}</div>
+              <div style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 4 }}>{m.note}</div>
+              <div style={{ fontSize: 12, fontWeight: 700, color: COLORS.vermilion, marginTop: 8 }}>{T.start(QUESTION_COUNT)}</div>
+            </button>
+          ))}
+        </div>
+        <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 8 }}>{T.startNote}</p>
+      </>
     );
   }
 

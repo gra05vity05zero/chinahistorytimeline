@@ -3,6 +3,7 @@ import { BackToTopButton, NavButton, MiscLinksSection } from "@/components/Share
 import { RubyText } from "@/components/Ruby";
 import { HistoryQuiz } from "@/components/HistoryQuiz";
 import { bilingualAlternates } from "@/lib/en";
+import { buildQuizEras, buildQuizEvents } from "@/lib/quiz";
 
 const title = "中国史クイズ｜王朝の順番・年号・出来事を4択で確認（世界史の暗記チェック）";
 const fullTitle = `${title} | ${SITE_NAME}`;
@@ -17,18 +18,8 @@ export const metadata = {
   twitter: buildTwitter({ title: fullTitle, description }),
 };
 
-// 新石器文化は王朝ではないので出題から外す
-const QUIZ_ERAS = ERAS.filter((e) => e.id !== "neolithic").map((e) => ({ id: e.id, name: e.name, period: formatPeriod(e.period) }));
-
 function formatYear(value) {
   return value < 0 ? `前${-value}年` : `${value}年`;
-}
-
-// "221 BC" / "AD 25" / "1004" のように年がはっきりした出来事だけを年号クイズに使う（"c. 1000 BC" や "630s" は除く）
-function parseYear(year) {
-  const m = /^(?:AD )?(\d+)( BC)?$/.exec(year);
-  if (!m) return null;
-  return m[2] ? -Number(m[1]) : Number(m[1]);
 }
 
 function formatPeriod(period) {
@@ -39,20 +30,8 @@ function formatPeriod(period) {
     .replace(/ – /g, "〜");
 }
 
-// 現代（中華人民共和国）の出来事は王朝の暗記と関係が薄いので外す
-const QUIZ_EVENTS = ERAS.filter((e) => e.id !== "neolithic" && e.id !== "prc").flatMap((era) =>
-  era.events
-    .map((ev) => ({ ev, value: parseYear(ev.year) }))
-    .filter(({ value }) => value !== null)
-    .map(({ ev, value }) => ({
-      slug: ev.slug,
-      title: ev.title,
-      value,
-      yearLabel: formatYear(value),
-      eraId: era.id,
-      eraName: era.name,
-    }))
-);
+const QUIZ_ERAS = buildQuizEras(ERAS, formatPeriod);
+const QUIZ_EVENTS = buildQuizEvents(ERAS, formatYear);
 
 const pStyle = { fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 };
 
@@ -67,7 +46,7 @@ export default function QuizPage() {
         </h1>
         <p style={pStyle}>
           <RubyText
-            text={`王朝の順番、出来事の年号、出来事が起きた王朝を4択で答えるクイズです。1回${10}問で、挑戦するたびに問題が入れかわります。年表に{{載|の}}っている${QUIZ_EVENTS.length}の出来事と${QUIZ_ERAS.length}の王朝・時代から出題されるので、定期テストや共通テストの前の暗記チェックに使ってください。`}
+            text={`王朝の順番、出来事の年号、出来事が起きた王朝を4択で答えるクイズです。1回${10}問で、挑戦するたびに問題が入れかわります。年表の出来事と${QUIZ_ERAS.length}の王朝・時代から出題されるので、定期テストや共通テストの前の暗記チェックに使ってください。`}
           />
         </p>
 

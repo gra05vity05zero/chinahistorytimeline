@@ -2,6 +2,7 @@ import { SITE_NAME_EN, bilingualAlternates, ERAS_EN, displayPeriodEn } from "@/l
 import { buildOpenGraphEn, buildTwitterEn } from "@/lib/en/seo";
 import { HistoryQuiz } from "@/components/HistoryQuiz";
 import { FeaturePage, Paras } from "@/components/en/EnFeature";
+import { buildQuizEras, buildQuizEvents } from "@/lib/quiz";
 
 const title = "Chinese History Quiz: Dynasties, Dates and Events (Multiple Choice)";
 const description =
@@ -15,24 +16,10 @@ export const metadata = {
   twitter: buildTwitterEn({ title: `${title} | ${SITE_NAME_EN}`, description }),
 };
 
-// The Neolithic cultures are not a dynasty, so they are left out
-const QUIZ_ERAS = ERAS_EN.filter((e) => e.id !== "neolithic").map((e) => ({ id: e.id, name: e.name, period: displayPeriodEn(e.period) }));
-
-// Only events with a definite year ("221 BC", "AD 25", "1004") — not "c. 1000 BC" or "630s"
-function parseYear(year) {
-  const m = /^(?:AD )?(\d+)( BC)?$/.exec(String(year));
-  if (!m) return null;
-  return m[2] ? -Number(m[1]) : Number(m[1]);
-}
 const formatYear = (v) => (v < 0 ? `${-v} BC` : `${v}`);
 
-// Modern (PRC) events have little to do with learning the dynasties, so they are left out
-const QUIZ_EVENTS = ERAS_EN.filter((e) => e.id !== "neolithic" && e.id !== "prc").flatMap((era) =>
-  era.events
-    .map((ev) => ({ ev, value: parseYear(ev.year) }))
-    .filter(({ value }) => value !== null)
-    .map(({ ev, value }) => ({ slug: ev.slug, title: ev.title, value, yearLabel: formatYear(value), eraId: era.id, eraName: era.name }))
-);
+const QUIZ_ERAS = buildQuizEras(ERAS_EN, displayPeriodEn);
+const QUIZ_EVENTS = buildQuizEvents(ERAS_EN, formatYear);
 
 export default function EnglishQuizPage() {
   return (
