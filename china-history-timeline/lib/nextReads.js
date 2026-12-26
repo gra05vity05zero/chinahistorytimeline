@@ -1,6 +1,8 @@
 // 特集ページの本文末（よくある疑問のすぐ後）に出す「次に読む」の行き先。キーはページのパス。
 // GA4 で、検索から来た人の多くが1ページで離脱していた入口ページ（2026-12 時点）に置く。
 // 行き先は、その記事を読み終えた人が次に気になりそうなページを選び、note には「なぜ読むと面白いか」を一言で書く。
+import { ICHIMON_QUESTIONS } from "./ichimonQuestions";
+
 export const NEXT_READS = {
   "/harem-ranks": [
     { href: "/dramas/yanxi-palace", title: "『瓔珞〈エイラク〉』は史実？", note: "宮女から皇貴妃にまで上りつめた令妃の実話と、ドラマとの違い" },
@@ -31,7 +33,7 @@ export const NEXT_READS = {
     { href: "/history-manga", title: "中国史の歴史漫画おすすめ21選", note: "キングダムほか、時代順に史実との違いを解説" },
   ],
   "/mnemonics": [
-    { href: "/ichimon-itto", title: "中国史 一問一答", note: "覚えた王朝の順番を、テストによく出る42問で確認" },
+    { href: "/ichimon-itto", title: "中国史 一問一答", note: `覚えた王朝の順番を、テストによく出る${ICHIMON_QUESTIONS.length}問で確認` },
     { href: "/year-mnemonics", title: "中国史 年号ゴロ合わせ集", note: "王朝の順番の次は、大事な年号を語呂で覚える" },
     { href: "/china-japan-eras", title: "唐の時代、日本は何時代？", note: "中国の王朝と日本の時代の対応を早見表で" },
     { href: "/printable-timeline", title: "印刷できる中国史年表", note: "A4一枚に王朝の流れをまとめた無料の年表" },

@@ -1,13 +1,19 @@
-// 中国史クイズ（/quiz・/en/quiz）の検証。
-// 除外設定と、選択肢の作り方の規則（lib/quiz.js）が守られているかを、実際に問題を大量に作って確かめる。
+// 中国史クイズ（/quiz・/en/quiz）と一問一答（/ichimon-itto）の検証。
+// クイズは、除外設定と選択肢の作り方の規則（lib/quiz.js）が守られているかを、実際に問題を大量に作って確かめる。
+// 一問一答は、問題データ（lib/ichimonQuestions.js）の項目・重複・リンク先を確かめる。
 // 実行： npm run validate:quiz
-const { ERAS } = await import("../lib/data.js");
+import { existsSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const { ERAS, stripRuby, personSlug } = await import("../lib/data.js");
 const { ERAS_EN } = await import("../lib/en/index.js");
 const { ERA_QUIZ_EXCLUDED_SLUGS, YEAR_QUIZ_EXCLUDED_SLUGS } = await import("../lib/quizConfig.js");
 const { QUESTION_COUNT, buildQuizEras, buildQuizEvents, buildNextQuestions, buildYearQuestions, buildEraQuestions } = await import("../lib/quiz.js");
+const { ICHIMON_SECTIONS, ICHIMON_QUESTIONS } = await import("../lib/ichimonQuestions.js");
 
 const ROUNDS = 1000; // クイズの種類・言語ごとに、10問セットを何回作るか
-const EXPECTED = { era: 84, year: 103 }; // 年表に出来事を足したときや除外設定を変えたときは、ここも合わせて変える
+const EXPECTED = { era: 84, year: 103, ichimon: 42 }; // 年表の出来事・除外設定・一問一答の問題を増減したときは、ここも合わせて変える
 
 const errors = new Set();
 const check = (ok, msg) => ok || errors.add(msg);
@@ -77,8 +83,38 @@ for (const [lang, source] of [["ja", ERAS], ["en", ERAS_EN]]) {
   }
 }
 
+// ---- 一問一答 ----
+const APP_JA = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "app", "(ja)");
+const peoplePaths = new Set(ERAS.flatMap((e) => e.events.flatMap((ev) => (ev.heritage ?? []).filter((h) => h.type === "figure").map((h) => `/people/${e.id}/${personSlug(h.name)}`))));
+function pageExists(href) {
+  if (href.startsWith("/eras/")) return ERAS.some((e) => href === `/eras/${e.id}`);
+  if (href.startsWith("/events/")) return allSlugs.has(href.slice("/events/".length));
+  if (href.startsWith("/people/")) return peoplePaths.has(href);
+  return href.startsWith("/") && existsSync(path.join(APP_JA, href, "page.js"));
+}
+// ルビ記法を取り除いたあとに記号が残れば、書き間違い（閉じ忘れなど）
+const cleanRuby = (text) => !/[{}|]/.test(stripRuby(text));
+
+check(ICHIMON_QUESTIONS.length === EXPECTED.ichimon, `一問一答が ${ICHIMON_QUESTIONS.length} 問（想定 ${EXPECTED.ichimon} 問）`);
+check(new Set(ICHIMON_QUESTIONS.map((q) => q.question)).size === ICHIMON_QUESTIONS.length, "一問一答: 同じ問題文がある");
+const ids = new Set();
+for (const q of ICHIMON_QUESTIONS) {
+  const at = `一問一答/${q.id}`;
+  check(/^[a-z][a-z0-9-]*$/.test(q.id ?? ""), `${at}: id が空、または英小文字・数字・ハイフン以外を含む`);
+  check(!ids.has(q.id), `${at}: id が重複している`);
+  ids.add(q.id);
+  for (const key of ["question", "answer", "explanation", "href"]) check(typeof q[key] === "string" && q[key].trim(), `${at}: ${key} が空`);
+  for (const key of ["question", "answer", "explanation"]) check(cleanRuby(q[key]), `${at}: ${key} のルビ記法が崩れている`);
+  check(ICHIMON_SECTIONS.some((s) => s.id === q.section), `${at}: section が ICHIMON_SECTIONS に無い: ${q.section}`);
+  check(q.eraIds?.length > 0 && q.eraIds.every((id) => ERAS.some((e) => e.id === id)), `${at}: eraIds が空、または年表に無い`);
+  check(pageExists(q.href), `${at}: リンク先のページが無い: ${q.href}`);
+  const body = stripRuby(q.answer + q.explanation);
+  for (const alias of q.aliases ?? []) check(alias && body.includes(alias.replace(/族$/, "")), `${at}: 別名「${alias}」が答えにも解説にも無い`);
+}
+console.log(`一問一答: ${ICHIMON_QUESTIONS.length}問を確認`);
+
 if (errors.size) {
-  console.error(`クイズの検証エラー ${errors.size} 件\n${[...errors].map((e) => `  - ${e}`).join("\n")}`);
+  console.error(`検証エラー ${errors.size} 件\n${[...errors].map((e) => `  - ${e}`).join("\n")}`);
   process.exit(1);
 }
-console.log("クイズの検証OK");
+console.log("検証OK");
