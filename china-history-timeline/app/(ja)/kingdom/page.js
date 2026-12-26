@@ -303,11 +303,11 @@ export default function KingdomPage() {
         <BackToTopButton />
 
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
-          漫画『キングダム』と<ruby>史実<rt>しじつ</rt></ruby>
+          漫画『キングダム』と史実
         </h1>
         <ArticleDates path="/kingdom" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
-          登場人物は実在した？ 物語と『<ruby>史記<rt>しき</rt></ruby>』を<ruby>比<rt>くら</rt></ruby>べる
+          登場人物は実在した？ 物語と『<ruby>史記<rt>しき</rt></ruby>』を比べる
         </p>
         <p style={{ ...bodyText, fontSize: 13.5, marginBottom: 28 }}>
           <RubyText text="『キングダム』は、原{{泰久|やすひさ}}が『週刊ヤングジャンプ』で2006年から連載している歴史漫画です。舞台は紀元前3世紀、中国の戦国時代の末期。{{下僕|げぼく}}の少年・信が「天下の大将軍」を、{{秦|しん}}の若き王・{{嬴政|えいせい}}（のちの{{始皇帝|しこうてい}}）が中華統一を目指し、ともに乱世を{{駆|か}}け上がっていきます。" />
@@ -353,7 +353,7 @@ export default function KingdomPage() {
         </section>
 
         <section style={{ marginBottom: 36 }} id="characters">
-          <h2 style={sectionHeading}>登場人物は実在した？<ruby>史実<rt>しじつ</rt></ruby>との比較</h2>
+          <h2 style={sectionHeading}>登場人物は実在した？史実との比較</h2>
           <p style={{ ...bodyText, marginBottom: 10 }}>
             <RubyText text="史実の出典は主に『{{史記|しき}}』です。人物ごとに、史書との{{距離|きょり}}を三つに分けて示しました。" />
           </p>
@@ -539,7 +539,7 @@ export default function KingdomPage() {
           <h2 style={sectionHeading}>史実をもっと知りたい人へ</h2>
           <div className="p-4" style={card}>
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 15, fontWeight: 700, color: COLORS.ink }}>
-              『<ruby>始皇帝<rt>しこうてい</rt></ruby> 中華統一の思想 『キングダム』で<ruby>解<rt>と</rt></ruby>く中国大陸の謎』
+              『<ruby>始皇帝<rt>しこうてい</rt></ruby> 中華統一の思想 『キングダム』で解く中国大陸の謎』
             </div>
             <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>
               <ruby>渡邉義浩<rt>わたなべよしひろ</rt></ruby> / 集英社新書（2019年）
@@ -550,7 +550,7 @@ export default function KingdomPage() {
             <ProductLinks title="始皇帝 中華統一の思想" products={BOOK_PRODUCTS} />
           </div>
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
-            『<ruby>史記<rt>しき</rt></ruby>』そのものについては<a href="/history-books" style={linkStyle}>中国の<ruby>歴史書<rt>れきししょ</rt></ruby></a>、戦国時代を描いた小説は<a href="/novelists" style={linkStyle}>中国史を題材にした日本人小説家一覧</a>で紹介しています。
+            『<ruby>史記<rt>しき</rt></ruby>』そのものについては<a href="/history-books" style={linkStyle}>中国の歴史書</a>、戦国時代を描いた小説は<a href="/novelists" style={linkStyle}>中国史を題材にした日本人小説家一覧</a>で紹介しています。
           </p>
           <AffiliateNote />
         </section>

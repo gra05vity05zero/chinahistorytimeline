@@ -308,14 +308,14 @@ export default function SanguoComparisonPage() {
             </table>
           </div>
           <p style={{ fontSize: 12, color: COLORS.note, marginTop: 6 }}>
-            ※存続期間は建国（<ruby>呉<rt>ご</rt></ruby>は自立した222年）から滅亡までの<ruby>概数<rt>がいすう</rt></ruby>。人口は<ruby>戸籍<rt>こせき</rt></ruby>に登録された数で、下の「国力の比較」を参照。
+            ※存続期間は建国（<ruby>呉<rt>ご</rt></ruby>は自立した222年）から滅亡までの概数。人口は戸籍に登録された数で、下の「国力の比較」を参照。
           </p>
         </section>
 
         <section style={{ marginBottom: 36 }} id="kokuryoku">
           <h2 style={sectionHeading}>国力の比較：人口は<ruby>魏<rt>ぎ</rt></ruby>が<ruby>蜀<rt>しょく</rt></ruby>の約5倍</h2>
           <div style={{ ...card, padding: "16px 16px 12px" }}>
-            <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 10, letterSpacing: "0.05em" }}><ruby>戸籍上<rt>こせきじょう</rt></ruby>の人口（滅亡時点）</div>
+            <div style={{ fontSize: 12, color: COLORS.goldText, marginBottom: 10, letterSpacing: "0.05em" }}>戸籍上の人口（滅亡時点）</div>
             <div className="flex flex-col gap-3">
               {POPULATION.map((p) => {
                 const k = KINGDOMS.find((x) => x.id === p.id);
@@ -339,8 +339,8 @@ export default function SanguoComparisonPage() {
           </div>
           <p style={{ fontSize: 13, lineHeight: 1.9, color: COLORS.inkSoft, marginTop: 12 }}>
             <ruby>魏<rt>ぎ</rt></ruby>の人口は<ruby>呉<rt>ご</rt></ruby>と<ruby>蜀<rt>しょく</rt></ruby>を合わせた数より多く、国力の差は歴然としていた。<ruby>蜀<rt>しょく</rt></ruby>の<ruby>諸葛亮<rt>しょかつりょう</rt></ruby>が繰り返した<ruby>北伐<rt>ほくばつ</rt></ruby>は、この差が広がる前に先手を打とうとする戦いでもあった。
-            なお、後漢の最盛期（2世紀半ば）には<ruby>戸籍上<rt>こせきじょう</rt></ruby>の人口が約5600万人あったとされ、三国の合計はその7分の1ほどにすぎない。
-            戦乱による犠牲に加え、国家が<ruby>戸籍<rt>こせき</rt></ruby>で<ruby>把握<rt>はあく</rt></ruby>できない流民や豪族の支配下の人々が増えたためと考えられており、実際の人口はこれよりかなり多かったとみられる。
+            なお、後漢の最盛期（2世紀半ば）には戸籍上の人口が約5600万人あったとされ、三国の合計はその7分の1ほどにすぎない。
+            戦乱による犠牲に加え、国家が戸籍で把握できない流民や豪族の支配下の人々が増えたためと考えられており、実際の人口はこれよりかなり多かったとみられる。
           </p>
         </section>
 
@@ -455,7 +455,7 @@ export default function SanguoComparisonPage() {
             <NavButton href="/people/sanguo" variant="outline">三国時代の人物一覧</NavButton>
             <NavButton href="/sanguo-yanyi" variant="outline">三国志演義と正史の違い</NavButton>
             <NavButton href="/four-great-novels" variant="outline">三国志演義など四大名著</NavButton>
-            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズ</NavButton>
+            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『三國志』シリーズ</NavButton>
           </div>
         </section>
 

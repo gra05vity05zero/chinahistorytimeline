@@ -152,7 +152,7 @@ export function TerritorySvg({ frame, ui, animate = false }) {
           <svg width="22" height="6" aria-hidden>
             <line x1="0" y1="3" x2="22" y2="3" stroke="#7FA3B8" strokeWidth="1.5" />
           </svg>
-          {ui ? ui.rivers : <>黄河・<ruby>長江<rt>ちょうこう</rt></ruby></>}
+          {ui ? ui.rivers : <>黄河・長江</>}
         </span>
       </div>
 

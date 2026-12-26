@@ -566,7 +566,7 @@ export default function SongYuanBattlesPage() {
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
           960年に<ruby>宋<rt>そう</rt></ruby>が建国してから、1279年の<ruby>崖山<rt>がいざん</rt></ruby>の戦いで<ruby>南宋<rt>なんそう</rt></ruby>が滅びるまで——この約300年は、
           経済と文化が大きく花開いた<ruby>宋<rt>そう</rt></ruby>が、<ruby>遼<rt>りょう</rt></ruby>・<ruby>西夏<rt>せいか</rt></ruby>・金、そしてモンゴルと、北方の強国に次々と立ち向かった時代です。
-          このページでは前半の「<ruby>北宋<rt>ほくそう</rt></ruby>と<ruby>遼<rt>りょう</rt></ruby>・<ruby>西夏<rt>せいか</rt></ruby>・金」と後半の「<ruby>南宋<rt>なんそう</rt></ruby>と金・モンゴル」に分けて、代表的な合戦とそこで活躍した人物たちを地図とともに紹介します。日本を<ruby>襲<rt>おそ</rt></ruby>った<ruby>元寇<rt>げんこう</rt></ruby>も取り上げています。
+          このページでは前半の「<ruby>北宋<rt>ほくそう</rt></ruby>と<ruby>遼<rt>りょう</rt></ruby>・<ruby>西夏<rt>せいか</rt></ruby>・金」と後半の「<ruby>南宋<rt>なんそう</rt></ruby>と金・モンゴル」に分けて、代表的な合戦とそこで活躍した人物たちを地図とともに紹介します。日本を襲った<ruby>元寇<rt>げんこう</rt></ruby>も取り上げています。
         </p>
 
         <InArticleAd />
@@ -593,7 +593,7 @@ export default function SongYuanBattlesPage() {
             <ruby>北宋<rt>ほくそう</rt></ruby>と<ruby>遼<rt>りょう</rt></ruby>・<ruby>西夏<rt>せいか</rt></ruby>・金の合戦
           </h2>
           <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 16 }}>
-            中国本土を統一した<ruby>宋<rt>そう</rt></ruby>が、<ruby>燕雲十六州<rt>えんうんじゅうろくしゅう</rt></ruby>をめぐる<ruby>遼<rt>りょう</rt></ruby>との戦いに敗れ、毎年の<ruby>贈与<rt>ぞうよ</rt></ruby>で平和を買いながら繁栄した時代。新たに興った金によって、都の<ruby>開封<rt>かいほう</rt></ruby>はあっけなく落ちる。
+            中国本土を統一した<ruby>宋<rt>そう</rt></ruby>が、<ruby>燕雲十六州<rt>えんうんじゅうろくしゅう</rt></ruby>をめぐる<ruby>遼<rt>りょう</rt></ruby>との戦いに敗れ、毎年の贈与で平和を買いながら繁栄した時代。新たに興った金によって、都の<ruby>開封<rt>かいほう</rt></ruby>はあっけなく落ちる。
           </p>
         </section>
 

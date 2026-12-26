@@ -48,7 +48,7 @@ export default function TerracottaArmyPage() {
 
         <section style={{ marginBottom: 28 }}>
           <h2 style={{ fontFamily: "var(--font-serif), serif", fontSize: 17, fontWeight: 700, color: COLORS.ink, marginBottom: 10 }}>
-            きっかけは農民の<ruby>井戸掘<rt>いどほ</rt></ruby>りだった
+            きっかけは農民の井戸掘りだった
           </h2>
           <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
             <RubyText text="{{兵馬俑|へいばよう}}が発見されたのは1974年のこと。{{陝西省|せんせいしょう}}{{臨潼|りんとう}}の農民が日照りに備えて井戸を{{掘|ほ}}っていたところ、地中から{{陶製|とうせい}}の人体の破片が次々と出てきたのが{{発端|ほったん}}だった。当初は{{誰|だれ}}もそれが2000年以上前の遺物だとは思わず、村の共同財産として{{扱|あつか}}われかけたとも伝えられる。その後、考古学者による本格的な{{発掘|はっくつ}}調査が始まり、20世紀最大級の考古学的発見の一つとして世界中に知られることになった。" />

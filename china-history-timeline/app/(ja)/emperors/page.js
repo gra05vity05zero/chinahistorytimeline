@@ -544,7 +544,7 @@ export default function EmperorsPage() {
         <ArticleJsonLd path="/emperors" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 }}>
           「皇帝」という称号は、紀元前221年に<ruby>秦<rt>しん</rt></ruby>の<ruby>始皇帝<rt>しこうてい</rt></ruby>が初めて名乗り、1912年に清の<ruby>宣統帝<rt>せんとうてい</rt></ruby>（<ruby>溥儀<rt>ふぎ</rt></ruby>）が退位するまで、約2100年にわたって受け継がれました。
-          分裂期の<ruby>諸国<rt>しょこく</rt></ruby>まで数えると、その数は400人前後にのぼるといわれます。
+          分裂期の諸国まで数えると、その数は400人前後にのぼるといわれます。
         </p>
 
         <InArticleAd />
@@ -565,7 +565,7 @@ export default function EmperorsPage() {
               <b style={{ color: COLORS.ink }}>漢〜<ruby>隋<rt>ずい</rt></ruby>：<ruby>諡号<rt>しごう</rt></ruby></b>　死後に贈られる名。例：武帝、<ruby>光武帝<rt>こうぶてい</rt></ruby>、<ruby>煬帝<rt>ようだい</rt></ruby>
             </li>
             <li>
-              <b style={{ color: COLORS.ink }}><ruby>唐<rt>とう</rt></ruby>〜元：<ruby>廟号<rt>びょうごう</rt></ruby></b>　<ruby>祖先<rt>そせん</rt></ruby>を<ruby>祀<rt>まつ</rt></ruby>る<ruby>廟<rt>びょう</rt></ruby>での名。例：<ruby>太宗<rt>たいそう</rt></ruby>、<ruby>玄宗<rt>げんそう</rt></ruby>、<ruby>徽宗<rt>きそう</rt></ruby>
+              <b style={{ color: COLORS.ink }}><ruby>唐<rt>とう</rt></ruby>〜元：<ruby>廟号<rt>びょうごう</rt></ruby></b>　祖先を<ruby>祀<rt>まつ</rt></ruby>る<ruby>廟<rt>びょう</rt></ruby>での名。例：<ruby>太宗<rt>たいそう</rt></ruby>、<ruby>玄宗<rt>げんそう</rt></ruby>、<ruby>徽宗<rt>きそう</rt></ruby>
             </li>
             <li>
               <b style={{ color: COLORS.ink }}>明・清：年号</b>　一代に年号が一つ（一世一元）なので年号で呼ぶ。例：<ruby>洪武帝<rt>こうぶてい</rt></ruby>、<ruby>康熙帝<rt>こうきてい</rt></ruby>

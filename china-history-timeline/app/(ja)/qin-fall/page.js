@@ -286,12 +286,12 @@ export default function QinFallPage() {
         <BackToTopButton />
 
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6, lineHeight: 1.5 }}>
-          <ruby>秦<rt>しん</rt></ruby>はなぜ<ruby>滅亡<rt>めつぼう</rt></ruby>したのか？
+          <ruby>秦<rt>しん</rt></ruby>はなぜ滅亡したのか？
           <span style={{ display: "block", fontSize: 17, marginTop: 4 }}>わずか15年で滅びた5つの理由</span>
         </h1>
         <ArticleDates path="/qin-fall" />
         <div style={{ fontSize: 12, color: COLORS.goldText, fontFamily: "var(--font-serif), serif", marginBottom: 14 }}>
-          統一：前221年　<ruby>滅亡<rt>めつぼう</rt></ruby>：前206年　都：<ruby>咸陽<rt>かんよう</rt></ruby>
+          統一：前221年　滅亡：前206年　都：<ruby>咸陽<rt>かんよう</rt></ruby>
         </div>
 
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 20 }}>
@@ -360,11 +360,11 @@ export default function QinFallPage() {
             ))}
           </div>
           <a href="/emperors#qin" style={{ ...linkStyle, fontSize: 12 }}>
-            歴代<ruby>皇帝<rt>こうてい</rt></ruby>一覧で見る →
+            歴代皇帝一覧で見る →
           </a>
 
           <h3 style={{ ...h3Style, marginTop: 22 }}>
-            <ruby>秦<rt>しん</rt></ruby>の<ruby>滅亡<rt>めつぼう</rt></ruby>（紀元前206年）
+            <ruby>秦<rt>しん</rt></ruby>の滅亡（紀元前206年）
           </h3>
           <p style={pStyle}>
             <RubyText text={L("前207年、{{趙高|ちょうこう}}を殺して{{秦王|しんおう}}となった{{子嬰|しえい}}のもとへ、{{項羽|こうう}}より先に{{関中|かんちゅう}}へ入った{{劉邦|りゅうほう}}が{{迫|せま}}る。{{子嬰|しえい}}は白い{{車|くるま}}に乗り、首に{{紐|ひも}}をかけ、{{皇帝|こうてい}}の{{印|いん}}を差し出して{{降伏|こうふく}}した。" +
@@ -380,17 +380,17 @@ export default function QinFallPage() {
         <section style={{ marginBottom: 36 }} id="soukan">
           <h2 style={h2Style}>人物相関図</h2>
           <p style={pStyle}>
-            <ruby>秦<rt>しん</rt></ruby>の<ruby>滅亡<rt>めつぼう</rt></ruby>に関わった主な人物の関係です。<ruby>始皇帝<rt>しこうてい</rt></ruby>の死後、宮廷の<ruby>趙高<rt>ちょうこう</rt></ruby>が皇子たちの運命を左右し、外では反乱軍が<ruby>秦<rt>しん</rt></ruby>を追い詰めていきました。
+            <ruby>秦<rt>しん</rt></ruby>の滅亡に関わった主な人物の関係です。<ruby>始皇帝<rt>しこうてい</rt></ruby>の死後、宮廷の<ruby>趙高<rt>ちょうこう</rt></ruby>が皇子たちの運命を左右し、外では反乱軍が<ruby>秦<rt>しん</rt></ruby>を追い詰めていきました。
           </p>
           <RelationDiagram />
         </section>
 
         <section style={{ marginBottom: 36 }} id="riyu">
           <h2 style={h2Style}>
-            <ruby>秦<rt>しん</rt></ruby>が<ruby>滅亡<rt>めつぼう</rt></ruby>した5つの理由
+            <ruby>秦<rt>しん</rt></ruby>が滅亡した5つの理由
           </h2>
           <p style={pStyle}>
-            <ruby>秦<rt>しん</rt></ruby>の<ruby>滅亡<rt>めつぼう</rt></ruby>は一つの失敗ではなく、統一の時点から抱えていた無理（①②）に、<ruby>始皇帝<rt>しこうてい</rt></ruby>の死後の失策（③④）が重なり、反乱（⑤）がとどめを刺した結果でした。
+            <ruby>秦<rt>しん</rt></ruby>の滅亡は一つの失敗ではなく、統一の時点から抱えていた無理（①②）に、<ruby>始皇帝<rt>しこうてい</rt></ruby>の死後の失策（③④）が重なり、反乱（⑤）がとどめを刺した結果でした。
           </p>
           <div className="flex flex-col gap-4">
             {REASONS.map((r, i) => (
@@ -417,7 +417,7 @@ export default function QinFallPage() {
         <section style={{ marginBottom: 36 }} id="hikaku">
           <h2 style={h2Style}>5つの理由の比較表</h2>
           <p style={pStyle}>
-            5つの理由を、<ruby>滅亡<rt>めつぼう</rt></ruby>の中で果たした役割で分けると「土台（長く続いた原因）→ 転機 → 加速 → 引き金」の流れになります。
+            5つの理由を、滅亡の中で果たした役割で分けると「土台（長く続いた原因）→ 転機 → 加速 → 引き金」の流れになります。
           </p>
           <div style={{ overflowX: "auto", backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
             <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse", fontSize: 12, lineHeight: 1.6 }}>
@@ -427,7 +427,7 @@ export default function QinFallPage() {
                   <th style={thStyle}>役割</th>
                   <th style={thStyle}>時期</th>
                   <th style={thStyle}>主な人物</th>
-                  <th style={thStyle}><ruby>滅亡<rt>めつぼう</rt></ruby>への影響</th>
+                  <th style={thStyle}>滅亡への影響</th>
                 </tr>
               </thead>
               <tbody>
@@ -455,10 +455,10 @@ export default function QinFallPage() {
 
         <section style={{ marginBottom: 36 }} id="nenpyo">
           <h2 style={h2Style}>
-            <ruby>秦<rt>しん</rt></ruby><ruby>滅亡<rt>めつぼう</rt></ruby>までの年表
+            <ruby>秦<rt>しん</rt></ruby>滅亡までの年表
           </h2>
           <p style={pStyle}>
-            統一から<ruby>滅亡<rt>めつぼう</rt></ruby>までの15年間です。前半の11年で不満がたまり、<ruby>始皇帝<rt>しこうてい</rt></ruby>の死（前210年）から後のわずか4年で一気に崩れたことがわかります。
+            統一から滅亡までの15年間です。前半の11年で不満がたまり、<ruby>始皇帝<rt>しこうてい</rt></ruby>の死（前210年）から後のわずか4年で一気に崩れたことがわかります。
           </p>
           <div className="flex flex-col gap-3">
             {CHRONOLOGY.map(([year, text]) => {
@@ -509,7 +509,7 @@ export default function QinFallPage() {
 
         <section style={{ marginBottom: 36 }} id="sonogo">
           <h2 style={h2Style}>
-            <ruby>秦<rt>しん</rt></ruby>の<ruby>滅亡<rt>めつぼう</rt></ruby>後、中国はどうなったのか？
+            <ruby>秦<rt>しん</rt></ruby>の滅亡後、中国はどうなったのか？
           </h2>
           <h3 style={h3Style}>
             <ruby>項羽<rt>こうう</rt></ruby>と<ruby>劉邦<rt>りゅうほう</rt></ruby>の<ruby>楚漢<rt>そかん</rt></ruby>戦争（前206年-前202年）
@@ -590,7 +590,7 @@ export default function QinFallPage() {
 
         <section style={{ marginBottom: 28 }} id="dekigoto">
           <h2 style={h2Style}>
-            <ruby>秦<rt>しん</rt></ruby>の<ruby>滅亡<rt>めつぼう</rt></ruby>に関係する出来事
+            <ruby>秦<rt>しん</rt></ruby>の滅亡に関係する出来事
           </h2>
           <div>
             {RELATED_EVENTS.map((ev) => (

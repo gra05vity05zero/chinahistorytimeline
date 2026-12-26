@@ -62,22 +62,22 @@ export default function PrivacyPage() {
         <div style={sectionStyle}>
           <div style={headingStyle}>アフィリエイトプログラムについて</div>
           <p style={bodyStyle}>
-            当サイトは、Amazon.co.jpを宣伝しリンクすることによってサイトが広告料を<ruby>獲得<rt>かくとく</rt></ruby>できる手段を提供することを目的に設定された
-            アフィリエイトプログラムである「Amazonアソシエイト・プログラム」の参加者です。商品の<ruby>購入<rt>こうにゅう</rt></ruby>等によって生じた成果に応じ、
+            当サイトは、Amazon.co.jpを宣伝しリンクすることによってサイトが広告料を獲得できる手段を提供することを目的に設定された
+            アフィリエイトプログラムである「Amazonアソシエイト・プログラム」の参加者です。商品の購入等によって生じた成果に応じ、
             当サイトはAmazonから収益を得ることがあります。
           </p>
           <p style={{ ...bodyStyle, marginTop: 8 }}>
-            また、当サイトは「A8.net」を通じたアフィリエイトプログラムにも参加しており、紹介した商品・サービスの<ruby>契約<rt>けいやく</rt></ruby>や<ruby>購入<rt>こうにゅう</rt></ruby>等によって
-            成果<ruby>報酬<rt>ほうしゅう</rt></ruby>を得ることがあります。
+            また、当サイトは「A8.net」を通じたアフィリエイトプログラムにも参加しており、紹介した商品・サービスの契約や購入等によって
+            成果報酬を得ることがあります。
           </p>
         </div>
 
         <div style={sectionStyle}>
-          <div style={headingStyle}>アクセス<ruby>解析<rt>かいせき</rt></ruby>ツールについて</div>
+          <div style={headingStyle}>アクセス解析ツールについて</div>
           <p style={bodyStyle}>
             当サイトでは、サービス向上のためGoogleアナリティクスを導入しています。Googleアナリティクスはトラフィックデータの収集のためにCookieを使用しますが、
-            このトラフィックデータは<ruby>匿名<rt>とくめい</rt></ruby>で収集されており、個人を特定するものではありません。
-            この機能はCookieを無効にすることで収集を<ruby>拒否<rt>きょひ</rt></ruby>することが出来ますので、お使いのブラウザの設定をご確認ください。
+            このトラフィックデータは匿名で収集されており、個人を特定するものではありません。
+            この機能はCookieを無効にすることで収集を拒否することが出来ますので、お使いのブラウザの設定をご確認ください。
             この規約に関して、詳しくは
             <a href="https://marketingplatform.google.com/about/analytics/terms/jp/" target="_blank" rel="noopener noreferrer" style={{ color: COLORS.vermilion, textDecoration: "underline" }}>
               Googleアナリティクス利用規約
@@ -93,7 +93,7 @@ export default function PrivacyPage() {
         <div style={sectionStyle}>
           <div style={headingStyle}>コンテンツの正確性について</div>
           <p style={bodyStyle}>
-            当サイトは歴史情報をできるだけ正確に<ruby>記載<rt>きさい</rt></ruby>するよう努めていますが、内容の正確性・完全性を保証するものではありません。
+            当サイトは歴史情報をできるだけ正確に記載するよう努めていますが、内容の正確性・完全性を保証するものではありません。
             学術的な引用や研究目的でご利用の際は、一次資料や専門書籍など信頼できる情報源とあわせてご確認ください。
           </p>
         </div>
@@ -101,15 +101,15 @@ export default function PrivacyPage() {
         <div style={sectionStyle}>
           <div style={headingStyle}>著作権について</div>
           <p style={bodyStyle}>
-            当サイトに<ruby>掲載<rt>けいさい</rt></ruby>されている文章・画像等の著作権は、運営者または各権利者に帰属します。画像には出典・ライセンス表記を付しています。
-            無断<ruby>転載<rt>てんさい</rt></ruby>はご<ruby>遠慮<rt>えんりょ</rt></ruby>ください。
+            当サイトに掲載されている文章・画像等の著作権は、運営者または各権利者に帰属します。画像には出典・ライセンス表記を付しています。
+            無断転載はご遠慮ください。
           </p>
         </div>
 
         <div style={sectionStyle}>
-          <div style={headingStyle}>プライバシーポリシーの<ruby>変更<rt>へんこう</rt></ruby>について</div>
+          <div style={headingStyle}>プライバシーポリシーの変更について</div>
           <p style={bodyStyle}>
-            当サイトは、個人情報に関して適用される法令を<ruby>遵守<rt>じゅんしゅ</rt></ruby>するとともに、本ポリシーの内容を<ruby>適宜<rt>てきぎ</rt></ruby>見直し、改善に努めます。
+            当サイトは、個人情報に関して適用される法令を<ruby>遵守<rt>じゅんしゅ</rt></ruby>するとともに、本ポリシーの内容を適宜見直し、改善に努めます。
             修正された最新のプライバシーポリシーは常に本ページにて開示されます。
           </p>
         </div>

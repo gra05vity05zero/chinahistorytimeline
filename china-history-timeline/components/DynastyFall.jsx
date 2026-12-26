@@ -314,7 +314,7 @@ export function DynastyFallArticle({ a: data }) {
         <section style={{ marginBottom: 36 }} id="hikaku">
           <h2 style={h2Style}>{a.reasons.length}つの理由の比較表</h2>
           <p style={pStyle}>
-            {a.reasons.length}つの理由を、<ruby>滅亡<rt>めつぼう</rt></ruby>の中で果たした役割で分けると「土台（長く続いた原因）→ 転機 → 加速 → 引き金」の流れになります。
+            {a.reasons.length}つの理由を、滅亡の中で果たした役割で分けると「土台（長く続いた原因）→ 転機 → 加速 → 引き金」の流れになります。
           </p>
           <div style={{ overflowX: "auto", backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8" }}>
             <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse", fontSize: 12, lineHeight: 1.6 }}>
@@ -325,7 +325,7 @@ export function DynastyFallArticle({ a: data }) {
                   <th style={thStyle}>時期</th>
                   <th style={thStyle}>主な人物</th>
                   <th style={thStyle}>
-                    <ruby>滅亡<rt>めつぼう</rt></ruby>への影響
+                    滅亡への影響
                   </th>
                 </tr>
               </thead>

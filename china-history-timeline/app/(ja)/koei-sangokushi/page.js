@@ -321,7 +321,7 @@ export default function KoeiSangokushiPage() {
         <BackToTopButton />
 
         <h1 style={{ fontFamily: "var(--font-serif), serif", fontSize: 26, fontWeight: 900, color: COLORS.ink, marginTop: 16, marginBottom: 6 }}>
-          コーエー『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズとは？
+          コーエー『三國志』シリーズとは？
         </h1>
         <ArticleDates path="/koei-sangokushi" />
         <p style={{ fontFamily: "var(--font-serif), serif", fontSize: 14, color: COLORS.goldText, marginBottom: 14 }}>
@@ -364,7 +364,7 @@ export default function KoeiSangokushiPage() {
           </p>
           <div className="p-4 mb-3" style={{ ...card, borderLeft: `3px solid ${COLORS.gold}` }}>
             <div style={{ fontFamily: "var(--font-serif), serif", fontSize: 16, fontWeight: 700, color: COLORS.ink }}>
-              <ruby>三國志<rt>さんごくし</rt></ruby>15（制作発表）
+              三國志15（制作発表）
             </div>
             <div style={{ fontSize: 12, color: COLORS.goldText, marginTop: 2 }}>2026年12月12日発表 ／ 発売日・対応機種は未発表</div>
             <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft, marginTop: 6 }}>
@@ -390,7 +390,7 @@ export default function KoeiSangokushiPage() {
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
             最新情報は
             <a href="https://www.gamecity.ne.jp/sangokushi40th/jp/" target="_blank" rel="noreferrer" style={linkStyle}>
-              「<ruby>三國志<rt>さんごくし</rt></ruby>」シリーズ40周年記念サイト（公式）
+              「三國志」シリーズ40周年記念サイト（公式）
             </a>
             で発表されています。
           </p>
@@ -415,7 +415,7 @@ export default function KoeiSangokushiPage() {
             ))}
           </div>
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
-            ゲームの最初のシナリオになる<ruby>後漢<rt>ごかん</rt></ruby>末の<ruby>混乱<rt>こんらん</rt></ruby>は<a href="/han-fall" style={linkStyle}>漢はなぜ滅亡したのか</a>、最後に<ruby>晋<rt>しん</rt></ruby>が天下を統一するまでの流れは<a href="/sanguo-fall" style={linkStyle}>三国はなぜ滅亡したのか</a>で解説しています。
+            ゲームの最初のシナリオになる<ruby>後漢<rt>ごかん</rt></ruby>末の混乱は<a href="/han-fall" style={linkStyle}>漢はなぜ滅亡したのか</a>、最後に<ruby>晋<rt>しん</rt></ruby>が天下を統一するまでの流れは<a href="/sanguo-fall" style={linkStyle}>三国はなぜ滅亡したのか</a>で解説しています。
           </p>
         </section>
 
@@ -444,7 +444,7 @@ export default function KoeiSangokushiPage() {
                   return (
                     <tr key={s.no}>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.ink, fontWeight: 700, fontFamily: "var(--font-serif), serif", whiteSpace: "nowrap" }}>
-                        <ruby>三國志<rt>さんごくし</rt></ruby>{s.no === "I" ? "" : ` ${s.no}`}
+                        三國志{s.no === "I" ? "" : ` ${s.no}`}
                       </td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", color: COLORS.inkSoft, fontFamily: "var(--font-serif), serif" }}>{s.year}</td>
                       <td style={{ padding: "7px 10px", borderTop: "1px solid #E8E0CA", whiteSpace: "nowrap" }}>
@@ -504,7 +504,7 @@ export default function KoeiSangokushiPage() {
         <section style={{ marginBottom: 36 }} id="figures">
           <h2 style={sectionHeading}>ゲームでおなじみの武将と史実</h2>
           <p style={{ ...bodyText, marginBottom: 14 }}>
-            ゲームの能力値やイベントの<ruby>裏<rt>うら</rt></ruby>には、実在の人物の生涯があります。名前のリンクから、史実の人物紹介を読むことができます。
+            ゲームの能力値やイベントの裏には、実在の人物の生涯があります。名前のリンクから、史実の人物紹介を読むことができます。
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {FIGURES.map((m) => (
@@ -577,7 +577,7 @@ export default function KoeiSangokushiPage() {
         <section style={{ marginBottom: 36 }} id="books">
           <h2 style={sectionHeading}>ゲームの次に読みたい三国志の本</h2>
           <p style={{ ...bodyText, marginBottom: 14 }}>
-            ゲームで武将の名前を覚えたら、物語や<ruby>歴史書<rt>れきししょ</rt></ruby>で人物の<ruby>素顔<rt>すがお</rt></ruby>に触れてみると、次のプレイがいっそう楽しくなります。
+            ゲームで武将の名前を覚えたら、物語や歴史書で人物の素顔に触れてみると、次のプレイがいっそう楽しくなります。
           </p>
           <div className="flex flex-col gap-3">
             {BOOKS.map((b) => (
@@ -596,13 +596,13 @@ export default function KoeiSangokushiPage() {
             ))}
           </div>
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
-            『<ruby>三国志演義<rt>さんごくしえんぎ</rt></ruby>』と正史の関係は<a href="/four-great-novels" style={linkStyle}>中国の四大名著とは</a>や<a href="/history-books" style={linkStyle}>中国の<ruby>歴史書<rt>れきししょ</rt></ruby></a>、三国志を書いた作家は<a href="/novelists" style={linkStyle}>中国史を題材にした日本人小説家一覧</a>で詳しく紹介しています。<ruby>横山光輝<rt>よこやまみつてる</rt></ruby>『<ruby>三国志<rt>さんごくし</rt></ruby>』や『<ruby>蒼天航路<rt>そうてんこうろ</rt></ruby>』などの漫画は<a href="/history-manga" style={linkStyle}>中国史の歴史漫画おすすめ</a>、映画『レッドクリフ』は<a href="/history-movies" style={linkStyle}>中国歴史映画おすすめ</a>、三国志のドラマは<a href="/dramas" style={linkStyle}>中国時代劇ドラマ年表</a>で取り上げています。
+            『<ruby>三国志演義<rt>さんごくしえんぎ</rt></ruby>』と正史の関係は<a href="/four-great-novels" style={linkStyle}>中国の四大名著とは</a>や<a href="/history-books" style={linkStyle}>中国の歴史書</a>、三国志を書いた作家は<a href="/novelists" style={linkStyle}>中国史を題材にした日本人小説家一覧</a>で詳しく紹介しています。<ruby>横山光輝<rt>よこやまみつてる</rt></ruby>『三国志』や『<ruby>蒼天航路<rt>そうてんこうろ</rt></ruby>』などの漫画は<a href="/history-manga" style={linkStyle}>中国史の歴史漫画おすすめ</a>、映画『レッドクリフ』は<a href="/history-movies" style={linkStyle}>中国歴史映画おすすめ</a>、三国志のドラマは<a href="/dramas" style={linkStyle}>中国時代劇ドラマ年表</a>で取り上げています。
           </p>
           <AffiliateNote />
         </section>
 
         <section style={{ marginBottom: 36 }} id="faq">
-          <h2 style={sectionHeading}>コーエー『<ruby>三國志<rt>さんごくし</rt></ruby>』についてのよくある疑問</h2>
+          <h2 style={sectionHeading}>コーエー『三國志』についてのよくある疑問</h2>
           <div className="flex flex-col gap-3">
             {FAQ.map((f) => (
               <div key={f.q} style={{ ...card, padding: "14px 16px" }}>

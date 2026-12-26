@@ -563,10 +563,10 @@ export default function SuikodenPage() {
           <h2 style={sectionHeading}>百八星の仕組み</h2>
           <div className="flex flex-col gap-3" style={{ ...bodyText, marginBottom: 14 }}>
             <p>
-              <ruby>水滸伝<rt>すいこでん</rt></ruby>の108人は、天に<ruby>輝<rt>かがや</rt></ruby>く108の星の生まれ変わりとされています。上位の36人は「<ruby>天罡星<rt>てんこうせい</rt></ruby>（てんこうせい）」、残る72人は「<ruby>地煞星<rt>ちさつせい</rt></ruby>（ちさつせい）」と呼ばれ、それぞれに「<ruby>天魁星<rt>てんかいせい</rt></ruby>」「<ruby>地魁星<rt>ちかいせい</rt></ruby>」といった固有の星の名が割り当てられています。
+              <ruby>水滸伝<rt>すいこでん</rt></ruby>の108人は、天に輝く108の星の生まれ変わりとされています。上位の36人は「<ruby>天罡星<rt>てんこうせい</rt></ruby>（てんこうせい）」、残る72人は「<ruby>地煞星<rt>ちさつせい</rt></ruby>（ちさつせい）」と呼ばれ、それぞれに「<ruby>天魁星<rt>てんかいせい</rt></ruby>」「<ruby>地魁星<rt>ちかいせい</rt></ruby>」といった固有の星の名が割り当てられています。
             </p>
             <p>
-              第71回、<ruby>梁山泊<rt>りょうざんぱく</rt></ruby>で天を<ruby>祀<rt>まつ</rt></ruby>る<ruby>儀式<rt>ぎしき</rt></ruby>を行うと、天から<ruby>石碑<rt>せきひ</rt></ruby>が降ってきます。そこには108人の名と星、そして席次が刻まれており、これによって<ruby>梁山泊<rt>りょうざんぱく</rt></ruby>の序列が天命として定まりました。好漢たちには「<ruby>及時雨<rt>きゅうじう</rt></ruby>」「<ruby>豹子頭<rt>ひょうしとう</rt></ruby>」のようなあだ名（<ruby>綽号<rt>しゃくごう</rt></ruby>）もそれぞれにつけられており、人物の特徴を一言で表しています。
+              第71回、<ruby>梁山泊<rt>りょうざんぱく</rt></ruby>で天を<ruby>祀<rt>まつ</rt></ruby>る儀式を行うと、天から石碑が降ってきます。そこには108人の名と星、そして席次が刻まれており、これによって<ruby>梁山泊<rt>りょうざんぱく</rt></ruby>の序列が天命として定まりました。好漢たちには「<ruby>及時雨<rt>きゅうじう</rt></ruby>」「<ruby>豹子頭<rt>ひょうしとう</rt></ruby>」のようなあだ名（<ruby>綽号<rt>しゃくごう</rt></ruby>）もそれぞれにつけられており、人物の特徴を一言で表しています。
             </p>
           </div>
           <div style={{ ...card, overflowX: "auto" }}>

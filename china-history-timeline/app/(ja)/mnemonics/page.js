@@ -151,7 +151,7 @@ export default function MnemonicsPage() {
         </p>
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 12 }}>
           中学・高校の定期テストや大学入試の世界史では、中国の王朝を正しい順番で答えさせる問題が繰り返し出題されます。
-          <ruby>殷<rt>いん</rt></ruby>から<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>までの流れを語呂合わせで一気に暗記し、続く一覧と暗記のコツで理解を固めましょう。
+          <ruby>殷<rt>いん</rt></ruby>から中華人民共和国までの流れを語呂合わせで一気に暗記し、続く一覧と暗記のコツで理解を固めましょう。
         </p>
 
         <InArticleAd />
@@ -161,7 +161,7 @@ export default function MnemonicsPage() {
             語呂合わせで唱える王朝の順番
           </h2>
           <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 12 }}>
-            <ruby>童謡<rt>どうよう</rt></ruby>「うさぎとかめ」（もしもしかめよ、かめさんよ……）のリズムに乗せて口ずさむと、テスト前に短時間で記憶に定着させやすくなります。
+            童謡「うさぎとかめ」（もしもしかめよ、かめさんよ……）のリズムに乗せて口ずさむと、テスト前に短時間で記憶に定着させやすくなります。
           </p>
           <div
             className="flex flex-wrap items-stretch gap-2"
@@ -200,7 +200,7 @@ export default function MnemonicsPage() {
             </p>
           </div>
           <p style={{ fontSize: 12, lineHeight: 1.8, color: COLORS.inkSoft, marginTop: 10 }}>
-            ※ 先史時代の新石器文化・夏、短命だった新（<ruby>王莽<rt>おうもう</rt></ruby>）、<ruby>五胡十六国<rt>ごこじゅうろっこく</rt></ruby>・<ruby>東晋<rt>とうしん</rt></ruby>、十国、<ruby>中華民国<rt>ちゅうかみんこく</rt></ruby>・<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>は、
+            ※ 先史時代の新石器文化・夏、短命だった新（<ruby>王莽<rt>おうもう</rt></ruby>）、<ruby>五胡十六国<rt>ごこじゅうろっこく</rt></ruby>・<ruby>東晋<rt>とうしん</rt></ruby>、十国、中華民国・中華人民共和国は、
             語呂合わせでは前後の王朝にまとめて含めています。詳しい位置づけは下の一覧と暗記のコツで確認してください。
           </p>
         </section>

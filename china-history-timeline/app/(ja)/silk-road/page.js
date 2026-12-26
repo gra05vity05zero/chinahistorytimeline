@@ -762,7 +762,7 @@ export default function SilkRoadPage() {
             シルクロードにまつわる逸話
           </h2>
           <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 16 }}>
-            交易路の<ruby>開拓者<rt>かいたくしゃ</rt></ruby>たちが残した逸話から、20世紀の考古学的発見まで。シルクロードにまつわる、読んで面白いエピソードを集めました。
+            交易路の開拓者たちが残した逸話から、20世紀の考古学的発見まで。シルクロードにまつわる、読んで面白いエピソードを集めました。
           </p>
           <div className="flex flex-col gap-3">
             {RESOLVED_ANECDOTES.map((a, i) => (

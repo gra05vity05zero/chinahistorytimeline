@@ -162,7 +162,7 @@ export default function NovelistsPage() {
         <ArticleDates path="/novelists" />
         <ArticleJsonLd path="/novelists" title={title} description={description} />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
-          日本では<ruby>江戸時代<rt>えどじだい</rt></ruby>の『三国志演義』翻訳以来、中国の歴史は多くの小説家たちを<ruby>魅了<rt>みりょう</rt></ruby>してきました。
+          日本では江戸時代の『三国志演義』翻訳以来、中国の歴史は多くの小説家たちを魅了してきました。
           代表作とあわせて紹介しますので、興味のある時代の一冊から手に取ってみてください。
         </p>
 

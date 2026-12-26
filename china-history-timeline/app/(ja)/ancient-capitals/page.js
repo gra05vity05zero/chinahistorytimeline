@@ -710,7 +710,7 @@ export default function AncientCapitalsPage() {
 
         <section style={{ marginTop: 32 }}>
           <p style={{ ...bodyText, marginBottom: 16 }}>
-            夏から<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>まで、どの王朝がどこに都を置いたのかを時代順にたどるページや、世界遺産のまとめもあわせてどうぞ。
+            夏から中華人民共和国まで、どの王朝がどこに都を置いたのかを時代順にたどるページや、世界遺産のまとめもあわせてどうぞ。
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/china-capitals" variant="solid">歴代王朝の都一覧を見る</NavButton>

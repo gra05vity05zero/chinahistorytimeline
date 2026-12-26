@@ -528,7 +528,7 @@ export default function ChinaCapitalsPage() {
         <ArticleDates path="/china-capitals" />
         <p style={{ fontSize: 13.5, lineHeight: 1.9, color: COLORS.inkSoft, marginBottom: 28 }}>
           中国では王朝が交代するたびに、あるいは同じ王朝の中でも遷都によって、都の位置がたびたび移り変わってきました。
-          ここでは、夏の二里頭から<ruby>中華人民共和国<rt>ちゅうかじんみんきょうわこく</rt></ruby>の北京まで、歴代王朝の都を移り変わりの順に紹介します。
+          ここでは、夏の二里頭から中華人民共和国の北京まで、歴代王朝の都を移り変わりの順に紹介します。
         </p>
 
         <InArticleAd />

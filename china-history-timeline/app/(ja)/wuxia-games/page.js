@@ -558,8 +558,8 @@ export default function WuxiaGamesPage() {
           </p>
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/saiyuki" variant="solid">西遊記とは</NavButton>
-            <NavButton href="/musou" variant="outline">ゲーム『真・<ruby>三國無双<rt>さんごくむそう</rt></ruby>』</NavButton>
-            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズ</NavButton>
+            <NavButton href="/musou" variant="outline">ゲーム『真・三國無双』</NavButton>
+            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『三國志』シリーズ</NavButton>
             <NavButton href="/dramas" variant="outline">中国歴史ドラマの史実</NavButton>
           </div>
         </section>

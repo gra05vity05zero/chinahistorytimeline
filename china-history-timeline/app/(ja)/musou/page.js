@@ -338,7 +338,7 @@ export default function MusouPage() {
           <p style={{ fontSize: 12, color: COLORS.inkSoft, marginTop: 12 }}>
             最新情報は
             <a href="https://www.gamecity.ne.jp/smusou25th/jp/index.html" target="_blank" rel="noreferrer" style={linkStyle}>
-              「真・<ruby>三國無双<rt>さんごくむそう</rt></ruby>」シリーズ25周年記念サイト（公式）
+              「真・三國無双」シリーズ25周年記念サイト（公式）
             </a>
             で発表されています。
           </p>
@@ -507,7 +507,7 @@ export default function MusouPage() {
         </section>
 
         <section style={{ marginBottom: 36 }}>
-          <h2 id="faq" style={sectionHeading}>『真・<ruby>三國無双<rt>さんごくむそう</rt></ruby>』についてのよくある疑問</h2>
+          <h2 id="faq" style={sectionHeading}>『真・三國無双』についてのよくある疑問</h2>
           <div className="flex flex-col gap-3">
             {FAQ.map((f) => (
               <div key={f.q} style={{ ...card, padding: "14px 16px" }}>
@@ -530,7 +530,7 @@ export default function MusouPage() {
           <div className="flex items-center gap-2.5 flex-wrap">
             <NavButton href="/eras/sanguo" variant="solid">三国時代の解説を見る</NavButton>
             <NavButton href="/people/sanguo" variant="outline">三国の人物一覧を見る</NavButton>
-            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズ</NavButton>
+            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『三國志』シリーズ</NavButton>
             <NavButton href="/four-great-novels" variant="outline">中国の四大名著とは</NavButton>
           </div>
         </section>

@@ -473,8 +473,8 @@ export default function SanguoBattlesPage() {
             <NavButton href="/eras/sanguo" variant="solid">三国時代の解説を見る</NavButton>
             <NavButton href="/sanguo-comparison" variant="outline"><ruby>魏<rt>ぎ</rt></ruby>・<ruby>呉<rt>ご</rt></ruby>・<ruby>蜀<rt>しょく</rt></ruby>の違いを見る</NavButton>
             <NavButton href="/people/sanguo" variant="outline">三国の人物一覧を見る</NavButton>
-            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『<ruby>三國志<rt>さんごくし</rt></ruby>』シリーズ</NavButton>
-            <NavButton href="/musou" variant="outline">ゲーム『真・<ruby>三國無双<rt>さんごくむそう</rt></ruby>』シリーズ</NavButton>
+            <NavButton href="/koei-sangokushi" variant="outline">ゲーム『三國志』シリーズ</NavButton>
+            <NavButton href="/musou" variant="outline">ゲーム『真・三國無双』シリーズ</NavButton>
             <NavButton href="/chuhan-battles" variant="outline"><ruby>楚漢戦争<rt>そかんせんそう</rt></ruby> 合戦マップを見る</NavButton>
             <NavButton href="/chunqiu-zhanguo-battles" variant="outline">春秋・戦国 合戦マップを見る</NavButton>
             <NavButton href="/suitang-battles" variant="outline"><ruby>隋唐<rt>ずいとう</rt></ruby>・五代 合戦マップを見る</NavButton>

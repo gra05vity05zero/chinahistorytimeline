@@ -70,7 +70,7 @@ export default function DynastyTerritoryMapPage() {
           <p style={{ fontSize: 12.5, lineHeight: 1.8, color: COLORS.inkSoft, marginBottom: 12 }}>
             再生ボタンで時代が順に切り替わります。下の王朝名のボタンで、見たい時代へ直接移動することもできます。
             朱色が各時代の中国の王朝、点線は現在の中国の範囲です。
-            版図は勢力範囲の目安として大まかに描いたもので、国境を<ruby>厳密<rt>げんみつ</rt></ruby>に示すものではありません（名目的な支配や時期による増減には<ruby>諸説<rt>しょせつ</rt></ruby>があります）。
+            版図は勢力範囲の目安として大まかに描いたもので、国境を厳密に示すものではありません（名目的な支配や時期による増減には諸説があります）。
           </p>
           <DynastyTerritoryMap />
         </section>

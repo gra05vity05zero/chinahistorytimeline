@@ -477,7 +477,7 @@ export default function FunnyEpisodesPage() {
           </h2>
           <div style={{ backgroundColor: "#FBF8F0", border: "1px solid #DCD3B8", padding: "14px 16px" }}>
             <p style={{ fontSize: 12.5, lineHeight: 1.85, color: COLORS.inkSoft }}>
-              おもしろい話ほど、語り継がれるうちに<ruby>尾<rt>お</rt></ruby>ひれがつきやすいものです。このページでは各エピソードに出典を示し、次の三つの区分を付けています。
+              おもしろい話ほど、語り継がれるうちに尾ひれがつきやすいものです。このページでは各エピソードに出典を示し、次の三つの区分を付けています。
               「史書」に区分した話も、書かれている内容がすべて事実とは限らない点にはご注意ください。
             </p>
             <ul className="flex flex-col gap-2" style={{ marginTop: 12 }}>
