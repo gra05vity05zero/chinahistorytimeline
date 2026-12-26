@@ -31,6 +31,10 @@ export const ERA_QUIZ_EXCLUDED_SLUGS = [
   "ming--6",
   "qing--0",
   "roc--0",
+  "yuan--2", // 文永の役（元寇）
+  "yuan--3", // 弘安の役（元寇）
+  "qing--4", // 日清戦争
+  "ming--5", // 文禄・慶長の役への援軍：英語版の題名が "Ming Aid against …"
 
   // B. 答えが紛らわしい、または2つ以上に取れる
   "nanbei--5", // 隋による南北統一：正解が「南北朝」で、「隋」を選ぶと不正解になる
