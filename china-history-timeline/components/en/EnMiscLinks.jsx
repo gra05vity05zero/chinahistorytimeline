@@ -56,6 +56,7 @@ const CATEGORIES = [
   {
     title: "Battles",
     links: [
+      ["rebellions", "Major rebellions"],
       ["chunqiu-zhanguo-battles", "Spring & Autumn / Warring States"],
       ["chuhan-battles", "Chu–Han Contention"],
       ["sanguo-battles", "Three Kingdoms"],

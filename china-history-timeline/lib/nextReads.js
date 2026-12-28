@@ -4,6 +4,13 @@
 import { ICHIMON_QUESTIONS } from "./ichimonQuestions";
 
 export const NEXT_READS = {
+  "/rebellions": [
+    { href: "/ichimon-itto", title: "中国史 一問一答", note: `反乱の名前と王朝を覚えたら、テストによく出る${ICHIMON_QUESTIONS.length}問で確認` },
+    { href: "/tang-fall", title: "唐はなぜ滅亡したのか？", note: "安史の乱から黄巣の乱まで、大帝国が崩れていく150年" },
+    { href: "/qing-fall", title: "清はなぜ滅亡した？", note: "太平天国と義和団のあと、最後の王朝はどう終わったのか" },
+    { href: "/tyrants", title: "中国の暴君・暗君ランキング", note: "反乱を招いた皇帝たちは、何をしてしまったのか" },
+    { href: "/year-mnemonics", title: "中国史 年号ゴロ合わせ集", note: "大事な年号を語呂で覚える" },
+  ],
   "/harem-ranks": [
     { href: "/dramas/yanxi-palace", title: "『瓔珞〈エイラク〉』は史実？", note: "宮女から皇貴妃にまで上りつめた令妃の実話と、ドラマとの違い" },
     { href: "/dramas/ruyis-royal-love-in-the-palace", title: "『如懿伝』は史実？", note: "乾隆帝の継皇后はなぜ「廃后」同然の扱いを受けたのか" },

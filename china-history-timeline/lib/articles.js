@@ -54,6 +54,7 @@ export const ARTICLE_CATEGORIES = [
     title: "合戦・戦争",
     desc: "中国史を動かした戦争・合戦を地図とともに解説。",
     links: [
+      { href: "/rebellions", label: "中国の反乱一覧" },
       { href: "/chunqiu-zhanguo-battles", label: "春秋・戦国時代の合戦マップ" },
       { href: "/chuhan-battles", label: "{{楚漢戦争|そかんせんそう}}の合戦マップ" },
       { href: "/sanguo-battles", label: "三国時代の合戦マップ" },

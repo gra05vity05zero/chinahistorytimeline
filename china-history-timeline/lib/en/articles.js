@@ -54,7 +54,7 @@ const CATEGORIES = [
     seal: "戦",
     title: "Wars & Battles",
     desc: "The wars that shaped Chinese history, on maps.",
-    links: ["chunqiu-zhanguo-battles", "chuhan-battles", "sanguo-battles", "suitang-battles", "song-yuan-battles"],
+    links: ["rebellions", "chunqiu-zhanguo-battles", "chuhan-battles", "sanguo-battles", "suitang-battles", "song-yuan-battles"],
   },
   {
     id: "maps",

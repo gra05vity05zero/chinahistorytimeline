@@ -167,10 +167,10 @@ export function NoteCard({ title, children }) {
   );
 }
 
-export function DataTable({ head, rows }) {
+export function DataTable({ head, rows, minWidth = 480 }) {
   return (
     <div style={{ overflowX: "auto" }}>
-      <table className="w-full" style={{ borderCollapse: "collapse", fontSize: 13.5, lineHeight: 1.7, minWidth: 480 }}>
+      <table className="w-full" style={{ borderCollapse: "collapse", fontSize: 13.5, lineHeight: 1.7, minWidth }}>
         <thead>
           <tr style={{ backgroundColor: COLORS.paperDeep, color: COLORS.ink, ...serif }}>
             {head.map((h) => (

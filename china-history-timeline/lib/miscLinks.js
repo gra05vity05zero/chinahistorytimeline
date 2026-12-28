@@ -54,6 +54,7 @@ export const MISC_SECTIONS = [
   {
     title: "合戦",
     links: [
+      { href: "/rebellions", label: "中国の反乱一覧" },
       { href: "/chunqiu-zhanguo-battles", label: "春秋・戦国時代の合戦マップ" },
       { href: "/chuhan-battles", label: "楚漢戦争の合戦マップ" },
       { href: "/sanguo-battles", label: "三国時代の合戦マップ" },
