@@ -4,6 +4,13 @@
 import { ICHIMON_QUESTIONS } from "./ichimonQuestions";
 
 export const NEXT_READS = {
+  "/northern-peoples": [
+    { href: "/great-wall", title: "万里の長城", note: "北方民族に備えて、歴代の王朝が築きつづけた壁の歴史" },
+    { href: "/dynasty-territory-map", title: "王朝の領土の変遷マップ", note: "北方民族の国と中国の王朝の範囲を、時代ごとの地図で見くらべる" },
+    { href: "/song-fall", title: "宋はなぜ滅亡した？", note: "遼・西夏・金・モンゴルと向き合いつづけた王朝の結末" },
+    { href: "/people/yuan/チンギス・ハン", title: "チンギス・ハンとは？", note: "草原を統一し、世界帝国の土台を築いたテムジンの生涯" },
+    { href: "/ichimon-itto", title: "中国史 一問一答", note: `民族と国の組み合わせを覚えたら、テストによく出る${ICHIMON_QUESTIONS.length}問で確認` },
+  ],
   "/rebellions": [
     { href: "/ichimon-itto", title: "中国史 一問一答", note: `反乱の名前と王朝を覚えたら、テストによく出る${ICHIMON_QUESTIONS.length}問で確認` },
     { href: "/tang-fall", title: "唐はなぜ滅亡したのか？", note: "安史の乱から黄巣の乱まで、大帝国が崩れていく150年" },

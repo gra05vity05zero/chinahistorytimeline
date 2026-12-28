@@ -37,6 +37,7 @@ const PAGE_KEYWORDS = {
   eras: "中国史 王朝",
   people: "中国史 人物",
   rebellions: "中国史 反乱",
+  "northern-peoples": "遊牧民 中国史",
   "place-names": "中国 歴史地図",
   "ancient-capitals": "中国 古都",
   "ancient-towns": "中国 古鎮",

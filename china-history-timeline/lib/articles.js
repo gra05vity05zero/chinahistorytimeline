@@ -69,6 +69,7 @@ export const ARTICLE_CATEGORIES = [
     desc: "王朝の領土・歴代の都・世界遺産や名所を地図で紹介。",
     links: [
       { href: "/dynasty-territory-map", label: "王朝の領土の変遷マップ" },
+      { href: "/northern-peoples", label: "北方民族一覧" },
       { href: "/china-capitals", label: "歴代王朝の都一覧" },
       { href: "/ancient-capitals", label: "古都の今と観光地" },
       { href: "/place-names", label: "昔の地名と今の地名" },

@@ -43,6 +43,7 @@ const CATEGORIES = [
       ["emperors", "Emperors of China"],
       ["china-capitals", "Capitals through history"],
       ["dynasty-territory-map", "Territory map"],
+      ["northern-peoples", "Northern peoples"],
       ["sanguo-comparison", "Wei, Wu and Shu compared"],
       ["sanguo-yanyi", "Romance vs. history"],
       ["harem-ranks", "Harem ranks"],

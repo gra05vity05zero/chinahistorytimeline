@@ -30,6 +30,7 @@ const ARTICLE_KEYWORDS = {
   "/ancient-capitals": "西安 洛陽 北京 南京 開封 杭州 旅行",
   "/world-heritage": "紫禁城 故宮 莫高窟 敦煌 観光",
   "/great-wall": "ばんりのちょうじょう 長城",
+  "/northern-peoples": "異民族 遊牧民 騎馬民族 五胡 征服王朝 匈奴 鮮卑 羯 氐 羌 柔然 突厥 ウイグル 沙陀 契丹 遼 タングート 西夏 女真 金 モンゴル オイラト 満洲",
   "/silk-road": "絹の道 西域 敦煌 張騫",
   "/terracotta-army": "へいばよう 秦始皇帝陵",
   "/idioms": "こじせいご ことわざ 四字熟語",

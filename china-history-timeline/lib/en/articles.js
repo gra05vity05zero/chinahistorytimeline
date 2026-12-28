@@ -61,7 +61,7 @@ const CATEGORIES = [
     seal: "図",
     title: "Maps & Places",
     desc: "Dynastic territories, capitals, World Heritage Sites and historic places.",
-    links: ["dynasty-territory-map", "china-capitals", "ancient-capitals", "world-heritage", "great-wall", "silk-road", "terracotta-army", "china-castles", "ancient-towns"],
+    links: ["dynasty-territory-map", "northern-peoples", "china-capitals", "ancient-capitals", "world-heritage", "great-wall", "silk-road", "terracotta-army", "china-castles", "ancient-towns"],
   },
   {
     id: "culture",

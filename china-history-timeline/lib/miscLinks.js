@@ -41,6 +41,7 @@ export const MISC_SECTIONS = [
       { href: "/emperors", label: "歴代{{皇帝|こうてい}}一覧" },
       { href: "/china-capitals", label: "歴代王朝の都一覧" },
       { href: "/dynasty-territory-map", label: "王朝の領土の変遷マップ" },
+      { href: "/northern-peoples", label: "北方民族一覧" },
       { href: "/sanguo-comparison", label: "{{魏|ぎ}}・{{呉|ご}}・{{蜀|しょく}}の{{違|ちが}}い" },
       { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い" },
       { href: "/harem-ranks", label: "後宮の位（妃の階級）" },

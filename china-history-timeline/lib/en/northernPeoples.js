@@ -1,0 +1,105 @@
+// English text for /en/northern-peoples, keyed by the id in lib/northernPeoples.js (which holds the order, the Five Barbarians mark and the links).
+export const NORTHERN_PEOPLES_EN = {
+  kenju: {
+    name: "Quanrong", zh: "犬戎", years: "c. 8th century BC", eras: "Western Zhou", origin: "Unknown", states: "None",
+    home: "West and northwest of the Zhou capital.",
+    history: "In 771 BC they sacked the capital, Haojing, and killed King You. The Western Zhou ended there, and the Zhou moved their capital east to Luoyi.",
+    point: "Their attack marks the change from the Western Zhou to the Eastern Zhou and the Spring and Autumn period.",
+  },
+  kyodo: {
+    name: "Xiongnu", zh: "匈奴", years: "3rd century BC – 5th century AD", eras: "Qin and Han to the Sixteen Kingdoms", origin: "Unknown; several theories", states: "Former Zhao, Northern Liang, Xia",
+    home: "The Mongolian Plateau. Their ruler was called the chanyu.",
+    history: "Modu Chanyu united the steppe and surrounded Liu Bang at Mount Baideng in 200 BC. Weakened by Emperor Wu’s campaigns, the Xiongnu split into north and south in the 1st century AD. Liu Yuan, a descendant of the Southern Xiongnu, founded the state of Han (later Former Zhao) in 304, and it destroyed the Western Jin in 316.",
+    point: "The First Emperor’s Great Wall and Zhang Qian’s mission to the Western Regions were both responses to the Xiongnu.",
+  },
+  gesshi: {
+    name: "Yuezhi", zh: "月氏", years: "3rd–2nd century BC", eras: "Qin and Western Han", origin: "Probably Iranian; debated", states: "Great Yuezhi",
+    home: "The west of present-day Gansu.",
+    history: "Defeated by the Xiongnu, they moved west and settled around the Amu Darya in Central Asia, where they were known as the Great Yuezhi. Emperor Wu sent Zhang Qian to propose a joint attack on the Xiongnu, but they declined.",
+    point: "They were the goal of Zhang Qian’s journey, often called the beginning of the Silk Road.",
+  },
+  senpi: {
+    name: "Xianbei", zh: "鮮卑", years: "2nd–6th century", eras: "Eastern Han to the Northern and Southern Dynasties", origin: "Probably Mongolic", states: "Former Yan, Northern Wei, Northern Zhou and others",
+    home: "The Greater Khingan range, spreading onto the Mongolian Plateau.",
+    history: "They rose on the steppe as the Xiongnu declined. The Northern Wei, founded by their Tuoba clan, unified the north in 439. In 494 Emperor Xiaowen moved the capital to Luoyang and pressed on with his policy of adopting Chinese ways.",
+    point: "Of the Five Barbarians, they built the longest-lasting state. The ruling families of the Sui and Tang came from the military elite that grew out of the Northern Wei.",
+  },
+  ketsu: {
+    name: "Jie", zh: "羯", years: "4th century", eras: "Sixteen Kingdoms", origin: "Unknown; several theories", states: "Later Zhao",
+    home: "Around present-day Shanxi. They are thought to have been a group under the Xiongnu.",
+    history: "Shi Le, who had once been sold as a slave, founded the Later Zhao in 319. He destroyed the Former Zhao in 329 and ruled most of the north.",
+    point: "After Shi Le’s death the family fought among themselves, and the Later Zhao fell in the middle of the 4th century.",
+  },
+  tei: {
+    name: "Di", zh: "氐", years: "4th–5th century", eras: "Sixteen Kingdoms", origin: "Tibeto-Burman", states: "Former Qin, Later Liang and others",
+    home: "The borderlands of present-day Shaanxi, Gansu and Sichuan.",
+    history: "Fu Jian of the Former Qin unified the north in 376, but his state fell apart after its crushing defeat by the Eastern Jin at the Battle of the Fei River in 383.",
+    point: "The Former Qin was the only one of the Sixteen Kingdoms to unify almost all of the north.",
+  },
+  kyo: {
+    name: "Qiang", zh: "羌", years: "Western Han to the 5th century", eras: "Han to the Sixteen Kingdoms", origin: "Tibeto-Burman", states: "Later Qin",
+    home: "Around present-day Gansu and Qinghai.",
+    history: "Their revolts troubled the Eastern Han for generations. After the Battle of the Fei River, Yao Chang broke away from the Former Qin and founded the Later Qin in 384. Liu Yu of the Eastern Jin destroyed it in 417.",
+    point: "The Later Qin brought the monk Kumarajiva to Chang’an and supported his translations of Buddhist scripture.",
+  },
+  juzen: {
+    name: "Rouran", zh: "柔然", years: "5th–6th century", eras: "Northern and Southern Dynasties", origin: "Probably Mongolic", states: "Rouran Khaganate",
+    home: "The Mongolian Plateau.",
+    history: "They took over the steppe after the Xianbei moved south, and fought the Northern Wei again and again. In the middle of the 6th century they were destroyed by the Turks, who had been their subjects.",
+    point: "Their rulers used the title khagan, which the Turks and Uyghurs later took up.",
+  },
+  tokketsu: {
+    name: "Turks (Göktürks)", zh: "突厥", years: "6th–8th century", eras: "Northern and Southern Dynasties to the Tang", origin: "Turkic", states: "Turkic Khaganate (later Eastern and Western)",
+    home: "From the Altai Mountains across the Mongolian Plateau and into Central Asia.",
+    history: "They broke free of the Rouran in 552 and built a vast nomadic empire, which split into east and west in 583. The Eastern Turks fell to Emperor Taizong of Tang in 630, revived in the late 7th century, and were destroyed by the Uyghurs in the middle of the 8th.",
+    point: "They left inscriptions in a script of their own. An Lushan’s mother is said to have been a Turk.",
+  },
+  uighur: {
+    name: "Uyghurs", zh: "回紇・回鶻", years: "8th–9th century", eras: "Tang", origin: "Turkic", states: "Uyghur Khaganate",
+    home: "The Mongolian Plateau, and later the Tian Shan region to the west.",
+    history: "They replaced the Turks as masters of the steppe in 744. During the An Lushan Rebellion they sent troops who helped the Tang recover Chang’an and Luoyang. In 840 they were defeated by the Kyrgyz and scattered.",
+    point: "They adopted Manichaeism. Their script was the source of the later Mongolian and Manchu scripts.",
+  },
+  sada: {
+    name: "Shatuo", zh: "沙陀", years: "9th–10th century", eras: "Late Tang and Five Dynasties", origin: "Turkic", states: "Later Tang, Later Jin, Later Han",
+    home: "Originally east of the Tian Shan. They submitted to the Tang and moved to northern Shanxi.",
+    history: "Li Keyong made his name fighting the Huang Chao Rebellion, and his son Li Cunxu founded the Later Tang in 923. The founders of the Later Jin and Later Han were also of Shatuo origin.",
+    point: "Three of the Five Dynasties were founded by Shatuo.",
+  },
+  kittan: {
+    name: "Khitans", zh: "契丹", years: "10th–12th century", eras: "Five Dynasties and Northern Song", origin: "Mongolic", states: "Liao, Western Liao",
+    home: "The east of present-day Inner Mongolia.",
+    history: "Yelü Abaoji founded their state in 916. They gained the Sixteen Prefectures from the Later Jin in 936 and made the Treaty of Chanyuan with the Northern Song in 1004. The Jurchen Jin destroyed the Liao in 1125, and Yelü Dashi, a member of the ruling clan, founded the Western Liao in Central Asia.",
+    point: "They governed nomads and farmers under two separate systems. “Cathay,” an old European name for China, comes from their name.",
+  },
+  tangut: {
+    name: "Tanguts", zh: "党項", years: "11th–13th century", eras: "Northern and Southern Song", origin: "Tibeto-Burman", states: "Western Xia",
+    home: "From present-day Ningxia into Gansu.",
+    history: "Li Yuanhao founded the Western Xia in 1038 and fought the Northern Song until the two made peace in 1044. The Mongols destroyed it in 1227.",
+    point: "They prospered by holding part of the Silk Road, and created an intricate script of their own.",
+  },
+  joshin: {
+    name: "Jurchens", zh: "女真", years: "12th–13th century", eras: "Northern and Southern Song", origin: "Tungusic", states: "Jin (1115–1234)",
+    home: "The forests of northeast China, where they lived by hunting and farming.",
+    history: "Wanyan Aguda founded the Jin in 1115. It destroyed the Liao in 1125 and the Northern Song in 1127 and ruled the north, until the Mongols and the Southern Song brought it down in 1234.",
+    point: "Jurchens stayed on in the northeast after the Jin fell. In the 17th century they became the Manchus, who founded the Qing.",
+  },
+  mongol: {
+    name: "Mongols", zh: "蒙古", years: "13th century onward", eras: "Southern Song, Yuan and Ming", origin: "Mongolic", states: "Mongol Empire, Yuan",
+    home: "The Mongolian Plateau.",
+    history: "Genghis Khan united the steppe in 1206. His grandson Kublai named his dynasty the Yuan in 1271 and ruled all of China after destroying the Southern Song in 1279. Driven out by the Ming in 1368, the court returned to the steppe as the Northern Yuan.",
+    point: "The Yuan was the first dynasty of a northern people to rule the whole of China.",
+  },
+  oirat: {
+    name: "Oirats", zh: "瓦剌", years: "15th–18th century", eras: "Ming and Qing", origin: "Mongolic", states: "Dzungar Khanate",
+    home: "The west of the Mongolian Plateau.",
+    history: "Their leader Esen captured the Ming emperor Yingzong in the Tumu Crisis of 1449. In the 17th century one branch grew powerful as the Dzungars, until the Qianlong Emperor destroyed them in the middle of the 18th.",
+    point: "After the Dzungars fell, the Qing named their lands and the neighboring region Xinjiang, “new frontier.”",
+  },
+  manshu: {
+    name: "Manchus (formerly Jurchens)", zh: "満洲", years: "17th–20th century", eras: "Late Ming and Qing", origin: "Tungusic", states: "Later Jin (1616), Qing",
+    home: "Northeast China.",
+    history: "Nurhaci united the Jurchens and founded the Later Jin in 1616. His son Hong Taiji renamed the people Manchu and the state Qing. They entered Beijing in 1644 and ruled China until 1912.",
+    point: "They were organized in the Eight Banners, and forced Han Chinese men to wear the queue.",
+  },
+};
