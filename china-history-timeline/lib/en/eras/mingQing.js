@@ -85,6 +85,7 @@ export default {
           ["Shanhai Pass", "A strategic pass at the eastern end of the Great Wall, known as the place where Wu Sangui let in the Qing army, beginning Qing rule over China."],
           ["Wu Sangui", "General of the late Ming and early Qing. Guarding Shanhai Pass when Li Zicheng took Beijing, he went over to the Qing, opened the pass and defeated Li Zicheng together with the Qing army. He later became prince of Yunnan, but rose against the Qing in the Revolt of the Three Feudatories."],
           ["Nurhaci (Taizu of Qing)", "Leader of the Jurchens (Manchus) and founder of the Qing line. He united the Jianzhou Jurchens, created the Eight Banners and founded the Later Jin in 1616. He crushed a large Ming army at Sarhū but died in the year he was defeated at Ningyuan."],
+          ["Hong Taiji (Taizong of Qing)", "Second ruler of the Qing, known as Emperor Taizong, and eighth son of Nurhaci. He succeeded his father as khan of the Later Jin, gave his people the name Manchu, and in 1636 declared himself emperor of the Great Qing. By subduing the southern Mongols and Joseon Korea he prepared the conquest of China."],
         ],
       },
       "qing--1": {
@@ -99,6 +100,7 @@ export default {
           ["Step Empress (Ula-Nara clan)", "Second empress of the Qianlong Emperor of the Qing. She became empress after Empress Fuca’s death, but on the southern tour of 1765 she cut off her own hair, enraged the emperor and was effectively deposed. She is the model for Ruyi, the heroine of the drama Ruyi’s Royal Love in the Palace."],
           ["Consort Ling (Empress Xiaoyichun)", "Consort of the Qianlong Emperor of the Qing and mother of the Jiaqing Emperor. From a family of palace bondservants, she rose from Concubine Ling to Consort Ling and Noble Consort Ling, and after the Step Empress’s fall ran the harem as Imperial Noble Consort. She was made empress posthumously. She is the model for Wei Yingluo, the heroine of the drama Story of Yanxi Palace."],
           ["Yongzheng Emperor", "Fifth emperor of the Qing and fourth son of the Kangxi Emperor. Through the secret designation of the heir, confidential palace memorials and the Grand Council he strengthened imperial power, and by restoring state finances he prepared the prosperity of his son the Qianlong Emperor."],
+          ["Zheng Chenggong (Koxinga)", "Ming loyalist commander known in the West as Koxinga. Born in Hirado, Japan, to the Chinese merchant-pirate Zheng Zhilong and a Japanese mother, he fought the Qing from the coast of Fujian and in 1662 drove the Dutch from Taiwan, which became his base."],
         ],
       },
       "qing--2": {

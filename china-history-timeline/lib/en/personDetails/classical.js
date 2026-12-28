@@ -150,8 +150,9 @@ export default {
       "zhanguo/荀子": "His Confucian teacher",
       "zhanguo/呂不韋": "Chancellor whom Li Si first served in Qin",
       "qin/蒙恬": "General driven to suicide by the forged edict",
+      "qin/胡亥": "Second Emperor, placed on the throne by Li Si and Zhao Gao, who later allowed Li Si’s execution",
     },
-    otherPeople: [{ name: "Huhai", role: "The Second Emperor", text: "Placed on the throne by Li Si and Zhao Gao, he allowed Li Si’s execution." }],
+    otherPeople: [],
   },
 
   "qin/趙高": {
@@ -184,9 +185,9 @@ export default {
       "qin/陳勝": "Rose in revolt under Zhao Gao’s misrule",
       "westernhan/劉邦": "Received Qin’s surrender soon after Zhao Gao’s death",
       "qin/項羽": "Broke Qin’s main army at Julu and left Zhao Gao cornered",
+      "qin/胡亥": "Second Emperor and Zhao Gao’s puppet, finally forced to kill himself",
     },
     otherPeople: [
-      { name: "Huhai", role: "The Second Emperor", text: "Zhao Gao’s puppet, finally forced by his soldiers to kill himself." },
       { name: "Fusu", role: "The First Emperor’s eldest son", text: "Obeyed the forged order and killed himself without questioning it." },
       { name: "Ziying", role: "King of Qin", text: "Killed Zhao Gao, but soon surrendered to Liu Bang." },
     ],

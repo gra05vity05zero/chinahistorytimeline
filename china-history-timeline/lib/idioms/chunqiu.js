@@ -77,8 +77,8 @@ const CHUNQIU = [
     sourceDate: { year: null, label: "春秋時代末〜戦国時代" },
     originNote:
       "『孫子』は春秋時代末に呉に仕えた{{孫武|そんぶ}}の著作とされるが、今の形にまとまったのは戦国時代以降と考えられている。兵法のたとえなので、特定の出来事を指しているわけではない。",
-    personIds: [],
-    otherPeople: ["{{孫武|そんぶ}}"],
+    personIds: ["chunqiu/孫武"],
+    otherPeople: [],
     eventIds: [],
     relatedEventIds: ["chunqiu--4"],
     examples: [

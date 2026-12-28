@@ -381,9 +381,9 @@ export default {
       "qing/康熙帝": "Great-grandson, who opened the golden age of the Qing",
       "qing/溥儀": "Descendant, the last Qing emperor",
       "qing/呉三桂": "Ming general who let the Qing into China in the time of his grandson",
+      "qing/ホンタイジ": "Son and successor, who renamed the state Qing in 1636",
     },
     otherPeople: [
-      { name: "Hong Taiji", role: "Son and successor", text: "Renamed the state Qing in 1636." },
       { name: "Yuan Chonghuan", role: "Ming general", text: "Held Ningyuan against him; later executed on a false charge." },
     ],
   },

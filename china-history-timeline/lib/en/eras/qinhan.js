@@ -56,6 +56,7 @@ export default {
           ["Site of the Hongmen Banquet", "The place in Xinfeng Town, Lintong District, Xi’an, where the Feast at Hongmen is said to have been held, now a historic park."],
           ["Xiang Yu", "A general from a noble family of Chu and a central figure in the overthrow of Qin, who later lost the Chu–Han Contention to Liu Bang and took his own life."],
           ["Zhao Gao", "Powerful minister of Qin. After the First Emperor’s death he conspired with Li Si to alter the late emperor’s will, put the youngest son Huhai on the throne as Second Emperor and seized power. Known for the story of “calling a deer a horse” to test the court, he hastened the fall of Qin."],
+          ["Huhai (Qin Er Shi)", "Second Emperor of Qin and youngest son of the First Emperor. Zhao Gao and Li Si altered his father’s will to put him on the throne in place of his eldest brother Fusu. He killed his own siblings and leading ministers, and was driven to suicide by Zhao Gao as revolts spread."],
         ],
       },
     },

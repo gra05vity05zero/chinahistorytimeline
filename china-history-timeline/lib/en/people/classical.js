@@ -332,4 +332,47 @@ export default {
       "Killed by his general Tian Zang and others during the siege of Xingyang",
     ],
   },
+  "chunqiu/老子": {
+    bio: "Laozi is regarded as the founder of Daoism. According to the Records of the Grand Historian his name was Li Er, he came from Ku County in Chu, and he kept the archives at the Zhou capital, where the young Confucius is said to have asked him about ritual. Sima Qian also recorded other candidates, and it is not certain that he existed as a single person.\n\nWhen he left for the west, the keeper of the frontier pass is said to have persuaded him to write the book known as the Laozi or Daodejing. It teaches people to follow the Way and to act without forcing. Together with the Zhuangzi it is the foundation of Daoist thought, and Laozi himself was later worshipped as a god.",
+  },
+  "chunqiu/孫武": {
+    bio: "Sun Wu, honored as Sunzi or Sun Tzu, “Master Sun,” was a military thinker at the end of the Spring and Autumn period. Born in Qi, he is said to have won over King Helü of Wu with his thirteen chapters on war and a demonstration in which he drilled the women of the palace. In 506 BC Wu defeated the great state of Chu at Boju and took its capital.\n\nThe Art of War, attributed to him, judges war by conditions such as information and terrain rather than by luck, and ranks victory without fighting above all others. Cao Cao wrote a commentary on it, Japanese warlords studied it, and it is read around the world today.",
+    life: [
+      "Born in Qi",
+      "Helü becomes king of Wu (his first year is also counted as 514 BC)",
+      "Is said to have met Helü on Wu Zixu’s recommendation and been made a general about this time",
+      "The army of Wu defeats Chu at the Battle of Boju and takes the capital, Ying",
+      "Helü dies of a wound received in battle with Yue; nothing is known of Sun Wu’s later life",
+    ],
+  },
+  "zhanguo/荘子": {
+    bio: "Zhuangzi, whose personal name was Zhuang Zhou, was a Daoist thinker of the Warring States period. He was born in Meng in Song and is said to have held a minor post at Qiyuan. When King Wei of Chu invited him to be chancellor he refused, saying that he would rather play in the mud than be an ox dressed for sacrifice.\n\nThe book that bears his name teaches that the lines people draw between good and bad or life and death are not absolute, and it pictures a life of freedom in parables such as the butterfly dream and the monkeys’ nuts. It shaped later Chinese literature and Chan Buddhism.",
+    life: [
+      "Born in Meng in the state of Song (the date is disputed)",
+      "Is said to have refused an invitation from King Wei of Chu (r. 339–329 BC) to become chancellor",
+      "Dies. He is said to have refused a rich burial, saying that heaven and earth would be his coffin",
+    ],
+  },
+  "zhanguo/屈原": {
+    bio: "Qu Yuan was a statesman and poet of Chu. Born into a clan related to the royal house, he drafted laws and handled diplomacy for King Huai until a colleague’s slander cost him the king’s trust. Tricked by Zhang Yi of Qin, Chu lost its alliance with Qi, and King Huai, ignoring Qu Yuan’s warning, went to Qin and died there in captivity.\n\nUnder the next king Qu Yuan was banished to the south. When Bai Qi of Qin took the capital Ying in 278 BC, he is said to have drowned himself in the Miluo River. His “Encountering Sorrow” is the masterpiece of the Songs of Chu, and his death is remembered at the Dragon Boat Festival.",
+    life: [
+      "Born into a clan related to the royal house of Chu (the date is disputed)",
+      "Becomes Left Minister, a close adviser of King Huai",
+      "Zhang Yi tricks Chu into breaking with Qi; by this time Qu Yuan has lost the king’s confidence",
+      "Chu is crushed by Qin at Danyang and Lantian; Qu Yuan goes on a mission to Qi",
+      "Opposes King Huai’s journey to Qin; the king is seized at Wu Pass",
+      "King Huai dies in Qin; Qu Yuan is later banished to the south by King Qingxiang",
+      "Bai Qi of Qin takes the capital Ying, and Qu Yuan is said to have drowned himself in the Miluo River",
+    ],
+  },
+  "qin/胡亥": {
+    bio: "Huhai was the Second Emperor of Qin and the youngest son of the First Emperor. In 210 BC he was traveling with his father when the emperor died at Shaqiu, and Zhao Gao and Li Si altered the will to enthrone him. His eldest brother Fusu and the general Meng Tian were made to kill themselves by a forged edict, and his other siblings and many ministers were executed.\n\nHe kept up heavy labor service on the Epang Palace and other works, and in 209 BC the rising of Chen Sheng and Wu Guang set off revolts everywhere. He shut himself up in the palace and left affairs to Zhao Gao, whose soldiers surrounded him in 207 BC and forced him to take his own life. His successor Ziying soon surrendered to Liu Bang, and Qin fell.",
+    life: [
+      "Born a son of the First Emperor (another passage makes him 12 at his accession, which would give 221 BC)",
+      "The First Emperor dies at Shaqiu; through the plot of Zhao Gao and Li Si he displaces Fusu and becomes Second Emperor",
+      "Executes his siblings and high ministers and resumes work on the Epang Palace; the revolt of Chen Sheng and Wu Guang breaks out",
+      "Believes Zhao Gao’s charges and has Chancellor Li Si executed",
+      "Surrounded in the Wangyi Palace by soldiers sent by Zhao Gao, he kills himself",
+    ],
+  },
 };

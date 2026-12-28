@@ -404,10 +404,10 @@ export default {
       "qin/李斯": "Chancellor who took part in the forgery",
       "zhanguo/王翦": "General who conquered Chu together with his father Meng Wu",
       "zhanguo/李信": "General with whom he attacked Chu",
+      "qin/胡亥": "Second emperor of Qin, put on the throne by Zhao Gao",
     },
     otherPeople: [
       { name: "Fusu", role: "Eldest son of the First Emperor", text: "Was with Meng Tian in the north and killed himself on the forged order." },
-      { name: "Huhai", role: "Second emperor of Qin", text: "Put on the throne by Zhao Gao." },
       { name: "Meng Yi", role: "Brother", text: "Served the emperor at court and was also killed." },
       { name: "Meng Ao", role: "Grandfather", text: "Came from Qi to Qin and became a general." },
       { name: "Meng Wu", role: "Father", text: "Conquered Chu with Wang Jian." },

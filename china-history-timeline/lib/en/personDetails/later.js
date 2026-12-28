@@ -133,12 +133,12 @@ export default {
       "tang/唐高祖": "Father-in-law Li Yuan, founder of the Tang",
       "tang/武則天": "Empress of her son Gaozong",
       "tang/李靖": "Great general who served her husband Taizong",
+      "tang/魏徴": "Outspoken critic of Taizong whom the empress defended",
     },
     otherPeople: [
       { name: "Zhangsun Wuji", role: "Brother", text: "Senior minister of Taizong. After her death he backed the future Gaozong as crown prince." },
       { name: "Zhangsun Sheng", role: "Father", text: "Sui general who played a leading part in diplomacy with the Turks." },
       { name: "Gao Shilian", role: "Uncle", text: "Raised the brother and sister and arranged her marriage." },
-      { name: "Wei Zheng", role: "Minister", text: "The outspoken critic of Taizong whom the empress defended." },
     ],
   },
 

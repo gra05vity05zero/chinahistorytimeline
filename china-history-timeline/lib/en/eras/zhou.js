@@ -95,6 +95,7 @@ export default {
         heritage: [
           ["Confucius", "Thinker and educator of the Spring and Autumn period. His recorded sayings in the Analects have had an immense influence on East Asian thought."],
           ["Temple of Confucius, Qufu", "A temple to Confucius in Qufu, Shandong, enlarged by successive dynasties and inscribed as a UNESCO World Heritage Site."],
+          ["Laozi", "Thinker of the Spring and Autumn period, regarded as the founder of Daoism. He called the source of all things the Way (Dao) and taught wuwei, acting without forcing. The short book of some 5,000 characters attributed to him, the Laozi or Daodejing, became a classic, and he was later worshipped as a Daoist god."],
         ],
       },
       "chunqiu--4": {
@@ -106,6 +107,7 @@ export default {
           ["Goujian", "King of Yue at the end of the Spring and Autumn period. Never forgetting his humiliating defeat by Fuchai of Wu, he tasted bitter gall to keep his vow of revenge and finally destroyed Wu."],
           ["Fuchai", "King of Wu at the end of the Spring and Autumn period. He forced Goujian of Yue to surrender at Kuaiji but spared his life, ignored the warnings of Wu Zixu, and was in the end destroyed by Yue. The “sleeping on brushwood” half of the proverb is said to come from him."],
           ["Xi Shi", "A beauty of Yue at the end of the Spring and Autumn period and one of the Four Beauties of China (“the one who made fish sink”). Goujian of Yue presented her to Fuchai of Wu, who, it is said, ruined his state in his infatuation with her. No contemporary record confirms she existed, and she is regarded as a legendary figure."],
+          ["Sun Tzu (Sun Wu)", "Military thinker at the end of the Spring and Autumn period, known by the title Sunzi or Sun Tzu, “Master Sun.” He is said to have served King Helü of Wu and helped to defeat the great state of Chu. The Art of War, which holds that the best victory is won without fighting, is attributed to him."],
         ],
       },
       "chunqiu--5": {
@@ -143,6 +145,7 @@ export default {
           ["Mencius", "Confucian thinker of the Warring States period. Carrying on Confucius’s teaching, he argued that human nature is good and urged the kings of the day to rule by benevolence and righteousness rather than force — the “Kingly Way.” His sayings, collected in the Mencius, became one of the Four Books."],
           ["Xunzi", "Confucian thinker of the late Warring States period. He taught that human nature is bad and is guided to goodness only through learning and ritual. Known for the saying that “blue comes from the indigo plant yet is bluer than it,” he counted Han Fei and Li Si among his students."],
           ["Han Fei", "Legalist thinker of the late Warring States period and a prince of Han. A student of Xunzi, he wrote the Han Feizi, which teaches that a ruler should govern through law and statecraft. Invited by King Zheng of Qin, who admired his writings, he was undone by his fellow student Li Si and died by his own hand in prison."],
+          ["Zhuangzi (Zhuang Zhou)", "Thinker of the Warring States period and, with Laozi, the chief figure of Daoism. He taught that all things are ultimately equal and pictured a life of complete freedom in parables such as the butterfly dream."],
         ],
       },
       "zhanguo--3": {
@@ -153,6 +156,7 @@ export default {
           ["Su Qin", "A diplomatist of the Warring States who advocated a vertical alliance of the six states against Qin and is said to have served as chancellor of all six at once."],
           ["Zhang Yi", "A diplomatist who served Qin, advocating the horizontal strategy of separate alliances to divide the other states, in rivalry with Su Qin’s vertical alliance."],
           ["Lord Mengchang", "A member of the ruling house of Qi in the Warring States period and one of the “Four Lords,” who kept three thousand retainers. He is known from the story of escaping captivity in Qin with the help of a retainer who stole like a dog and another who could crow like a rooster."],
+          ["Qu Yuan", "Statesman and poet of Chu in the Warring States period. He warned against Qin but was slandered and banished, and is said to have drowned himself in the Miluo River after Qin took the Chu capital. He is regarded as the author of “Encountering Sorrow” in the Songs of Chu, and his death is linked with the Dragon Boat Festival."],
         ],
       },
       "zhanguo--4": {

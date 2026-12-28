@@ -370,4 +370,20 @@ export default {
       "Dies and receives the posthumous name Wenzheng",
     ],
   },
+  "yuan/チンギス・ハン": {
+    bio: "Genghis Khan, born Temüjin, was the founder of the Mongol Empire. His father was poisoned when he was about nine and his clan deserted the family, but he gradually gathered followers, defeated the Kereits and the Naimans, and in 1206 was chosen ruler of all the Mongols.\n\nOrganizing the nomads in units of a thousand households, he built a powerful cavalry army. From 1211 he attacked the Jin and took Zhongdu in 1215; from 1219 he conquered the cities of Khwarazm in Central Asia. He died in 1227 on campaign against Western Xia. When his grandson Kublai founded the Yuan, he was honored as its first ancestor.",
+    life: [
+      "Born the eldest son of the Mongol chief Yesügei (1155 and 1167 are also given)",
+      "His father is poisoned by the Tatars and the clan deserts the family",
+      "Defeats Ong Khan of the Kereits",
+      "Defeats the Naimans and all but completes the unification of the steppe",
+      "Is chosen ruler of all the Mongols at a kurultai and takes the title Genghis Khan",
+      "Begins the invasion of the Jin",
+      "Captures the Jin capital Zhongdu (present-day Beijing)",
+      "Destroys Western Liao; a Mongol caravan is massacred at Otrar",
+      "Sets out against the Khwarazmian Empire",
+      "Returns to Mongolia",
+      "Dies on campaign against Western Xia, which falls soon afterward",
+    ],
+  },
 };

@@ -66,10 +66,10 @@ export default {
       "qin/李斯": "Chancellor and Legalist behind the commanderies, the standard script and the burning of books; later helped forge the will",
       "qin/蒙恬": "General who fought the Xiongnu and directed the Great Wall; driven to suicide by the forged edict",
       "qin/趙高": "Eunuch who forged the First Emperor’s will, enthroned Huhai and seized power",
+      "qin/胡亥": "Youngest son and Second Emperor, enthroned by Zhao Gao and finally driven to suicide",
     },
     otherPeople: [
       { name: "Fusu", role: "Eldest son", text: "Said to have objected to the persecution of scholars. The natural heir, he was ordered to kill himself by the forged edict." },
-      { name: "Huhai", role: "The Second Emperor", text: "The youngest son. Enthroned by Zhao Gao as a puppet and finally driven to suicide by him." },
     ],
   },
 

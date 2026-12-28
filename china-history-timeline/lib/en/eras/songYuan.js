@@ -68,6 +68,7 @@ export default {
         heritage: [
           ["Kublai Khan (Emperor Shizu)", "Grandson of Genghis Khan and fifth Great Khan of the Mongol Empire, who adopted the Chinese dynastic name Yuan and ruled all of China."],
           ["Site of Xanadu (Shangdu)", "The summer capital in Inner Mongolia where Kublai was enthroned, also known as “Xanadu”; a UNESCO World Heritage Site."],
+          ["Genghis Khan", "Founder and first ruler of the Mongol Empire, born Temüjin. He united the Mongolian steppe in 1206 and campaigned against the Jin, Western Xia and Khwarazm, laying the foundations of an empire across Eurasia. When his grandson Kublai founded the Yuan dynasty he was honored as its Taizu, or Grand Ancestor."],
         ],
       },
       "yuan--2": {

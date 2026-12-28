@@ -90,10 +90,10 @@ export default {
       "tang/安禄山": "Frontier commander and her adopted son, who started the rebellion",
       "tang/李白": "Court poet who praised her beauty in verse",
       "tang/杜甫": "Poet who satirized the arrogance of the Yang family",
+      "tang/白居易": "Poet who told her story in “Song of Everlasting Sorrow”",
     },
     otherPeople: [
       { name: "Yang Guozhong", role: "Cousin and chancellor", text: "Rose through her influence, clashed with An Lushan and was killed by the soldiers at Mawei." },
-      { name: "Bai Juyi", role: "Poet", text: "Told the story of the emperor and his consort in “Song of Everlasting Sorrow.”" },
     ],
   },
 
@@ -124,9 +124,9 @@ export default {
       "southernsong/文天祥": "Song loyalist who refused his offers and was executed",
       "southernsong/陸秀夫": "Leapt into the sea with the last Song emperor at Yamen",
       "yuan/トゴン・テムル": "Descendant and last Yuan emperor, driven from Dadu by the Ming",
+      "yuan/チンギス・ハン": "Grandfather, who united the Mongols and founded the Mongol Empire",
     },
     otherPeople: [
-      { name: "Genghis Khan", role: "Grandfather", text: "United the Mongols and founded the Mongol Empire." },
       { name: "Möngke", role: "Brother, fourth Great Khan", text: "Put Kublai in charge of north China and died on campaign against the Song." },
       { name: "Ariq Böke", role: "Younger brother", text: "Fought Kublai for the title of Great Khan and surrendered in 1264." },
     ],
