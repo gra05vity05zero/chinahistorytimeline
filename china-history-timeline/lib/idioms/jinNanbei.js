@@ -75,8 +75,8 @@ const JIN_NANBEI = [
     source: [{ title: "{{晋書|しんじょ}}", chapter: "{{杜預伝|とよでん}}" }],
     sourceDate: { year: 648, label: "648年（唐の時代にまとめられた『晋書』）" },
     originNote: "竹は一度割れ目が入ると、あとは節ごとに一気に割れていく。その様子を、軍の勢いにたとえた言葉である。",
-    personIds: [],
-    otherPeople: ["{{杜預|とよ}}", "{{孫皓|そんこう}}"],
+    personIds: ["sanguo/孫皓"],
+    otherPeople: ["{{杜預|とよ}}"],
     eventIds: ["westernjin--1"],
     examples: [
       "チームは破竹の勢いで勝ち進み、決勝に進出した。",

@@ -32,10 +32,10 @@ export default {
       "sanguo/張遼": "His officer, who became a great general under Cao Cao",
       "easternhan/袁術": "Turned him away, and later quarreled with him over a marriage alliance",
       "easternhan/袁紹": "Used his help, then saw him as a threat and tried to kill him",
+      "easternhan/陳宮": "Adviser who left Cao Cao to bring him in and was executed at Xiapi",
     },
     otherPeople: [
       { name: "Ding Yuan", role: "First lord", text: "Governor of Bing Province, killed by Lü Bu at Dong Zhuo’s urging." },
-      { name: "Chen Gong", role: "Adviser", text: "Left Cao Cao for Lü Bu and was executed at Xiapi." },
       { name: "Gao Shun", role: "Officer", text: "His unit was called the “Camp Crushers.” Executed at Xiapi." },
       { name: "Wang Yun", role: "Minister", text: "Brought down Dong Zhuo with Lü Bu, but was killed soon afterward." },
     ],
@@ -72,6 +72,7 @@ export default {
       "sanguo/曹操": "Fled from him and joined the coalition",
       "sanguo/賈詡": "Adviser who told his officers to attack Chang’an after his death",
       "easternhan/貂蝉": "Fictional beauty who turns Lü Bu against him",
+      "easternhan/蔡文姫": "Daughter of Cai Yong, whom he favored; carried off in the wars after his death",
     },
     otherPeople: [
       { name: "Wang Yun", role: "Minister", text: "Plotted his death with Lü Bu, and was later killed by Li Jue’s men." },
@@ -116,9 +117,10 @@ export default {
       "sanguo/徐庶": "Friend who recommended him to Liu Bei",
       "sanguo/孟獲": "Southern leader who submitted to him",
       "sanguo/魏延": "General in the northern campaigns, killed right after his death",
+      "sanguo/馬謖": "Officer who disobeyed orders, was routed at Jieting and was executed",
+      "sanguo/曹叡": "Second emperor of Wei, who repelled his northern expeditions",
     },
     otherPeople: [
-      { name: "Ma Su", role: "Officer", text: "Disobeyed orders, was routed at Jieting and executed." },
       { name: "Zhuge Jin", role: "Elder brother", text: "A senior minister of Sun Quan in Wu." },
     ],
   },
@@ -158,6 +160,8 @@ export default {
       "sanguo/龐統": "Strategist killed by an arrow in the conquest of Yi Province",
       "sanguo/陸遜": "Wu general who defeated him at Yiling",
       "easternhan/呂布": "Stole Xu Province after Liu Bei took him in",
+      "sanguo/孫尚香": "Sister of Sun Quan, married to seal the alliance; later returned to Wu",
+      "sanguo/劉璋": "Governor of Yi Province, who invited him in and surrendered to him in 214",
     },
   },
 
@@ -196,10 +200,12 @@ export default {
       "sanguo/魯粛": "Met him face to face over the return of Jing Province",
       "sanguo/張遼": "Friend from his time with Cao Cao, who drew out his true feelings",
       "sanguo/諸葛亮": "Wrote a letter to soothe his pride",
+      "sanguo/于禁": "Wei general who was caught by the flood at Fancheng and surrendered to him",
+      "sanguo/曹仁": "Wei general who held Fancheng against him",
+      "sanguo/徐晃": "Wei general, said to be an old friend, who broke his siege of Fancheng",
     },
     otherPeople: [
       { name: "Guan Ping", role: "Son", text: "Captured and executed with his father. The novel makes him an adopted son." },
-      { name: "Yu Jin", role: "Wei general", text: "Caught by the flood at Fancheng, he surrendered to Guan Yu." },
     ],
   },
 
@@ -236,6 +242,9 @@ export default {
       "sanguo/劉備": "Ally, and enemy over Jing Province",
       "sanguo/関羽": "Captured and executed by his forces",
       "sanguo/張遼": "Wei general who routed him at Hefei",
+      "sanguo/孫尚香": "Sister, whom he married to Liu Bei and later called home",
+      "sanguo/孫皓": "Grandson, who became the last emperor of Wu",
+      "sanguo/陸抗": "Son of Lu Xun, to whom he apologized for doubting his father",
     },
     otherPeople: [
       { name: "Zhang Zhao", role: "Senior minister", text: "Entrusted with Sun Quan by Sun Ce. He advised surrender before Red Cliffs." },
@@ -271,6 +280,7 @@ export default {
       "sanguo/曹操": "Enemy at Changban and Hanzhong",
       "sanguo/黄忠": "General he went to help at Hanzhong; another of the Five Tigers",
       "sanguo/張飛": "Helped him take Adou back from Lady Sun",
+      "easternhan/公孫瓚": "Northern warlord he served first, under whom he met Liu Bei",
     },
   },
 
@@ -303,10 +313,11 @@ export default {
       "sanguo/劉備": "Ally of Sun Quan at Red Cliffs",
       "sanguo/諸葛亮": "His great rival, but only in the novel",
       "sanguo/魯粛": "Succeeded him on his recommendation",
+      "sanguo/小喬": "Wife, whose elder sister Da Qiao married Sun Ce",
+      "sanguo/黄蓋": "General who proposed the fire attack at Red Cliffs and feigned surrender",
+      "sanguo/曹仁": "Wei general he fought for over a year at Jiangling",
     },
     otherPeople: [
-      { name: "Xiao Qiao", role: "Wife", text: "The younger of the Qiao sisters; the elder, Da Qiao, married Sun Ce." },
-      { name: "Huang Gai", role: "Wu general", text: "Proposed the fire attack at Red Cliffs and approached Cao Cao by pretending to surrender." },
       { name: "Cheng Pu", role: "Wu general", text: "Led the Wu army at Red Cliffs together with Zhou Yu." },
     ],
   },

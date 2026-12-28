@@ -342,4 +342,37 @@ export default {
       "Dies while living in hiding in Shanggu",
     ],
   },
+  "easternhan/公孫瓚": {
+    bio: "Gongsun Zan came from Liaoxi and studied with Liu Bei under Lu Zhi. He fought the northern peoples with his cavalry on white horses and built up his power in You Province, where Liu Bei and Zhao Yun were for a time under him.\n\nHe contended with Yuan Shao for the north but was badly defeated at Jieqiao. In 193 he killed the popular governor Liu Yu, which left him isolated, and he shut himself up in Yijing. Yuan Shao took the fortress in 199, and Gongsun Zan killed himself.",
+    life: [
+      "Born in Lingzhi, Liaoxi (in present-day Hebei)",
+      "Wins distinction against the revolt of Zhang Chun",
+      "Crushes a great Yellow Turban army in Bohai; his cousin’s death sets him against Yuan Shao",
+      "Is badly defeated by Yuan Shao at Jieqiao",
+      "Captures and executes Liu Yu, governor of You Province",
+      "Defeated by Liu Yu’s old officers and Yuan Shao’s army, withdraws to Yijing",
+      "Yijing falls to Yuan Shao, and he takes his own life",
+    ],
+  },
+  "easternhan/陳宮": {
+    bio: "Chen Gong came from Dong commandery and in 192 arranged for Cao Cao to be welcomed as master of Yan Province. In 194, while Cao Cao was away, he and Zhang Miao brought in Lü Bu and took most of the province. Defeated the next year, he fled with Lü Bu to Xu Province.\n\nLü Bu made little use of his plans. Besieged at Xiapi in 198, he was handed over by his own side. He was executed without asking for mercy, and Cao Cao is said to have cared for his mother and daughter.",
+    life: [
+      "Born in Dongwuyang, Dong commandery (in present-day Shandong)",
+      "Persuades the officials of Yan Province to accept Cao Cao",
+      "With Zhang Miao brings in Lü Bu and turns against Cao Cao",
+      "Is defeated by Cao Cao and goes with Lü Bu to Liu Bei in Xu Province",
+      "Lü Bu seizes Xu Province; Chen Gong is suspected of a part in a mutiny",
+      "Is besieged by Cao Cao at Xiapi",
+      "Is betrayed by his own side, captured and executed",
+    ],
+  },
+  "easternhan/蔡文姫": {
+    bio: "Cai Wenji, whose given name was Yan, was the daughter of the scholar Cai Yong and was gifted in learning and music. Around 195 she was carried off by the Xiongnu, and in twelve years among them she bore two children. Cao Cao, a friend of her father, paid for her return, but she had to leave the children.\n\nShe then married Dong Si and saved him from execution by pleading with Cao Cao. She is said to have written out over four hundred texts of her father’s lost library from memory. She is famous for the “Poem of Sorrow and Anger.”",
+    life: [
+      "Born the daughter of the scholar Cai Yong",
+      "Her father dies in prison",
+      "Is carried off to the Xiongnu in the civil wars",
+      "Is ransomed by Cao Cao and returns; later marries Dong Si",
+    ],
+  },
 };

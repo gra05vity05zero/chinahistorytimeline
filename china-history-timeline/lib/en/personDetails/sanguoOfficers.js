@@ -32,10 +32,10 @@ export default {
       "sanguo/郭嘉": "Adviser who left him for Cao Cao",
       "sanguo/荀彧": "Honored by him, but gave up on him and joined Cao Cao",
       "sanguo/曹丕": "Took Lady Zhen, wife of his son Yuan Xi",
+      "easternhan/公孫瓚": "Northern warlord who fought him for years and was destroyed in 199",
     },
     otherPeople: [
       { name: "Tian Feng and Ju Shou", role: "Advisers", text: "Recommended a slow war against Cao Cao and were ignored." },
-      { name: "Gongsun Zan", role: "Northern warlord", text: "Fought him for years over the north and was destroyed in 199." },
     ],
   },
 
@@ -217,8 +217,11 @@ export default {
       "sanguo/劉備": "Became emperor of Shu Han in 221 in answer to him",
       "sanguo/孫権": "Submitted and was made King of Wu, then broke away",
       "sanguo/司馬懿": "Close adviser, one of those to whom he entrusted his son",
+      "sanguo/曹植": "Brother and rival for the succession, the poet of the “Seven Steps Poem”",
+      "sanguo/甄氏": "Wife and mother of Cao Rui, whom he ordered to die in 221",
+      "sanguo/曹叡": "Son and successor, whom he long hesitated to name as heir",
     },
-    otherPeople: [{ name: "Cao Zhi", role: "Brother, poet", text: "Rival for the succession, known for the “Seven Steps Poem” and considered the finest poet of his age." }],
+    otherPeople: [],
   },
 
   "sanguo/馬超": {
@@ -319,9 +322,9 @@ export default {
       "sanguo/呂蒙": "Officer whose promise he recognized",
       "sanguo/曹操": "Whose capital he is said to have planned to raid",
       "sanguo/劉表": "Ruler of Jing Province, in the war with whom his father was killed",
+      "sanguo/太史慈": "Fought him hand to hand, then became his trusted officer",
     },
     otherPeople: [
-      { name: "Taishi Ci", role: "General", text: "Fought him hand to hand, then became his trusted officer." },
       { name: "Zhang Zhao", role: "Senior adviser", text: "Entrusted by him with the care of Sun Quan." },
       { name: "Elder Qiao", role: "Wife", text: "Daughter of Lord Qiao, whose younger sister married Zhou Yu." },
       { name: "Xu Gong", role: "Governor", text: "Killed by Sun Ce; his retainers took revenge." },
@@ -396,10 +399,10 @@ export default {
       "sanguo/孫策": "Attacked his clan; later Lu Xun married his daughter",
       "sanguo/諸葛亮": "Chancellor of Shu, who renewed the alliance with Wu after Yiling",
       "easternhan/袁術": "Warlord who had Sun Ce attack Lu Kang",
+      "sanguo/陸抗": "Son, who defended Wu against Jin in its last years",
     },
     otherPeople: [
       { name: "Lu Kang (governor)", role: "Elder of the clan", text: "Brought up the young Lu Xun and was attacked by Sun Ce. His name is written 陸康." },
-      { name: "Lu Kang (general)", role: "Son", text: "Defended Wu against Jin in its last years. His name is written 陸抗." },
     ],
   },
 
@@ -432,9 +435,9 @@ export default {
       "sanguo/鄧艾": "General he sent against Shu Han, who took Chengdu",
       "sanguo/劉禅": "Emperor of Shu, who told him that he did not miss his homeland",
       "sanguo/姜維": "General of Shu who fought against him",
+      "sanguo/司馬師": "Elder brother, who succeeded Sima Yi and deposed Cao Fang",
     },
     otherPeople: [
-      { name: "Sima Shi", role: "Elder brother", text: "Succeeded Sima Yi and deposed Emperor Cao Fang." },
       { name: "Cao Mao", role: "Emperor of Wei", text: "Killed when he tried to attack Sima Zhao." },
       { name: "Jia Chong", role: "Confidant", text: "Led the troops that met Cao Mao." },
       { name: "Zhuge Dan", role: "General of Wei", text: "Rebelled at Shouchun and was defeated." },

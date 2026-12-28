@@ -81,8 +81,8 @@ const SANGUO = [
     sourceDate: { year: null, label: "陳寿の『三国志』は3世紀末。裴松之の注は429年" },
     originNote:
       "『三国志』の中でも、諸葛亮伝や王平伝は馬謖を処刑したと書く一方、馬良伝は獄中で死んだと書いており、記述が分かれている。",
-    personIds: ["sanguo/諸葛亮"],
-    otherPeople: ["{{馬謖|ばしょく}}", "{{王平|おうへい}}", "{{張郃|ちょうこう}}"],
+    personIds: ["sanguo/諸葛亮", "sanguo/馬謖", "sanguo/張郃"],
+    otherPeople: ["{{王平|おうへい}}"],
     eventIds: [],
     relatedEventIds: ["sanguo--4"],
     examples: [
@@ -183,8 +183,8 @@ const SANGUO = [
     source: [{ title: "{{三国志|さんごくし}}", chapter: "蜀書・馬良伝" }],
     sourceDate: { year: null, label: "3世紀末（陳寿の『三国志』）" },
     originNote: "馬良の字は{{季常|きじょう}}、馬謖の字は{{幼常|ようじょう}}。兄弟五人の名前のうち、伝わっているのは馬良と馬謖だけである。",
-    personIds: [],
-    otherPeople: ["{{馬良|ばりょう}}", "{{馬謖|ばしょく}}"],
+    personIds: ["sanguo/馬謖"],
+    otherPeople: ["{{馬良|ばりょう}}"],
     eventIds: [],
     examples: [
       "今回の展覧会の中でも、この一枚は白眉だ。",
@@ -387,8 +387,8 @@ const SANGUO = [
     sourceDate: { year: null, label: "5世紀前半（南朝宋の{{劉義慶|りゅうぎけい}}が編纂）" },
     originNote:
       "『世説新語』は人物の逸話を集めた書物で、歴史書ではない。正史の『三国志』にはこの話は無く、史実かどうかは疑わしいとされる。詩は「{{七歩詩|しちほし}}」と呼ばれ、四句の形でも伝わっている。",
-    personIds: ["sanguo/曹丕"],
-    otherPeople: ["{{曹植|そうしょく}}"],
+    personIds: ["sanguo/曹植", "sanguo/曹丕"],
+    otherPeople: [],
     eventIds: [],
     examples: [
       "その場で祝辞を書き上げるとは、まさに七歩の才だ。",

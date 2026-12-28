@@ -52,6 +52,9 @@ export default {
           ["Sun Jian", "General of the late Eastern Han and father of Sun Ce and Sun Quan. Famed for his courage against the Yellow Turbans and in the coalition against Dong Zhuo, he defeated Dong Zhuo’s troops and was among the first to enter Luoyang. He was killed while attacking Liu Biao, but his forces passed to his sons and became the foundation of Wu."],
           ["Yuan Shu", "Warlord of the late Eastern Han from the eminent Yuan clan. Rivaling Yuan Shao, he expanded his power from Nanyang and Shouchun and in 197 declared himself emperor. Extravagance and misrule cost him his support; defeated by Cao Cao and Lü Bu, he died of illness."],
           ["Lu Zhi", "A scholar and general of the late Eastern Han, remembered as the teacher of Liu Bei and Gongsun Zan. In the Yellow Turban Rebellion he cornered Zhang Jue but was recalled after a eunuch slandered him. Later he alone opposed Dong Zhuo’s deposition of the emperor."],
+          ["Gongsun Zan", "Warlord of You Province in the far north at the end of the Eastern Han. His cavalry on white horses was feared by the northern peoples. He had studied with Liu Bei under Lu Zhi, and Liu Bei and Zhao Yun both served under him for a time. Beaten by Yuan Shao at Jieqiao, he perished in his fortress of Yijing in 199."],
+          ["Chen Gong", "Strategist of the late Han. He helped Cao Cao gain Yan Province, but in 194 turned against him and brought in Lü Bu. As Lü Bu’s adviser he saw his plans go largely unused. Captured at Xiapi in 199, he walked to his execution without looking back while Cao Cao wept."],
+          ["Cai Wenji", "Woman poet of the late Han and daughter of the scholar Cai Yong. Her given name was Yan. Carried off by the Xiongnu, she spent twelve years in the north and bore two children. Cao Cao ransomed her, but she had to leave the children behind. Her “Poem of Sorrow and Anger” tells the story."],
         ],
       },
     },
@@ -74,6 +77,8 @@ export default {
           ["Red Cliffs Battlefield Site", "The traditional site of the battle in Hubei, with inscriptions carved into the cliff; now developed as a tourist site."],
           ["Liu Biao", "Governor of Jing Province in the late Eastern Han. While war raged in the north, he kept Jing Province stable for some twenty years and welcomed scholars and refugees. He took in Liu Bei after Cao Cao drove him out, but died in 208, and his son and successor Liu Cong surrendered to Cao Cao."],
           ["Gan Ning", "A general of Wu. As a young man he led a gang that roamed the Yangtze to the sound of bells. Serving Sun Quan, he urged the campaign against Huang Zu and guarded Sun Quan at the Battle of Hefei. He is famous for raiding Cao Cao’s camp at night with only a hundred riders."],
+          ["Huang Gai", "Wu general who served Sun Jian, Sun Ce and Sun Quan. At Red Cliffs in 208 he proposed the fire attack, pretended to surrender and set Cao Cao’s fleet ablaze. He was also an able governor of difficult districts. The flogging he endures to deceive the enemy is an invention of the Romance of the Three Kingdoms."],
+          ["Xiao Qiao", "Wife of Zhou Yu, the great general of Wu. Her elder sister, Da Qiao, married Sun Ce, and the two are known as the Two Qiaos. They were taken when Wancheng fell in 199. Little is recorded beyond their beauty, but poems and the Romance of the Three Kingdoms linked them to the Battle of Red Cliffs."],
         ],
       },
       "sanguo--1": {
@@ -92,6 +97,13 @@ export default {
           ["Xu Chu", "Cao Cao’s bodyguard, a general of great strength. Leading the guard after Dian Wei’s death, he foiled a plot to assassinate Cao Cao and shielded him from a hail of arrows from Ma Chao’s army at the Battle of Tong Pass. Loyal and taciturn, he was nicknamed the “Mad Tiger.”"],
           ["Xiahou Yuan", "General who served Cao Cao from his first campaigns, a kinsman of Xiahou Dun. A master of lightning marches, he pacified Guanzhong and Liang Province and was given the defense of Hanzhong. In 219 he was killed by Liu Bei’s general Huang Zhong at the Battle of Mount Dingjun."],
           ["Jia Xu", "A strategist of the late Han and Cao Wei. As Zhang Xiu’s adviser he defeated Cao Cao, then served Cao Cao and at the Battle of Tong Pass sowed discord between Ma Chao and Han Sui. In the succession dispute he backed Cao Pi, who made him Grand Commandant of Wei."],
+          ["Cao Zhi", "Son of Cao Cao and younger brother of Cao Pi, and the greatest poet of the Three Kingdoms. His father thought of making him heir, but he lost to his brother and was moved from fief to fief. He is known for “The Goddess of the Luo River” and the story of the poem composed in seven steps."],
+          ["Lady Zhen", "Wife of Cao Pi, first emperor of Wei, and mother of the second emperor, Cao Rui. First married to Yuan Shao’s son Yuan Xi, she was taken by Cao Pi when Ye fell. He ordered her death in 221, and her son later honored her as empress. In the Dynasty Warriors games she appears as Zhenji."],
+          ["Zhang He", "Renowned Wei general. He first served Yuan Shao and went over to Cao Cao at Guandu. Skilled at adapting to changing conditions and using terrain, he crushed Ma Su of Shu at Jieting in 228 and brought Zhuge Liang’s first northern expedition to nothing. He is counted among the Five Elite Generals of Wei."],
+          ["Hua Tuo", "Famous physician of the late Eastern Han. The official history says that he made patients senseless with a drug called mafeisan and opened the abdomen to operate. He also devised the Five Animals exercises. He treated Cao Cao’s headaches, but went home and would not return, and was put to death in prison."],
+          ["Xu Huang", "Renowned Wei general, one of the Five Elite Generals. Once an officer of Yang Feng, he joined Cao Cao and fought in most of his campaigns. In 219 he relieved Fancheng, which Guan Yu was besieging, and Cao Cao ranked the feat above those of Sun Wu. He was known for strict discipline, caution and modesty."],
+          ["Cao Ren", "Cousin of Cao Cao and one of the finest generals of Wei. A dashing cavalry leader in his youth, he held Jiangling against Zhou Yu for over a year after Red Cliffs and in 219 defended flooded Fancheng against Guan Yu. Under Cao Pi he rose to General-in-Chief and Grand Marshal."],
+          ["Yu Jin", "Renowned Wei general, one of the Five Elite Generals. Cao Cao trusted him for his iron discipline through nearly thirty years. In 219 a flood destroyed the army with which he was to relieve Fancheng, and he surrendered to Guan Yu. Sent back to Wei, he was shown a painting of his surrender and died of shame."],
         ],
       },
       "sanguo--2": {
@@ -111,6 +123,8 @@ export default {
           ["Wei Yan", "A fierce general of Shu. Promoted by Liu Bei to guard Hanzhong, he also distinguished himself in Zhuge Liang’s northern campaigns. After Zhuge Liang’s death, however, he clashed with Yang Yi over the withdrawal and was killed by Ma Dai as a traitor."],
           ["Xu Shu", "A gentleman of Jing Province who served Liu Bei and a close friend of Zhuge Liang. He recommended Zhuge Liang to Liu Bei, leading to the famous “three visits to the thatched cottage.” When his mother was captured during Cao Cao’s advance south, he left Liu Bei and served Wei."],
           ["Meng Huo", "A leader of Nanzhong (around present-day Yunnan), south of Shu. He joined the revolt that broke out after Liu Bei’s death but was captured in Zhuge Liang’s southern campaign. He is known from the story of being “captured seven times and released seven times.”"],
+          ["Sun Shangxiang (Lady Sun)", "Sister of Sun Quan and wife of Liu Bei. The official history calls her only Lady Sun; Shangxiang is a name from later drama. Married to seal an alliance, she was strong-willed and kept over a hundred maids armed with swords, which unnerved her husband. She later went back to Wu, and her fate is unknown."],
+          ["Liu Zhang", "Ruler of Yi Province (present-day Sichuan) at the end of the Han. He invited Liu Bei in as a defense against Zhang Lu and Cao Cao, but the two fell out. In 214, though he still had troops and food, he surrendered to spare his people. The province became the base of Shu Han."],
         ],
       },
       "sanguo--3": {
@@ -123,6 +137,9 @@ export default {
           ["Lü Meng", "Wu general whose devotion to study inspired the saying “no longer the Ah Meng of Wu”; he captured Jing Province from Guan Yu."],
           ["Lu Xun", "Renowned Wu general and statesman who destroyed Liu Bei’s great army with fire at Yiling and later became chancellor of Wu."],
           ["Tomb of Sun Quan (Jiangling)", "Sun Quan’s tomb at the southern foot of Purple Mountain in Nanjing, Jiangsu; a site recalling the history of Wu, which made Nanjing its capital."],
+          ["Taishi Ci", "Warrior of the late Eastern Han and a superb archer. To repay kindness shown to his mother he broke through a siege to save Kong Rong. He fought Sun Ce hand to hand, later joined him and won his complete trust. Known as a man of his word, he died in 206, two years before Red Cliffs."],
+          ["Lu Kang", "Son of Lu Xun and the last great general of Wu. In 272 he crushed a revolt at Xiling and defeated the Jin army sent to help it. He is remembered for the mutual trust between him and Yang Hu, the Jin commander across the border. Wu fell six years after his death."],
+          ["Sun Hao", "Grandson of Sun Quan and the fourth and last emperor of Wu. He was welcomed for helping the poor, but lost all support through cruel punishments and extravagance. His surrender to Jin in 280 ended the Three Kingdoms period. He lived on in Luoyang as Marquis of Guiming."],
         ],
       },
       "sanguo--4": {
@@ -132,6 +149,8 @@ export default {
         heritage: [
           ["Sima Yi", "Senior Wei minister and strategist who held off Zhuge Liang’s northern expeditions, later seized power in Wei by a coup and laid the foundations of the Western Jin."],
           ["Zhuge Liang Temple at Wuzhang Plains", "A temple to Zhuge Liang on the old battlefield of Wuzhang Plains in Qishan County, Baoji, Shaanxi, still visited by many."],
+          ["Ma Su", "Officer and adviser of Shu Han. Zhuge Liang prized his talk of strategy, and before the southern campaign he advised that it was best to attack hearts. At Jieting in 228 he camped on a hill against orders, was routed by Zhang He of Wei and was executed. “Weeping as he beheaded Ma Su” became a proverb."],
+          ["Cao Rui (Emperor Ming of Wei)", "Second emperor of Wei, son of Cao Pi and Lady Zhen. With Sima Yi and Zhang He he held off Zhuge Liang’s northern expeditions, and he destroyed Gongsun Yuan of Liaodong. His palace building burdened the people. He is known in Japan as the Wei emperor of the time of Queen Himiko’s embassy."],
         ],
       },
       "sanguo--5": {
@@ -144,6 +163,7 @@ export default {
           ["Deng Ai", "Wei general who advanced on Chengdu by a surprise march over treacherous mountain paths, forcing Liu Shan’s surrender and destroying Shu Han."],
           ["Sima Zhao", "Second son of Sima Yi, who succeeded his elder brother Sima Shi in control of Wei. He crushed Emperor Cao Mao’s attempt to strike back, conquered Shu Han in 263 and became King of Jin. Soon after his death, his son Sima Yan took the throne and founded the Western Jin."],
           ["Zhong Hui", "General and statesman of Wei and Sima Zhao’s strategist. One of the commanders of the invasion of Shu Han in 263, after Shu’s fall he brought down Deng Ai and, allied with Jiang Wei, rebelled at Chengdu, only to be killed by his own soldiers."],
+          ["Sima Shi", "Eldest son of Sima Yi and brother of Sima Zhao. He helped his father seize power in 249 and controlled Wei after his death. In 254 he deposed the emperor Cao Fang. The next year he crushed a revolt in person, but an illness of the eye killed him at 48. The Jin dynasty honored him as Emperor Jing."],
         ],
       },
     },

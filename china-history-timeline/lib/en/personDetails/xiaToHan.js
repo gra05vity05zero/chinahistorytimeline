@@ -443,11 +443,11 @@ export default {
       "easternhan/董卓": "Wanted to kill him for opposing the change of emperors",
       "sanguo/献帝": "Emperor set up by Dong Zhuo against his protest",
       "sanguo/曹操": "Called him a pillar of the state and had his grave tended",
+      "easternhan/公孫瓚": "Student alongside Liu Bei, later a warlord in the north",
     },
     otherPeople: [
       { name: "Ma Rong", role: "Teacher", text: "Great scholar of the Eastern Han." },
       { name: "Zheng Xuan", role: "Fellow student", text: "Became the leading authority on the classics." },
-      { name: "Gongsun Zan", role: "Student", text: "Studied with Liu Bei and became a warlord in the north." },
       { name: "Zuo Feng", role: "Eunuch", text: "Slandered Lu Zhi when he received no bribe." },
       { name: "Huangfu Song", role: "General", text: "Put down the Yellow Turbans and spoke up for Lu Zhi." },
     ],

@@ -70,10 +70,10 @@ export default {
       "sanguo/黄忠": "General who made the attack he advised",
       "sanguo/曹操": "Guessed that the plan was not Liu Bei’s own",
       "sanguo/龐統": "Strategist of the same campaign for Yi Province, killed at Luo",
+      "sanguo/劉璋": "First lord, governor of Yi Province, who made little use of him and later surrendered to Liu Bei",
     },
     otherPeople: [
       { name: "Zhang Song", role: "Official of Liu Zhang", text: "His friend, executed when the plan to bring in Liu Bei leaked out." },
-      { name: "Liu Zhang", role: "Governor of Yi Province", text: "Made little use of him and later surrendered to Liu Bei." },
       { name: "Meng Da", role: "Friend", text: "Moved to Yi Province with him, and later went over to Wei." },
       { name: "Fa Zhen", role: "Grandfather", text: "Noted scholar of the Eastern Han." },
     ],

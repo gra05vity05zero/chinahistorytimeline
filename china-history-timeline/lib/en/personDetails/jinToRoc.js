@@ -26,8 +26,8 @@ export default {
       "westernjin/司馬衷": "Son and successor, in whose reign the princes went to war",
       "westernjin/賈南風": "Empress of his son, who took power after his death",
       "westernhan/武帝": "Han emperor with the same posthumous title",
+      "sanguo/孫皓": "Last emperor of Wu, who surrendered to him in 280",
     },
-    otherPeople: [{ name: "Sun Hao", role: "Last emperor of Wu", text: "Lost his people’s support and surrendered to Jin in 280." }],
   },
 
   "sixteenkingdoms/苻堅": {

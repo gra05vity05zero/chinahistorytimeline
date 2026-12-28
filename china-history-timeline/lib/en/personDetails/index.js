@@ -35,8 +35,10 @@ import xinToWudai from "./xinToWudai";
 import northernSongLate from "./northernSongLate";
 import yuanToPrc from "./yuanToPrc";
 import laoziToKoxinga from "./laoziToKoxinga";
+import caoZhiToGongsunZan from "./caoZhiToGongsunZan";
+import caoRuiToCaiWenji from "./caoRuiToCaiWenji";
 
-export const PERSON_DETAILS_EN = { ...early, ...sanguo, ...later, ...classical, ...sanguoLords, ...imperial, ...classical2, ...hanToSong, ...modern, ...shangToHan, ...sanguoOfficers, ...jinToQing, ...shunToQin, ...hanToSanguo, ...jinToRoc, ...xiaToHan, ...sanguoToSui, ...tangToPrc, ...xinToWudai, ...northernSongLate, ...yuanToPrc, ...laoziToKoxinga };
+export const PERSON_DETAILS_EN = { ...early, ...sanguo, ...later, ...classical, ...sanguoLords, ...imperial, ...classical2, ...hanToSong, ...modern, ...shangToHan, ...sanguoOfficers, ...jinToQing, ...shunToQin, ...hanToSanguo, ...jinToRoc, ...xiaToHan, ...sanguoToSui, ...tangToPrc, ...xinToWudai, ...northernSongLate, ...yuanToPrc, ...laoziToKoxinga, ...caoZhiToGongsunZan, ...caoRuiToCaiWenji };
 
 Object.entries(PERSON_DETAILS_EN).forEach(([key, en]) => {
   const ja = PERSON_DETAILS[key];
