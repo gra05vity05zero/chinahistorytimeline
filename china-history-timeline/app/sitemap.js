@@ -46,6 +46,7 @@ export default function sitemap() {
     { url: `${SITE_URL}/age-compare`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/rebellions`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/northern-peoples`, changeFrequency: "yearly", priority: 0.6 },
+    { url: `${SITE_URL}/five-hegemons-seven-states`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/place-names`, changeFrequency: "yearly", priority: 0.6 },
     { url: `${SITE_URL}/china-capitals`, changeFrequency: "yearly", priority: 0.5 },
     { url: `${SITE_URL}/ancient-capitals`, changeFrequency: "yearly", priority: 0.5 },

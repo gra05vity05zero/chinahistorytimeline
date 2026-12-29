@@ -5,6 +5,7 @@
 import { ERAS } from "./data";
 
 export const ARTICLE_META = {
+  "/five-hegemons-seven-states": { publishedAt: "2026-12-29", updatedAt: "2026-12-29", eraIds: ["chunqiu", "zhanguo"] },
   "/northern-peoples": { publishedAt: "2026-12-28", updatedAt: "2026-12-28", eraIds: [] },
   "/rebellions": { publishedAt: "2026-12-28", updatedAt: "2026-12-28", eraIds: [] },
   "/place-names": { publishedAt: "2026-12-23", updatedAt: "2026-12-23", eraIds: [] },

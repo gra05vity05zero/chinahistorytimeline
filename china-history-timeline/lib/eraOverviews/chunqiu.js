@@ -94,6 +94,7 @@ export default {
   ],
 
   related: [
+    { href: "/five-hegemons-seven-states", label: "{{春秋五覇|しゅんじゅうごは}}と{{戦国七雄|せんごくしちゆう}}", note: "5人の覇者と7つの国を表と地図で" },
     { href: "/hundred-schools", label: "諸子百家とは", note: "{{孔子|こうし}}・{{老子|ろうし}}・{{孫子|そんし}}の思想を系譜マップで" },
     { href: "/chunqiu-zhanguo-battles", label: "春秋・戦国時代 合戦マップ", note: "{{城濮|じょうぼく}}の戦いや{{呉越|ごえつ}}の争いを地図で" },
     { href: "/idioms", label: "中国史から生まれた故事成語", note: "「{{臥薪嘗胆|がしんしょうたん}}」「{{呉越同舟|ごえつどうしゅう}}」など" },

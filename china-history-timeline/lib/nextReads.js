@@ -4,6 +4,13 @@
 import { ICHIMON_QUESTIONS } from "./ichimonQuestions";
 
 export const NEXT_READS = {
+  "/five-hegemons-seven-states": [
+    { href: "/chunqiu-zhanguo-battles", title: "春秋・戦国時代 合戦マップ", note: "覇者と七雄の戦いが、地図のどこで起きたか" },
+    { href: "/kingdom", title: "漫画『キングダム』と史実", note: "七雄の最後の争いを描く作品の、どこまでが本当か" },
+    { href: "/hundred-schools", title: "諸子百家とは？", note: "七雄が競って招いた思想家たちは、何を説いたのか" },
+    { href: "/idioms", title: "中国史から生まれた故事成語", note: "「完璧」「矛盾」「漁夫の利」など、この時代の話が多い" },
+    { href: "/ichimon-itto", title: "中国史 一問一答", note: `五覇と七雄を覚えたら、テストによく出る${ICHIMON_QUESTIONS.length}問で確認` },
+  ],
   "/northern-peoples": [
     { href: "/great-wall", title: "万里の長城", note: "北方民族に備えて、歴代の王朝が築きつづけた壁の歴史" },
     { href: "/dynasty-territory-map", title: "王朝の領土の変遷マップ", note: "北方民族の国と中国の王朝の範囲を、時代ごとの地図で見くらべる" },

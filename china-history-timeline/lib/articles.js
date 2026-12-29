@@ -25,6 +25,7 @@ export const ARTICLE_CATEGORIES = [
       { href: "/yuan-fall", label: "元はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/ming-fall", label: "明はなぜ{{滅亡|めつぼう}}した？" },
       { href: "/qing-fall", label: "{{清|しん}}はなぜ{{滅亡|めつぼう}}した？" },
+      { href: "/five-hegemons-seven-states", label: "{{春秋五覇|しゅんじゅうごは}}と{{戦国七雄|せんごくしちゆう}}" },
       { href: "/sanguo-comparison", label: "{{魏|ぎ}}・{{呉|ご}}・{{蜀|しょく}}の{{違|ちが}}い" },
       { href: "/sanguo-yanyi", label: "三国志演義と正史の{{違|ちが}}い" },
       { href: "/keju", label: "科挙とは" },

@@ -44,6 +44,7 @@ const CATEGORIES = [
       ["china-capitals", "Capitals through history"],
       ["dynasty-territory-map", "Territory map"],
       ["northern-peoples", "Northern peoples"],
+      ["five-hegemons-seven-states", "Five Hegemons and Seven States"],
       ["sanguo-comparison", "Wei, Wu and Shu compared"],
       ["sanguo-yanyi", "Romance vs. history"],
       ["harem-ranks", "Harem ranks"],

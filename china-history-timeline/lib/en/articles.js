@@ -26,6 +26,7 @@ const CATEGORIES = [
       "yuan-fall",
       "ming-fall",
       "qing-fall",
+      "five-hegemons-seven-states",
       "sanguo-comparison",
       "sanguo-yanyi",
       "keju",
