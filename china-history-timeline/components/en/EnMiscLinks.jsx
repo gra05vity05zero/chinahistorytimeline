@@ -46,6 +46,7 @@ const CATEGORIES = [
       ["northern-peoples", "Northern peoples"],
       ["five-hegemons-seven-states", "Five Hegemons and Seven States"],
       ["sanguo-comparison", "Wei, Wu and Shu compared"],
+      ["sanguo-family-tree", "Three Kingdoms family tree"],
       ["sanguo-yanyi", "Romance vs. history"],
       ["harem-ranks", "Harem ranks"],
       ["keju", "Imperial examinations"],

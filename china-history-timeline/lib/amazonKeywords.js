@@ -60,6 +60,7 @@ const PAGE_KEYWORDS = {
   "four-inventions": "中国 四大発明",
   "funny-episodes": "中国史 エピソード",
   "japan-china-relations": "遣唐使",
+  "sanguo-family-tree": "三国志 人物事典",
   "sanguo-yanyi": "正史 三国志",
   "great-rulers": "貞観政要",
   "houshin-engi": "封神演義",

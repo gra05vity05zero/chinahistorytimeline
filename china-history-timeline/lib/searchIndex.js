@@ -29,6 +29,7 @@ const ARTICLE_KEYWORDS = {
   "/china-capitals": "首都 長安 洛陽 北京 南京 開封",
   "/ancient-capitals": "西安 洛陽 北京 南京 開封 杭州 旅行",
   "/world-heritage": "紫禁城 故宮 莫高窟 敦煌 観光",
+  "/sanguo-family-tree": "系図 家系 一族 親子 兄弟 続柄 曹操 曹丕 曹植 劉備 劉禅 孫堅 孫策 孫権 司馬懿 司馬昭 司馬炎 諸葛亮 諸葛瑾 子孫 妻",
   "/five-hegemons-seven-states": "春秋の五覇 戦国の七雄 覇者 桓公 文公 穆公 襄公 荘王 闔閭 夫差 勾践 秦 楚 斉 燕 韓 魏 趙",
   "/great-wall": "ばんりのちょうじょう 長城",
   "/northern-peoples": "異民族 遊牧民 騎馬民族 五胡 征服王朝 匈奴 鮮卑 羯 氐 羌 柔然 突厥 ウイグル 沙陀 契丹 遼 タングート 西夏 女真 金 モンゴル オイラト 満洲",

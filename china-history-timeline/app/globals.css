@@ -163,3 +163,16 @@ rt {
 
 /* 記事内のAdSense枠。広告が配信されなかったときは「広告」ラベルごと隠して空白を残さない */
 .in-article-ad:has(ins.adsbygoogle[data-ad-status="unfilled"]) { display: none; }
+
+/* 家系図（components/FamilyTree.jsx）。親から子へ線を引く。養子の枝は点線 */
+.ftree { display: flex; width: max-content; min-width: 100%; justify-content: center; padding: 14px 3px; }
+.ftree ul { display: flex; justify-content: center; position: relative; padding-top: 16px; }
+.ftree li { position: relative; padding: 0 1px; text-align: center; }
+.ftree ul > li { padding-top: 16px; }
+.ftree ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 16px; border-left: 1.5px solid #8A7B58; }
+.ftree ul > li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 1.5px solid #8A7B58; }
+.ftree ul > li:first-child::before { left: 50%; }
+.ftree ul > li:last-child::before { right: 50%; }
+.ftree ul > li:only-child::before { display: none; }
+.ftree ul > li::after { content: ""; position: absolute; top: 0; left: 50%; height: 16px; border-left: 1.5px solid #8A7B58; }
+.ftree ul > li.ftree-adopted::after { border-left-style: dashed; }

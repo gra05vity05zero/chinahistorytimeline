@@ -28,6 +28,7 @@ const CATEGORIES = [
       "qing-fall",
       "five-hegemons-seven-states",
       "sanguo-comparison",
+      "sanguo-family-tree",
       "sanguo-yanyi",
       "keju",
       "harem-ranks",

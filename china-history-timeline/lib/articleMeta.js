@@ -5,6 +5,7 @@
 import { ERAS } from "./data";
 
 export const ARTICLE_META = {
+  "/sanguo-family-tree": { publishedAt: "2027-01-02", updatedAt: "2027-01-02", eraIds: ["sanguo"] },
   "/five-hegemons-seven-states": { publishedAt: "2026-12-29", updatedAt: "2026-12-29", eraIds: ["chunqiu", "zhanguo"] },
   "/northern-peoples": { publishedAt: "2026-12-28", updatedAt: "2026-12-28", eraIds: [] },
   "/rebellions": { publishedAt: "2026-12-28", updatedAt: "2026-12-28", eraIds: [] },

@@ -4,6 +4,13 @@
 import { ICHIMON_QUESTIONS } from "./ichimonQuestions";
 
 export const NEXT_READS = {
+  "/sanguo-family-tree": [
+    { href: "/sanguo-comparison", title: "魏・呉・蜀の違い", note: "3つの家が建てた国は、どこが強く、どこが弱かったのか" },
+    { href: "/sanguo-yanyi", title: "三国志演義と正史の違い", note: "桃園の誓いや孫尚香など、物語で足された部分を知る" },
+    { href: "/sanguo-fall", title: "三国はなぜ滅亡した？", note: "後継ぎ争いと司馬氏の台頭が、三国をどう終わらせたか" },
+    { href: "/sanguo-battles", title: "三国時代の合戦マップ", note: "系図の人物たちが戦った場所を地図で見る" },
+    { href: "/people/sanguo/曹植", title: "曹植とは？", note: "兄の曹丕と後継ぎを争った詩人と「七歩の詩」" },
+  ],
   "/five-hegemons-seven-states": [
     { href: "/chunqiu-zhanguo-battles", title: "春秋・戦国時代 合戦マップ", note: "覇者と七雄の戦いが、地図のどこで起きたか" },
     { href: "/kingdom", title: "漫画『キングダム』と史実", note: "七雄の最後の争いを描く作品の、どこまでが本当か" },
